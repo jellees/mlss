@@ -1423,7 +1423,7 @@ sub_803F4FC:
 	lsls r0, r0, #0x02
 	add r0, r8
 	ldr r0, [r0, #0x00]
-	bl sub_80EF70C
+	bl sub_80EF70C__4EVTS
 	ldr r3, _0803F578 @ =0x0300034C
 	movs r1, #0x88
 	lsls r1, r1, #0x04

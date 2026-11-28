@@ -125,6 +125,7 @@ SECTIONS
         asm/rodata081E2794.o(.rodata);
         asm/rodata081E2840.o(.rodata);
         src/event/event.o(.rodata);
+        src/event/field_event_script.o(.rodata);
         asm/event/field_event_script.o(.rodata);
         asm/event/battle_ai.o(.rodata);
         asm/event/menu_event_script.o(.rodata);

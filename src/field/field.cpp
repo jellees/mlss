@@ -8,6 +8,7 @@
 #include "field/field.h"
 #include "field/field_object.h"
 #include "field/field_player_character.h"
+#include "event/field_event_script.h"
 #include "asm_processes.h"
 #include "text080575C8.h"
 #include "field/field_monster.h"
@@ -620,11 +621,12 @@ void FieldManager::update() {
             field_314->enable();
 
             if (!field_F9_7) {
-                sub_80EF79C(evts, field_F9_3 ? (field_2CC != 0
-                                                    ? (void*)field_2CC
-                                                    : (void*)((field_D8[3] << 24) | (field_D8[2] << 16)
-                                                              | (field_D8[1] << 8) | field_D8[0]))
-                                             : (void*)dword_821F808);
+                evts->sub_80EF79C(
+                    (u8*)(field_F9_3
+                              ? (field_2CC != 0 ? (void*)field_2CC
+                                                : (void*)((field_D8[3] << 24) | (field_D8[2] << 16)
+                                                          | (field_D8[1] << 8) | field_D8[0]))
+                              : (void*)dword_821F808));
             } else {
                 field_F9_7 = 0;
             }
@@ -1312,7 +1314,7 @@ void FieldManager::update_field_8023DD4() {
     if (field_FC_2) {
         u8* data = field_1C->field_27C;
 
-        sub_80EF618(evts, field_FC_1 == 0 ? 4 : 0x74, data, 0);
+        evts->sub_80EF618(field_FC_1 == 0 ? 4 : 0x74, data, 0);
         field_FC_2 = 0;
     }
 }
@@ -1470,7 +1472,7 @@ void FieldManager::sub_8025ACC() {
     }
 }
 
-u8 FieldManager::sub_8025C04(int index) {
+int FieldManager::sub_8025C04(int index) {
     FieldObject* object = objects[index];
     u8 result = 0;
     int left = object->x - object->field_272 / 2;
@@ -2746,8 +2748,8 @@ void FieldManager::sub_80286AC(int index) {
 #endif
 
 void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other) {
-    int direction = 0;
-    int arg5 = 0;
+    u8 direction = 0;
+    u8 arg5 = 0;
 
     switch ((u32)player->field_350_0) {
         case 1:
@@ -2791,11 +2793,11 @@ void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other)
         }
     }
 
-    sub_80EF874(evts, (s8)(player->field_33C_0 << 1) >> 1, *(u32*)((u8*)other + 0x22C), direction, arg5,
-                (s8)player->field_344 != 0x10, (s8)player->field_344);
+    evts->sub_80EF874((s8)(player->field_33C_0 << 1) >> 1, *(u32*)((u8*)other + 0x22C), direction, arg5,
+                      (s8)player->field_344 != 0x10, (s8)player->field_344);
 }
 
-void FieldManager::sub_8028AFC(int mode, int relative, int x, int y, u16 speed) {
+void FieldManager::sub_8028AFC(int mode, int relative, int x, int y, s16 speed) {
     if (relative == 1) {
         x += (s16)field_27A;
         y += (s16)field_27C;
@@ -2819,7 +2821,7 @@ void FieldManager::sub_8028AFC(int mode, int relative, int x, int y, u16 speed) 
         int dx = field_2F2 - field_2EC;
         int dy = field_2F4 - field_2EE;
 
-        field_2FC = (((int (*)(int))dword_3001038)(dx * dx + dy * dy) << 8) / (s16)speed;
+        field_2FC = (((int (*)(int))dword_3001038)(dx * dx + dy * dy) << 8) / speed;
         field_2FC += 1;
     } else {
         field_2FC = speed;
@@ -5345,7 +5347,7 @@ u8 FieldManager::sub_802E688(bool32 isMole) {
     return 0;
 }
 
-void FieldManager::sub_802E754(u8 arg1, u8 arg2, u8 arg3) {
+void FieldManager::sub_802E754(bool arg1, bool arg2, bool arg3) {
     if (brothersTogether) {
         if (brothersForm == BROTHERS_FORM_FIRE_DASH || brothersForm == BROTHERS_FORM_THUNDER_TICKLE
             || brothersForm == BROTHERS_FORM_SURFBOARD_LUIGI) {
@@ -6546,8 +6548,7 @@ void FieldManager::sub_8031650(FieldPlayerCharacter* player) {
     play_sfx_80195B4(0x56, -1);
 }
 
-// Unreferenced.
-int FieldManager::sub_80316FC() {
+u32 FieldManager::sub_80316FC() {
     int i;
 
     for (i = 0; i < 8; i++) {

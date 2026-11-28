@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "heap.h"
 #include "sprite.h"
 #include "field/field.h"
 #include "field/field_object.h"
@@ -329,7 +330,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 21:
             return sub_80EB11C(struc_3000FCC::instance, script, arguments);
         case 23:
-            return script_cmd_start_dialogue(this, script, arguments);
+            return script_cmd_start_dialogue(script, arguments);
         case 22:
             return sub_80E9D50(struc_3000FCC::instance, script, arguments);
         case 24:
@@ -361,7 +362,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 32:
             return sub_80EAE30(struc_3000FC8::instance, script, arguments);
         case 33:
-            return script_cmd_show_reaction_bubble(this, script, arguments);
+            return script_cmd_show_reaction_bubble(script, arguments);
         case 34:
             return sub_80EADEC(struc_3000FC8::instance, script, arguments);
         case 39:
@@ -563,13 +564,13 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 137:
             return sub_80F0DA0(this, script, arguments);
         case 138:
-            return sub_80EE594(this, script, arguments);
+            return sub_80EE594(script, arguments);
         case 139:
             return sub_80F0D38(this, script, arguments);
         case 140:
             return sub_80F0CC4(this, script, arguments);
         case 141:
-            return sub_80EE624(this, object, script, arguments);
+            return sub_80EE624(object, script, arguments);
         case 142:
             return sub_80F0C08(this, object);
         case 143:
@@ -581,7 +582,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 146:
             return sub_80F0BA4(this, script, arguments);
         case 147:
-            return sub_80EE73C(this, script, arguments);
+            return sub_80EE73C(script, arguments);
         case 148:
             return sub_80F0B80(this, script, arguments);
         case 149:
@@ -617,7 +618,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 159:
             return sub_80F08A0(this, script, arguments);
         case 160:
-            return sub_80EEC18(this, script, arguments);
+            return sub_80EEC18(script, arguments);
         case 161:
             return sub_80F087C(this, script, arguments);
         case 163:
@@ -628,13 +629,13 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             return sub_80F0780(this, script, arguments);
         case 78:
         case 166:
-            return sub_80EECD0(this, script, arguments);
+            return sub_80EECD0(script, arguments);
         case 167:
             return sub_80F0744(this, script, arguments);
         case 168:
             return sub_80F0724(this, script);
         case 169:
-            return sub_80EEE08(this, script, arguments);
+            return sub_80EEE08(script, arguments);
         case 170:
             ((FieldManager*)parentProcess)->sub_802C428(arguments[0], arguments[1]);
             break;
@@ -650,7 +651,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 173:
             return sub_80F0704(this, script);
         case 174:
-            return sub_80EEECC(this, script, arguments);
+            return sub_80EEECC(script, arguments);
         case 175:
             return sub_80F06EC(this, script, arguments);
         case 176:
@@ -666,9 +667,9 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             BUFFER_REG_BLDCNT = value;
         } break;
         case 178:
-            return sub_80EEF54(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EEF54(script, arguments, MapEventInfo::instance->engineRegisters);
         case 179:
-            return sub_80EF0B0(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EF0B0(script, arguments, MapEventInfo::instance->engineRegisters);
         case 180:
             return sub_80F0678(this, script, arguments, MapEventInfo::instance->engineRegisters);
         case 181:
@@ -678,11 +679,11 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 183:
             return sub_80F056C(this, script, arguments);
         case 184:
-            return sub_80EF220(this, script, arguments);
+            return sub_80EF220(script, arguments);
         case 185:
-            return sub_80EF27C(this, script, arguments);
+            return sub_80EF27C(script, arguments);
         case 186:
-            return sub_80EF2EC(this, object, script, arguments);
+            return sub_80EF2EC(object, script, arguments);
         case 187:
             return sub_80F0540(this, object, script, arguments);
         case 188:
@@ -1747,4 +1748,794 @@ s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, 
         monster->script.field_15C = objectScript->field_15C;
     }
     return TRUE;
+}
+
+// Moves the camera (FieldManager::sub_8028AFC, mode (arguments[0] >> 1) & 3) to the screen position of
+// object arguments[1] offset by arguments[2] (x) and arguments[3] (y), so that the point ends up at the
+// screen center. arguments[0] bit 0: the offsets are in 16-pixel tiles. arguments[4]: speed (mode 1;
+// bit 0x40 set: the low 4 bits times 16, else times 256). Sets script flag 0x100 and stops the script
+// for this frame.
+s8 FieldEventScript::sub_80EE594(FieldObjectEvent* script, s32* arguments) {
+    int x;
+    int y;
+
+    if (arguments[0] & 1) {
+        arguments[2] <<= 4;
+        arguments[3] <<= 4;
+    }
+    if (((arguments[0] >> 1) & 3) == 1) {
+        if (arguments[4] & 0x40) {
+            arguments[4] = (arguments[4] & 0xF) << 4;
+        } else {
+            arguments[4] <<= 8;
+        }
+    }
+    ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[1], &x, &y);
+    ((FieldManager*)parentProcess)
+        ->sub_8028AFC((arguments[0] >> 1) & 3, 1, x + arguments[2] - 120, y + arguments[3] - 112,
+                      arguments[4]);
+    script->flags |= 0x100;
+    return FALSE;
+}
+
+// Sets up MapEventInfo::field_2A0[arguments[0]] (and marks it in field_55A_9) to move by the negated
+// offsets arguments[2] (x) and arguments[3] (y). arguments[1] bit 0: the offsets are in 16-pixel tiles;
+// (arguments[1] >> 1) & 3 == 1: arguments[4] is a speed (bit 0x40 set: the low 4 bits times 4, else
+// times 64) and the velocity points along the offsets, else arguments[4] is a frame count.
+s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry* entry = &MapEventInfo::instance->field_2A0[*arguments];
+    int length;
+
+    MapEventInfo::instance->field_55A_9 |= 1 << *arguments++;
+    arguments[1] = -arguments[1];
+    arguments[2] = -arguments[2];
+    if (arguments[0] & 1) {
+        arguments[1] <<= 4;
+        arguments[2] <<= 4;
+    }
+    if (((arguments[0] >> 1) & 3) == 1) {
+        length = ((int (*)(int))dword_3001038)(
+            (arguments[1] * arguments[1] + arguments[2] * arguments[2]) << 4);
+        if (arguments[3] & 0x40) {
+            arguments[3] = (arguments[3] & 0xF) << 2;
+        } else {
+            arguments[3] <<= 6;
+        }
+        entry->field_14 = (arguments[3] * arguments[1] << 4) / length;
+        entry->field_18 = (arguments[3] * arguments[2] << 4) / length;
+    } else {
+        entry->field_14 = (arguments[1] << 8) / arguments[3];
+        entry->field_18 = (arguments[2] << 8) / arguments[3];
+    }
+    entry->field_0 = entry->field_4 = entry->field_8 = entry->field_C = 0;
+    entry->field_1C = object ? object->objectIndex + 4 : MapEventInfo::instance->field_548;
+    entry->field_10 = arguments[1];
+    entry->field_12 = arguments[2];
+    return TRUE;
+}
+
+// Sets MapEventInfo::field_55E_15, field_55E_6, field_55D and field_55E_0 to arguments[0-3] and
+// field_55E_13 to 2 (read by sub_80EFB18 and sub_80EFE7C).
+s8 FieldEventScript::sub_80EE73C(FieldObjectEvent* script, s32* arguments) {
+    MapEventInfo::instance->field_55E_15 = *arguments++;
+    MapEventInfo::instance->field_55E_6 = *arguments++;
+    MapEventInfo::instance->field_55D = *arguments++;
+    MapEventInfo::instance->field_55E_0 = *arguments;
+    MapEventInfo::instance->field_55E_13 = 2;
+    return TRUE;
+}
+
+// Opens a dialogue box (sub_80E5BCC) for object arguments[1] with the text arguments[5]. arguments[2]:
+// the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own width).
+// arguments[3]: flags (bits 0-1 the box style, then the tail and position bits). Unless the flags fix
+// the position, the box goes above or below the speaker depending on where the leader is, and it's
+// kept on the 240x160 screen with the tail (tailX) pointing at the speaker.
+// Not matching (29 lines after register normalization): the leader's objects[] address is formed as
+// (index * 4 + fieldManager)[0x28] instead of fieldManager + 0x28 + index * 4, tailX - width * 8 - 8 is
+// associated differently, two (flags & 0xC0) tests don't copy flags first, and the three x stores at
+// the end aren't merged.
+// https://decomp.me/scratch/TODO
+#ifndef NONMATCHING
+asm_unified(".include "
+            "\"asm/nonmatching/script_cmd_start_dialogue__16FieldEventScriptP16FieldObjectEventPi.s\"");
+#else
+s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* speaker = ((FieldManager*)parentProcess)->objects[arguments[1]];
+    int x;
+    int y;
+    int leaderX;
+    int leaderY;
+    s16 tailX;
+    u8 height;
+    u16 flags;
+    u16 width;
+    u8 columns;
+    int tailOffset;
+
+    ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[1], &x, &y);
+    tailX = x;
+    height = word_83BA4B4[(u8)arguments[2]];
+    flags = (arguments[3] & 0x1F) | ((arguments[3] << 1) & 0x3C0) | ((arguments[3] << 2) & 0x800);
+    if ((flags & 3) == 2) {
+        if (height < 4) {
+            height = 4;
+        } else {
+            height = (height + 1) & ~1;
+        }
+    }
+    if (!(flags & 0x300)) {
+        u8 position;
+        FieldObject* leader =
+            ((FieldManager*)parentProcess)->objects[((FieldManager*)parentProcess)->luigiLeads];
+
+        ((FieldManager*)parentProcess)
+            ->get_fobj_screen_pos(((FieldManager*)parentProcess)->luigiLeads, &leaderX, &leaderY);
+        if ((speaker->field_283 >> 1) + 0x50 < y) {
+            position = 2;
+            if (y - speaker->field_283 + leader->field_283 > leaderY) {
+                position = 0x82;
+                if (160 - y > (height + 3) * 8) {
+                    position = 1;
+                }
+            }
+        } else {
+            position = 1;
+            if (y < leaderY) {
+                position = 0x81;
+                if (y - speaker->field_283 > (height + 3) * 8) {
+                    position = 2;
+                }
+            }
+        }
+        if (position & 0x80) {
+            int dx = leaderX - x;
+
+            if (dx >= 0) {
+                if (dx < 16) {
+                    flags |= 0xC0;
+                    tailX -= 24;
+                }
+            } else if (dx > -16) {
+                flags |= 0x40;
+                tailX += 24;
+            }
+        }
+        flags |= (position << 8) & 0x300;
+    } else if (flags & 0x40) {
+        s16 offset = flags & 0x80 ? -24 : 24;
+
+        tailX += offset;
+    }
+    if ((flags & 0x300) == 0x200) {
+        y -= (height + 2) * 8 + speaker->field_283 + 13;
+    } else {
+        y = y - 2;
+    }
+    if (y < 0) {
+        y = 0;
+        if (flags & 0x100) {
+            y = 16;
+            flags |= 0x40;
+        }
+    } else if (y + height * 8 + 20 > 159) {
+        y = 144 - height * 8;
+        if (flags & 0x200) {
+            y = y - 16;
+            flags |= 0x40;
+        }
+    }
+    width = (arguments[2] >> 8) & 0xFF;
+    if (width == 0) {
+        width = (sub_80E9310(struc_3000FCC::instance, (u8**)arguments[5]) >> 16) & 0xFF;
+    }
+    if ((flags & 3) == 2) {
+        width = (width + 2) / 3 * 3;
+        if (width & 1) {
+            x += 4;
+        }
+    }
+    columns = width;
+    if (columns == 0) {
+        width = 2;
+        columns = 2;
+    }
+    if (x < 0) {
+        tailX = 32;
+        flags = (flags & 0xFF7F) | 0x40;
+    } else if (x > 239) {
+        tailX = 208;
+        flags |= 0xC0;
+    }
+    x -= width * 4 + 16;
+    if (x + 24 > tailX) {
+        x = tailX - 24;
+    } else if (x + width * 8 + 8 < tailX) {
+        x = tailX - width * 8 - 8;
+    }
+    if (tailX < 24) {
+        if ((flags & 0xC0) == 0xC0) {
+            tailX += 48;
+        } else {
+            tailX = 24;
+        }
+        x = 0;
+        flags = (flags & 0xFF7F) | 0x40;
+        if (x < tailX - width * 2 - 24) {
+            x = tailX - width * 2 - 24;
+        }
+    } else if (tailX > 215) {
+        if ((flags & 0xC0) == 0x40) {
+            tailX -= 48;
+        } else {
+            tailX = 200;
+        }
+        x = 208 - width * 8;
+        flags |= 0xC0;
+        if (x > tailX - 24) {
+            x = tailX - 24;
+        }
+    }
+    if (x < 0) {
+        if ((flags & 3) == 2) {
+            x = (s16)(tailX % 8);
+        } else {
+            x = 0;
+        }
+    } else if (x + width * 8 + 32 > 240) {
+        int right = 208 - width * 8;
+
+        if ((flags & 3) == 2) {
+            right -= 8;
+            right += (s16)(tailX % 8);
+        }
+        x = right;
+    }
+    tailOffset = tailX - x;
+    flags -= 0x100;
+    sub_80E5BCC(struc_3000FCC::instance, arguments[0], x, y, columns, height, tailOffset, flags,
+                arguments[4], arguments[5]);
+    return TRUE;
+}
+#endif
+
+// Shows reaction bubble arguments[1] (sub_80E8878) over object arguments[0]. arguments[2] != 0: at the
+// object's screen position, raised by its height (field_283). arguments[3]/[4] are passed through, and
+// arguments[5] = 0xFF takes the bubble's default from byte_83B950C.
+s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+    int x;
+    int y;
+    u8 index;
+
+    x = y = 0;
+    if (arguments[2]) {
+        ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[0], &x, &y);
+        y -= object->field_283;
+    }
+    if (arguments[5] == 0xFF) {
+        arguments[5] = byte_83B950C[arguments[1]];
+    }
+    index = sub_80E8878(struc_3000FC8::instance, arguments[0], arguments[1], arguments[2], arguments[3],
+                        arguments[4], arguments[5]);
+    if (index != 0x3F) {
+        struc_3000FC8Entry* entry = &struc_3000FC8::instance->entries[index];
+
+        entry->field_8 = x;
+        entry->field_A = y;
+        sub_80E8E78(struc_3000FC8::instance, index);
+    }
+    return TRUE;
+}
+
+// Separates the brothers (field modes 3-5 retry the command next frame): arguments[0] 0-3 call
+// sub_802E754 with bits 0 and 1, 4 and 7 call sub_802E4C8(0) and (1), 5 and 6 clear brothersTogether
+// and set field_208_3 to arguments[0] - 5.
+// Not matching: cases 5/6 keep the 0x208 offset in r4 (the original rebuilds it for the second store),
+// which costs an extra saved register.
+// https://decomp.me/scratch/TODO
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_80EEC18__16FieldEventScriptP16FieldObjectEventPi.s\"");
+#else
+s8 FieldEventScript::sub_80EEC18(FieldObjectEvent* script, s32* arguments) {
+    u8 mode = ((FieldManager*)parentProcess)->fieldMode - FIELD_MODE_REGROUP;
+
+    if (mode <= FIELD_MODE_PUMP_FORM - FIELD_MODE_REGROUP) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+    switch (arguments[0]) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            ((FieldManager*)parentProcess)->sub_802E754(arguments[0] & 1, (arguments[0] >> 1) & 1, 0);
+            break;
+        case 4:
+            ((FieldManager*)parentProcess)->sub_802E4C8(0);
+            break;
+        case 5:
+        case 6:
+            ((FieldManager*)parentProcess)->brothersTogether = FALSE;
+            ((FieldManager*)parentProcess)->field_208_3 = arguments[0] - 5;
+            break;
+        case 7:
+            ((FieldManager*)parentProcess)->sub_802E4C8(1);
+            break;
+    }
+    return TRUE;
+}
+#endif
+
+// Jumps to arguments[1] if the condition arguments[0] holds:
+// - 0-4: sub_80316FC (0: none, 1: Pump Mario form, 2: jet, 3: bubble, 4: other shot bullet) is not 0,
+//   greater than 1, 2, 4 or 3
+// - 5: a brother is in ACTION_MODE_BARREL_LUIGI
+// - 6: field_F8_1 is set (and clears it)
+// - 7: field_2B8_6 is set
+// - 8, 9: sub_803C440 / sub_803C4D8
+// - 10, 11: field_F8_2 is set / clear
+s8 FieldEventScript::sub_80EECD0(FieldObjectEvent* script, s32* arguments) {
+    switch (*arguments++) {
+        case 0:
+            if (((FieldManager*)parentProcess)->sub_80316FC() != 0) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 1:
+            if (((FieldManager*)parentProcess)->sub_80316FC() > 1) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 2:
+            if (((FieldManager*)parentProcess)->sub_80316FC() == 2) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 3:
+            if (((FieldManager*)parentProcess)->sub_80316FC() == 4) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 4:
+            if (((FieldManager*)parentProcess)->sub_80316FC() == 3) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 5:
+            if (((FieldManager*)parentProcess)->leader->field_368->actionMode
+                    == ACTION_MODE_BARREL_LUIGI
+                || ((FieldManager*)parentProcess)->follower->field_368->actionMode
+                       == ACTION_MODE_BARREL_LUIGI) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 6:
+            if (((FieldManager*)parentProcess)->field_F8_1) {
+                script->position = (u8*)*arguments;
+            }
+            ((FieldManager*)parentProcess)->field_F8_1 = 0;
+            break;
+        case 7:
+            if (((FieldManager*)parentProcess)->field_2B8_6) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 8:
+            if (((FieldManager*)parentProcess)->sub_803C440()) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 9:
+            if (((FieldManager*)parentProcess)->sub_803C4D8()) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 10:
+            if (((FieldManager*)parentProcess)->field_F8_2) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+        case 11:
+            if (!((FieldManager*)parentProcess)->field_F8_2) {
+                script->position = (u8*)*arguments;
+            }
+            break;
+    }
+    return TRUE;
+}
+
+// Sets the flag (0x960 + the record's flag index) of object arguments[1] of room arguments[0] to
+// arguments[2], if its record (20 bytes, from the room's object list) has type 3. Room 0x3FF instead
+// sets (arguments[2] != 0) or clears all object flags (savedFlags[75-138]) at once. Not matching: in
+// the 0x3FF branch arguments and common swap registers (r5/r4), and the original computes the fill
+// destination before loading dword_3001034. https://decomp.me/scratch/TODO
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_80EEE08__16FieldEventScriptP16FieldObjectEventPi.s\"");
+#else
+s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
+    if (arguments[0] != 0x3FF) {
+        u8* header = *(dword_83D6C58 + (stru_83A78D4 + *arguments++)->objectsIndex);
+        u8* record = header - ((header[7] << 8) | header[6]) + *arguments++ * 0x14;
+
+        if (((record[0x12] >> 3) & 7) == 3) {
+            CommonEvent::setFlag(
+                NULL, NULL,
+                ((u32)(record[0xF] << 24 | record[0xE] << 16 | record[0xD] << 8 | record[0xC]) >> 10)
+                    + 0x960,
+                *arguments);
+        }
+    } else {
+        CommonEvent* common = CommonEvent::instance;
+
+        common->savedFlags[0x960 / 32] = arguments[0] = arguments[2] ? -1 : 0;
+        dword_3001034(arguments[0], &common->savedFlags[0x960 / 32 + 1], 0xFC);
+        common->savedFlags[0x960 / 32 + 63] = arguments[0];
+    }
+    return TRUE;
+}
+#endif
+
+// Inline setter (int parameter: the argument is loaded as a full word, a plain assignment loads a
+// byte). Probably a FieldPlayerCharacter member; inlined in sub_80EEECC.
+static inline void sub_80EEEF6(FieldPlayerCharacter* player, int value) {
+    player->field_350_15 = value;
+}
+
+// Sets a flag to arguments[2], chosen by arguments[1]: 0 the field_350_15 of brother arguments[0],
+// 1-3 FieldManager::field_209_6, field_20B_5 and field_26A_6.
+s8 FieldEventScript::sub_80EEECC(FieldObjectEvent* script, s32* arguments) {
+    FieldPlayerCharacter* player =
+        (FieldPlayerCharacter*)((FieldManager*)parentProcess)->objects[*arguments++];
+
+    switch (*arguments++) {
+        case 0:
+            sub_80EEEF6(player, *arguments);
+            break;
+        case 1:
+            ((FieldManager*)parentProcess)->field_209_6 = *arguments;
+            break;
+        case 2:
+            ((FieldManager*)parentProcess)->field_20B_5 = *arguments;
+            break;
+        case 3:
+            ((FieldManager*)parentProcess)->field_26A_6 = *arguments;
+            break;
+    }
+    return TRUE;
+}
+
+// Stores a FieldManager value in variable arguments[0], chosen by arguments[1]: 0 roomId, 1 field_27E,
+// 2 field_280, 3 shotBulletIndex, 4 field_26E.
+s8 FieldEventScript::sub_80EEF54(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    switch (arguments[1]) {
+        case 0:
+            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                                     CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                                     ((FieldManager*)parentProcess)->roomId);
+            break;
+        case 1:
+            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                                     CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                                     ((FieldManager*)parentProcess)->field_27E);
+            break;
+        case 2:
+            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                                     CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                                     ((FieldManager*)parentProcess)->field_280);
+            break;
+        case 3:
+            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                                     CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                                     ((FieldManager*)parentProcess)->shotBulletIndex);
+            break;
+        case 4:
+            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                                     CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                                     ((FieldManager*)parentProcess)->field_26E);
+            break;
+    }
+    return TRUE;
+}
+
+// Stores a property of the object arguments[2] in variable arguments[0], chosen by arguments[1]: 0 x,
+// 1 y, 2 z + height (in pixels), 3 direction, 4 the objectIndex of the brother whose field_33C_0 is
+// the object (0xFF if none), 5 field_0, 6 from field_23E, 7-8 the screen x and y, 9 the sprite's frame,
+// 10 FieldManager::sub_803C66C, 11 FieldManager::sub_8025C04.
+s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    FieldObject* object = ((FieldManager*)parentProcess)->objects[arguments[2]];
+    int value;
+    int other;
+
+    switch (arguments[1]) {
+        case 0:
+            value = object->x / 256;
+            break;
+        case 1:
+            value = object->y / 256;
+            break;
+        case 2:
+            value = (object->z + object->height) / 256;
+            break;
+        case 3:
+            value = object->direction;
+            break;
+        case 4: {
+            FieldPlayerCharacter* leader = ((FieldManager*)parentProcess)->leader;
+            FieldPlayerCharacter* follower = ((FieldManager*)parentProcess)->follower;
+
+            if ((s8)(leader->field_33C_0 << 1) >> 1 == arguments[2]) {
+                value = leader->objectIndex;
+            } else if ((s8)(follower->field_33C_0 << 1) >> 1 == arguments[2]) {
+                value = follower->objectIndex;
+            } else {
+                value = 0xFF;
+            }
+        } break;
+        case 5:
+            value = (u8)object->field_0;
+            break;
+        case 6:
+            value = (s16)object->field_23E >> 8;
+            if (value == 0) {
+                value = (((s16)object->field_23E >> 4) & 0xC) | 0x40;
+            }
+            break;
+        case 7:
+            ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[2], &value, &other);
+            break;
+        case 8:
+            ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[2], &other, &value);
+            break;
+        case 9:
+            value = object->sprite->frame;
+            break;
+        case 10:
+            value = ((FieldManager*)parentProcess)->sub_803C66C(arguments[2]);
+            break;
+        case 11:
+            value = ((FieldManager*)parentProcess)->sub_8025C04(arguments[2]);
+            break;
+    }
+    CommonEvent::setVariable(engineRegisters, script->registers,
+                             CommonEvent::instance->fieldEngineFlags, 0, arguments[0], value);
+    return TRUE;
+}
+
+// Sets field_0, field_6, field_2 and field_4 of part arguments[1] & 1 of
+// MapEventInfo::field_320[arguments[0]] to arguments[2-5], multiplied by 16 if arguments[1] & 2.
+s8 FieldEventScript::sub_80EF220(FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry320* entry = &MapEventInfo::instance->field_320[*arguments++];
+    s32 flags = *arguments++;
+    MapEventInfoEntry320Part* part = &entry->parts[flags & 1];
+
+    if (flags & 2) {
+        arguments[0] <<= 4;
+        arguments[1] <<= 4;
+        arguments[2] <<= 4;
+        arguments[3] <<= 4;
+    }
+    part->field_0 = *arguments++;
+    part->field_6 = *arguments++;
+    part->field_2 = *arguments++;
+    part->field_4 = *arguments;
+    return TRUE;
+}
+
+// Sets field_0, field_6, field_8, field_2, field_4 and field_A of part arguments[1] & 1 of
+// MapEventInfo::field_320[arguments[0]] to arguments[2-7], multiplied by 16 if arguments[1] & 2.
+s8 FieldEventScript::sub_80EF27C(FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry320* entry = &MapEventInfo::instance->field_320[*arguments++];
+    s32 flags = *arguments++;
+    MapEventInfoEntry320Part* part = &entry->parts[flags & 1];
+
+    if (flags & 2) {
+        arguments[0] <<= 4;
+        arguments[1] <<= 4;
+        arguments[2] <<= 4;
+        arguments[3] <<= 4;
+        arguments[4] <<= 4;
+        arguments[5] <<= 4;
+    }
+    part->field_0 = *arguments++;
+    part->field_6 = *arguments++;
+    part->field_8 = *arguments++;
+    part->field_2 = *arguments++;
+    part->field_4 = *arguments++;
+    part->field_A = *arguments;
+    return TRUE;
+}
+
+// Sets up MapEventInfo::field_320[arguments[0]] (marking it in field_54A): field_9, field_A, field_B_0,
+// field_8 and field_4 from arguments[1-5], and the object if there is one.
+s8 FieldEventScript::sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry320* entry;
+
+    MapEventInfo::instance->field_54A |= 1 << *arguments;
+    entry = &MapEventInfo::instance->field_320[*arguments++];
+    entry->field_9 = *arguments++;
+    entry->field_A = *arguments++;
+    entry->field_B_0 = *arguments++;
+    entry->field_8 = *arguments++;
+    entry->field_4 = *arguments;
+    if (object != NULL) {
+        entry->object = object;
+    }
+    return TRUE;
+}
+
+// Runs MapEventInfo::scripts[3] (through the sub_80F1E44 inline) after sub_80F03C8 and setting
+// field_548 to 3, unless its flags have 0x14 set; with flags bit 8 set, calls
+// FieldManager::sub_8028C40 instead.
+void BEVS::update() {
+    EventThread* script;
+    u8* field_548 = &MapEventInfo::instance->field_548;
+
+    sub_80F03C8(this);
+    *field_548 = 3;
+    script = &MapEventInfo::instance->scripts[3];
+    if (script->flags & 0x100) {
+        ((FieldManager*)parentProcess)->sub_8028C40();
+    } else if (!(script->flags & 0x14)) {
+        sub_80F1E44(NULL, (FieldObjectEvent*)script);
+    }
+}
+
+// Allocates MapEventInfo, installs the field script command tables and clears the
+// struc_3000FCC/struc_3000FC8 instances.
+EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
+    MapEventInfo::instance = (MapEventInfo*)heap_alloc(1, sizeof(MapEventInfo), "MEVI");
+    dword_3001034(0, MapEventInfo::instance, sizeof(MapEventInfo));
+    CommonEvent::instance->hasResultVariable = off_83B9704[0];
+    CommonEvent::instance->argumentCount = off_83B98C4[0];
+    CommonEvent::instance->argumentSizes = off_83B9D00[0];
+    CommonEvent::instance->argumentSigns = off_83BA13C[0];
+    CommonEvent::instance->argumentPropertyIndex = off_83BA4A8[0];
+    struc_3000FCC::instance = NULL;
+    struc_3000FC8::instance = NULL;
+    dword_3000D44->field_26 = dword_3000D44->field_27 = 0;
+}
+
+// Runs the three global scripts MapEventInfo::scripts[0-2] (field_548 is the index of the running
+// one) like BEVS::update, then the field objects' scripts (sub_80EB248) and the windows.
+void EVTS::update() {
+    EventThread* script;
+    u8* field_548 = &MapEventInfo::instance->field_548;
+
+    sub_80EFC08(this);
+    for (*field_548 = 0, script = MapEventInfo::instance->scripts; *field_548 < 3;
+         (*field_548)++, script++) {
+        if (script->flags & 0x100) {
+            ((FieldManager*)parentProcess)->sub_8028C40();
+        } else if (!(script->flags & 0x14)) {
+            sub_80F1E44(NULL, (FieldObjectEvent*)script);
+        }
+    }
+    sub_80EB248();
+    sub_80EFE7C(this);
+    sub_80F0000(this);
+    if (struc_3000FCC::instance->field_4->field_1B2) {
+        struc_3000FCC::instance->field_4->field_1B2 = sub_80E635C(struc_3000FCC::instance);
+        sub_80E7438(struc_3000FCC::instance);
+    }
+}
+
+// Opens a window (sub_80E5FB0) for text at y, centred horizontally and kept on screen like
+// EventBase::sub_80E9D50; a width of 0 is the text's own width. Loads one of the word_83B8F24
+// palettes, chosen by gGameState.field_888_1.
+void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
+    s32 top = y;
+    u16 height = word_83BA4B4[0];
+    s32 x;
+    u16* palette;
+
+    if (width == 0) {
+        width = (((sub_80E92AC(struc_3000FCC::instance, text, 0) >> 16) & 0xFF) + 7) >> 3;
+    }
+    x = 0x70 - (width + 2) * 4;
+    if (x < 0) {
+        x = 10;
+    } else if (x > 0xE8 - width * 8) {
+        x = 0xE8 - width * 8;
+    }
+    if (top < 0) {
+        top = 10;
+    } else if (top > 0x94 - height * 8) {
+        top = 0x94 - height * 8;
+    }
+    palette = word_83B8F24;
+    if (gGameState.field_888_1) {
+        palette += 16;
+    }
+    CpuFastSet(palette, (void*)0x02000260, 8);
+    gGameState.field_2 |= 0x8000;
+    sub_80E5FB0(struc_3000FCC::instance, 4, x, top, width, height, 0, 0x803, 0, text - 2);
+}
+
+// Updates the struc_3000FC8 entries that are in use (sub_80E8EA0): an entry with field_E set follows
+// the screen position of object field_C (field_283 above it).
+void EVTS::sub_80EF70C() {
+    s16 i;
+    struc_3000FC8Entry* entry;
+
+    for (i = 0, entry = struc_3000FC8::instance->entries; i < 4; i++, entry++) {
+        if (sub_80E8EA0(struc_3000FC8::instance, i)) {
+            if (entry->field_E) {
+                FieldObject* object = ((FieldManager*)parentProcess)->objects[entry->field_C];
+                int x;
+                int y;
+
+                ((FieldManager*)parentProcess)->get_fobj_screen_pos(entry->field_C, &x, &y);
+                y -= object->field_283;
+                entry->field_8 = x;
+                entry->field_A = y;
+            }
+            sub_80E8E78(struc_3000FC8::instance, i);
+        }
+    }
+}
+
+// Starts the scripts of the map: resets the MapEventInfo state, starts every field object's script
+// (its field_228), updates once and starts script in MapEventInfo::scripts[0].
+void EVTS::sub_80EF79C(u8* script) {
+    s16 i;
+    FieldObject** objects;
+
+    MapEventInfo::instance->field_55A_1 = 0;
+    MapEventInfo::instance->field_55A_3 = 0;
+    MapEventInfo::instance->field_554[0] = MapEventInfo::instance->field_554[1] =
+        MapEventInfo::instance->field_558 = 0;
+    MapEventInfo::instance->field_549 = 0x10;
+    ((FieldManager*)parentProcess)->sub_8028D6C(0);
+    for (i = ((FieldManager*)parentProcess)->objectCount,
+        objects = ((FieldManager*)parentProcess)->objects;
+         i > 0; i--, objects++) {
+        startScript(&(*objects)->script, (u8*)(*objects)->field_228, NULL, 1, 0xFF);
+    }
+    update();
+    startScript(&MapEventInfo::instance->scripts[0], script, NULL, 1, 0xFF);
+}
+
+// Starts script (with script command 9 type 2, in MapEventInfo::scripts[1]) for object objectIndex:
+// records the object and its angle in slot 0 of field_544/field_546 (slot 1 if scripts[1] is
+// running, which needs field_55A_0 and scripts[2] not running), stops it and sets register 0x31 to
+// arg4 + 7, or to direction (turning the object if arg5 and its field_20C_4 are set), and register
+// 0x2F to objectIndex.
+void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg5, u16 arg6) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + objectIndex);
+    s32 arguments[2];
+    int slot;
+    MapEventInfo* info;
+
+    arguments[0] = 2;
+    arguments[1] = script;
+    info = MapEventInfo::instance;
+    slot = 0;
+    if (info->scripts[1].flags & 1) {
+        if (info->scripts[2].flags & 1) {
+            return;
+        }
+        if (!info->field_55A_0) {
+            return;
+        }
+        slot = 1;
+    }
+    MapEventInfo::instance->field_550 |= 1 << slot;
+    MapEventInfo::instance->field_544[slot] = objectIndex;
+    MapEventInfo::instance->field_546[slot] = object->angle;
+    object->script.flags |= 0x80;
+    object->velocityX = object->velocityY = 0;
+    if (arg4) {
+        CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+                                 CommonEvent::instance->fieldEngineFlags, 0, 0x31, arg4 + 7);
+    } else {
+        if (object->field_20C_4 & arg5) {
+            object->sub_80478AC(direction);
+        }
+        CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+                                 CommonEvent::instance->fieldEngineFlags, 0, 0x31, direction);
+    }
+    CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+                             CommonEvent::instance->fieldEngineFlags, 0, 0x2F, objectIndex);
+    sub_80ECB20((FieldObjectEvent*)&MapEventInfo::instance->scripts[1], arguments);
+    MapEventInfo::instance->field_54C = arg6;
 }

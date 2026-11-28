@@ -12,6 +12,7 @@ struct FieldObject;
 struct FieldObjectEvent;
 struct FieldEventScript;
 struct EVTS;
+struct BEVS;
 struct FieldMonster;
 struct SignMapEntry;
 struct struc_3000FC8;
@@ -498,27 +499,20 @@ void sub_812335C(void);
 void sub_8018A4C(u32);
 void sub_80E5BCC(void*, u8, s16, s16, u8, u8, u16, u16, u8, s32);
 u32 sub_80E9310(void*, u8**);
+u8 sub_80E8878(struct struc_3000FC8*, u8, u8, u8, s16, s16, u8);
+void sub_80E8E78(struct struc_3000FC8*, u8);
+u8 sub_80E8EA0(struct struc_3000FC8*, u8);
+void sub_80F03C8(struct BEVS*);
+void sub_80EFC08(struct EVTS*);
+void sub_80EFE7C(struct EVTS*);
+void sub_80F0000(struct EVTS*);
 void sub_8122E30(u8, u8, u8);
 // Command handlers of FieldEventScript::executeNextCommand
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 script_cmd_show_reaction_bubble(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 script_cmd_start_dialogue(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 u32 sub_8199F30(void);     // Random number
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
 s8 script_enable_flag_2(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80EE594(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EE624(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80EE73C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EEC18(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EECD0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EEE08(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EEECC(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EEF54(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
-s8 sub_80EF0B0(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
-s8 sub_80EF220(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EF27C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80EF2EC(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F04F8(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F0540(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F056C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
@@ -617,6 +611,8 @@ void sub_80E9330(struct struc_3000FCC*, u16);
 void sub_80E6E68(struct struc_3000FCC*);
 void sub_80E6FB8(struct struc_3000FCC*, u16);
 void sub_80E7118(struct struc_3000FCC*, u8);
+u8 sub_80E635C(struct struc_3000FCC*);
+void sub_80E7438(struct struc_3000FCC*);
 void sub_801BBE4(struct struc_3000D44*, s8, s8, s8);
 void sub_80E8EE0(struct struc_3000FC8*, u8); // Hides entry n's sprite and clears field_F
 void sub_8054378(void*, u8, char*, u8);
@@ -630,7 +626,6 @@ void sub_80EFA14(struct EVTS*, int, int);
 void sub_80F01D4(struct EVTS*, int, int);
 void sub_805952C(struct Process*, u16, u16);
 void sub_80298B0(void);
-void sub_80EF79C(struct EVTS*, void*);
 void sub_8019650(int, int, u8);
 void sub_8019628(int);
 u8 sub_80195F8(int);
@@ -641,8 +636,8 @@ void sub_8029910(void);
 void sub_805BFF0(struct Process*);
 void sub_805BED8(struct Process*);
 void sub_8051208(struct FieldObject*, u32);
-void sub_80EF618(struct EVTS*, int, void*, int);
-void sub_80EF874(struct EVTS*, u8, u32, int, int, int, u16);
+u32 sub_80E92AC(void*, u8*, int);
+void sub_80E5FB0(void*, u8, s16, s16, u8, u8, u16, u16, u8, u8*);
 void sub_805C9DC(void*, u8);
 struct Process* sub_8079D1C(void*, int, char*, u8, u16, u16*, int, int, void (*)(s16*));
 void sub_80292A0(s16*);
@@ -688,7 +683,16 @@ extern u8
 extern u8 byte_839F970[]; // FieldManager::sub_803C66C: per PlayerAction::field_10 value
 extern u16 word_839F974[]; // FieldManager::sub_802C774: 4 pairs of (frame, animation)
 extern u16 word_839F984[]; // FieldManager::sub_802DDB4: [objectIndex][index]
+extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
 extern u16 word_83BA4B4[]; // sub_80E9D50: height per index
+// Field script command tables, indexed by engine (0 field, 1 battle, 2 menu); EVTS's constructor
+// installs index 0 into CommonEvent.
+extern u8* off_83B9704[]; // CommonEvent::hasResultVariable
+extern u8* off_83B98C4[]; // CommonEvent::argumentCount
+extern u8* off_83B9D00[]; // CommonEvent::argumentSizes
+extern u8* off_83BA13C[]; // CommonEvent::argumentSigns
+extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
+extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
 extern u16
     word_839F98C[]; // FieldManager::sub_802DDB4: flag per [objectIndex][index][PlayerAction::selectedAction]
 extern u8

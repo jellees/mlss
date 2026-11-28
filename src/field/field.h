@@ -396,7 +396,7 @@ class FieldManager : public Process {
     void sub_8025584();
     void sub_802563C();
     void sub_8025ACC();
-    u8 sub_8025C04(int index);
+    int sub_8025C04(int index);
     bool sub_8025D24(int type);
     bool sub_8025E94();
     void sub_8025F28();
@@ -426,7 +426,7 @@ class FieldManager : public Process {
     void sub_80284B0(int index, int arg2);
     void sub_80286AC(int index);
     void sub_80289BC(FieldPlayerCharacter* player, FieldObject* other);
-    void sub_8028AFC(int mode, int relative, int x, int y, u16 speed);
+    void sub_8028AFC(int mode, int relative, int x, int y, s16 speed);
     void sub_8028C40();
     void sub_8028D6C(u16 mask);
     void sub_8028E14(int arg1, int arg2, int arg3);
@@ -494,7 +494,7 @@ class FieldManager : public Process {
     void sub_802E4C8(int arg);
     void sub_802E2F4();
     u8 sub_802E688(bool32 isMole);
-    void sub_802E754(u8 arg1, u8 arg2, u8 arg3);
+    void sub_802E754(bool arg1, bool arg2, bool arg3);
     void sub_802E854(int arg);
     void sub_802EA70();
     void sub_802EC64(int arg);
@@ -514,7 +514,7 @@ class FieldManager : public Process {
     void sub_8031234();
     void sub_80313C0();
     void sub_8031518();
-    int sub_80316FC();
+    u32 sub_80316FC();
     void sub_8031768();
     void sub_8032514();
     void sub_80326F4();

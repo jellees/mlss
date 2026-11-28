@@ -10,7 +10,8 @@ struct FieldObjectEvent;
 
 // Event script processes of the field. Implemented in src/field_event_script.cpp and
 // asm/field_event_script.s (0x080EB248-0x080F1EE8), whose data holds the vtables of EVTS
-// (0x08CDC2F8) and BEVS (0x08CDC308). Interface-only, so that no file emits them.
+// (_vt.4EVTS.16FieldEventScript, 0x08CDC2F8) and BEVS (_vt.4BEVS.16FieldEventScript, 0x08CDC308).
+// Interface-only, so that no file emits them.
 #pragma interface
 
 // Common base of EVTS and BEVS, which derive from it virtually: their offset 0 is the pointer to
@@ -51,6 +52,20 @@ class FieldEventScript : public Process, public EventBase {
     s8 sub_80EE26C(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 sub_80EE440(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EE594(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EE624(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EE73C(FieldObjectEvent* script, s32* arguments);
+    s8 script_cmd_show_reaction_bubble(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EEC18(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EECD0(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EEE08(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EEECC(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EEF54(FieldObjectEvent* script, s32* arguments, u32* engineRegisters);
+    s8 sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* engineRegisters);
+    s8 sub_80EF220(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EF27C(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 script_cmd_start_dialogue(FieldObjectEvent* script, s32* arguments);
     bool sub_80EB838(FieldObject* object, FieldObjectEvent* script);
     void sub_80EB524(FieldObject* object, u8 type, int arg);
     bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script); // inline, in the .cpp
@@ -63,6 +78,10 @@ class EVTS : virtual public FieldEventScript {
     EVTS(u8 priority, char* label); // 0x080EF3FC
     ~EVTS();                        // 0x080F034C
     virtual void update();          // 0x080EF500
+    void sub_80EF618(u16 y, u8* text, u16 width);
+    void sub_80EF70C();
+    void sub_80EF79C(u8* script);
+    void sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg5, u16 arg6);
 };
 
 // "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
@@ -75,26 +94,77 @@ class BEVS : virtual public FieldEventScript {
     virtual void update();          // 0x080EF34C
 };
 
+// A 0x20-byte entry of MapEventInfo::field_2A0, set up by sub_80EE624: a velocity (field_14/18,
+// 24.8 per frame) from the script's offsets (field_10/12) and accumulators (field_0-C).
+struct MapEventInfoEntry {
+    s32 field_0;
+    s32 field_4;
+    s32 field_8;
+    s32 field_C;
+    s16 field_10;
+    s16 field_12;
+    s32 field_14;
+    s32 field_18;
+    u8 field_1C; // Script that set it up: slot 0-3 or field object index + 4
+    u8 pad_1D[0x3];
+};
+
+// One of the two 0x10-byte parts of a MapEventInfoEntry320 (set by sub_80EF220 and sub_80EF27C,
+// whose script arguments are optionally scaled by 16).
+struct MapEventInfoEntry320Part {
+    s16 field_0;
+    s16 field_2;
+    s16 field_4;
+    s16 field_6;
+    s16 field_8;
+    s16 field_A;
+    u8 pad_C[0x4];
+};
+
+// A 0x2C-byte entry of MapEventInfo::field_320.
+struct MapEventInfoEntry320 {
+    struct FieldObject* object; // Set by sub_80EF2EC when it's called for a field object
+    s32 field_4;
+    u8 field_8;
+    u8 field_9;
+    u8 field_A;
+    u8 field_B_0 : 1;
+    struct MapEventInfoEntry320Part parts[2];
+};
+
 // Event state of the map ("MEVI", 0x560 bytes): the four global script threads and field state.
 // Allocated by the EVTS constructor (0x080EF3FC).
 struct MapEventInfo {
     struct EventThread scripts[4];
-    u8 pad_2A0[0x210];
+    struct MapEventInfoEntry field_2A0[4];
+    struct MapEventInfoEntry320 field_320[9];
+    u8 pad_4AC[0x4];
     // Script registers 16-52 (see CommonEvent::getRegister). [30] = Luigi leads, [31] (read as u8)
     // = battle parameter used when opcode 152's argument is 0x3F, [32] = FieldManager::field_FA_5
     u32 engineRegisters[ENGINE_REGISTER_COUNT];
     u8 field_544[2]; // Object indices, one per entry of field_550
     u8 field_546[2]; // Angles
     u8 field_548;
-    u8 pad_549[0x7];
+    u8 field_549;  // Set to 0x10 by EVTS::sub_80EF79C
+    u16 field_54A; // Bit mask of the field_320 entries set up by sub_80EF2EC
+    u16 field_54C; // Set by EVTS::sub_80EF874
+    u8 pad_54E[0x2];
     u32 field_550; // Bit mask
     u16 field_554[2];
-    u8 pad_558[0x2];
+    u16 field_558;
     u16 field_55A_0 : 1;
     u16 field_55A_1 : 1;
     u16 field_55A_2 : 1;
     u16 field_55A_3 : 3;
     u16 field_55A_6 : 2;
+    u16 field_55A_8 : 1;
+    u16 field_55A_9 : 4; // Bit mask of the field_2A0 entries in use (set by sub_80EE624)
+    u8 pad_55C;
+    u8 field_55D; // field_55D-field_55E are set by sub_80EE73C
+    u16 field_55E_0 : 6;
+    u16 field_55E_6 : 7;
+    u16 field_55E_13 : 2;
+    u16 field_55E_15 : 1;
 
     static MapEventInfo* instance;
 };
@@ -129,9 +199,13 @@ struct struc_3000FCC {
 // An entry of struc_3000FC8 (4 of them, 16 bytes each)
 struct struc_3000FC8Entry {
     struct Sprite* sprite;
-    u8 pad_4[0x8];
-    u8 field_C; // Id (sub_80EADEC, sub_80EAE30)
-    u8 pad_D[0x2];
+    u16 field_4; // sub_80E8E78 puts the sprite at field_4/6 + field_8/A
+    u16 field_6;
+    u16 field_8; // Screen position (script_cmd_show_reaction_bubble)
+    u16 field_A;
+    u8 field_C; // Id (sub_80EADEC, sub_80EAE30); EVTS::sub_80EF70C uses it as an object index
+    u8 pad_D;
+    u8 field_E; // EVTS::sub_80EF70C keeps field_8/A at the screen position of object field_C
     u8 field_F; // Active
 };
 
