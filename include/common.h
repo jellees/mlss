@@ -13,6 +13,7 @@ struct FieldObjectEvent;
 struct FieldEventScript;
 struct EVTS;
 struct BEVS;
+struct MapEventInfo;
 struct FieldMonster;
 struct SignMapEntry;
 struct struc_3000FC8;
@@ -757,6 +758,10 @@ extern u8* dword_83D6C58[]; // Object list header per list index (see init_fobj_
 extern void (*off_83C9FC0[])(struct FieldManager* fieldManager, struct FieldObject* object);
 extern u16 gBuzzerKeys; // Keys that play the buzzer (sfx 0x50) when pressed in FIELD_MODE_NORMAL; saved
 extern struct struc_3000FB8* dword_3000FB8;
+extern struct struc_3000FC8* dword_3000FC8;
+extern struct struc_3000FCC* dword_3000FCC;
+extern struct MapEventInfo* dword_3000FD0;
+extern struct BEVS* dword_3000FD4;
 extern struct GameState gGameState;
 extern void (*dword_3000C78)();
 extern void (*dword_3000C84)(void*, void*);

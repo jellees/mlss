@@ -8,11 +8,12 @@
 #include "event/event.h"
 #include "event/text080E9D50.h"
 #include "event/field_event_script.h"
+#include "event/message_window.h"
 
-struc_3000FC8* struc_3000FC8::instance;
-struc_3000FCC* struc_3000FCC::instance;
-MapEventInfo* MapEventInfo::instance;
-BEVS* BEVS::instance;
+struc_3000FC8* dword_3000FC8;
+struc_3000FCC* dword_3000FCC;
+MapEventInfo* dword_3000FD0;
+BEVS* dword_3000FD4; // Set by BEVS's constructor
 
 // Runs the object's script (if it is active) until sub_80EB838 or a command stops it. Inline
 // (0x080F1E44 is its out-of-line copy at the end of this file).
@@ -24,7 +25,7 @@ inline bool FieldEventScript::sub_80F1E44(FieldObject* object, FieldObjectEvent*
     }
     while (sub_80EB838(object, script) == 0) {
         CommonEvent::readCommand(script, arguments, CommonEvent::instance,
-                                 MapEventInfo::instance->engineRegisters,
+                                 dword_3000FD0->engineRegisters,
                                  CommonEvent::instance->fieldEngineFlags, 0);
         if (!executeNextCommand(object, script, arguments)) {
             break;
@@ -52,7 +53,7 @@ void FieldEventScript::sub_80EB248() {
             script = &object->script;
 
             if (!(script->flags & 0x1B6)) {
-                CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+                CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                          CommonEvent::instance->fieldEngineFlags, 0, 0x33, i);
                 sub_80F1E44(*objects, script);
             }
@@ -125,38 +126,38 @@ void FieldEventScript::sub_80EB524(FieldObject* object, u8 type, int arg) {
             }
             break;
         case 2:
-            slot = &MapEventInfo::instance->scripts[1];
+            slot = &dword_3000FD0->scripts[1];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
                 FieldManager* fieldManager = (FieldManager*)parentProcess;
                 if (fieldManager->objects[0]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~1;
+                    dword_3000FD0->field_55A_6 &= ~1;
                     fieldManager->objects[0]->collidesWithObjects = 0;
                 }
                 if (fieldManager->objects[1]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~2;
+                    dword_3000FD0->field_55A_6 &= ~2;
                     fieldManager->objects[1]->collidesWithObjects = 0;
                 }
-                if (!MapEventInfo::instance->field_55A_1) {
+                if (!dword_3000FD0->field_55A_1) {
                     ((FieldManager*)parentProcess)->sub_8028D6C(0x3FF);
                 }
                 break;
             }
             // fallthrough
         case 3:
-            slot = &MapEventInfo::instance->scripts[2];
-            if (!(slot->flags & 1) && MapEventInfo::instance->field_55A_0) {
+            slot = &dword_3000FD0->scripts[2];
+            if (!(slot->flags & 1) && dword_3000FD0->field_55A_0) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
             }
             break;
         case 0:
-            slot = &MapEventInfo::instance->scripts[0];
+            slot = &dword_3000FD0->scripts[0];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
             }
             break;
         case 1:
-            slot = &MapEventInfo::instance->scripts[3];
+            slot = &dword_3000FD0->scripts[3];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
             }
@@ -166,34 +167,34 @@ void FieldEventScript::sub_80EB524(FieldObject* object, u8 type, int arg) {
                 startScript(&object->script, (u8*)arg, NULL, 1, 0xFF);
                 break;
             }
-            slot = &MapEventInfo::instance->scripts[1];
+            slot = &dword_3000FD0->scripts[1];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
                 FieldManager* fieldManager = (FieldManager*)parentProcess;
                 if (fieldManager->objects[0]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~1;
+                    dword_3000FD0->field_55A_6 &= ~1;
                     fieldManager->objects[0]->collidesWithObjects = 0;
                 }
                 if (fieldManager->objects[1]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~2;
+                    dword_3000FD0->field_55A_6 &= ~2;
                     fieldManager->objects[1]->collidesWithObjects = 0;
                 }
-                if (!MapEventInfo::instance->field_55A_1) {
+                if (!dword_3000FD0->field_55A_1) {
                     ((FieldManager*)parentProcess)->sub_8028D6C(0x3FF);
                 }
                 break;
             }
-            slot = &MapEventInfo::instance->scripts[2];
-            if (!(slot->flags & 1) && MapEventInfo::instance->field_55A_0) {
+            slot = &dword_3000FD0->scripts[2];
+            if (!(slot->flags & 1) && dword_3000FD0->field_55A_0) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
                 break;
             }
-            slot = &MapEventInfo::instance->scripts[3];
+            slot = &dword_3000FD0->scripts[3];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
                 break;
             }
-            slot = &MapEventInfo::instance->scripts[0];
+            slot = &dword_3000FD0->scripts[0];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)arg, NULL, 1, 0xFF);
             }
@@ -215,7 +216,7 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
         EventThread* other;
 
         if (index <= 3) {
-            other = &MapEventInfo::instance->scripts[index];
+            other = &dword_3000FD0->scripts[index];
         } else {
             // Pointer arithmetic, not objects[index - 4]: g++ only folds the offset for a pointer.
             other = &(*(((FieldManager*)parentProcess)->objects + index - 4))->script;
@@ -225,7 +226,7 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
     }
 
     if (object == NULL) {
-        struct MapEventInfo* p = MapEventInfo::instance;
+        struct MapEventInfo* p = dword_3000FD0;
         u16 index = p->field_548 - 1;
 
         if (p->field_550 & (1 << index)) {
@@ -236,7 +237,7 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
             fieldObject->angle = p->field_546[index];
             if (fieldObject->field_20C_4 || fieldObject->field_214_0 == 3
                 || fieldObject->field_214_0 == 4) {
-                fieldObject->direction = MapEventInfo::instance->field_546[index] >> 5;
+                fieldObject->direction = dword_3000FD0->field_546[index] >> 5;
             }
         }
     }
@@ -259,22 +260,20 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
 
     script->flags &= ~1;
     if (object == NULL) {
-        if (MapEventInfo::instance->field_548 == 1) {
+        if (dword_3000FD0->field_548 == 1) {
             FieldManager* fieldManager = (FieldManager*)parentProcess;
-            fieldManager->objects[0]->collidesWithObjects |= ~MapEventInfo::instance->field_55A_6 & 1;
-            fieldManager->objects[1]->collidesWithObjects |=
-                ~(MapEventInfo::instance->field_55A_6 >> 1) & 1;
+            fieldManager->objects[0]->collidesWithObjects |= ~dword_3000FD0->field_55A_6 & 1;
+            fieldManager->objects[1]->collidesWithObjects |= ~(dword_3000FD0->field_55A_6 >> 1) & 1;
         }
-        if (!MapEventInfo::instance->field_55A_1) {
-            if (MapEventInfo::instance->field_548 == 1) {
+        if (!dword_3000FD0->field_55A_1) {
+            if (dword_3000FD0->field_548 == 1) {
                 ((FieldManager*)parentProcess)->sub_8028D6C(0);
             }
-        } else if (!MapEventInfo::instance->field_55A_2
-                   && MapEventInfo::instance->field_55A_3 == MapEventInfo::instance->field_548) {
-            ((FieldManager*)parentProcess)->sub_8028D6C(MapEventInfo::instance->field_554[0]);
-            MapEventInfo::instance->field_55A_1 = MapEventInfo::instance->field_55A_2 =
-                MapEventInfo::instance->field_554[0] != 0;
-            MapEventInfo::instance->field_55A_3 = 0;
+        } else if (!dword_3000FD0->field_55A_2
+                   && dword_3000FD0->field_55A_3 == dword_3000FD0->field_548) {
+            ((FieldManager*)parentProcess)->sub_8028D6C(dword_3000FD0->field_554[0]);
+            dword_3000FD0->field_55A_1 = dword_3000FD0->field_55A_2 = dword_3000FD0->field_554[0] != 0;
+            dword_3000FD0->field_55A_3 = 0;
         }
     }
     return true;
@@ -293,11 +292,11 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 3:
             return commandWaitFrames(script, arguments);
         case 4:
-            return sub_80EC970(object, script, arguments, MapEventInfo::instance->field_548);
+            return sub_80EC970(object, script, arguments, dword_3000FD0->field_548);
         case 5:
             return sub_80F1CF8(this, script, arguments);
         case 6:
-            return sub_80F1C7C(this, object, script, arguments, MapEventInfo::instance->field_548,
+            return sub_80F1C7C(this, object, script, arguments, dword_3000FD0->field_548,
                                ((FieldManager*)parentProcess)->objectCount);
         case 7:
             return sub_80F1C34(this, script, arguments);
@@ -310,7 +309,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 11:
             return sub_80F1BA4(this, script, arguments);
         case 12:
-            return sub_80F1B14(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80F1B14(this, script, arguments, dword_3000FD0->engineRegisters);
         case 13:
             return sub_80F131C(this, object, script, arguments);
         case 14:
@@ -328,22 +327,21 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 20:
             return sub_80ED750(script, arguments);
         case 21:
-            return sub_80EB11C(struc_3000FCC::instance, script, arguments);
+            return sub_80EB11C(dword_3000FCC, script, arguments);
         case 23:
             return script_cmd_start_dialogue(script, arguments);
         case 22:
-            return sub_80E9D50(struc_3000FCC::instance, script, arguments);
+            return sub_80E9D50(dword_3000FCC, script, arguments);
         case 24:
-            return commandWaitForUserInput(struc_3000FCC::instance, script, arguments);
+            return commandWaitForUserInput(dword_3000FCC, script, arguments);
         case 25:
-            return sub_80EB09C(struc_3000FCC::instance, script, arguments);
+            return sub_80EB09C(dword_3000FCC, script, arguments);
         case 26:
-            return sub_80EB05C(struc_3000FCC::instance, script, arguments);
+            return sub_80EB05C(dword_3000FCC, script, arguments);
         case 31:
-            return sub_80EB048(struc_3000FCC::instance, arguments);
+            return sub_80EB048(dword_3000FCC, arguments);
         case 27:
-            struc_3000FCC::instance->sub_80E71D0(arguments[0], arguments[1], arguments[2],
-                                                 arguments[3]);
+            dword_3000FCC->sub_80E71D0(arguments[0], arguments[1], arguments[2], arguments[3]);
             break;
         case 35:
             return sub_80EAFB4(script, arguments);
@@ -354,17 +352,17 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 38:
             return sub_80EAEE0(script, arguments);
         case 28:
-            return sub_80EAEBC(struc_3000FCC::instance, script, arguments);
+            return sub_80EAEBC(dword_3000FCC, script, arguments);
         case 29:
             return sub_80EAE9C(script, arguments);
         case 30:
-            return sub_80EAE70(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EAE70(script, arguments, dword_3000FD0->engineRegisters);
         case 32:
-            return sub_80EAE30(struc_3000FC8::instance, script, arguments);
+            return sub_80EAE30(dword_3000FC8, script, arguments);
         case 33:
             return script_cmd_show_reaction_bubble(script, arguments);
         case 34:
-            return sub_80EADEC(struc_3000FC8::instance, script, arguments);
+            return sub_80EADEC(dword_3000FC8, script, arguments);
         case 39:
             return sub_80EADC4(script, arguments);
         case 40:
@@ -374,7 +372,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 42:
             return sub_80E9E10(script, arguments);
         case 43:
-            return sub_80EACDC(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EACDC(script, arguments, dword_3000FD0->engineRegisters);
         case 44:
             return sub_80F0A30(this, script, arguments);
         case 45:
@@ -390,20 +388,20 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 50:
             return sub_80EA064(script, arguments);
         case 51:
-            return sub_80EAC78(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EAC78(script, arguments, dword_3000FD0->engineRegisters);
         case 52:
-            return sub_80EA144(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EA144(script, arguments, dword_3000FD0->engineRegisters);
         case 53:
-            return sub_80EA358(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EA358(script, arguments, dword_3000FD0->engineRegisters);
         case 54:
-            return commandCalculate(script, arguments, MapEventInfo::instance->engineRegisters,
+            return commandCalculate(script, arguments, dword_3000FD0->engineRegisters,
                                     CommonEvent::instance->fieldEngineFlags, NULL);
         case 55:
             return sub_80EAB20(script, arguments);
         case 57:
-            return sub_80EAA84(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EAA84(script, arguments, dword_3000FD0->engineRegisters);
         case 58:
-            return sub_80EAA5C(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EAA5C(script, arguments, dword_3000FD0->engineRegisters);
         case 59:
             return sub_80EAA04(script, arguments);
         case 60:
@@ -415,7 +413,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 63:
             return commandConditionalJump(script, arguments);
         case 65:
-            return sub_80EA968(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EA968(script, arguments, dword_3000FD0->engineRegisters);
         case 66:
             return sub_80EA940(script, arguments);
         case 67:
@@ -433,7 +431,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 73:
             return sub_80EA88C(script, arguments);
         case 74:
-            return sub_80EA854(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EA854(script, arguments, dword_3000FD0->engineRegisters);
         case 75:
             return sub_80F1AEC(this, script, arguments);
         case 76:
@@ -594,9 +592,8 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 152:
             ((FieldManager*)parentProcess)
                 ->setBattleParameters(arguments[0],
-                                      arguments[1] == 0x3F
-                                          ? (u8)MapEventInfo::instance->engineRegisters[31]
-                                          : arguments[1],
+                                      arguments[1] == 0x3F ? (u8)dword_3000FD0->engineRegisters[31]
+                                                           : arguments[1],
                                       0, arguments[2], arguments[3], arguments[4], arguments[5] & 1,
                                       (arguments[5] >> 1) & 1, (arguments[5] >> 2) & 1, arguments[6]);
             return 0;
@@ -667,15 +664,15 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             BUFFER_REG_BLDCNT = value;
         } break;
         case 178:
-            return sub_80EEF54(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EEF54(script, arguments, dword_3000FD0->engineRegisters);
         case 179:
-            return sub_80EF0B0(script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80EF0B0(script, arguments, dword_3000FD0->engineRegisters);
         case 180:
-            return sub_80F0678(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80F0678(this, script, arguments, dword_3000FD0->engineRegisters);
         case 181:
-            return sub_80F0618(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80F0618(this, script, arguments, dword_3000FD0->engineRegisters);
         case 182:
-            return sub_80F05DC(this, script, arguments, MapEventInfo::instance->engineRegisters);
+            return sub_80F05DC(this, script, arguments, dword_3000FD0->engineRegisters);
         case 183:
             return sub_80F056C(this, script, arguments);
         case 184:
@@ -769,27 +766,27 @@ s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
 
     switch (type) {
         case 0:
-            slot = &MapEventInfo::instance->scripts[0];
+            slot = &dword_3000FD0->scripts[0];
             startScript(slot, (u8*)*arguments, NULL, 1, 0xFF);
             break;
         case 1:
-            slot = &MapEventInfo::instance->scripts[3];
+            slot = &dword_3000FD0->scripts[3];
             startScript(slot, (u8*)*arguments, NULL, 1, 0xFF);
             break;
         case 2:
-            slot = &MapEventInfo::instance->scripts[1];
+            slot = &dword_3000FD0->scripts[1];
             if (!(slot->flags & 1)) {
                 startScript(slot, (u8*)*arguments, NULL, 1, 0xFF);
                 FieldManager* fieldManager = (FieldManager*)parentProcess;
                 if (fieldManager->objects[0]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~1;
+                    dword_3000FD0->field_55A_6 &= ~1;
                     fieldManager->objects[0]->collidesWithObjects = 0;
                 }
                 if (fieldManager->objects[1]->collidesWithObjects) {
-                    MapEventInfo::instance->field_55A_6 &= ~2;
+                    dword_3000FD0->field_55A_6 &= ~2;
                     fieldManager->objects[1]->collidesWithObjects = 0;
                 }
-                if (!MapEventInfo::instance->field_55A_1) {
+                if (!dword_3000FD0->field_55A_1) {
                     ((FieldManager*)parentProcess)->sub_8028D6C(0x3FF);
                 }
                 break;
@@ -797,8 +794,8 @@ s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
             // fallthrough
         case 3: {
             // Its own variable (not the shared slot): the original keeps it in another register.
-            EventThread* slot = &MapEventInfo::instance->scripts[2];
-            if (!(slot->flags & 1) && MapEventInfo::instance->field_55A_0) {
+            EventThread* slot = &dword_3000FD0->scripts[2];
+            if (!(slot->flags & 1) && dword_3000FD0->field_55A_0) {
                 startScript(slot, (u8*)*arguments, NULL, 1, 0xFF);
             }
             break;
@@ -821,26 +818,26 @@ s8 FieldEventScript::sub_80ECCB0(FieldObjectEvent* script, s32* arguments) {
     switch (arguments[0]) {
         case 0:
             index = 0;
-            slot = &MapEventInfo::instance->scripts[0];
+            slot = &dword_3000FD0->scripts[0];
             break;
         case 1:
             index = 3;
-            slot = &MapEventInfo::instance->scripts[3];
+            slot = &dword_3000FD0->scripts[3];
             break;
         case 2:
             index = 1;
-            slot = &MapEventInfo::instance->scripts[1];
+            slot = &dword_3000FD0->scripts[1];
             break;
         case 3:
             index = 2;
-            slot = &MapEventInfo::instance->scripts[2];
+            slot = &dword_3000FD0->scripts[2];
             break;
     }
     slot->endPosition = slot->position;
     slot->flags = 1;
 
     s16 count;
-    EventThread* other = MapEventInfo::instance->scripts;
+    EventThread* other = dword_3000FD0->scripts;
     for (count = 4; count > 0; other++, count--) {
         if (other->parentIndex == index && other->endPosition != 0) {
             other->endPosition = other->position;
@@ -896,7 +893,7 @@ s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, 
             u8* record = header - ((header[7] << 8) | header[6]) + object->objectIndex * 0x14;
 
             if (object->objectIndex <= 1) {
-                MapEventInfo::instance->field_55A_6 |= 1 << object->objectIndex;
+                dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
                 object->blocksBrothers = 0;
                 object->collidesWithBrothers = 0;
                 object->field_20C_7 = 0;
@@ -911,7 +908,7 @@ s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, 
         }
         case 5:
             if (object->objectIndex <= 1) {
-                MapEventInfo::instance->field_55A_6 |= 1 << object->objectIndex;
+                dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
             }
             object->collidesWithBrothers = *arguments;
             object->field_20C_7 = *arguments;
@@ -997,7 +994,7 @@ s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, 
             break;
         case 2:
             if (object->objectIndex <= 1) {
-                MapEventInfo::instance->field_55A_6 |= 1 << object->objectIndex;
+                dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
             }
             if ((value >> 4) & 1) {
                 object->blocksBrothers = *arguments;
@@ -1048,7 +1045,7 @@ s8 FieldEventScript::sub_80ED304(FieldObjectEvent* script, s32* arguments) {
             u8* record = header - ((header[7] << 8) | header[6]) + object->objectIndex * 0x14;
 
             if (object->objectIndex <= 1) {
-                MapEventInfo::instance->field_55A_6 |= 1 << object->objectIndex;
+                dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
                 object->blocksBrothers = 0;
                 object->collidesWithBrothers = 0;
                 object->field_20C_7 = 0;
@@ -1109,7 +1106,7 @@ s8 FieldEventScript::sub_80ED4EC(FieldObjectEvent* script, s32* arguments) {
             object = *(((FieldManager*)parentProcess)->objects + *arguments++);
             value = (*arguments >> 15) & 1;
             if (object->objectIndex <= 1) {
-                MapEventInfo::instance->field_55A_6 |= 1 << object->objectIndex;
+                dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
             }
             if ((*arguments >> 4) & 1) {
                 object->blocksBrothers = value;
@@ -1143,7 +1140,7 @@ s8 FieldEventScript::sub_80ED6A8(FieldObjectEvent* script, s32* arguments) {
     if (((FieldManager*)parentProcess)->field_F8_6) {
         ((FieldManager*)parentProcess)->sub_80284B0(((FieldManager*)parentProcess)->field_FA_5, 0);
     }
-    MapEventInfo::instance->engineRegisters[32] = ((FieldManager*)parentProcess)->field_FA_5;
+    dword_3000FD0->engineRegisters[32] = ((FieldManager*)parentProcess)->field_FA_5;
     return true;
 }
 
@@ -1208,22 +1205,22 @@ s8 FieldEventScript::sub_80ED90C(FieldObjectEvent* script, s32* arguments) {
 s8 FieldEventScript::sub_80ED9A4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     s32 index = arguments[1];
 
-    MapEventInfo::instance->field_554[index] = arguments[0];
+    dword_3000FD0->field_554[index] = arguments[0];
     if (arguments[0]) {
         ((FieldManager*)parentProcess)->sub_8028D6C(arguments[0]);
         if (index == 1) {
             if (object) {
-                MapEventInfo::instance->field_55A_3 = object->objectIndex + 4;
+                dword_3000FD0->field_55A_3 = object->objectIndex + 4;
             } else {
-                MapEventInfo::instance->field_55A_3 = MapEventInfo::instance->field_548;
+                dword_3000FD0->field_55A_3 = dword_3000FD0->field_548;
             }
         }
-        MapEventInfo::instance->field_55A_2 = index == 0;
-        MapEventInfo::instance->field_55A_1 = 1;
+        dword_3000FD0->field_55A_2 = index == 0;
+        dword_3000FD0->field_55A_1 = 1;
     } else {
-        ((FieldManager*)parentProcess)->sub_8028D6C(MapEventInfo::instance->field_554[0]);
-        MapEventInfo::instance->field_55A_1 = MapEventInfo::instance->field_554[0] != 0;
-        MapEventInfo::instance->field_55A_3 = MapEventInfo::instance->field_554[0] != 0;
+        ((FieldManager*)parentProcess)->sub_8028D6C(dword_3000FD0->field_554[0]);
+        dword_3000FD0->field_55A_1 = dword_3000FD0->field_554[0] != 0;
+        dword_3000FD0->field_55A_3 = dword_3000FD0->field_554[0] != 0;
     }
     return true;
 }
@@ -1783,10 +1780,10 @@ s8 FieldEventScript::sub_80EE594(FieldObjectEvent* script, s32* arguments) {
 // (arguments[1] >> 1) & 3 == 1: arguments[4] is a speed (bit 0x40 set: the low 4 bits times 4, else
 // times 64) and the velocity points along the offsets, else arguments[4] is a frame count.
 s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
-    MapEventInfoEntry* entry = &MapEventInfo::instance->field_2A0[*arguments];
+    MapEventInfoEntry* entry = &dword_3000FD0->field_2A0[*arguments];
     int length;
 
-    MapEventInfo::instance->field_55A_9 |= 1 << *arguments++;
+    dword_3000FD0->field_55A_9 |= 1 << *arguments++;
     arguments[1] = -arguments[1];
     arguments[2] = -arguments[2];
     if (arguments[0] & 1) {
@@ -1808,7 +1805,7 @@ s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, 
         entry->field_18 = (arguments[2] << 8) / arguments[3];
     }
     entry->field_0 = entry->field_4 = entry->field_8 = entry->field_C = 0;
-    entry->field_1C = object ? object->objectIndex + 4 : MapEventInfo::instance->field_548;
+    entry->field_1C = object ? object->objectIndex + 4 : dword_3000FD0->field_548;
     entry->field_10 = arguments[1];
     entry->field_12 = arguments[2];
     return TRUE;
@@ -1817,11 +1814,11 @@ s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, 
 // Sets MapEventInfo::field_55E_15, field_55E_6, field_55D and field_55E_0 to arguments[0-3] and
 // field_55E_13 to 2 (read by sub_80EFB18 and sub_80EFE7C).
 s8 FieldEventScript::sub_80EE73C(FieldObjectEvent* script, s32* arguments) {
-    MapEventInfo::instance->field_55E_15 = *arguments++;
-    MapEventInfo::instance->field_55E_6 = *arguments++;
-    MapEventInfo::instance->field_55D = *arguments++;
-    MapEventInfo::instance->field_55E_0 = *arguments;
-    MapEventInfo::instance->field_55E_13 = 2;
+    dword_3000FD0->field_55E_15 = *arguments++;
+    dword_3000FD0->field_55E_6 = *arguments++;
+    dword_3000FD0->field_55D = *arguments++;
+    dword_3000FD0->field_55E_0 = *arguments;
+    dword_3000FD0->field_55E_13 = 2;
     return TRUE;
 }
 
@@ -1926,7 +1923,7 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     }
     width = (arguments[2] >> 8) & 0xFF;
     if (width == 0) {
-        width = (struc_3000FCC::instance->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
+        width = (dword_3000FCC->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
     }
     if ((flags & 3) == 2) {
         width = (width + 2) / 3 * 3;
@@ -1992,8 +1989,8 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     }
     tailOffset = tailX - x;
     flags -= 0x100;
-    struc_3000FCC::instance->sub_80E5BCC(arguments[0], x, y, columns, height, tailOffset, flags,
-                                         arguments[4], arguments[5]);
+    dword_3000FCC->sub_80E5BCC(arguments[0], x, y, columns, height, tailOffset, flags, arguments[4],
+                               arguments[5]);
     return TRUE;
 }
 #endif
@@ -2015,14 +2012,14 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
     if (arguments[5] == 0xFF) {
         arguments[5] = byte_83B950C[arguments[1]];
     }
-    index = sub_80E8878(struc_3000FC8::instance, arguments[0], arguments[1], arguments[2], arguments[3],
+    index = sub_80E8878(dword_3000FC8, arguments[0], arguments[1], arguments[2], arguments[3],
                         arguments[4], arguments[5]);
     if (index != 0x3F) {
-        struc_3000FC8Entry* entry = &struc_3000FC8::instance->entries[index];
+        struc_3000FC8Entry* entry = &dword_3000FC8->entries[index];
 
         entry->field_8 = x;
         entry->field_A = y;
-        sub_80E8E78(struc_3000FC8::instance, index);
+        sub_80E8E78(dword_3000FC8, index);
     }
     return TRUE;
 }
@@ -2209,27 +2206,27 @@ s8 FieldEventScript::sub_80EEECC(FieldObjectEvent* script, s32* arguments) {
 s8 FieldEventScript::sub_80EEF54(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
     switch (arguments[1]) {
         case 0:
-            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+            CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                      CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
                                      ((FieldManager*)parentProcess)->roomId);
             break;
         case 1:
-            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+            CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                      CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
                                      ((FieldManager*)parentProcess)->field_27E);
             break;
         case 2:
-            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+            CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                      CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
                                      ((FieldManager*)parentProcess)->field_280);
             break;
         case 3:
-            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+            CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                      CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
                                      ((FieldManager*)parentProcess)->shotBulletIndex);
             break;
         case 4:
-            CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, script->registers,
+            CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
                                      CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
                                      ((FieldManager*)parentProcess)->field_26E);
             break;
@@ -2304,7 +2301,7 @@ s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* 
 // Sets field_0, field_6, field_2 and field_4 of part arguments[1] & 1 of
 // MapEventInfo::field_320[arguments[0]] to arguments[2-5], multiplied by 16 if arguments[1] & 2.
 s8 FieldEventScript::sub_80EF220(FieldObjectEvent* script, s32* arguments) {
-    MapEventInfoEntry320* entry = &MapEventInfo::instance->field_320[*arguments++];
+    MapEventInfoEntry320* entry = &dword_3000FD0->field_320[*arguments++];
     s32 flags = *arguments++;
     MapEventInfoEntry320Part* part = &entry->parts[flags & 1];
 
@@ -2324,7 +2321,7 @@ s8 FieldEventScript::sub_80EF220(FieldObjectEvent* script, s32* arguments) {
 // Sets field_0, field_6, field_8, field_2, field_4 and field_A of part arguments[1] & 1 of
 // MapEventInfo::field_320[arguments[0]] to arguments[2-7], multiplied by 16 if arguments[1] & 2.
 s8 FieldEventScript::sub_80EF27C(FieldObjectEvent* script, s32* arguments) {
-    MapEventInfoEntry320* entry = &MapEventInfo::instance->field_320[*arguments++];
+    MapEventInfoEntry320* entry = &dword_3000FD0->field_320[*arguments++];
     s32 flags = *arguments++;
     MapEventInfoEntry320Part* part = &entry->parts[flags & 1];
 
@@ -2350,8 +2347,8 @@ s8 FieldEventScript::sub_80EF27C(FieldObjectEvent* script, s32* arguments) {
 s8 FieldEventScript::sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     MapEventInfoEntry320* entry;
 
-    MapEventInfo::instance->field_54A |= 1 << *arguments;
-    entry = &MapEventInfo::instance->field_320[*arguments++];
+    dword_3000FD0->field_54A |= 1 << *arguments;
+    entry = &dword_3000FD0->field_320[*arguments++];
     entry->field_9 = *arguments++;
     entry->field_A = *arguments++;
     entry->field_B_0 = *arguments++;
@@ -2368,11 +2365,11 @@ s8 FieldEventScript::sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, 
 // FieldManager::sub_8028C40 instead.
 void BEVS::update() {
     EventThread* script;
-    u8* field_548 = &MapEventInfo::instance->field_548;
+    u8* field_548 = &dword_3000FD0->field_548;
 
     sub_80F03C8(this);
     *field_548 = 3;
-    script = &MapEventInfo::instance->scripts[3];
+    script = &dword_3000FD0->scripts[3];
     if (script->flags & 0x100) {
         ((FieldManager*)parentProcess)->sub_8028C40();
     } else if (!(script->flags & 0x14)) {
@@ -2383,15 +2380,15 @@ void BEVS::update() {
 // Allocates MapEventInfo, installs the field script command tables and clears the
 // struc_3000FCC/struc_3000FC8 instances.
 EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
-    MapEventInfo::instance = (MapEventInfo*)heap_alloc(1, sizeof(MapEventInfo), "MEVI");
-    dword_3001034(0, MapEventInfo::instance, sizeof(MapEventInfo));
+    dword_3000FD0 = (MapEventInfo*)heap_alloc(1, sizeof(MapEventInfo), "MEVI");
+    dword_3001034(0, dword_3000FD0, sizeof(MapEventInfo));
     CommonEvent::instance->hasResultVariable = off_83B9704[0];
     CommonEvent::instance->argumentCount = off_83B98C4[0];
     CommonEvent::instance->argumentSizes = off_83B9D00[0];
     CommonEvent::instance->argumentSigns = off_83BA13C[0];
     CommonEvent::instance->argumentPropertyIndex = off_83BA4A8[0];
-    struc_3000FCC::instance = NULL;
-    struc_3000FC8::instance = NULL;
+    dword_3000FCC = NULL;
+    dword_3000FC8 = NULL;
     dword_3000D44->field_26 = dword_3000D44->field_27 = 0;
 }
 
@@ -2399,11 +2396,10 @@ EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
 // one) like BEVS::update, then the field objects' scripts (sub_80EB248) and the windows.
 void EVTS::update() {
     EventThread* script;
-    u8* field_548 = &MapEventInfo::instance->field_548;
+    u8* field_548 = &dword_3000FD0->field_548;
 
     sub_80EFC08(this);
-    for (*field_548 = 0, script = MapEventInfo::instance->scripts; *field_548 < 3;
-         (*field_548)++, script++) {
+    for (*field_548 = 0, script = dword_3000FD0->scripts; *field_548 < 3; (*field_548)++, script++) {
         if (script->flags & 0x100) {
             ((FieldManager*)parentProcess)->sub_8028C40();
         } else if (!(script->flags & 0x14)) {
@@ -2413,9 +2409,9 @@ void EVTS::update() {
     sub_80EB248();
     sub_80EFE7C(this);
     sub_80F0000(this);
-    if (struc_3000FCC::instance->field_4->field_1B2) {
-        struc_3000FCC::instance->field_4->field_1B2 = struc_3000FCC::instance->sub_80E635C();
-        struc_3000FCC::instance->sub_80E7438();
+    if (dword_3000FCC->field_4->field_1B2) {
+        dword_3000FCC->field_4->field_1B2 = dword_3000FCC->sub_80E635C();
+        dword_3000FCC->sub_80E7438();
     }
 }
 
@@ -2429,7 +2425,7 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     u16* palette;
 
     if (width == 0) {
-        width = (((struc_3000FCC::instance->sub_80E92AC(text, 0) >> 16) & 0xFF) + 7) >> 3;
+        width = (((dword_3000FCC->sub_80E92AC(text, 0) >> 16) & 0xFF) + 7) >> 3;
     }
     x = 0x70 - (width + 2) * 4;
     if (x < 0) {
@@ -2448,7 +2444,7 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     }
     CpuFastSet(palette, (void*)0x02000260, 8);
     gGameState.field_2 |= 0x8000;
-    struc_3000FCC::instance->sub_80E5FB0(4, x, top, width, height, 0, 0x803, 0, text - 2);
+    dword_3000FCC->sub_80E5FB0(4, x, top, width, height, 0, 0x803, 0, text - 2);
 }
 
 // Updates the struc_3000FC8 entries that are in use (sub_80E8EA0): an entry with field_E set follows
@@ -2457,8 +2453,8 @@ void EVTS::sub_80EF70C() {
     s16 i;
     struc_3000FC8Entry* entry;
 
-    for (i = 0, entry = struc_3000FC8::instance->entries; i < 4; i++, entry++) {
-        if (sub_80E8EA0(struc_3000FC8::instance, i)) {
+    for (i = 0, entry = dword_3000FC8->entries; i < 4; i++, entry++) {
+        if (sub_80E8EA0(dword_3000FC8, i)) {
             if (entry->field_E) {
                 FieldObject* object = ((FieldManager*)parentProcess)->objects[entry->field_C];
                 int x;
@@ -2469,7 +2465,7 @@ void EVTS::sub_80EF70C() {
                 entry->field_8 = x;
                 entry->field_A = y;
             }
-            sub_80E8E78(struc_3000FC8::instance, i);
+            sub_80E8E78(dword_3000FC8, i);
         }
     }
 }
@@ -2480,11 +2476,10 @@ void EVTS::sub_80EF79C(u8* script) {
     s16 i;
     FieldObject** objects;
 
-    MapEventInfo::instance->field_55A_1 = 0;
-    MapEventInfo::instance->field_55A_3 = 0;
-    MapEventInfo::instance->field_554[0] = MapEventInfo::instance->field_554[1] =
-        MapEventInfo::instance->field_558 = 0;
-    MapEventInfo::instance->field_549 = 0x10;
+    dword_3000FD0->field_55A_1 = 0;
+    dword_3000FD0->field_55A_3 = 0;
+    dword_3000FD0->field_554[0] = dword_3000FD0->field_554[1] = dword_3000FD0->field_558 = 0;
+    dword_3000FD0->field_549 = 0x10;
     ((FieldManager*)parentProcess)->sub_8028D6C(0);
     for (i = ((FieldManager*)parentProcess)->objectCount,
         objects = ((FieldManager*)parentProcess)->objects;
@@ -2492,7 +2487,7 @@ void EVTS::sub_80EF79C(u8* script) {
         startScript(&(*objects)->script, (u8*)(*objects)->field_228, NULL, 1, 0xFF);
     }
     update();
-    startScript(&MapEventInfo::instance->scripts[0], script, NULL, 1, 0xFF);
+    startScript(&dword_3000FD0->scripts[0], script, NULL, 1, 0xFF);
 }
 
 // Starts script (with script command 9 type 2, in MapEventInfo::scripts[1]) for object objectIndex:
@@ -2508,7 +2503,7 @@ void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg
 
     arguments[0] = 2;
     arguments[1] = script;
-    info = MapEventInfo::instance;
+    info = dword_3000FD0;
     slot = 0;
     if (info->scripts[1].flags & 1) {
         if (info->scripts[2].flags & 1) {
@@ -2519,25 +2514,25 @@ void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg
         }
         slot = 1;
     }
-    MapEventInfo::instance->field_550 |= 1 << slot;
-    MapEventInfo::instance->field_544[slot] = objectIndex;
-    MapEventInfo::instance->field_546[slot] = object->angle;
+    dword_3000FD0->field_550 |= 1 << slot;
+    dword_3000FD0->field_544[slot] = objectIndex;
+    dword_3000FD0->field_546[slot] = object->angle;
     object->script.flags |= 0x80;
     object->velocityX = object->velocityY = 0;
     if (arg4) {
-        CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+        CommonEvent::setVariable(dword_3000FD0->engineRegisters, NULL,
                                  CommonEvent::instance->fieldEngineFlags, 0, 0x31, arg4 + 7);
     } else {
         if (object->field_20C_4 & arg5) {
             object->sub_80478AC(direction);
         }
-        CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+        CommonEvent::setVariable(dword_3000FD0->engineRegisters, NULL,
                                  CommonEvent::instance->fieldEngineFlags, 0, 0x31, direction);
     }
-    CommonEvent::setVariable(MapEventInfo::instance->engineRegisters, NULL,
+    CommonEvent::setVariable(dword_3000FD0->engineRegisters, NULL,
                              CommonEvent::instance->fieldEngineFlags, 0, 0x2F, objectIndex);
-    sub_80ECB20((FieldObjectEvent*)&MapEventInfo::instance->scripts[1], arguments);
-    MapEventInfo::instance->field_54C = arg6;
+    sub_80ECB20((FieldObjectEvent*)&dword_3000FD0->scripts[1], arguments);
+    dword_3000FD0->field_54C = arg6;
 }
 
 // Sets up BG0 for the windows (tile map at VRAM + screenBase, tiles at VRAM + charBase): creates
@@ -2560,19 +2555,17 @@ static inline void sub_80EFA2A(int offset) {
 }
 
 void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
-    MapEventInfo* info = MapEventInfo::instance;
+    MapEventInfo* info = dword_3000FD0;
 
     sub_80EFA2A(0);
     BUFFER_REG_BG0CNT = ((screenBase >> 11) << 8) | ((charBase >> 14) << 2);
-    struc_3000FCC::instance =
-        new (0, "AFMW", 0) struc_3000FCC((void*)(0x06000020 + charBase), 0x4AE0, 6);
+    dword_3000FCC = new (0, "AFMW", 0) struc_3000FCC((void*)(0x06000020 + charBase), 0x4AE0, 6);
     dword_3001034(0x01800180, (void*)(0x06000000 + screenBase), 0x800);
     dword_3001034(0, (void*)(0x06000000 + charBase), 0x20);
-    MapEventInfo::instance->field_4AC = (u16*)heap_alloc(1, 0x800, "AMSW");
-    dword_3001034(0x01800180, MapEventInfo::instance->field_4AC, 0x800);
-    struc_3000FCC::instance->sub_80E5AA0(0, 0xF, MapEventInfo::instance->field_4AC, 2, 0x180,
-                                         &info->engineRegisters[36], &info->engineRegisters[34],
-                                         &info->engineRegisters[30]);
+    dword_3000FD0->field_4AC = (u16*)heap_alloc(1, 0x800, "AMSW");
+    dword_3001034(0x01800180, dword_3000FD0->field_4AC, 0x800);
+    dword_3000FCC->sub_80E5AA0(0, 0xF, dword_3000FD0->field_4AC, 2, 0x180, &info->engineRegisters[36],
+                               &info->engineRegisters[34], &info->engineRegisters[30]);
 }
 #endif
 
@@ -2582,21 +2575,21 @@ void EVTS::sub_80EFB18() {
     s16 i;
     EventThread* script;
 
-    for (script = MapEventInfo::instance->scripts, i = 0; i < 4; script++, i++) {
+    for (script = dword_3000FD0->scripts, i = 0; i < 4; script++, i++) {
         if (i != 3) {
             dword_3001034(0, script, sizeof(EventThread));
         }
     }
-    CpuFill16(0, MapEventInfo::instance->field_544, sizeof(MapEventInfo::instance->field_544));
+    CpuFill16(0, dword_3000FD0->field_544, sizeof(dword_3000FD0->field_544));
     dword_3001034(0, CommonEvent::instance->fieldEngineFlags,
                   sizeof(CommonEvent::instance->fieldEngineFlags));
     CpuFill16(0, CommonEvent::instance->temporaryByteVariables,
               sizeof(CommonEvent::instance->temporaryByteVariables));
-    MapEventInfo::instance->field_55A_0 = 0;
-    MapEventInfo::instance->field_55A_6 = 0;
-    MapEventInfo::instance->field_550 = 0;
-    MapEventInfo::instance->field_54A = 0;
-    MapEventInfo::instance->field_549 = 0;
-    MapEventInfo::instance->field_55A_13 = 0;
-    MapEventInfo::instance->field_55E_13 = 0;
+    dword_3000FD0->field_55A_0 = 0;
+    dword_3000FD0->field_55A_6 = 0;
+    dword_3000FD0->field_550 = 0;
+    dword_3000FD0->field_54A = 0;
+    dword_3000FD0->field_549 = 0;
+    dword_3000FD0->field_55A_13 = 0;
+    dword_3000FD0->field_55E_13 = 0;
 }
