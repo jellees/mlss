@@ -13,6 +13,7 @@ SECTIONS
     ALIGN(0)
     {
         . = 0x00000D48; src/sprite.o(.bss);
+        . = 0x00000FB4; src/event/message_window.o(.bss);
         . = 0x00000FC0; src/event/event.o(.bss);
         . = 0x00000FC8; src/event/field_event_script.o(.bss);
         . = 0x00001A20; *libgcc.a:dp-bit.o(.bss);
@@ -58,6 +59,7 @@ SECTIONS
         src/text080575C8.o(.text);
         asm/text080575C8.o(.text);
         asm/text0805CCE0.o(.text);
+        src/event/message_window.o(.text);
         asm/event/message_window.o(.text);
         src/event/event.o(.text);
         src/event/text080E9D50.o(.text);
@@ -125,6 +127,7 @@ SECTIONS
         src/text080575C8.o(.rodata);
         asm/rodata081E2794.o(.rodata);
         asm/rodata081E2840.o(.rodata);
+        src/event/message_window.o(.rodata);
         asm/event/message_window.o(.rodata);
         src/event/event.o(.rodata);
         src/event/field_event_script.o(.rodata);

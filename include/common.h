@@ -18,6 +18,7 @@ struct FieldMonster;
 struct SignMapEntry;
 struct struc_3000FC8;
 struct struc_3000FCC;
+struct struc_3000FCCEntry;
 
 // Button input state, updated each frame by sub_8018920. GameState has the raw keys (rawInput) and the
 // keys the game sees (input: rawInput with disabled keys masked out and script-forced keys added,
@@ -348,7 +349,11 @@ struct struc_3000D44 {
 };
 
 struct struc_3000FB8 {
-    u8 pad_0[0x30];
+    u8 pad_0[0x28];
+    u16 field_28; // field_28-field_2E and field_32 are set by struc_3000FCC's constructor
+    u16 field_2A;
+    u16 field_2C;
+    u16 field_2E;
     u8 field_30; // Compared by sub_80EAE9C
     u8 field_31; // Cleared by sub_80EB09C
     u8 field_32;
@@ -502,6 +507,17 @@ u8 sub_80E8878(struct struc_3000FC8*, u8, u8, u8, s16, s16, u8);
 void sub_80E8E78(struct struc_3000FC8*, u8);
 u8 sub_80E8EA0(struct struc_3000FC8*, u8);
 void sub_80F03C8(struct BEVS*);
+void sub_80E57FC();
+void sub_80E5810();
+void* sub_80E3FD8(void* buffer);
+void sub_80E8FB8(struct struc_3000FCC*, struct struc_3000FCCEntry*, u16 x, u16 y, u8 width, u8 height);
+void sub_80E84BC(struct struc_3000FCC*, struct struc_3000FCCEntry*, u8 index, u8 width, u8 height,
+                 u16 arg5, u16 flags);
+void sub_80E7B48(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
+void sub_80E7E0C(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
+void sub_80E8228(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
+void sub_80E90CC(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
+void sub_80E91B4(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
 void sub_80EFC08(struct EVTS*);
 void sub_80EFE7C(struct EVTS*);
 void sub_80F0000(struct EVTS*);
@@ -633,7 +649,7 @@ void sub_801BD50(int);
 void sub_8122BFC(void);
 u16 sub_8199624(struct struc_15*);
 void sub_8199D5C(struct struc_15*, int, u8, int);
-void sub_8199D78(struct struc_15*, void*, int, int, int, int, int, int, int, int);
+void sub_8199D78(struct struc_15*, void*, int, u8, u8, int, int, int, int, int);
 void SoftResetRom(int);
 
 // EWRAM
@@ -748,16 +764,24 @@ extern s8 byte_839F6CE[];  // FieldManager::sub_8039250: (xScale / 16, yScale x 
 extern s8 byte_839F730[];  // FieldManager::sub_8039250: (xScale / 16, yScale x 32 / 256) per field_26E, Mario
 extern u8 byte_839F620[];  // Direction (0-7) per ArcTan2 result / 0x1000 (FieldManager::sub_802C208)
 extern struct EVTS* dword_3000D78;
-// ARM code in ROM that is copied to IWRAM: the script bit reader sub_8000F9C ends where sub_8001010
-// starts.
+// ARM code in ROM that is copied to RAM: the script bit reader sub_8000F9C ends where sub_8001010
+// starts. sub_8000DB4-sub_8000F9C and sub_8001010-sub_8001AF8 are copied by the message windows
+// (sub_80E3FD8, sub_80E5810).
+extern u8 sub_8000DB4[];
 extern u8 sub_8000F9C[];
 extern u8 sub_8001010[];
+extern u8 sub_8001AF8[];
 extern u8* dword_83D6C58[]; // Object list header per list index (see init_fobj_with_data_80FB128)
 // Callbacks a field object's script can install in FieldObjectEvent::field_140 (sub_80EE440, 0x34
 // entries).
 extern void (*off_83C9FC0[])(struct FieldManager* fieldManager, struct FieldObject* object);
 extern u16 gBuzzerKeys; // Keys that play the buzzer (sfx 0x50) when pressed in FIELD_MODE_NORMAL; saved
+extern void* dword_3000FB4;
 extern struct struc_3000FB8* dword_3000FB8;
+extern struct struc_3000FBC* dword_3000FBC;
+extern u16 word_83B9512[]; // Sound effects of the message windows (struc_3000FCCEntry::field_41_5)
+extern u8 byte_83B9530[]; // sub_80E5BCC: text y offset per window height - 4 (0-5)
+extern u8 byte_83B8F64[]; // Message window frame tiles (struc_3000FCC's constructor)
 extern struct struc_3000FC8* dword_3000FC8;
 extern struct struc_3000FCC* dword_3000FCC;
 extern struct MapEventInfo* dword_3000FD0;

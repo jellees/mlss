@@ -293,7 +293,7 @@ _080F2144:
 	cmp r0, #0x00
 	beq _080F2150
 	movs r1, #0x03
-	bl sub_80E5968
+	bl _._13struc_3000FCC
 _080F2150:
 	movs r7, #0x00
 	stm r4!, {r7}
@@ -11999,7 +11999,7 @@ sub_80F8CC0:
 	str r1, [sp, #0x010]
 	adds r1, r2, #0x0
 	mov r2, r10
-	bl sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26
+	bl sub_80E5AA0__13struc_3000FCCUcUcPUsUcUsPUiN26
 	ldr r2, _080F8D68 @ =0x082001D8
 	movs r0, #0x04
 	movs r1, #0x00

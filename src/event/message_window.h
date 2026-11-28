@@ -8,28 +8,86 @@
 
 // A 0x4C-byte entry of struc_3000FCC::field_4 (windows? see sub_80E9D50)
 struct struc_3000FCCEntry {
-    u8 pad_0[0x42];
-    u8 field_42_0 : 2;
+    struct struc_15 printer; // Text printer (sub_8199D78, sub_8199D5C)
+    u8 pad_14[0x14];
+    u32 field_28;
+    u8* tiles; // Tile buffer of the window, at its VRAM address + struc_3000FCCData::field_194
+    u8 pad_30[0x4];
+    s16 x;
+    s16 y;
+    u8 width; // In tiles, frame included
+    u8 height;
+    u16 field_3A;
+    u16 flags; // Bits 0-2: frame style (sub_80E5BCC)
+    u8 pad_3E[0x3];
+    u8 field_41_0 : 3;
+    u8 field_41_3 : 2;
+    u8 field_41_5 : 3; // Sound effect index (word_83B9512), stopped by the destructor
+    u8 field_42_0 : 1;
+    u8 field_42_1 : 1;
     u8 field_42_2 : 1; // sub_80EB05C waits until it is set
-    u8 pad_43[0x9];
+    u8 field_42_3 : 4;
+    u8 field_42_7 : 1;
+    u8 field_43_0 : 1;
+    u8 field_43_1 : 1;
+    u8 field_43_2 : 1;
+    u8 field_43_3 : 5;
+    u32 field_44;
+    u32 field_48;
 };
 
 struct struc_3000FCCData {
     struct struc_3000FCCEntry entries[5]; // Count unknown (at least the ones before field_1B2)
-    u8 pad_17C[0x36];
+    void* field_17C;                      // "AERW" buffer (size + 0x20 bytes)
+    u8* field_180;                        // Window frame tiles (byte_83B8F64)
+    u16* tilemap;                         // Set by sub_80E5AA0
+    u16* bgControl;                       // Shadow BGxCNT of the windows' background
+    u16* bgHorizontalOffset;              // Shadow BGxHOFS
+    u16* bgVerticalOffset;                // Shadow BGxVOFS
+    u32 field_194;                        // field_17C aligned to 32 bytes, minus the tiles address
+    u8 pad_198[0x18];
+    u16 field_1B0;
     u8 field_1B2; // Flags tested by sub_80EAEBC
     u8 field_1B3; // Passed to sub_80E7118 by sub_80EB09C
     u8 field_1B4; // Flags: commandWaitForUserInput waits while one is set
+    u8 pad_1B5;
+    u16 field_1B6_0 : 7;
+    u16 bg : 2;
+    u16 palette : 4;
+    u16 field_1B6_13 : 3;
+    u8 pad_1B8[0x4];
+};
+
+// The 0x34-byte "AMS2" buffer (dword_3000FBC).
+struct struc_3000FBC {
+    u32* field_0; // field_0-field_8 are set by sub_80E5AA0
+    u32* field_4;
+    u32* field_8;
+    u8 pad_C[0x28];
+};
+
+// "AMCW". Gets the tile area of struc_3000FCC's constructor; keeps count 12-byte entries ("AMBW"),
+// the first of which covers the whole area.
+class struc_80E94AC {
+  public:
+    u32 field_0;
+    u32 field_4;
+    u32 field_8;
+    void* field_C; // "AMBW"
+
+    struc_80E94AC(void* tiles, int size, int count); // 0x080E94AC
+    ~struc_80E94AC();                                // 0x080E9484
 };
 
 // Most likely the text box manager.
 class struc_3000FCC {
   public:
-    u32 field_0;
+    struc_80E94AC* field_0;
     struct struc_3000FCCData* field_4;
 
-    struc_3000FCC(void* tiles, int arg2, int arg3); // 0x080E588C
-    void sub_80E5AA0(int arg1, int arg2, u16* arg3, int arg4, int arg5, u32* arg6, u32* arg7,
+    struc_3000FCC(void* tiles, int size, int count);
+    ~struc_3000FCC();
+    void sub_80E5AA0(u8 bg, u8 palette, u16* tilemap, u8 arg4, u16 arg5, u32* arg6, u32* arg7,
                      u32* arg8);
     void sub_80E5BCC(u8 arg1, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags, u8 arg8,
                      s32 text);

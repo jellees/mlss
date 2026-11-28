@@ -254,7 +254,7 @@ sub_80F92DC:
 	adds r1, r6, #0x0
 	mov r2, r8
 	ldr r3, [sp, #0x03C]
-	bl sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26
+	bl sub_80E5AA0__13struc_3000FCCUcUcPUsUcUsPUiN26
 	ldr r0, [r7, #0x28]
 	ldr r1, [r0, #0x04]
 	movs r3, #0xDC
@@ -3025,7 +3025,7 @@ _080FAFF8:
 	cmp r0, #0x00
 	beq _080FB008
 	movs r1, #0x03
-	bl sub_80E5968
+	bl _._13struc_3000FCC
 	movs r0, #0x00
 	str r0, [r4, #0x28]
 _080FB008:

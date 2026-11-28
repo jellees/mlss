@@ -98,7 +98,7 @@ sub_80EFA14__4EVTSUsUs:
 	str r1, [sp, #0x010]
 	movs r1, #0x00
 	movs r2, #0x0F
-	bl sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26
+	bl sub_80E5AA0__13struc_3000FCCUcUcPUsUcUsPUiN26
 	add sp, #0x014
 	pop {r3, r4, r5}
 	mov r8, r3

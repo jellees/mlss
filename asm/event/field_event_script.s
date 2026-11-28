@@ -739,7 +739,7 @@ sub_80F0184:
 	cmp r0, #0x00
 	beq _080F01AC
 	movs r1, #0x03
-	bl sub_80E5968
+	bl _._13struc_3000FCC
 	str r4, [r5, #0x00]
 _080F01AC:
 	ldr r5, _080F01D0 @ =0x03000FC8
