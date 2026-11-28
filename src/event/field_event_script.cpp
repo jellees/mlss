@@ -1461,32 +1461,32 @@ static inline s16 sub_80EDFDC(s32 value) {
     return value;
 }
 
-// Sets two x and two y coordinates of the object's script (field_A8.values_80EDF90) to
+// Sets two x and two y coordinates of the object's script (field_A8.work[28-31]) to
 // arguments[1] and arguments[3] (x) and arguments[2] and arguments[4] (y). arguments[0] bit 0: the
 // arguments are in 16-pixel tiles (pointing at the tile centers), bit 1: they are relative to the
 // object.
 s8 FieldEventScript::sub_80EDF90(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
-    FieldObjectEventA8::Values80EDF90* p = &object->script.field_A8.values_80EDF90;
+    s16* work = object->script.field_A8.work;
     s16 scale = arguments[0] & 1 ? 16 : 1;
     s16 offset = arguments[0] & 1 ? 8 : 0;
     s16 y = (arguments[0] & 2 ? object->y / 256 : 0) + offset;
     s16 x = sub_80EDFDC(offset + (*arguments++ & 2 ? object->x / 256 : 0));
 
-    p->field_3C = x + *arguments++ * scale;
-    p->field_38 = y + *arguments++ * scale;
-    p->field_3E = x + *arguments++ * scale;
-    p->field_3A = y + *arguments * scale;
+    work[30] = x + *arguments++ * scale;
+    work[28] = y + *arguments++ * scale;
+    work[31] = x + *arguments++ * scale;
+    work[29] = y + *arguments * scale;
     return TRUE;
 }
 
-// Sets point arguments[1] of the object's script (field_A8.points) to x arguments[2],
-// y arguments[3] and z arguments[4] (0x8000: the object's height, z + height). arguments[0] bit 0: the
-// coordinates are in 16-pixel tiles; arguments[0] >> 1 == 1: they are relative to the previous point
-// (to the object for point 0).
+// Sets point arguments[1] of the object's script (field_A8.points) to x arguments[2], y arguments[3]
+// and z arguments[4] (0x8000: the object's height, z + height). arguments[0] bit 0: the coordinates are
+// in 16-pixel tiles; arguments[0] >> 1 == 1: they are relative to the previous point (to the object for
+// point 0).
 //! Possible fake match: the (s16) casts on the index (a plain s16 local is zero-extended where it's
 //! set; the original only sign-extends at the uses).
 s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
-    FieldObjectEventA8::Points* p = &object->script.field_A8.points;
+    FieldObjectEventA8::Points* points = &object->script.field_A8.points;
     s32 mode;
     s32 index;
 
@@ -1499,10 +1499,10 @@ s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, 
     index = arguments[1];
     if (mode == 1) {
         if (index) {
-            arguments[2] += p->x[(s16)(index - 1)];
-            arguments[3] += p->y[(s16)(index - 1)];
+            arguments[2] += points->x[(s16)(index - 1)];
+            arguments[3] += points->y[(s16)(index - 1)];
             arguments[4] =
-                arguments[4] != 0x8000 ? arguments[4] + p->z[(s16)(index - 1)] : arguments[4];
+                arguments[4] != 0x8000 ? arguments[4] + points->z[(s16)(index - 1)] : arguments[4];
         } else {
             arguments[2] += object->x / 256;
             arguments[3] += object->y / 256;
@@ -1510,26 +1510,26 @@ s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, 
                                                   : arguments[4];
         }
     }
-    p->x[(s16)index] = arguments[2];
-    p->y[(s16)index] = arguments[3];
-    p->z[(s16)index] = arguments[4] != 0x8000 ? arguments[4] : (object->z + object->height) / 256;
+    points->x[(s16)index] = arguments[2];
+    points->y[(s16)index] = arguments[3];
+    points->z[(s16)index] = arguments[4] != 0x8000 ? arguments[4] : (object->z + object->height) / 256;
     return TRUE;
 }
 
-// Sets 8 values of the object's script (field_A8.values_80EE140) to arguments[1-8].
+// Sets 8 values of the object's script (field_A8.work[35-42]) to arguments[1-8].
 // arguments[0] bit 1: sets them on the object's FMCH (FieldMonster::field_344) instead.
 s8 FieldEventScript::sub_80EE140(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     if (*arguments++ & 2) {
         object = ((FieldMonster*)object)->field_344;
     }
-    object->script.field_A8.values_80EE140.field_46[0] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[1] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[2] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[3] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[4] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[5] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[6] = *arguments++;
-    object->script.field_A8.values_80EE140.field_46[7] = *arguments;
+    object->script.field_A8.work[35] = *arguments++;
+    object->script.field_A8.work[36] = *arguments++;
+    object->script.field_A8.work[37] = *arguments++;
+    object->script.field_A8.work[38] = *arguments++;
+    object->script.field_A8.work[39] = *arguments++;
+    object->script.field_A8.work[40] = *arguments++;
+    object->script.field_A8.work[41] = *arguments++;
+    object->script.field_A8.work[42] = *arguments;
     return TRUE;
 }
 
@@ -1568,75 +1568,75 @@ s8 FieldEventScript::sub_80EE1A4(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Sets 4 values of the object's script (field_A8.values_80EE26C/values_80EE26C_2) chosen by
+// Sets 4 values of the object's script (field_A8.parameters or field_A8.values_80EE26C) chosen by
 // arguments[1] to arguments[2-5]. Cases 0 and 1 convert each value (bit 0x40 set: the low 4 bits
 // scaled by 1 or 16, else scaled by 16 or 256), case 3 multiplies them by 16. arguments[0] != 0: sets
 // them on the object's FMCH (FieldMonster::field_344) instead.
 s8 FieldEventScript::sub_80EE26C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    FieldObjectEventA8::Parameters* parameters;
     FieldObjectEventA8::Values80EE26C* values;
-    FieldObjectEventA8::Values80EE26C_2* values2;
 
     if (*arguments++) {
         object = ((FieldMonster*)object)->field_344;
     }
+    parameters = &object->script.field_A8.parameters;
     values = &object->script.field_A8.values_80EE26C;
-    values2 = &object->script.field_A8.values_80EE26C_2;
     switch (*arguments++) {
         case 0:
             if (*arguments & 0x40) {
-                values->field_8[0] = *arguments & 0xF;
+                parameters->field_8[0] = *arguments & 0xF;
             } else {
-                values->field_8[0] = *arguments << 4;
+                parameters->field_8[0] = *arguments << 4;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_8[1] = *arguments & 0xF;
+                parameters->field_8[1] = *arguments & 0xF;
             } else {
-                values->field_8[1] = *arguments << 4;
+                parameters->field_8[1] = *arguments << 4;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_8[2] = *arguments & 0xF;
+                parameters->field_8[2] = *arguments & 0xF;
             } else {
-                values->field_8[2] = *arguments << 4;
+                parameters->field_8[2] = *arguments << 4;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_8[3] = *arguments & 0xF;
+                parameters->field_8[3] = *arguments & 0xF;
             } else {
-                values->field_8[3] = *arguments << 4;
+                parameters->field_8[3] = *arguments << 4;
             }
             break;
         case 1:
             if (*arguments & 0x40) {
-                values->field_0[0] = (*arguments & 0xF) << 4;
+                parameters->field_0[0] = (*arguments & 0xF) << 4;
             } else {
-                values->field_0[0] = *arguments << 8;
+                parameters->field_0[0] = *arguments << 8;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_0[1] = (*arguments & 0xF) << 4;
+                parameters->field_0[1] = (*arguments & 0xF) << 4;
             } else {
-                values->field_0[1] = *arguments << 8;
+                parameters->field_0[1] = *arguments << 8;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_0[2] = (*arguments & 0xF) << 4;
+                parameters->field_0[2] = (*arguments & 0xF) << 4;
             } else {
-                values->field_0[2] = *arguments << 8;
+                parameters->field_0[2] = *arguments << 8;
             }
             arguments++;
             if (*arguments & 0x40) {
-                values->field_0[3] = (*arguments & 0xF) << 4;
+                parameters->field_0[3] = (*arguments & 0xF) << 4;
             } else {
-                values->field_0[3] = *arguments << 8;
+                parameters->field_0[3] = *arguments << 8;
             }
             break;
         case 2:
-            values->field_28[0] = *arguments++;
-            values->field_28[1] = *arguments++;
-            values->field_28[2] = *arguments++;
-            values->field_28[3] = *arguments;
+            parameters->field_28[0] = *arguments++;
+            parameters->field_28[1] = *arguments++;
+            parameters->field_28[2] = *arguments++;
+            parameters->field_28[3] = *arguments;
             break;
         case 3:
             arguments[0] <<= 4;
@@ -1644,46 +1644,46 @@ s8 FieldEventScript::sub_80EE26C(FieldObject* object, FieldObjectEvent* script, 
             arguments[2] <<= 4;
             arguments[3] <<= 4;
         case 4:
-            values->field_20[0] = *arguments++;
-            values->field_20[1] = *arguments++;
-            values->field_20[2] = *arguments++;
-            values->field_20[3] = *arguments;
+            parameters->field_20[0] = *arguments++;
+            parameters->field_20[1] = *arguments++;
+            parameters->field_20[2] = *arguments++;
+            parameters->field_20[3] = *arguments;
             break;
         case 5:
-            values->field_10[0] = *arguments++;
-            values->field_10[1] = *arguments++;
-            values->field_10[2] = *arguments++;
-            values->field_10[3] = *arguments;
+            parameters->field_10[0] = *arguments++;
+            parameters->field_10[1] = *arguments++;
+            parameters->field_10[2] = *arguments++;
+            parameters->field_10[3] = *arguments;
             break;
         case 6:
-            values->field_18[0] = *arguments++;
-            values->field_18[1] = *arguments++;
-            values->field_18[2] = *arguments++;
-            values->field_18[3] = *arguments;
+            parameters->field_18[0] = *arguments++;
+            parameters->field_18[1] = *arguments++;
+            parameters->field_18[2] = *arguments++;
+            parameters->field_18[3] = *arguments;
             break;
         case 7:
-            values2->field_3E[0] = *arguments++;
-            values2->field_3E[1] = *arguments++;
-            values2->field_3E[2] = *arguments++;
-            values2->field_3E[3] = *arguments;
+            values->field_3E[0] = *arguments++;
+            values->field_3E[1] = *arguments++;
+            values->field_3E[2] = *arguments++;
+            values->field_3E[3] = *arguments;
             break;
         case 8:
-            values2->field_36[0] = *arguments++;
-            values2->field_36[1] = *arguments++;
-            values2->field_36[2] = *arguments++;
-            values2->field_36[3] = *arguments;
+            values->field_36[0] = *arguments++;
+            values->field_36[1] = *arguments++;
+            values->field_36[2] = *arguments++;
+            values->field_36[3] = *arguments;
             break;
         case 9:
-            values->field_8[0] = *arguments++;
-            values->field_8[1] = *arguments++;
-            values->field_8[2] = *arguments++;
-            values->field_8[3] = *arguments;
+            parameters->field_8[0] = *arguments++;
+            parameters->field_8[1] = *arguments++;
+            parameters->field_8[2] = *arguments++;
+            parameters->field_8[3] = *arguments;
             break;
         case 10:
-            values->field_0[0] = *arguments++;
-            values->field_0[1] = *arguments++;
-            values->field_0[2] = *arguments++;
-            values->field_0[3] = *arguments;
+            parameters->field_0[0] = *arguments++;
+            parameters->field_0[1] = *arguments++;
+            parameters->field_0[2] = *arguments++;
+            parameters->field_0[3] = *arguments;
             break;
     }
     return TRUE;

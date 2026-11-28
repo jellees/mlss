@@ -45,24 +45,27 @@ enum FieldObjectFlickerMode {
 
 struct FieldManager;
 
-// Part of FieldObjectEvent after its EventThread (FieldObjectEvent::field_A8). The script commands
-// use this memory in overlapping ways, each through its own layout (a pointer to one member and a
-// pointer to another in sub_80EE26C are two registers with the same value), so it's a union. The
-// members are named after the commands that set them; the field names are offsets from the start.
+// Behavior parameters and work area of an object's script (FieldObjectEvent::field_A8). The callbacks
+// installed by sub_80EE440 (off_83C9FC0) are behaviors: each sets up handler pointers from field_140
+// on and uses this block. The parameters at 0x00-0x41 are the ones sub_8139AA0 loads from the ROM
+// record at field_158 and script command 131 (sub_80EE26C) sets. The rest is a work area each behavior
+// uses in its own way, so script commands write it as an array (work) or through their own view
+// (points, values_80EE26C, values_80EE1A4).
 union FieldObjectEventA8 {
-    struct Values80EE26C {
+    struct Parameters {
         s16 field_0[4];
         s16 field_8[4];
         s16 field_10[4];
         s16 field_18[4];
         s16 field_20[4];
         s16 field_28[4];
-    } values_80EE26C;
-    struct Values80EE26C_2 {
-        u8 pad_0[0x36];
-        s16 field_36[4];
-        s16 field_3E[4];
-    } values_80EE26C_2;
+        s16 field_30;
+        s16 field_32;
+        u8 pad_34[0xC];
+        u8 field_40;
+        u8 field_41;
+    } parameters;
+    s16 work[0x4A];
     // x, y and z of the points set by sub_80EE028
     struct Points {
         u8 pad_0[0x32];
@@ -70,17 +73,13 @@ union FieldObjectEventA8 {
         s16 y[16];
         s16 z[16];
     } points;
-    struct Values80EDF90 {
-        u8 pad_0[0x38];
-        s16 field_38;
-        s16 field_3A;
-        s16 field_3C;
-        s16 field_3E;
-    } values_80EDF90;
-    struct Values80EE140 {
-        u8 pad_0[0x46];
-        s16 field_46[8];
-    } values_80EE140;
+    // Set by sub_80EE26C
+    struct Values80EE26C {
+        u8 pad_0[0x36];
+        s16 field_36[4];
+        s16 field_3E[4];
+    } values_80EE26C;
+    // Bytes and bitfields set by sub_80EE1A4
     struct Values80EE1A4 {
         u8 pad_0[0x30];
         u8 field_30_0 : 2;
