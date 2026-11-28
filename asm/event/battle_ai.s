@@ -616,7 +616,7 @@ _080F23DE:
 	cmp r0, #0x00
 	beq _080F2406
 	adds r0, r1, #0x0
-	bl sub_80E635C
+	bl sub_80E635C__13struc_3000FCC
 	ldr r1, [r7, #0x30]
 	ldr r1, [r1, #0x04]
 	movs r3, #0xD9
@@ -7142,7 +7142,7 @@ _080F6630:
 	ldr r0, [r1, #0x30]
 	mov r2, r9
 	ldr r1, [r2, #0x14]
-	bl sub_80E9310
+	bl sub_80E9310__13struc_3000FCCPPUc
 	lsrs r4, r0, #0x10
 	ands r4, r7
 _080F664A:
@@ -7360,7 +7360,7 @@ _080F6798:
 	str r4, [sp, #0x010]
 	ldr r4, [r5, #0x14]
 	str r4, [sp, #0x014]
-	bl sub_80E5BCC
+	bl sub_80E5BCC__13struc_3000FCCUcssUcUcUsUsUci
 	movs r0, #0x01
 	add sp, #0x020
 	pop {r3, r4, r5}
@@ -11999,7 +11999,7 @@ sub_80F8CC0:
 	str r1, [sp, #0x010]
 	adds r1, r2, #0x0
 	mov r2, r10
-	bl sub_80E5AA0
+	bl sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26
 	ldr r2, _080F8D68 @ =0x082001D8
 	movs r0, #0x04
 	movs r1, #0x00
@@ -12037,7 +12037,7 @@ sub_80F8D6C:
 	adds r1, r5, #0x0
 	adds r2, r6, #0x0
 	adds r3, r7, #0x0
-	bl sub_80E588C
+	bl __13struc_3000FCCPvii
 	str r0, [r4, #0x00]
 	bl sub_80E92A8
 	pop {r4, r5, r6, r7}

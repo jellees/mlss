@@ -3,230 +3,6 @@
 	.syntax unified
 	.text
 
-	thumb_func_start sub_80EFA14
-sub_80EFA14:
-	push {r4, r5, r6, r7, lr}
-	mov r7, r10
-	mov r6, r9
-	mov r5, r8
-	push {r5, r6, r7}
-	add sp, #-0x014
-	lsls r1, r1, #0x10
-	lsrs r0, r1, #0x10
-	mov r9, r0
-	lsls r2, r2, #0x10
-	lsrs r0, r2, #0x10
-	mov r8, r0
-	ldr r7, _080EFAF0 @ =0x03000FD0
-	ldr r0, [r7, #0x00]
-	mov r10, r0
-	ldr r0, _080EFAF4 @ =0x02000010
-	movs r3, #0x00
-	strh r3, [r0, #0x00]
-	adds r0, #0x02
-	strh r3, [r0, #0x00]
-	subs r0, #0x0A
-	lsrs r1, r1, #0x1B
-	lsls r1, r1, #0x08
-	lsrs r2, r2, #0x1E
-	lsls r2, r2, #0x02
-	orrs r1, r2
-	strh r1, [r0, #0x00]
-	ldr r2, _080EFAF8 @ =0x082001A8
-	movs r0, #0x08
-	movs r1, #0x00
-	bl __nw__FUliPcUc
-	ldr r1, _080EFAFC @ =0x06000020
-	add r1, r8
-	ldr r2, _080EFB00 @ =0x00004AE0
-	movs r3, #0x06
-	bl sub_80E588C
-	ldr r1, _080EFB04 @ =0x03000FCC
-	str r0, [r1, #0x00]
-	ldr r6, _080EFB08 @ =0x03001034
-	movs r4, #0xC0
-	lsls r4, r4, #0x13
-	add r9, r4
-	movs r5, #0x80
-	lsls r5, r5, #0x04
-	ldr r3, [r6, #0x00]
-	ldr r0, _080EFB0C @ =0x01800180
-	mov r1, r9
-	adds r2, r5, #0x0
-	bl _call_via_r3
-	add r8, r4
-	ldr r3, [r6, #0x00]
-	movs r0, #0x00
-	mov r1, r8
-	movs r2, #0x20
-	bl _call_via_r3
-	ldr r2, _080EFB10 @ =0x082001B0
-	movs r0, #0x01
-	adds r1, r5, #0x0
-	bl heap_alloc__FiUiPc
-	adds r1, r0, #0x0
-	ldr r0, [r7, #0x00]
-	ldr r4, _080EFB14 @ =0x000004AC
-	adds r0, r0, r4
-	str r1, [r0, #0x00]
-	ldr r3, [r6, #0x00]
-	ldr r0, _080EFB0C @ =0x01800180
-	adds r2, r5, #0x0
-	bl _call_via_r3
-	ldr r1, _080EFB04 @ =0x03000FCC
-	ldr r0, [r1, #0x00]
-	ldr r1, [r7, #0x00]
-	adds r1, r1, r4
-	ldr r3, [r1, #0x00]
-	movs r1, #0x02
-	str r1, [sp, #0x000]
-	movs r1, #0xC0
-	lsls r1, r1, #0x01
-	str r1, [sp, #0x004]
-	movs r1, #0xA8
-	lsls r1, r1, #0x03
-	add r1, r10
-	str r1, [sp, #0x008]
-	movs r1, #0xA7
-	lsls r1, r1, #0x03
-	add r1, r10
-	str r1, [sp, #0x00C]
-	movs r1, #0xA5
-	lsls r1, r1, #0x03
-	add r10, r1
-	mov r1, r10
-	str r1, [sp, #0x010]
-	movs r1, #0x00
-	movs r2, #0x0F
-	bl sub_80E5AA0
-	add sp, #0x014
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov r9, r4
-	mov r10, r5
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.byte 0x00, 0x00
-_080EFAF0: .4byte 0x03000FD0
-_080EFAF4: .4byte 0x02000010
-_080EFAF8: .4byte 0x082001A8
-_080EFAFC: .4byte 0x06000020
-_080EFB00: .4byte 0x00004AE0
-_080EFB04: .4byte 0x03000FCC
-_080EFB08: .4byte 0x03001034
-_080EFB0C: .4byte 0x01800180
-_080EFB10: .4byte 0x082001B0
-_080EFB14: .4byte 0x000004AC
-	thumb_func_start sub_80EFB18
-sub_80EFB18:
-	push {r4, r5, r6, lr}
-	add sp, #-0x004
-	ldr r0, _080EFBDC @ =0x03000FD0
-	ldr r5, [r0, #0x00]
-	movs r1, #0x00
-_080EFB22:
-	lsls r0, r1, #0x10
-	asrs r4, r0, #0x10
-	cmp r4, #0x03
-	beq _080EFB38
-	ldr r0, _080EFBE0 @ =0x03001034
-	ldr r3, [r0, #0x00]
-	movs r0, #0x00
-	adds r1, r5, #0x0
-	movs r2, #0xA8
-	bl _call_via_r3
-_080EFB38:
-	adds r5, #0xA8
-	adds r0, r4, #0x1
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x03
-	ble _080EFB22
-	mov r0, sp
-	movs r6, #0x00
-	strh r6, [r0, #0x00]
-	ldr r5, _080EFBDC @ =0x03000FD0
-	ldr r1, [r5, #0x00]
-	ldr r0, _080EFBE4 @ =0x00000544
-	adds r1, r1, r0
-	ldr r2, _080EFBE8 @ =0x01000001
-	mov r0, sp
-	bl CpuSet
-	ldr r0, _080EFBE0 @ =0x03001034
-	ldr r4, _080EFBEC @ =0x03000FC0
-	ldr r1, [r4, #0x00]
-	movs r2, #0xE3
-	lsls r2, r2, #0x02
-	adds r1, r1, r2
-	ldr r3, [r0, #0x00]
-	movs r0, #0x00
-	movs r2, #0x08
-	bl _call_via_r3
-	mov r0, sp
-	strh r6, [r0, #0x00]
-	ldr r1, [r4, #0x00]
-	ldr r3, _080EFBF0 @ =0x0000053C
-	adds r1, r1, r3
-	ldr r2, _080EFBF4 @ =0x01000010
-	bl CpuSet
-	ldr r1, [r5, #0x00]
-	ldr r3, _080EFBF8 @ =0x0000055A
-	adds r1, r1, r3
-	ldrb r2, [r1, #0x00]
-	movs r0, #0x02
-	negs r0, r0
-	ands r0, r2
-	strb r0, [r1, #0x00]
-	ldr r1, [r5, #0x00]
-	adds r1, r1, r3
-	ldrb r2, [r1, #0x00]
-	movs r0, #0x3F
-	ands r0, r2
-	strb r0, [r1, #0x00]
-	ldr r1, [r5, #0x00]
-	movs r2, #0xAA
-	lsls r2, r2, #0x03
-	adds r0, r1, r2
-	movs r2, #0x00
-	str r2, [r0, #0x00]
-	subs r3, #0x10
-	adds r0, r1, r3
-	strh r2, [r0, #0x00]
-	ldr r0, _080EFBFC @ =0x00000549
-	adds r1, r1, r0
-	strb r6, [r1, #0x00]
-	ldr r1, [r5, #0x00]
-	ldr r2, _080EFC00 @ =0x0000055B
-	adds r1, r1, r2
-	ldrb r3, [r1, #0x00]
-	movs r2, #0x61
-	negs r2, r2
-	adds r0, r2, #0x0
-	ands r0, r3
-	strb r0, [r1, #0x00]
-	ldr r0, [r5, #0x00]
-	ldr r3, _080EFC04 @ =0x0000055F
-	adds r0, r0, r3
-	ldrb r1, [r0, #0x00]
-	ands r2, r1
-	strb r2, [r0, #0x00]
-	add sp, #0x004
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-_080EFBDC: .4byte 0x03000FD0
-_080EFBE0: .4byte 0x03001034
-_080EFBE4: .4byte 0x00000544
-_080EFBE8: .4byte 0x01000001
-_080EFBEC: .4byte 0x03000FC0
-_080EFBF0: .4byte 0x0000053C
-_080EFBF4: .4byte 0x01000010
-_080EFBF8: .4byte 0x0000055A
-_080EFBFC: .4byte 0x00000549
-_080EFC00: .4byte 0x0000055B
-_080EFC04: .4byte 0x0000055F
 	thumb_func_start sub_80EFC08
 sub_80EFC08:
 	push {r4, r5, r6, r7, lr}
@@ -1105,10 +881,10 @@ sub_80F032C:
 	ldr r4, _080F0348 @ =0x03000FCC
 	ldr r0, [r4, #0x00]
 	movs r1, #0x04
-	bl sub_80E6FB8
+	bl sub_80E6FB8__13struc_3000FCCUs
 	ldr r0, [r4, #0x00]
 	movs r1, #0x10
-	bl sub_80E7118
+	bl sub_80E7118__13struc_3000FCCUc
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -4519,8 +4295,8 @@ _080F1D30: .4byte 0x0000FFFB
 	.section .rodata
 	.align 2, 0
 
-	.byte 0x41, 0x46, 0x4D, 0x57, 0x00, 0x00, 0x00, 0x00
-	.byte 0x41, 0x4D, 0x53, 0x57, 0x00, 0x00, 0x00, 0x00, 0x41, 0x46, 0x42, 0x57, 0x00, 0x00, 0x00, 0x00
+	.byte 0x41, 0x46, 0x4D, 0x57, 0x00, 0x00, 0x00, 0x00, 0x41, 0x4D, 0x53, 0x57, 0x00, 0x00, 0x00, 0x00
+	.byte 0x41, 0x46, 0x42, 0x57, 0x00, 0x00, 0x00, 0x00
 
 	.data
 	.align 2, 0

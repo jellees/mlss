@@ -268,7 +268,7 @@ _080EE9BC:
 	ldr r0, _080EEA1C @ =0x03000FCC
 	ldr r0, [r0, #0x00]
 	ldr r1, [r1, #0x14]
-	bl sub_80E9310
+	bl sub_80E9310__13struc_3000FCCPPUc
 	lsrs r4, r0, #0x10
 	ands r4, r7
 _080EE9D8:
@@ -487,7 +487,7 @@ _080EEB2C:
 	str r4, [sp, #0x010]
 	ldr r4, [r6, #0x14]
 	str r4, [sp, #0x014]
-	bl sub_80E5BCC
+	bl sub_80E5BCC__13struc_3000FCCUcssUcUcUsUsUci
 	movs r0, #0x01
 	add sp, #0x028
 	pop {r3, r4, r5}

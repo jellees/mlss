@@ -342,8 +342,8 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 31:
             return sub_80EB048(struc_3000FCC::instance, arguments);
         case 27:
-            sub_80E71D0(struc_3000FCC::instance, arguments[0], arguments[1], arguments[2],
-                        arguments[3]);
+            struc_3000FCC::instance->sub_80E71D0(arguments[0], arguments[1], arguments[2],
+                                                 arguments[3]);
             break;
         case 35:
             return sub_80EAFB4(script, arguments);
@@ -1926,7 +1926,7 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     }
     width = (arguments[2] >> 8) & 0xFF;
     if (width == 0) {
-        width = (sub_80E9310(struc_3000FCC::instance, (u8**)arguments[5]) >> 16) & 0xFF;
+        width = (struc_3000FCC::instance->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
     }
     if ((flags & 3) == 2) {
         width = (width + 2) / 3 * 3;
@@ -1992,8 +1992,8 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     }
     tailOffset = tailX - x;
     flags -= 0x100;
-    sub_80E5BCC(struc_3000FCC::instance, arguments[0], x, y, columns, height, tailOffset, flags,
-                arguments[4], arguments[5]);
+    struc_3000FCC::instance->sub_80E5BCC(arguments[0], x, y, columns, height, tailOffset, flags,
+                                         arguments[4], arguments[5]);
     return TRUE;
 }
 #endif
@@ -2414,8 +2414,8 @@ void EVTS::update() {
     sub_80EFE7C(this);
     sub_80F0000(this);
     if (struc_3000FCC::instance->field_4->field_1B2) {
-        struc_3000FCC::instance->field_4->field_1B2 = sub_80E635C(struc_3000FCC::instance);
-        sub_80E7438(struc_3000FCC::instance);
+        struc_3000FCC::instance->field_4->field_1B2 = struc_3000FCC::instance->sub_80E635C();
+        struc_3000FCC::instance->sub_80E7438();
     }
 }
 
@@ -2429,7 +2429,7 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     u16* palette;
 
     if (width == 0) {
-        width = (((sub_80E92AC(struc_3000FCC::instance, text, 0) >> 16) & 0xFF) + 7) >> 3;
+        width = (((struc_3000FCC::instance->sub_80E92AC(text, 0) >> 16) & 0xFF) + 7) >> 3;
     }
     x = 0x70 - (width + 2) * 4;
     if (x < 0) {
@@ -2448,7 +2448,7 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     }
     CpuFastSet(palette, (void*)0x02000260, 8);
     gGameState.field_2 |= 0x8000;
-    sub_80E5FB0(struc_3000FCC::instance, 4, x, top, width, height, 0, 0x803, 0, text - 2);
+    struc_3000FCC::instance->sub_80E5FB0(4, x, top, width, height, 0, 0x803, 0, text - 2);
 }
 
 // Updates the struc_3000FC8 entries that are in use (sub_80E8EA0): an entry with field_E set follows
@@ -2538,4 +2538,65 @@ void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg
                              CommonEvent::instance->fieldEngineFlags, 0, 0x2F, objectIndex);
     sub_80ECB20((FieldObjectEvent*)&MapEventInfo::instance->scripts[1], arguments);
     MapEventInfo::instance->field_54C = arg6;
+}
+
+// Sets up BG0 for the windows (tile map at VRAM + screenBase, tiles at VRAM + charBase): creates
+// struc_3000FCC ("AFMW") and MapEventInfo::field_4AC ("AMSW", a 0x800-byte copy of the
+// tile map), and clears the tile map and the first tile.
+// https://decomp.me/scratch/TODO
+//! Nonmatching: scheduling. The original loads the BUFFER_REG_ADDR_BG0HOFS address before the 0 it
+//! stores (`ldr r0` then `movs r3, #0`); here they're swapped. The 0 has to be a full-width register,
+//! reused as operator new's last argument: plain BUFFER_REG stores (volatile or not) give a separate
+//! `movs r3, #0` before the call, the int-parameter inline below only swaps the two instructions.
+//! Tried two parameters, a BG0CNT parameter and loading `info` after the stores.
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_80EFA14__4EVTSUsUs.s\"");
+#else
+// Inline: sets the BG0 scroll offsets (int parameters: the original keeps the 0 in a register that is
+// reused as operator new's last argument).
+static inline void sub_80EFA2A(int offset) {
+    BUFFER_REG_BG0HOFS = offset;
+    BUFFER_REG_BG0VOFS = offset;
+}
+
+void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
+    MapEventInfo* info = MapEventInfo::instance;
+
+    sub_80EFA2A(0);
+    BUFFER_REG_BG0CNT = ((screenBase >> 11) << 8) | ((charBase >> 14) << 2);
+    struc_3000FCC::instance =
+        new (0, "AFMW", 0) struc_3000FCC((void*)(0x06000020 + charBase), 0x4AE0, 6);
+    dword_3001034(0x01800180, (void*)(0x06000000 + screenBase), 0x800);
+    dword_3001034(0, (void*)(0x06000000 + charBase), 0x20);
+    MapEventInfo::instance->field_4AC = (u16*)heap_alloc(1, 0x800, "AMSW");
+    dword_3001034(0x01800180, MapEventInfo::instance->field_4AC, 0x800);
+    struc_3000FCC::instance->sub_80E5AA0(0, 0xF, MapEventInfo::instance->field_4AC, 2, 0x180,
+                                         &info->engineRegisters[36], &info->engineRegisters[34],
+                                         &info->engineRegisters[30]);
+}
+#endif
+
+// Resets the script state for a new room: clears the global scripts except scripts[3] (BEVS's), the
+// field engine flags, the temporary byte variables and parts of MapEventInfo.
+void EVTS::sub_80EFB18() {
+    s16 i;
+    EventThread* script;
+
+    for (script = MapEventInfo::instance->scripts, i = 0; i < 4; script++, i++) {
+        if (i != 3) {
+            dword_3001034(0, script, sizeof(EventThread));
+        }
+    }
+    CpuFill16(0, MapEventInfo::instance->field_544, sizeof(MapEventInfo::instance->field_544));
+    dword_3001034(0, CommonEvent::instance->fieldEngineFlags,
+                  sizeof(CommonEvent::instance->fieldEngineFlags));
+    CpuFill16(0, CommonEvent::instance->temporaryByteVariables,
+              sizeof(CommonEvent::instance->temporaryByteVariables));
+    MapEventInfo::instance->field_55A_0 = 0;
+    MapEventInfo::instance->field_55A_6 = 0;
+    MapEventInfo::instance->field_550 = 0;
+    MapEventInfo::instance->field_54A = 0;
+    MapEventInfo::instance->field_549 = 0;
+    MapEventInfo::instance->field_55A_13 = 0;
+    MapEventInfo::instance->field_55E_13 = 0;
 }

@@ -10,7 +10,7 @@
 // Opens a window (sub_80E5BCC) for arguments[5] (texts per language). arguments[1] is the y position,
 // arguments[2] the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own
 // width). The window is centred horizontally and kept on screen.
-s8 EventBase::sub_80E9D50(void* window, EventThread* thread, s32* arguments) {
+s8 EventBase::sub_80E9D50(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     s32 y = arguments[1];
     u16 flags = ((arguments[3] << 8) & 0x800) | (arguments[3] & 3);
     u16 height = word_83BA4B4[(u8)arguments[2]];
@@ -18,7 +18,7 @@ s8 EventBase::sub_80E9D50(void* window, EventThread* thread, s32* arguments) {
     s32 x;
 
     if (width == 0) {
-        width = (sub_80E9310(window, (u8**)arguments[5]) >> 16) & 0xFF;
+        width = (windows->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
     }
     x = 0x70 - (width + 2) * 4;
     if (x < 0) {
@@ -31,7 +31,7 @@ s8 EventBase::sub_80E9D50(void* window, EventThread* thread, s32* arguments) {
     } else if (y > 0x94 - height * 8) {
         y = 0x94 - height * 8;
     }
-    sub_80E5BCC(window, arguments[0], x, y, width, height, 0, flags, arguments[4], arguments[5]);
+    windows->sub_80E5BCC(arguments[0], x, y, width, height, 0, flags, arguments[4], arguments[5]);
     return true;
 }
 
@@ -1200,12 +1200,12 @@ s8 EventBase::sub_80EB048(struc_3000FCC* windows, s32* arguments) {
     return true;
 }
 
-// Calls sub_80E9330(windows, arguments[1]) (arguments[0] = 0) or waits until field_42_2 of window
+// Calls windows->sub_80E9330(arguments[1]) (arguments[0] = 0) or waits until field_42_2 of window
 // arguments[1] is set (1).
 s8 EventBase::sub_80EB05C(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
-            sub_80E9330(windows, arguments[0]);
+            windows->sub_80E9330(arguments[0]);
             break;
 
         case 1:
@@ -1222,11 +1222,11 @@ s8 EventBase::sub_80EB05C(struc_3000FCC* windows, EventThread* thread, s32* argu
 // calls sub_80E6E68 and sub_80E7118 with field_1B3. Clears dword_3000FB8->field_31.
 s8 EventBase::sub_80EB09C(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     if (arguments[0] <= 4) {
-        sub_80E6FB8(windows, arguments[0]);
-        sub_80E7118(windows, 1 << arguments[0]);
+        windows->sub_80E6FB8(arguments[0]);
+        windows->sub_80E7118(1 << arguments[0]);
     } else {
-        sub_80E6E68(windows);
-        sub_80E7118(windows, windows->field_4->field_1B3);
+        windows->sub_80E6E68();
+        windows->sub_80E7118(windows->field_4->field_1B3);
     }
     dword_3000FB8->field_31 = 0;
     return true;
@@ -1252,16 +1252,16 @@ s8 EventBase::sub_80EB11C(struc_3000FCC* windows, EventThread* thread, s32* argu
     u16 packed = ((flags << 2) & 0x800) | (((flags - 0x80) << 1) & 0x300) | ((flags << 1) & 0xC0)
                  | (flags & 0x1F);
 
-    sub_80E5BCC(windows, arguments[0], arguments[1], arguments[2], width, height, arguments[4], packed,
-                arguments[6], arguments[7]);
+    windows->sub_80E5BCC(arguments[0], arguments[1], arguments[2], width, height, arguments[4], packed,
+                         arguments[6], arguments[7]);
     return true;
 }
 
 // Uncalled. Opens a window (sub_80E5BCC) with the width and height in arguments[3] (high and low
 // byte) and the flags in arguments[5] as they are.
 s8 EventBase::sub_80EB1A4(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
-    sub_80E5BCC(windows, arguments[0], arguments[1], arguments[2], arguments[3] >> 8, arguments[3],
-                arguments[4], arguments[5], arguments[6], arguments[7]);
+    windows->sub_80E5BCC(arguments[0], arguments[1], arguments[2], arguments[3] >> 8, arguments[3],
+                         arguments[4], arguments[5], arguments[6], arguments[7]);
     return true;
 }
 

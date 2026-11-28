@@ -15,7 +15,7 @@ struct struc_3000FCC;
 
 class EventBase {
   public:
-    s8 sub_80E9D50(void* window, EventThread* thread, s32* arguments);
+    s8 sub_80E9D50(struc_3000FCC* windows, EventThread* thread, s32* arguments);
     s8 sub_80E9E10(EventThread* thread, s32* arguments);
     s8 sub_80E9EE0(EventThread* thread, s32* arguments);
     s8 sub_80EA064(EventThread* thread, s32* arguments);

@@ -273211,8 +273211,8 @@ _080E587C: .4byte 0x08000F9C
 _080E5880: .4byte 0x08000DB4
 _080E5884: .4byte 0x08200130
 _080E5888: .4byte 0x0851F9E8
-	thumb_func_start sub_80E588C
-sub_80E588C:
+	thumb_func_start __13struc_3000FCCPvii
+__13struc_3000FCCPvii:
 	push {r4, r5, r6, lr}
 	mov r6, r10
 	mov r5, r9
@@ -273465,8 +273465,8 @@ _080E5A8E:
 	bx r0
 	.byte 0x00, 0x00
 _080E5A9C: .4byte 0x083B9512
-	thumb_func_start sub_80E5AA0
-sub_80E5AA0:
+	thumb_func_start sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26
+sub_80E5AA0__13struc_3000FCCiiPUsiiPUiN26:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r9
 	mov r6, r8
@@ -273609,8 +273609,8 @@ _080E5BBC: .4byte 0x083B8F24
 _080E5BC0: .4byte 0x0300034C
 _080E5BC4: .4byte 0x00000888
 _080E5BC8: .4byte 0x02000080
-	thumb_func_start sub_80E5BCC
-sub_80E5BCC:
+	thumb_func_start sub_80E5BCC__13struc_3000FCCUcssUcUcUsUsUci
+sub_80E5BCC__13struc_3000FCCUcssUcUcUsUsUci:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -273654,7 +273654,7 @@ sub_80E5BCC:
 	bne _080E5C2E
 	ldr r0, [sp, #0x018]
 	adds r1, r7, #0x0
-	bl sub_80E9310
+	bl sub_80E9310__13struc_3000FCCPPUc
 	lsrs r0, r0, #0x10
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -273714,10 +273714,10 @@ _080E5C7A:
 	beq _080E5CA4
 	ldr r0, [sp, #0x018]
 	movs r1, #0x04
-	bl sub_80E6FB8
+	bl sub_80E6FB8__13struc_3000FCCUs
 	ldr r0, [sp, #0x018]
 	movs r1, #0x10
-	bl sub_80E7118
+	bl sub_80E7118__13struc_3000FCCUc
 _080E5CA4:
 	movs r0, #0x4C
 	ldr r2, [sp, #0x01C]
@@ -274102,8 +274102,8 @@ _080E5F9A:
 	bx r0
 	.byte 0x00, 0x00
 _080E5FAC: .4byte 0x040000D4
-	thumb_func_start sub_80E5FB0
-sub_80E5FB0:
+	thumb_func_start sub_80E5FB0__13struc_3000FCCUcssUcUcUsUsUcPUc
+sub_80E5FB0__13struc_3000FCCUcssUcUcUsUsUcPUc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -274146,7 +274146,7 @@ sub_80E5FB0:
 	mov r0, r10
 	ldr r1, [sp, #0x068]
 	movs r2, #0x00
-	bl sub_80E92AC
+	bl sub_80E92AC__13struc_3000FCCPUci
 	lsrs r0, r0, #0x10
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -274568,8 +274568,8 @@ _080E6348:
 	pop {r0}
 	bx r0
 _080E6358: .4byte 0x040000D4
-	thumb_func_start sub_80E635C
-sub_80E635C:
+	thumb_func_start sub_80E635C__13struc_3000FCC
+sub_80E635C__13struc_3000FCC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -275452,7 +275452,7 @@ _080E6DF0:
 	ldrb r1, [r1, #0x00]
 	eors r1, r0
 	mov r0, r8
-	bl sub_80E7118
+	bl sub_80E7118__13struc_3000FCCUc
 _080E6E1A:
 	mov r0, r8
 	ldr r1, [r0, #0x04]
@@ -275493,8 +275493,8 @@ _080E6E52:
 	bx r1
 	.byte 0x00, 0x00
 _080E6E64: .4byte 0x000001B3
-	thumb_func_start sub_80E6E68
-sub_80E6E68:
+	thumb_func_start sub_80E6E68__13struc_3000FCC
+sub_80E6E68__13struc_3000FCC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -275669,8 +275669,8 @@ _080E6FA8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_start sub_80E6FB8
-sub_80E6FB8:
+	thumb_func_start sub_80E6FB8__13struc_3000FCCUs
+sub_80E6FB8__13struc_3000FCCUs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -275852,8 +275852,8 @@ _080E7108:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_start sub_80E7118
-sub_80E7118:
+	thumb_func_start sub_80E7118__13struc_3000FCCUc
+sub_80E7118__13struc_3000FCCUc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -275948,8 +275948,8 @@ _080E71C0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_start sub_80E71D0
-sub_80E71D0:
+	thumb_func_start sub_80E71D0__13struc_3000FCCUcsss
+sub_80E71D0__13struc_3000FCCUcsss:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r9
 	mov r6, r8
@@ -276263,8 +276263,8 @@ _080E7426:
 	pop {r0}
 	bx r0
 _080E7434: .4byte 0x02000048
-	thumb_func_start sub_80E7438
-sub_80E7438:
+	thumb_func_start sub_80E7438__13struc_3000FCC
+sub_80E7438__13struc_3000FCC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -279747,8 +279747,8 @@ _080E9224: .4byte 0x55555555
 sub_80E92A8:
 	ldr r0, [r0, #0x00]
 	bx lr
-	thumb_func_start sub_80E92AC
-sub_80E92AC:
+	thumb_func_start sub_80E92AC__13struc_3000FCCPUci
+sub_80E92AC__13struc_3000FCCPUci:
 	push {r4, r5, lr}
 	add sp, #-0x040
 	adds r4, r1, #0x0
@@ -279794,8 +279794,8 @@ sub_80E92AC:
 	pop {r1}
 	bx r1
 _080E930C: .4byte 0x000001B7
-	thumb_func_start sub_80E9310
-sub_80E9310:
+	thumb_func_start sub_80E9310__13struc_3000FCCPPUc
+sub_80E9310__13struc_3000FCCPPUc:
 	ldr r0, _080E932C @ =0x0300034C
 	movs r2, #0x8C
 	lsls r2, r2, #0x04
@@ -279811,8 +279811,8 @@ sub_80E9310:
 	bx lr
 	.byte 0x00, 0x00
 _080E932C: .4byte 0x0300034C
-	thumb_func_start sub_80E9330
-sub_80E9330:
+	thumb_func_start sub_80E9330__13struc_3000FCCUs
+sub_80E9330__13struc_3000FCCUs:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r2, r1, #0x10

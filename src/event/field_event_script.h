@@ -82,6 +82,8 @@ class EVTS : virtual public FieldEventScript {
     void sub_80EF70C();
     void sub_80EF79C(u8* script);
     void sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg5, u16 arg6);
+    void sub_80EFA14(u16 screenBase, u16 charBase);
+    void sub_80EFB18();
 };
 
 // "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
@@ -138,7 +140,7 @@ struct MapEventInfo {
     struct EventThread scripts[4];
     struct MapEventInfoEntry field_2A0[4];
     struct MapEventInfoEntry320 field_320[9];
-    u8 pad_4AC[0x4];
+    u16* field_4AC; // "AMSW", 0x800 bytes, allocated by EVTS::sub_80EFA14
     // Script registers 16-52 (see CommonEvent::getRegister). [30] = Luigi leads, [31] (read as u8)
     // = battle parameter used when opcode 152's argument is 0x3F, [32] = FieldManager::field_FA_5
     u32 engineRegisters[ENGINE_REGISTER_COUNT];
@@ -159,6 +161,7 @@ struct MapEventInfo {
     u16 field_55A_6 : 2;
     u16 field_55A_8 : 1;
     u16 field_55A_9 : 4; // Bit mask of the field_2A0 entries in use (set by sub_80EE624)
+    u16 field_55A_13 : 2;
     u8 pad_55C;
     u8 field_55D; // field_55D-field_55E are set by sub_80EE73C
     u16 field_55E_0 : 6;
@@ -189,9 +192,27 @@ struct struc_3000FCCData {
     u8 field_1B4; // Flags: commandWaitForUserInput waits while one is set
 };
 
-struct struc_3000FCC {
+class struc_3000FCC {
+  public:
     u32 field_0;
     struct struc_3000FCCData* field_4;
+
+    struc_3000FCC(void* tiles, int arg2, int arg3); // 0x080E588C
+    void sub_80E5AA0(int arg1, int arg2, u16* arg3, int arg4, int arg5, u32* arg6, u32* arg7,
+                     u32* arg8);
+    void sub_80E5BCC(u8 arg1, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags, u8 arg8,
+                     s32 text);
+    void sub_80E5FB0(u8 arg1, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags, u8 arg8,
+                     u8* text);
+    u8 sub_80E635C();
+    void sub_80E6E68();
+    void sub_80E6FB8(u16 arg1);
+    void sub_80E7118(u8 arg1);
+    void sub_80E71D0(u8 arg1, s16 arg2, s16 arg3, s16 arg4);
+    void sub_80E7438();
+    u32 sub_80E92AC(u8* text, int arg2);
+    u32 sub_80E9310(u8** texts);
+    void sub_80E9330(u16 arg1);
 
     static struc_3000FCC* instance;
 };

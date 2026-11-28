@@ -248,7 +248,7 @@ void FieldManager::update() {
             field_D8 = sub_80FB7E0(field_D4->mapScriptsIndex);
             field_DC = sub_80FB7F0(field_D4->itemBlocksIndex);
             warps = sub_8059EF0(roomId);
-            sub_80EFB18(evts);
+            evts->sub_80EFB18();
             dword_3001034(0, objects, 0x80);
             make_field_objects_80267C0(field_126);
 
@@ -409,7 +409,7 @@ void FieldManager::update() {
             break;
 
         case 11:
-            sub_80EFA14(evts, 0xA800, 0xB000);
+            evts->sub_80EFA14(0xA800, 0xB000);
             sub_80F01D4(evts, 0x7000, 0xF);
             state = 12;
             break;
