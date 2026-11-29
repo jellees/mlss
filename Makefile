@@ -82,6 +82,7 @@ clean:
 	rm -f $(ROM) $(ELF) $(MAP)
 	rm -r build/*
 	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' \) -delete; fi
+	rm -f $(patsubst %.pal,%.gbapal,$(shell find $(ASSET_DIR) -name '*.pal' 2>/dev/null))
 
 tools:
 	@$(MAKE) -C tools/gbafix
@@ -99,6 +100,9 @@ tools:
 
 %.8bpp: %.8bpp.png
 	$(GFX) $< $@ $(GFX_FLAGS)
+
+%.gbapal: %.pal
+	$(GFX) $< $@
 
 %.gbapal.inc: %.gbapal
 	$(BIN2INC) -u16 $< $@

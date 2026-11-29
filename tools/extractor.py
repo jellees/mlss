@@ -5,6 +5,7 @@
 # name says what an asset is and how the build turns it back into data:
 #   foo.bin             raw bytes
 #   foo.gbapal          raw GBA palette
+#   foo.pal             GBA palette as an editable JASC palette, converted with gbagfx
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
 #
 # Database entries:
@@ -14,7 +15,8 @@
 #   count         optional number of elements, an int or a per-region dict
 #   Graphics only:
 #   width         width of the png in tiles (default 1)
-#   palette       path of a palette entry, used to color the png (default grayscale)
+#   palette       path of a palette entry (.pal or .gbapal), used to color the png (default
+#                 grayscale)
 #   palette_bank  16-color bank of that palette to use for 4bpp graphics (default 0)
 #   mwidth        metatile width in tiles (passed to gbagfx both ways)
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
@@ -36,6 +38,7 @@ GBAGFX_PATH = "tools/gbagfx/gbagfx"
 ROM_BASE = 0x08000000
 
 GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
+PALETTE_SUFFIX = ".pal"
 
 
 def read_entry(rom: bytes, entry: dict, region: str) -> bytes | None:
@@ -66,7 +69,20 @@ def gbagfx(*args: str) -> None:
         sys.exit(f"gbagfx {' '.join(args)} failed:\n{result.stderr}")
 
 
-def extract_graphics(entry: dict, data: bytes, output: Path, out_dir: Path, temp_dir: Path) -> None:
+def extract_palette(entry: dict, data: bytes, output: Path, temp_dir: Path) -> None:
+    if len(data) % 2 != 0:
+        sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of 2")
+    # A JASC palette can't store bit 15 of a color, so the build couldn't recreate it.
+    for i in range(0, len(data), 2):
+        if data[i + 1] & 0x80:
+            sys.exit(f"{entry['path']}: color {i // 2} has bit 15 set, extract it as .gbapal instead")
+
+    raw = temp_dir / "palette.gbapal"
+    raw.write_bytes(data)
+    gbagfx(str(raw), str(output))
+
+
+def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict, temp_dir: Path) -> None:
     bit_depth = int(GRAPHICS_PATTERN.search(entry["path"]).group(1))
     tile_size = bit_depth * 8
     if len(data) % tile_size != 0:
@@ -82,7 +98,9 @@ def extract_graphics(entry: dict, data: bytes, output: Path, out_dir: Path, temp
     args = [str(raw), str(output), "-width", str(width)]
 
     if "palette" in entry:
-        palette = (out_dir / entry["palette"]).read_bytes()
+        palette = palettes.get(entry["palette"])
+        if palette is None:
+            sys.exit(f"{entry['path']}: palette {entry['palette']} is not in the database for this region")
         if bit_depth == 4:
             bank = entry.get("palette_bank", 0)
             palette = palette[bank * 32:(bank + 1) * 32]
@@ -120,8 +138,13 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
     rules = []
     extracted = skipped = 0
 
-    # Palettes first, so graphics can use them.
-    db.sort(key=lambda entry: not entry["path"].endswith(".gbapal"))
+    # Graphics are colored with the palettes from the ROM, so an edited palette file doesn't matter.
+    palettes = {}
+    for entry in db:
+        if entry["path"].endswith((PALETTE_SUFFIX, ".gbapal")):
+            data = read_entry(rom, entry, region)
+            if data is not None:
+                palettes[entry["path"]] = data
 
     with tempfile.TemporaryDirectory() as temp:
         for entry in db:
@@ -147,7 +170,9 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
 
             output.parent.mkdir(parents=True, exist_ok=True)
             if is_graphics:
-                extract_graphics(entry, data, output, out_dir, Path(temp))
+                extract_graphics(entry, data, output, palettes, Path(temp))
+            elif path.endswith(PALETTE_SUFFIX):
+                extract_palette(entry, data, output, Path(temp))
             else:
                 output.write_bytes(data)
             extracted += 1
