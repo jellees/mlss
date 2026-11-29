@@ -155,7 +155,7 @@ SECTIONS
         asm/data083A297C.o(.data);
         asm/title_screen_data.o(.data);
         asm/data083A75D8.o(.data);
-        asm/event/message_window.o(.data);
+        src/event/message_window.o(.data);
         asm/event/field_event_script.o(.data);
         asm/data083BA4FC.o(.data);
         asm/libgcc2_data.o(.data);

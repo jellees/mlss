@@ -31,6 +31,31 @@ const u8 byte_8200138[8] = { 0xFF, 0x2D, 0xFF, 0x0A };
 extern const u8 byte_8200140[8];
 const u8 byte_8200140[8] = { 0xFF, 0x29, 0xFF, 0x0A };
 
+// Two 16-color window palettes, the second one is used when gGameState.field_888_1 is set.
+u16 word_83B8F24[] = {
+#include "assets/message_window/palette_0.gbapal.inc"
+#include "assets/message_window/palette_1.gbapal.inc"
+};
+
+// Message window frame tiles (struc_3000FCC's constructor).
+u8 byte_83B8F64[] = {
+#include "assets/message_window/frame.4bpp.inc"
+#include "assets/message_window/tiles_83B93E4.4bpp.inc"
+};
+
+const u8* off_83B9504[] = { byte_8200138, byte_8200140 };
+
+// Default last argument of script_cmd_show_reaction_bubble per bubble.
+u8 byte_83B950C[] = { 40, 40, 40, 76, 40, 40 };
+
+// Sound effects of the message windows (struc_3000FCCEntry::field_41_5).
+u16 word_83B9512[] = { 0, 111, 110, 112, 147, 190, 191, 188, 308, 307, 309, 310, 308, 308, 308 };
+
+// Text y offset per window height - 4 (0-5).
+u8 byte_83B9530[] = { 3, 1, 3, 3, 1, 1 };
+
+u32 dword_83B9538[] = { 100000, 10000, 1000, 100, 10, 1 };
+
 struc_3000FCC::struc_3000FCC(void* tiles, int size, int count) {
     void* buffer;
     u32 alignedBuffer;

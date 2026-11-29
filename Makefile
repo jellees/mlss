@@ -18,6 +18,8 @@ SHELL			:= /bin/bash -o pipefail
 FIX				:= tools/gbafix/./gbafix
 CC1				:= tools/agbcc/bin/agbcc
 CC1PLUS			:= tools/agbcc/bin/agbcp
+GFX				:= tools/gbagfx/gbagfx
+BIN2INC			:= tools/bin2inc/bin2inc
 
 # Libaries
 LIBC   := tools/agbcc/lib/libc.a
@@ -32,7 +34,7 @@ LDFLAGS			:= -L../tools/agbcc/lib -lgcc -lc --just-symbols=../symbols.txt -g --n
 # The original game was built with -funroll-loops (unrolled tile loops in e.g. options_draw_info_messages).
 CFLAGS			:= -O2 -mthumb-interwork -fno-common -Wimplicit -Wparentheses -Werror -g -funroll-loops
 CXXFLAGS		:= -O2 -mthumb-interwork -fno-common -fno-exceptions -fno-rtti -Werror -g -funroll-loops -quiet
-CPPFLAGS 		:= -I tools/agbcc/include -nostdinc -undef -iquote include -iquote src -Wno-trigraphs
+CPPFLAGS 		:= -I tools/agbcc/include -nostdinc -undef -iquote include -iquote src -iquote . -Wno-trigraphs
 
 # Files
 ELF = $(ROM:.gba=.elf)
@@ -51,6 +53,11 @@ C_DEPS := $(patsubst $(C_SUBDIR)/%.c,$(C_BUILDDIR)/%.d,$(C_SRCS))
 
 CXX_SRCS := $(wildcard $(C_SUBDIR)/*.cpp $(C_SUBDIR)/*/*.cpp $(C_SUBDIR)/*/*/*.cpp)
 CXX_OBJS := $(patsubst $(C_SUBDIR)/%.cpp,$(C_BUILDDIR)/%.o,$(CXX_SRCS))
+CXX_DEPS := $(patsubst $(C_SUBDIR)/%.cpp,$(C_BUILDDIR)/%.d,$(CXX_SRCS))
+
+# Assets extracted by tools/extractor.py, included by the sources as generated .inc files
+ASSET_DIR  := assets
+ASSET_INCS := $(shell grep -rhoE '^\s*\#include "$(ASSET_DIR)/[^"]+"' $(C_SUBDIR) include | cut -d'"' -f2)
 
 ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s)
 ASM_OBJS := $(patsubst $(ASM_SUBDIR)/%.s,$(ASM_BUILDDIR)/%.o,$(ASM_SRCS))
@@ -74,18 +81,42 @@ compare: $(ROM)
 clean:
 	rm -f $(ROM) $(ELF) $(MAP)
 	rm -r build/*
+	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' \) -delete; fi
 
 tools:
 	@$(MAKE) -C tools/gbafix
+	@$(MAKE) -C tools/gbagfx
+	@$(MAKE) -C tools/bin2inc
+
+# Assets
+-include $(ASSET_DIR)/assets.mk
+
+%.1bpp: %.1bpp.png
+	$(GFX) $< $@ $(GFX_FLAGS)
+
+%.4bpp: %.4bpp.png
+	$(GFX) $< $@ $(GFX_FLAGS)
+
+%.8bpp: %.8bpp.png
+	$(GFX) $< $@ $(GFX_FLAGS)
+
+%.gbapal.inc: %.gbapal
+	$(BIN2INC) -u16 $< $@
+
+%.inc: %
+	$(BIN2INC) $< $@
+
+# The first build has no dependency files yet, so every object waits for the asset .inc files.
+$(C_OBJS) $(CXX_OBJS): | $(ASSET_INCS)
 
 $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.c
-	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
+	@$(CPP) $(CPPFLAGS) -MMD -MT $@ -MF $(C_BUILDDIR)/$*.d $< -o $(C_BUILDDIR)/$*.i
 	@$(CC1) $(C_BUILDDIR)/$*.i $(CFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 
 $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.cpp
-	@$(CPP) $(CPPFLAGS) -x c++ $< -o $(C_BUILDDIR)/$*.ii
+	@$(CPP) $(CPPFLAGS) -MMD -MT $@ -MF $(C_BUILDDIR)/$*.d -x c++ $< -o $(C_BUILDDIR)/$*.ii
 	@$(CC1PLUS) $(C_BUILDDIR)/$*.ii $(CXXFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
@@ -100,4 +131,4 @@ $(ROM): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 	$(FIX) $@ -p -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(REVISION) --silent
 
--include $(C_DEPS)
+-include $(C_DEPS) $(CXX_DEPS)

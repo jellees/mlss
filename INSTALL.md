@@ -9,6 +9,10 @@ Install the **devkitARM** toolchain of [devkitPro](https://devkitpro.org/wiki/Ge
 	export DEVKITARM=$DEVKITPRO/devkitARM
 	echo "export DEVKITARM=$DEVKITARM" >> ~/.bashrc
 
+Install the packages needed to build the tools and extract the assets.
+
+	sudo apt install build-essential pkg-config libpng-dev python3
+
 # Installation
 
 To set up the repository:
@@ -22,6 +26,14 @@ To set up the repository:
 	./install.sh ../mlss
 
 	cd ../mlss
+
+Copy your own ROM of the game to `baserom.gba` in the repository and extract the assets into `assets/`. This needs the
+tools, so build them first.
+
+	make tools
+	python3 tools/extractor.py
+
+The extractor skips assets that already exist, so your edits are kept; use `--force` to extract everything again.
 
 To build run
 

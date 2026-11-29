@@ -1,0 +1,26 @@
+[
+    {
+        "path": "message_window/palette_0.gbapal",
+        "addr": {"us": "0x083B8F24"},
+        "size": 32
+    },
+    {
+        "path": "message_window/palette_1.gbapal",
+        "addr": {"us": "0x083B8F44"},
+        "size": 32
+    },
+    {
+        "path": "message_window/frame.4bpp.png",
+        "addr": {"us": "0x083B8F64"},
+        "size": 1152,
+        "width": 9,
+        "palette": "message_window/palette_0.gbapal"
+    },
+    {
+        "path": "message_window/tiles_83B93E4.4bpp.png",
+        "addr": {"us": "0x083B93E4"},
+        "size": 288,
+        "width": 3,
+        "palette": "message_window/palette_0.gbapal"
+    }
+]

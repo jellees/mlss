@@ -21,6 +21,7 @@ tools/binutils
 *.pl
 
 # graphics
+assets/
 *.1bpp
 *.4bpp
 *.8bpp
