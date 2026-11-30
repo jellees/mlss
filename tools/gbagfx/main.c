@@ -42,6 +42,14 @@ void ConvertGbaToPng(char *inputPath, char *outputPath, struct GbaToPngOptions *
             ReadJascPalette(options->paletteFilePath, &image.palette);
         }
 
+        // png can only accept 16 or 256 colors, so fill the remainder with black. This happens
+        // here rather than in ReadGbaPalette, so converting a palette keeps its number of colors.
+        if (image.palette.numColors > 16 && image.palette.numColors < 256)
+        {
+            memset(&image.palette.colors[image.palette.numColors], 0, (256 - image.palette.numColors) * sizeof(struct Color));
+            image.palette.numColors = 256;
+        }
+
         image.hasPalette = true;
     }
     else
