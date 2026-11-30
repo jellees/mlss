@@ -74,7 +74,7 @@ void GameBoyPlayerLogo::update() {
         previousFrames = frames;
         frames = Process::frames;
         if (previousFrames != 0 && frames - previousFrames < 4) {
-            gGameState.field_888_1 = 1;
+            gGameState.isGameBoyPlayer = true;
             stru_3000D18.field_0_1 = 0;
         }
     }

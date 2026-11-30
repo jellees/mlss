@@ -5854,11 +5854,11 @@ void FieldManager::sub_802F834() {
         level--;
         context = dword_3000D74;
         if ((context->field_C[0] & 0x1FF) == 1 && ((context->field_C[0] >> 9) & 0xF) == 0) {
-            *(u16*)0x02000282 = word_839FA3C[gGameState.field_888_1][level];
+            *(u16*)0x02000282 = word_839FA3C[gGameState.isGameBoyPlayer][level];
             gGameState.field_0 |= 1;
         }
         if ((context->field_C[1] & 0x1FF) == 2 && ((context->field_C[1] >> 9) & 0xF) == 0) {
-            *(u16*)0x020002A2 = word_839FA3C[gGameState.field_888_1][level];
+            *(u16*)0x020002A2 = word_839FA3C[gGameState.isGameBoyPlayer][level];
             gGameState.field_0 |= 2;
         }
     }

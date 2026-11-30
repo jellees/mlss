@@ -2417,7 +2417,7 @@ void EVTS::update() {
 
 // Opens a window (sub_80E5FB0) for text at y, centred horizontally and kept on screen like
 // EventBase::sub_80E9D50; a width of 0 is the text's own width. Loads one of the word_83B8F24
-// palettes, chosen by gGameState.field_888_1.
+// palettes, chosen by gGameState.isGameBoyPlayer.
 void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     s32 top = y;
     u16 height = word_83BA4B4[0];
@@ -2439,7 +2439,7 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
         top = 0x94 - height * 8;
     }
     palette = word_83B8F24;
-    if (gGameState.field_888_1) {
+    if (gGameState.isGameBoyPlayer) {
         palette += 16;
     }
     CpuFastSet(palette, (void*)0x02000260, 8);

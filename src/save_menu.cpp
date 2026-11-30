@@ -256,7 +256,7 @@ void SaveMenu::update() {
         case 9: {
             int size;
 
-            if (gGameState.field_888_1 == 0) {
+            if (gGameState.isGameBoyPlayer == false) {
                 this->field_94 = sub_8127ECC(0x2B, &size);
             } else {
                 this->field_94 = sub_8127ECC(0x2C, &size);

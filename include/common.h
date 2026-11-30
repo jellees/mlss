@@ -61,7 +61,7 @@ struct GameState {
     u16* oamCursor; // Where gOamNodesCopy writes next in oamBuffers
     u32 field_884;
     u16 field_888_0 : 1;
-    u16 field_888_1 : 2;
+    u16 isGameBoyPlayer : 2; // Keep an eye on this, is probably an enum.
     u16 field_888_3 : 1;
     u16 field_888_4 : 1;
     u16 field_888_5 : 1;
@@ -695,7 +695,7 @@ extern u8
 extern s8 byte_839FA34[]; // FieldManager::sub_802EF18: distance per BrothersForm
 extern s16 word_839FA48[]; // FieldManager::sub_802FD70: 4 (x, y) offsets of the probed collision cells
 extern u8 byte_839F930[]; // FieldManager::sub_802FD70: field_16_0 mask per [field_2 * 2 + follower]
-extern u16 word_839FA3C[][3]; // sub_802F834: color per [gGameState.field_888_1][level - 1]
+extern u16 word_839FA3C[][3]; // sub_802F834: color per [gGameState.isGameBoyPlayer][level - 1]
 extern void (*dword_3000D80[2])(void);
 extern u16 word_839F5CC[];
 extern u16 word_839F5E2[];

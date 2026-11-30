@@ -169,7 +169,7 @@ void LoadMenu::update() {
             break;
 
         case 9:
-            if (gGameState.field_888_1 == 0) {
+            if (gGameState.isGameBoyPlayer == false) {
                 this->field_C8 = sub_8127ECC(0x2B, &this->field_D4);
             } else {
                 this->field_C8 = sub_8127ECC(0x2C, &this->field_D4);

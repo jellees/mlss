@@ -31,10 +31,10 @@ const u8 byte_8200138[8] = { 0xFF, 0x2D, 0xFF, 0x0A };
 extern const u8 byte_8200140[8];
 const u8 byte_8200140[8] = { 0xFF, 0x29, 0xFF, 0x0A };
 
-// Two 16-color window palettes, the second one is used when gGameState.field_888_1 is set.
+// Two 16-color window palettes: normal, and darker for the TV when running on the Game Boy Player.
 u16 word_83B8F24[] = {
-#include "assets/message_window/palette_0.gbapal.inc"
-#include "assets/message_window/palette_1.gbapal.inc"
+#include "assets/message_window/palette.gbapal.inc"
+#include "assets/message_window/palette_game_boy_player.gbapal.inc"
 };
 
 // Message window frame tiles (struc_3000FCC's constructor).
@@ -107,7 +107,7 @@ struc_3000FCC::~struc_3000FCC() {
 #endif
 
 // Sets the background (bg, its tile map and shadow registers) and palette slot the windows use, and
-// loads the frame palette (word_83B8F24, or the one after it when gGameState.field_888_1 is set)
+// loads the frame palette (word_83B8F24, or the one after it when gGameState.isGameBoyPlayer is set)
 // into palette slot palette.
 void struc_3000FCC::sub_80E5AA0(u8 bg, u8 palette, u16* tilemap, u8 arg4, u16 arg5, u32* arg6,
                                 u32* arg7, u32* arg8) {
@@ -128,7 +128,7 @@ void struc_3000FCC::sub_80E5AA0(u8 bg, u8 palette, u16* tilemap, u8 arg4, u16 ar
     dword_3000FBC->field_8 = arg8;
     if (palette < 16) {
         colors = word_83B8F24;
-        if (gGameState.field_888_1) {
+        if (gGameState.isGameBoyPlayer) {
             colors += 16;
         }
         CpuFastSet(colors, (u16*)0x02000080 + palette * 16, 8);

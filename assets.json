@@ -41,7 +41,7 @@
         "size": 2804,
         "compressed": true,
         "width": 9,
-        "palette": "title_screen/palette_0.pal"
+        "palette": "title_screen/palette.pal"
     },
     {
         "path": "title_screen/mario_and_luigi_logo.8bpp.png",
@@ -49,7 +49,7 @@
         "size": 3814,
         "compressed": true,
         "width": 16,
-        "palette": "title_screen/palette_0.pal"
+        "palette": "title_screen/palette.pal"
     },
     {
         "path": "title_screen/copyright_tilemap.bin",
@@ -67,22 +67,22 @@
         "size": 1250
     },
     {
-        "path": "title_screen/palette_0.pal",
+        "path": "title_screen/palette.pal",
         "addr": {"us": "0x083A7140"},
         "size": 448
     },
     {
-        "path": "title_screen/palette_1.pal",
+        "path": "title_screen/palette_game_boy_player.pal",
         "addr": {"us": "0x083A7300"},
         "size": 448
     },
     {
-        "path": "message_window/palette_0.pal",
+        "path": "message_window/palette.pal",
         "addr": {"us": "0x083B8F24"},
         "size": 32
     },
     {
-        "path": "message_window/palette_1.pal",
+        "path": "message_window/palette_game_boy_player.pal",
         "addr": {"us": "0x083B8F44"},
         "size": 32
     },
@@ -91,13 +91,13 @@
         "addr": {"us": "0x083B8F64"},
         "size": 1152,
         "width": 9,
-        "palette": "message_window/palette_0.pal"
+        "palette": "message_window/palette.pal"
     },
     {
         "path": "message_window/tiles_83B93E4.4bpp.png",
         "addr": {"us": "0x083B93E4"},
         "size": 288,
         "width": 3,
-        "palette": "message_window/palette_0.pal"
+        "palette": "message_window/palette.pal"
     }
 ]

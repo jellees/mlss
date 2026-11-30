@@ -67,12 +67,12 @@ u8 dMarioAndLuigiLogoTilemap[] ALIGNED(4) = {
 #include "assets/title_screen/mario_and_luigi_logo_tilemap.bin.inc"
 };
 
-u16 dTitleScreenPalette0[] ALIGNED(4) = {
-#include "assets/title_screen/palette_0.gbapal.inc"
+u16 dTitleScreenPalette[] ALIGNED(4) = {
+#include "assets/title_screen/palette.gbapal.inc"
 };
 
-u16 dTitleScreenPalette1[] ALIGNED(4) = {
-#include "assets/title_screen/palette_1.gbapal.inc"
+u16 dTitleScreenPaletteGameBoyPlayer[] ALIGNED(4) = {
+#include "assets/title_screen/palette_game_boy_player.gbapal.inc"
 };
 
 // Sprite id and useTileMap of each TitleScreenSprites sprite.
@@ -180,7 +180,7 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
     stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
     stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
-    stru_203FFF8.field_7_7 = gGameState.field_888_1;
+    stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
     BUFFER_REG_BG0CNT = BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(28);
     BUFFER_REG_BG0HOFS = 0;
@@ -371,7 +371,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
     stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
     stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
-    stru_203FFF8.field_7_7 = gGameState.field_888_1;
+    stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
     gTitleScreenSkyScroll = new (0, "ORST", 1) TitleScreenSkyScroll;
     mbsv =
@@ -436,8 +436,9 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     BUFFER_REG_BG1HOFS = 0;
     BUFFER_REG_BG1VOFS = 0;
 
-    CpuFastCopy(gGameState.field_888_1 == 0 ? dTitleScreenPalette0 : dTitleScreenPalette1,
-                (void*)BUFFER_BG_PLTT, sizeof(dTitleScreenPalette0));
+    CpuFastCopy(gGameState.isGameBoyPlayer == false ? dTitleScreenPalette
+                                                    : dTitleScreenPaletteGameBoyPlayer,
+                (void*)BUFFER_BG_PLTT, sizeof(dTitleScreenPalette));
 
     BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
