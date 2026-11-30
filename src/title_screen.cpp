@@ -361,7 +361,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
     stru_203FFF8.field_7_7 = gGameState.field_888_1;
 
-    dword_3000DA0 = new (0, "ORST", 1) ORSTData;
+    gTitleScreenSkyScroll = new (0, "ORST", 1) TitleScreenSkyScroll;
     mbsv =
         new (0, "OPDR", 0) MarioBrosScoreVisual(8, "OPDR", stru_203FFF8.field_0, stru_203FFF8.field_4);
     mbsv->parentProcess = this;
@@ -430,7 +430,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
     gGameState.field_0 = 0xFFFF;
-    runtime_install_interrupt_callback(2, title_screen_scroll_background_hblank);
+    runtime_install_interrupt_callback(2, title_screen_scroll_sky_vblank);
     sub_8019308(0, 41, -1);
 
     if (selection == 0) {
@@ -451,7 +451,7 @@ inline TitleScreen::~TitleScreen() {
         delete mbsv;
     }
 
-    delete dword_3000DA0;
+    delete gTitleScreenSkyScroll;
 
     sprite_context_release();
 
@@ -589,49 +589,50 @@ void TitleScreen::prepareGameSelect(int selection) {
     multiplayer_serial_enable();
 }
 
-void title_screen_scroll_background_hblank(void) {
-    u16* dst;
-    s32 i;
-    u8 j;
-    const u8* table;
-    s32 value;
-    u16 out;
-    u8 limit;
-    dword_3000DA0->field_0[0] -= 0x40;
-    dword_3000DA0->field_0[1] -= 0x80;
-    dword_3000DA0->field_0[2] -= 0x40;
-    dword_3000DA0->field_0[3] -= 0x20;
-    j = 0;
-    dst = &dword_3000DA0->field_14;
-    i = 0;
-    table = dSkyScrollBandEnds;
-    do {
-        value = dword_3000DA0->field_0[i];
-        if (value < 0) {
-            value += 0xFF;
-        }
-        value <<= 8;
-        out = ((u32)value) >> 16;
-        limit = *(const u8*)((u32)i + (u32)table);
-        while (j <= limit) {
-            *dst = out;
-            j = (u8)(j + 1);
-            dst++;
-        }
+/**
+ * VBlank callback of the title screen: moves the sky bands and sets up an HBlank DMA that gives
+ * every scanline of BG1 the scroll of its band.
+ */
+void title_screen_scroll_sky_vblank(void) {
+    u16* lineScroll;
+    s32 band;
+    u8 line;
+    u16 scroll;
+    u8 lastLine;
+    vu16* bg1hofs;
+    struct TitleScreenSkyScroll* sky;
+    vu32* dma;
 
-        i += 1;
-    } while (i <= 4);
-    {
-        vu16* bg = (vu16*)REG_ADDR_BG1HOFS;
-        struct ORSTData* data = dword_3000DA0;
-        vu32* dma;
-        *bg = data->field_14;
-        dma = (vu32*)REG_ADDR_DMA0;
-        REG_DMA0CNT_H = 0;
-        dma[0] = (u32)(&data->field_16);
-        dma[1] = (u32)bg;
-        dma[2] = ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_FIXED | DMA_16BIT) << 16) | 1;
-    }
+    // Move the sky bands to the left, each at its own speed. The bottom band stays in place.
+    gTitleScreenSkyScroll->bandScroll[0] -= 0x40;
+    gTitleScreenSkyScroll->bandScroll[1] -= 0x80;
+    gTitleScreenSkyScroll->bandScroll[2] -= 0x40;
+    gTitleScreenSkyScroll->bandScroll[3] -= 0x20;
+
+    // Give every scanline the scroll of the band it is in.
+    line = 0;
+    lineScroll = gTitleScreenSkyScroll->lineScroll;
+    band = 0;
+    do {
+        scroll = gTitleScreenSkyScroll->bandScroll[band] / 256;
+        lastLine = dSkyScrollBandEnds[band];
+        while (line <= lastLine) {
+            *lineScroll = scroll;
+            line++;
+            lineScroll++;
+        }
+        band++;
+    } while (band < 5);
+
+    // Scroll line 0 now, and let an HBlank DMA scroll each following line.
+    bg1hofs = (vu16*)REG_ADDR_BG1HOFS;
+    sky = gTitleScreenSkyScroll;
+    *bg1hofs = sky->lineScroll[0];
+    dma = (vu32*)REG_ADDR_DMA0;
+    REG_DMA0CNT_H = 0;
+    dma[0] = (u32)&sky->lineScroll[1];
+    dma[1] = (u32)bg1hofs;
+    dma[2] = ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_FIXED | DMA_16BIT) << 16) | 1;
 }
 
 void TitleScreen::update() {

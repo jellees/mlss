@@ -406,12 +406,11 @@ struct struc_16 {
     u8 field_208_7 : 1;
 };
 
-// ORST (options/open-screen runtime data) — 340 bytes, tagged "ORST"
-struct ORSTData {
-    s32 field_0[5]; /* palette scroll accumulators, fixed-point */
-    u16 field_14;   /* BG1HOFS value */
-    u16 field_16;   /* BG0HOFS source for DMA */
-    u8 _pad[316];
+// Horizontal scroll of the title screen sky (BG1), which moves in 5 bands at different speeds.
+// Heap label "ORST".
+struct TitleScreenSkyScroll {
+    s32 bandScroll[5];              // BG1HOFS of each band, with 8 fractional bits
+    u16 lineScroll[DISPLAY_HEIGHT]; // BG1HOFS of each scanline, for the HBlank DMA
 };
 
 // Function prototypes
@@ -468,7 +467,7 @@ void stop_all_sfx_801959C(void);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);
 void popup_animate(struct Popup*);
-void title_screen_scroll_background_hblank(void);
+void title_screen_scroll_sky_vblank(void);
 int sub_812454C(void);
 struct struc_203FFF8* sub_81251DC();
 struct Process* init_ybpa_process_8114B4C(void*, u8, char*, u8);
@@ -663,7 +662,7 @@ extern struct struc_203FFF8 stru_203FFF8;
 extern u16 word_203FFC4[];
 
 // IWRAM
-extern struct ORSTData* dword_3000DA0;
+extern struct TitleScreenSkyScroll* gTitleScreenSkyScroll;
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct LoadMenuItem* dword_3000FF8;

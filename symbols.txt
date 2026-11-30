@@ -3,7 +3,7 @@ gSpriteContext = 0x0203FFB8;
 gSpriteHeap = 0x0203FFA8;
 stru_203FFF8 = 0x0203FFF8;
 
-dword_3000DA0 = 0x03000DA0;
+gTitleScreenSkyScroll = 0x03000DA0;
 
 dword_3000D44 = 0x03000D44;
 dword_3000FFC = 0x03000FFC;
