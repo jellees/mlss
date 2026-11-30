@@ -182,7 +182,7 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
         sprite = sprite_create(0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
         field_26C = sub_81152FC(arg3, field_218);
     } else {
-        sprite = sprite_create(0, SPRITE_ID(7, 6), field_214_17 != 0, -1, -1, -1, -1);
+        sprite = sprite_create(0, SPRITE_ID(7, 6), field_214_17 != 0);
         field_218 = SPRITE_ID(7, 6);
         field_21E = (sprite->paletteBank + 1) << 12 | sprite->paletteIndex;
     }

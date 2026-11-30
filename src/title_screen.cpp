@@ -127,18 +127,18 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     sprite_context_init(0, 0, 0, 0x80);
     gSpriteContext.field_0_2 = 1;
 
-    mario = sprite_create(2, SPRITE_ID(0, 1), 1, -1, -1, -1, -1);
+    mario = sprite_create(2, SPRITE_ID(0, 1));
     sprite_set_animation(mario, 12);
     mario->xPosition = 80;
     mario->yPosition = -35;
     mario->hFlip = true;
 
-    luigi = sprite_create(2, SPRITE_ID(0, 2), 1, -1, -1, -1, -1);
+    luigi = sprite_create(2, SPRITE_ID(0, 2));
     sprite_set_animation(luigi, 12);
     luigi->xPosition = 160;
     luigi->yPosition = -35;
 
-    alphaDreamLogo = sprite_create(7, SPRITE_ID(7, 335), 1, -1, -1, -1, -1);
+    alphaDreamLogo = sprite_create(7, SPRITE_ID(7, 335));
     sprite_set_animation(alphaDreamLogo, 0);
     alphaDreamLogo->xPosition = 120;
     alphaDreamLogo->yPosition = 74;
@@ -305,7 +305,7 @@ void CompanyIntro::update() {
                 bool32 temp;
                 yPosMario = 24064;
                 yPosLuigi = 24064;
-                sprite_change(mario, 2, SPRITE_ID(0, 13), 1, -1, -1, -1, -1);
+                sprite_change(mario, 2, SPRITE_ID(0, 13));
                 sprite_set_animation(mario, 0);
                 sprite_show(mario);
                 temp = mario->hFlip;
@@ -313,7 +313,7 @@ void CompanyIntro::update() {
                 mario->hFlip = temp;
                 mario->animationEndAction = ANIMATION_END_STOP;
 
-                sprite_change(luigi, 2, SPRITE_ID(0, 14), 1, -1, -1, -1, -1);
+                sprite_change(luigi, 2, SPRITE_ID(0, 14));
                 sprite_set_animation(luigi, 0);
                 sprite_show(luigi);
                 luigi->animationEndAction = ANIMATION_END_STOP;
@@ -390,8 +390,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     sprite_context_init(0, 0, 0, 0);
 
     for (i = 0; i < 9; i++) {
-        sprites[i] = sprite_create(0, dTitleScreenSprites[i * 2], dTitleScreenSprites[i * 2 + 1], -1,
-                                   -1, -1, -1);
+        sprites[i] = sprite_create(0, dTitleScreenSprites[i * 2], dTitleScreenSprites[i * 2 + 1]);
         sprite_set_animation(sprites[i], 0);
     }
 

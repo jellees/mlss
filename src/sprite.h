@@ -187,10 +187,10 @@ void sprite_context_init(u16 arg0, u8 arg1, u8 arg2, u8 flags);
 void sprites_draw(void);
 void sprite_show(struct Sprite* sprite);
 void sprite_remove(struct Sprite* sprite);
-struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, int vramTileCount,
-                             int bufferSize, int palette);
-void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap, int tileCount,
-                   int vramTileCount, int bufferSize, int palette);
+struct Sprite* sprite_create(int bank, int id, int useTileMap = 1, int tileCount = -1,
+                             int vramTileCount = -1, int bufferSize = -1, int palette = -1);
+void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap = 1, int tileCount = -1,
+                   int vramTileCount = -1, int bufferSize = -1, int palette = -1);
 void sprite_destroy(struct Sprite* sprite);
 void* sub_80213A0(int bank, int id, int tileCount, u8 arg3);
 void* sub_80214A4(int bank, int id, int size, u8 arg3);

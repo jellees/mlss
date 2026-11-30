@@ -1786,7 +1786,7 @@ void FieldManager::sub_80265EC(u16 arg1) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        field_1C->field_25C[i].sprite = sprite_create(0, SPRITE_ID(7, 9), 1, -1, -1, -1, -1);
+        field_1C->field_25C[i].sprite = sprite_create(0, SPRITE_ID(7, 9));
         sprite_set_animation(field_1C->field_25C[i].sprite, 0);
     }
 

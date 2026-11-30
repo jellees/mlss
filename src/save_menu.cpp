@@ -699,7 +699,7 @@ void SaveMenu::sub_812936C() {
 
     sub_8021574(5, PALETTE_ID(5, 3), 0, 0, 0, this->field_60, -1);
 
-    this->cursor = sprite_create(5, SPRITE_ID(5, 5), 0, -1, -1, -1, -1);
+    this->cursor = sprite_create(5, SPRITE_ID(5, 5), 0);
     sprite_set_animation(this->cursor, 0);
     sprite_show(this->cursor);
     this->cursor->xPosition = 0x24;
@@ -713,7 +713,7 @@ void SaveMenu::sub_812936C() {
     this->cursor->callbackEveryFrame = false;
     this->cursor->field_28_13 = 0;
 
-    this->field_3C = sprite_create(5, SPRITE_ID(5, 5), 0, -1, -1, -1, -1);
+    this->field_3C = sprite_create(5, SPRITE_ID(5, 5), 0);
     sprite_set_animation(this->field_3C, 1);
     sprite_show(this->field_3C);
     this->field_3C->xPosition = 0x20;
@@ -728,7 +728,7 @@ void SaveMenu::sub_812936C() {
     this->field_3C->field_28_13 = 0;
     this->field_3C->paused = true;
 
-    this->field_40 = sprite_create(5, SPRITE_ID(5, 5), 0, -1, -1, -1, -1);
+    this->field_40 = sprite_create(5, SPRITE_ID(5, 5), 0);
     sprite_set_animation(this->field_40, 7);
     sprite_show(this->field_40);
     this->field_40->xPosition = 0x20;
@@ -743,7 +743,7 @@ void SaveMenu::sub_812936C() {
     this->field_40->field_28_13 = 0;
     this->field_40->paused = true;
 
-    this->field_44 = sprite_create(5, SPRITE_ID(5, 5), 0, -1, -1, -1, -1);
+    this->field_44 = sprite_create(5, SPRITE_ID(5, 5), 0);
     sprite_set_animation(this->field_44, 8);
     sprite_show(this->field_44);
     this->field_44->xPosition = 0x20;
@@ -765,7 +765,7 @@ void SaveMenu::sub_812936C() {
             int i;
 
             for (i = 0; i < 4; i++) {
-                this->arrows[i] = sprite_create(5, SPRITE_ID(5, 5), 0, -1, -1, -1, -1);
+                this->arrows[i] = sprite_create(5, SPRITE_ID(5, 5), 0);
                 sprite_set_animation(this->arrows[i], i + 2);
                 sprite_show(this->arrows[i]);
                 this->arrows[i]->xPosition = arrowX[i];
@@ -801,7 +801,7 @@ void SaveMenu::sub_812936C() {
                     && (this->entry.field_18 == 2 || this->entry.field_18 == i)) {
                     sub_8021574(0, sprite_get_info(0, this->entry.items[i].id)->palette, 0, 0, 0,
                                 this->field_60, -1);
-                    this->fileSprites[i] = sprite_create(0, this->entry.items[i].id, 1, -1, -1, -1, -1);
+                    this->fileSprites[i] = sprite_create(0, this->entry.items[i].id);
                     sprite_set_animation(this->fileSprites[i], this->entry.items[i].field_2);
                     sprite_set_animation(this->fileSprites[i], this->entry.items[i].field_2,
                                          this->entry.items[i].field_3);
@@ -820,7 +820,7 @@ void SaveMenu::sub_812936C() {
                     this->fileSprites[i]->animationEndAction = ANIMATION_END_STOP;
                 } else {
                     sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_60, -1);
-                    this->fileSprites[i] = sprite_create(5, SPRITE_ID(5, 6), 0, -1, -1, -1, -1);
+                    this->fileSprites[i] = sprite_create(5, SPRITE_ID(5, 6), 0);
                     sprite_set_animation(this->fileSprites[i], i);
                     sprite_show(this->fileSprites[i]);
                     this->fileSprites[i]->xPosition = 0xBC - i * 40;
@@ -848,7 +848,7 @@ void SaveMenu::sub_812936C() {
                 if (dword_3000FF8[i].id == 0
                     || (!parent->brothersTogether && !parent->field_208_6 && parent->luigiLeads != i)) {
                     sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_60, -1);
-                    this->currentSprites[i] = sprite_create(5, SPRITE_ID(5, 6), 0, -1, -1, -1, -1);
+                    this->currentSprites[i] = sprite_create(5, SPRITE_ID(5, 6), 0);
                     sprite_set_animation(this->currentSprites[i], i);
                     sprite_show(this->currentSprites[i]);
                     this->currentSprites[i]->xPosition = 0xBC - i * 40;
@@ -864,7 +864,7 @@ void SaveMenu::sub_812936C() {
                 } else {
                     sub_8021574(0, sprite_get_info(0, dword_3000FF8[i].id)->palette, 0, 0, 0,
                                 this->field_60, -1);
-                    this->currentSprites[i] = sprite_create(0, dword_3000FF8[i].id, 1, -1, -1, -1, -1);
+                    this->currentSprites[i] = sprite_create(0, dword_3000FF8[i].id);
                     sprite_set_animation(this->currentSprites[i], dword_3000FF8[i].field_2);
                     sprite_set_animation(this->currentSprites[i], dword_3000FF8[i].field_2,
                                          dword_3000FF8[i].field_3);
