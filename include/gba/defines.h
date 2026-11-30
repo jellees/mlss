@@ -27,6 +27,10 @@
 #define OBJ_PLTT      (PLTT + 0x200)
 #define OBJ_PLTT_SIZE 0x200
 
+#define RGB(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
+#define RGB_BLACK    RGB(0, 0, 0)
+#define RGB_WHITE    RGB(31, 31, 31)
+
 #define VRAM      0x6000000
 #define VRAM_SIZE 0x18000
 

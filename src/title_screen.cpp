@@ -112,9 +112,8 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     Process* renderer;
     void* cgdw;
     struct struc_203FFF8* v11;
-    vu32 zero;
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 1;
     BUFFER_REG_DISPCNT = 0;
     sub_8017E34();
@@ -152,13 +151,13 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
     dword_3000C84(dNintendoLogoTiles, cgdw);
-    CpuFastSet(cgdw, (void*)BG_CHAR_ADDR(2), (sub_80198B0(dNintendoLogoTiles) >> 2) & 0x1FFFFF);
-    CpuFastSet(dNintendoLogoTilemap, (void*)BG_SCREEN_ADDR(28), 320);
-    zero = 0;
-    CpuFastSet((int*)&zero, (void*)0x600E500, 0x10000C0);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(2), sub_80198B0(dNintendoLogoTiles));
+    CpuFastCopy(dNintendoLogoTilemap, (void*)BG_SCREEN_ADDR(28), sizeof(dNintendoLogoTilemap));
+    CpuFastFill(0, (void*)(BG_SCREEN_ADDR(28) + sizeof(dNintendoLogoTilemap)),
+                BG_SCREEN_SIZE - sizeof(dNintendoLogoTilemap));
     dword_3000C84(dAlphaDreamLogoTiles, cgdw);
-    CpuFastSet(cgdw, (void*)BG_CHAR_ADDR(3), (sub_80198B0(dAlphaDreamLogoTiles) >> 2) & 0x1FFFFF);
-    CpuFastSet(dAlphaDreamLogoTilemap, (void*)BG_SCREEN_ADDR(29), 320);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(3), sub_80198B0(dAlphaDreamLogoTiles));
+    CpuFastCopy(dAlphaDreamLogoTilemap, (void*)BG_SCREEN_ADDR(29), sizeof(dAlphaDreamLogoTilemap));
     operator delete(cgdw);
 
     dword_3000C78 = sub_800063C;
@@ -176,8 +175,8 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     BUFFER_REG_BG0VOFS = 99;
 
     verticalOffset = 25344;
-    CpuFastSet(dNintendoLogoPalette, (void*)(0x2000000 + 0x80), 8);
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    CpuFastCopy(dNintendoLogoPalette, (void*)BUFFER_BG_PLTT, sizeof(dNintendoLogoPalette));
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
 
     sprite_show(mario);
@@ -236,7 +235,7 @@ void CompanyIntro::update() {
             brightness--;
             if (brightness == 0) {
                 brightness = 16;
-                BUFFER_REG_BLDCNT = 191;
+                BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
                 BUFFER_REG_BLDY = 0;
                 state = 3;
             }
@@ -248,7 +247,8 @@ void CompanyIntro::update() {
             if (brightness == 0) {
                 sprite_hide(mario);
                 sprite_hide(luigi);
-                CpuFastSet(dAlphaDreamLogoPalette, (void*)(0x2000000 + 0x80), 8);
+                CpuFastCopy(dAlphaDreamLogoPalette, (void*)BUFFER_BG_PLTT,
+                            sizeof(dAlphaDreamLogoPalette));
                 gGameState.field_2 = 0xFFFF;
                 BUFFER_REG_BG0CNT = BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(29);
                 sprite_show(alphaDreamLogo);
@@ -346,7 +346,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     void* cgdw;
     u32 i;
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 1;
     BUFFER_REG_DISPCNT = 0;
     sub_8017E34();
@@ -380,12 +380,14 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
     dword_3000C84(dTitleScreenBackgroundTiles, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (sub_80198B0(dTitleScreenBackgroundTiles) >> 2) & 0x1FFFFF);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(0), sub_80198B0(dTitleScreenBackgroundTiles));
     dword_3000C84(dMarioAndLuigiLogoTiles, cgdw);
-    CpuFastSet(cgdw, (void*)0x6004000, (sub_80198B0(dMarioAndLuigiLogoTiles) >> 2) & 0x1FFFFF);
-    CpuFastSet(dTitleScreenCopyrightTilemap, (void*)0x600C000, 320);
-    CpuFastSet(dTitleScreenSkyTilemap, (void*)0x600D000, 1024);
-    CpuFastSet(dMarioAndLuigiLogoTilemap, (void*)0x600C800, 312);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(1), sub_80198B0(dMarioAndLuigiLogoTiles));
+    CpuFastCopy(dTitleScreenCopyrightTilemap, (void*)BG_SCREEN_ADDR(24),
+                sizeof(dTitleScreenCopyrightTilemap));
+    CpuFastCopy(dTitleScreenSkyTilemap, (void*)BG_SCREEN_ADDR(26), sizeof(dTitleScreenSkyTilemap));
+    CpuFastCopy(dMarioAndLuigiLogoTilemap, (void*)BG_SCREEN_ADDR(25),
+                sizeof(dMarioAndLuigiLogoTilemap));
     operator delete(cgdw);
     sprite_context_init(0, 0, 0, 0);
 
@@ -411,20 +413,21 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
 
     dword_3000C78 = sub_800063C;
 
-    BUFFER_REG_BLDCNT = 191;
+    BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     BUFFER_REG_BLDY = 16;
-    BUFFER_REG_BG0CNT = 6146;
-    BUFFER_REG_BG1CNT = 23043;
-    BUFFER_REG_BG2CNT = 22916;
+    BUFFER_REG_BG0CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24);
+    BUFFER_REG_BG1CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_TXT512x256;
+    BUFFER_REG_BG2CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(25)
+                        | BGCNT_AFF256x256;
     BUFFER_REG_BG0HOFS = 0;
     BUFFER_REG_BG0VOFS = 0;
     BUFFER_REG_BG1HOFS = 0;
     BUFFER_REG_BG1VOFS = 0;
 
-    CpuFastSet(gGameState.field_888_1 == 0 ? dTitleScreenPalette0 : dTitleScreenPalette1,
-               (void*)0x2000080, 112);
+    CpuFastCopy(gGameState.field_888_1 == 0 ? dTitleScreenPalette0 : dTitleScreenPalette1,
+                (void*)BUFFER_BG_PLTT, sizeof(dTitleScreenPalette0));
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
     gGameState.field_0 = 0xFFFF;
     runtime_install_interrupt_callback(2, title_screen_scroll_background_hblank);
@@ -432,10 +435,11 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
 
     if (selection == 0) {
         entryStateIdx = 0;
-        BUFFER_REG_DISPCNT |= 4673;
+        BUFFER_REG_DISPCNT |= DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
     } else {
         entryStateIdx = 2;
-        BUFFER_REG_DISPCNT |= 5953;
+        BUFFER_REG_DISPCNT |= DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
+                              | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
     }
 }
 
@@ -451,7 +455,7 @@ inline TitleScreen::~TitleScreen() {
 
     sprite_context_release();
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 |= 1;
     BUFFER_REG_DISPCNT = 0;
     gGameState.rawInput.repeatInterval = 2;
@@ -618,15 +622,15 @@ void title_screen_scroll_background_hblank(void) {
         i += 1;
     } while (i <= 4);
     {
-        vu16* bg = (vu16*)0x04000014;
+        vu16* bg = (vu16*)REG_ADDR_BG1HOFS;
         struct ORSTData* data = dword_3000DA0;
         vu32* dma;
         *bg = data->field_14;
-        dma = (vu32*)0x040000B0;
-        *((vu16*)0x040000BA) = 0;
+        dma = (vu32*)REG_ADDR_DMA0;
+        REG_DMA0CNT_H = 0;
         dma[0] = (u32)(&data->field_16);
         dma[1] = (u32)bg;
-        dma[2] = 0xA2400001;
+        dma[2] = ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_FIXED | DMA_16BIT) << 16) | 1;
     }
 }
 
