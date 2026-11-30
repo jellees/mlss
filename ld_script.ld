@@ -13,6 +13,7 @@ SECTIONS
     ALIGN(0)
     {
         . = 0x00000D48; src/sprite.o(.bss);
+        . = 0x00000DA0; src/title_screen.o(.bss);
         . = 0x00000FB4; src/event/message_window.o(.bss);
         . = 0x00000FC0; src/event/event.o(.bss);
         . = 0x00000FC8; src/event/field_event_script.o(.bss);

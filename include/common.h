@@ -406,13 +406,6 @@ struct struc_16 {
     u8 field_208_7 : 1;
 };
 
-// Horizontal scroll of the title screen sky (BG1), which moves in 5 bands at different speeds.
-// Heap label "ORST".
-struct TitleScreenSkyScroll {
-    s32 bandScroll[5];              // BG1HOFS of each band, with 8 fractional bits
-    u16 lineScroll[DISPLAY_HEIGHT]; // BG1HOFS of each scanline, for the HBlank DMA
-};
-
 // Function prototypes
 void sub_800063C();
 void sub_8017E34(void);
@@ -662,7 +655,6 @@ extern struct struc_203FFF8 stru_203FFF8;
 extern u16 word_203FFC4[];
 
 // IWRAM
-extern struct TitleScreenSkyScroll* gTitleScreenSkyScroll;
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct LoadMenuItem* dword_3000FF8;

@@ -10,6 +10,16 @@
 #include "title_screen.h"
 #include "options_menu.h"
 
+// Number of horizontal bands the sky (BG1) scrolls in.
+#define SKY_BAND_COUNT 5
+
+// Horizontal scroll of the title screen sky (BG1), which moves in SKY_BAND_COUNT bands at different
+// speeds. Heap label "ORST".
+struct TitleScreenSkyScroll {
+    s32 bandScroll[SKY_BAND_COUNT]; // BG1HOFS of each band, with 8 fractional bits
+    u16 lineScroll[DISPLAY_HEIGHT]; // BG1HOFS of each scanline, for the HBlank DMA
+};
+
 u8 dNintendoLogoTiles[] ALIGNED(4) = {
 #include "assets/title_screen/nintendo_logo.4bpp.mlz.inc"
 };
@@ -78,8 +88,8 @@ u16 dTitleScreenSprites[] = {
     SPRITE_ID(9, 10), 0, // TS_SPRITE_SS_TEXT
 };
 
-// Last scanline of each of the 5 horizontal scroll bands of the sky (BG1).
-u8 dSkyScrollBandEnds[] = { 15, 63, 95, 111, 158 };
+// Last scanline of each sky band.
+u8 dSkyScrollBandEnds[SKY_BAND_COUNT] = { 15, 63, 95, 111, 158 };
 
 // State the title screen enters after fading in, per entryStateIdx.
 u8 dTitleScreenEntryStates[] = { TS_STATE_TITLE_ANIMATION, TS_STATE_PRESS_START_SHOW,
@@ -107,6 +117,8 @@ s16 dLicenseTextScales[] = {
 // indexed by its sprite's field_22 - 10.
 s16 dMarioBrosTopScoreY[] = { 175, 168, 162, 153, 148, 140, 138, 139 };
 s16 dMarioBrosScoreY[] = { 175, 168, 162, 153, 148, 140, 139, 140 };
+
+struct TitleScreenSkyScroll* gTitleScreenSkyScroll;
 
 CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) {
     Process* renderer;
@@ -622,7 +634,7 @@ void title_screen_scroll_sky_vblank(void) {
             lineScroll++;
         }
         band++;
-    } while (band < 5);
+    } while (band < SKY_BAND_COUNT);
 
     // Scroll line 0 now, and let an HBlank DMA scroll each following line.
     bg1hofs = (vu16*)REG_ADDR_BG1HOFS;
