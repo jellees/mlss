@@ -7,12 +7,15 @@
 #   foo.gbapal          raw GBA palette
 #   foo.pal             GBA palette as an editable JASC palette, converted with gbagfx
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
+# Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
+# foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
 # Database entries:
 #   path          output path, relative to the assets folder
 #   addr          ROM address per region, as a hex string
 #   size          size in bytes (of one element when count is given)
 #   count         optional number of elements, an int or a per-region dict
+#   compressed    true when the data is compressed (MLSS format); size is the compressed size
 #   Graphics only:
 #   width         width of the png in tiles (default 1)
 #   palette       path of a palette entry (.pal or .gbapal), used to color the png (default
@@ -67,6 +70,19 @@ def gbagfx(*args: str) -> None:
     result = subprocess.run([GBAGFX_PATH, *args], capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"gbagfx {' '.join(args)} failed:\n{result.stderr}")
+
+
+def decompress(entry: dict, data: bytes, temp_dir: Path) -> bytes:
+    compressed = temp_dir / "data.mlz"
+    compressed.write_bytes(data)
+    gbagfx(str(compressed), str(temp_dir / "data.bin"))
+    decompressed = (temp_dir / "data.bin").read_bytes()
+
+    # Check that the build can recreate the original bytes.
+    gbagfx(str(temp_dir / "data.bin"), str(temp_dir / "check.mlz"))
+    if (temp_dir / "check.mlz").read_bytes() != data:
+        sys.exit(f"{entry['path']}: recompressing doesn't give the original data (wrong size or address?)")
+    return decompressed
 
 
 def extract_palette(entry: dict, data: bytes, output: Path, temp_dir: Path) -> None:
@@ -169,6 +185,8 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                 print(f"Extracting {path}")
 
             output.parent.mkdir(parents=True, exist_ok=True)
+            if entry.get("compressed", False):
+                data = decompress(entry, data, Path(temp))
             if is_graphics:
                 extract_graphics(entry, data, output, palettes, Path(temp))
             elif path.endswith(PALETTE_SUFFIX):
