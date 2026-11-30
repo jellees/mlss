@@ -64,12 +64,7 @@
     {
         "path": "title_screen/mario_and_luigi_logo_tilemap.bin",
         "addr": {"us": "0x083A6C5C"},
-        "size": 1024
-    },
-    {
-        "path": "title_screen/mario_and_luigi_logo_tilemap_footer.bin",
-        "addr": {"us": "0x083A705C"},
-        "size": 226
+        "size": 1250
     },
     {
         "path": "title_screen/palette_0.pal",

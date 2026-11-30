@@ -117,13 +117,13 @@ tools:
 $(C_OBJS) $(CXX_OBJS): | $(ASSET_INCS)
 
 $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.c
-	@$(CPP) $(CPPFLAGS) -MMD -MT $@ -MF $(C_BUILDDIR)/$*.d $< -o $(C_BUILDDIR)/$*.i
+	@$(CPP) $(CPPFLAGS) -MMD -MP -MT $@ -MF $(C_BUILDDIR)/$*.d $< -o $(C_BUILDDIR)/$*.i
 	@$(CC1) $(C_BUILDDIR)/$*.i $(CFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 
 $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.cpp
-	@$(CPP) $(CPPFLAGS) -MMD -MT $@ -MF $(C_BUILDDIR)/$*.d -x c++ $< -o $(C_BUILDDIR)/$*.ii
+	@$(CPP) $(CPPFLAGS) -MMD -MP -MT $@ -MF $(C_BUILDDIR)/$*.d -x c++ $< -o $(C_BUILDDIR)/$*.ii
 	@$(CC1PLUS) $(C_BUILDDIR)/$*.ii $(CXXFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
