@@ -825,7 +825,7 @@ _0803F040:
 	cmp r0, #0x00
 	beq _0803F056
 	adds r0, r6, #0x0
-	bl sub_8051330
+	bl sub_8051330__10FieldBlock
 _0803F056:
 	ldrb r1, [r4, #0x00]
 	adds r0, r7, #0x0
@@ -861,7 +861,7 @@ _0803F080:
 	adds r0, #0x54
 	ldrb r1, [r0, #0x00]
 	adds r0, r6, #0x0
-	bl sub_8050EAC
+	bl sub_8050EAC__10FieldBlocki
 	adds r3, r0, #0x0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18

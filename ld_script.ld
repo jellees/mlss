@@ -47,7 +47,6 @@ SECTIONS
         src/field/field_player_character.o(.text);
         src/field/field_monster.o(.text);
         src/field/field_block.o(.text);
-        asm/field/field_block.o(.text);
         asm/field/field_sprite_layout.o(.text);
         src/sign.o(.text);
         src/system_screens.o(.text);

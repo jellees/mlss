@@ -3843,10 +3843,10 @@ sub_80F1A1C:
 	beq _080F1A32
 	b _080F1A36
 _080F1A2C:
-	bl sub_805113C
+	bl sub_805113C__10FieldBlock
 	b _080F1A36
 _080F1A32:
-	bl sub_8050FD0
+	bl sub_8050FD0__10FieldBlock
 _080F1A36:
 	movs r0, #0x01
 	pop {r1}

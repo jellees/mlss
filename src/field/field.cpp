@@ -1123,7 +1123,7 @@ void FieldManager::update_field_8023DD4() {
 
             for (int blockCount = field_11B; blockCount != 0; blockCount--, block++) {
                 if (!(*block)->field_214_21) {
-                    sub_8051208(*block, frames);
+                    ((FieldBlock*)*block)->sub_8051208(frames);
                 }
             }
         }

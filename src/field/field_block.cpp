@@ -1,6 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "event/event.h"
+#include "sprite.h"
 #include "field/field_block.h"
 
 FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
@@ -10,9 +11,9 @@ FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
     field_33C_2 = 0;
     field_33C_6 = 0;
     field_23B = 0;
-    field_33E_1 = 0xFF;
+    field_33E_1 = -1;
     field_340 = 1;
-    field_342 = 0xFFFF;
+    field_342 = -1;
     field_344 = -1;
     field_348 = 0;
     field_34C = 0;
@@ -65,10 +66,209 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_33C_2 = 1;
     field_33C_6 = 0;
     field_23B = 0;
-    field_33E_1 = 0xFF;
+    field_33E_1 = -1;
     field_340 = 1;
-    field_342 = 0xFFFF;
+    field_342 = -1;
     field_344 = dataIndex;
     field_348 = data;
     field_34C = 0;
+}
+
+void FieldBlock::method2(u16* arg1, u16* arg2, void* arg3) {
+    struct Sprite* sprite;
+    int id;
+    int animation;
+    int index;
+
+    if (!field_33C_2) {
+        FieldObject::method2(arg1, arg2, arg3);
+        if (field_218 == SPRITE_ID(7, 0)) {
+            return;
+        }
+        field_34C = sprite_create(0, SPRITE_ID(7, 0), 0);
+        sprite_set_animation(field_34C, 3);
+        if (!field_33C_0) {
+            field_34C->field_E = this->sprite->field_E;
+            field_34C->field_1F_0 = this->sprite->field_1F_0;
+            field_34C->field_1F_2 = this->sprite->field_1F_2;
+            field_34C->field_1F_4 = this->sprite->field_1F_4;
+            field_34C->field_1F_6 = this->sprite->field_1F_6;
+            struct Sprite* temp = field_34C;
+
+            field_34C = this->sprite;
+            this->sprite = temp;
+        }
+    } else {
+        if (field_33C_0) {
+            // Assigning index inside the subscript loads the table address before extracting the
+            // bitfield, as the original does.
+            id = word_83A0CF8[(index = field_33C_3) * 2];
+            animation = word_83A0CF8[index * 2 + 1];
+        } else {
+            id = SPRITE_ID(7, 0);
+            animation = 3;
+        }
+        sprite = sprite_create(2, id, 0);
+        field_214_18 = 0;
+        field_214_20 = 0;
+        sprite_set_animation(sprite, animation);
+        if (sprite->field_48 != 0) {
+            int value = sub_80198B0(sprite->field_48->src) >> 5;
+
+            if (value > sprite->field_28_0) {
+                sprite->field_28_0 = value;
+            }
+        }
+        if (field_298_0) {
+            sprite->field_1F_0 = field_298_2;
+            sprite->field_1F_2 = field_298_4;
+        } else {
+            sprite->field_1F_2 = 1;
+            sprite->field_1F_0 = 1;
+        }
+        this->sprite = sprite;
+        field_298_0 = 0;
+        sub_80415A0();
+    }
+}
+
+void FieldBlock::method3() {
+    if (!field_33C_0 && !field_33C_2 && field_34C != NULL) {
+        field_298_1 = field_34C->hFlip;
+        field_298_2 = field_34C->field_1F_0;
+        field_298_4 = field_34C->field_1F_2;
+        field_298_6 = field_34C->animationEndAction;
+        field_299_0 = field_34C->animationComplete;
+        field_299_1 = field_34C->paused;
+        field_29B = field_34C->field_21;
+        field_29C = field_34C->frame;
+        field_29E = field_34C->frameTicksLeft;
+        field_2A0 = field_34C->animationTicks;
+        field_2A2 = field_34C->xScale;
+        field_2A4 = field_34C->yScale;
+        field_298_0 = 1;
+    } else {
+        FieldObject::method3();
+    }
+}
+
+bool FieldBlock::sub_8050EAC(int arg) {
+    u16 result = sub_8116A2C(field_348[7] << 8 | field_348[6], field_348[0], arg);
+    u32 value = (result >> 5) & 0x7F;
+
+    field_33C_6 = result & 0xF;
+    if (result & 0x10) {
+        if (field_33C_6 != 0 && field_33C_6 <= 2) {
+            if (value > 1) {
+                if (field_342 == -1) {
+                    field_342 = value * 17;
+                    field_340 = value - 1;
+                } else if (--field_340 == 0) {
+                    field_342 = 0;
+                }
+            } else {
+                field_340 = 0;
+                field_342 = 0;
+            }
+            field_33C_10 = 0;
+        } else {
+            field_33C_10 = value;
+            field_340 = 0;
+            field_342 = 0;
+        }
+        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360, 1);
+        return true;
+    }
+    return false;
+}
+
+void FieldBlock::sub_8050FD0() {
+    if (field_33C_0) {
+        return;
+    }
+    field_33C_0 = 1;
+    if (field_34C != NULL) {
+        field_33C_3 = 0;
+        sprite_remove(sprite);
+        sprite_restore(field_34C);
+        field_34C->field_E = sprite->field_E;
+        field_34C->field_1F_0 = sprite->field_1F_0;
+        field_34C->field_1F_2 = sprite->field_1F_2;
+        field_34C->field_1F_4 = sprite->field_1F_4;
+        field_34C->field_1F_6 = sprite->field_1F_6;
+        struct Sprite* temp = field_34C;
+
+        field_34C = sprite;
+        sprite = temp;
+        if (!spriteActive) {
+            sprite_remove(temp);
+        }
+    } else {
+        sprite_set_animation(sprite, word_83A0CF8[field_33C_3 * 2 + 1], 1);
+        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360, 0);
+        field_33C_6 = 0;
+        field_23B = 0;
+        field_33E_1 = -1;
+        field_340 = 1;
+        field_342 = -1;
+    }
+}
+
+void FieldBlock::sub_805113C() {
+    if (field_33C_0) {
+        field_33C_0 = 0;
+        field_23B = 0;
+        if (field_34C != NULL) {
+            sprite_remove(sprite);
+            sprite_restore(field_34C);
+            field_34C->field_E = sprite->field_E;
+            field_34C->field_1F_0 = sprite->field_1F_0;
+            field_34C->field_1F_2 = sprite->field_1F_2;
+            field_34C->field_1F_4 = sprite->field_1F_4;
+            field_34C->field_1F_6 = sprite->field_1F_6;
+            struct Sprite* temp = field_34C;
+
+            field_34C = sprite;
+            sprite = temp;
+        } else {
+            sprite_set_animation(sprite, 3, 0);
+        }
+    }
+}
+
+void FieldBlock::sub_8051208(u32 frames) {
+    if (field_33C_0) {
+        if (field_33E_1 == -1) {
+            field_23B = byte_83A0D14[(frames >> 3) & 3];
+        } else if (field_33E_1 >= 0) {
+            field_33E_1++;
+            field_23B = byte_83A0D18[field_33E_1];
+            if (field_23B == 0) {
+                field_33E_1 = -1;
+                if (field_33C_2 && field_342 == 0) {
+                    sub_805113C();
+                }
+            }
+        }
+        if (field_342 > 0) {
+            field_342--;
+        }
+    } else if (field_33C_2) {
+        if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360)) {
+            sprite_set_animation(sprite, word_83A0CF8[field_33C_3 * 2 + 1], 0);
+        }
+    }
+}
+
+void FieldBlock::sub_8051330() {
+    if (field_340 != 0) {
+        field_23B = 0;
+        field_33E_1 = 0;
+    }
+}
+
+void FieldBlock::method4() {
+    spriteActive = 1;
+    sprite_restore(sprite);
+    field_23D = 7;
 }

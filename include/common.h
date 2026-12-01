@@ -649,7 +649,6 @@ void sub_8029888(void (*)(void), int);
 void sub_8029910(void);
 void sub_805BFF0(struct Process*);
 void sub_805BED8(struct Process*);
-void sub_8051208(struct FieldObject*, u32);
 void sub_805C9DC(void*, u8);
 struct Process* sub_8079D1C(void*, int, char*, u8, u16, u16*, int, int, void (*)(s16*));
 void sub_80292A0(s16*);
@@ -872,6 +871,9 @@ extern u16 word_83A0C5A[]; // FieldPlayerShotBullet animations, indexed by type 
 extern u16 word_83A0C60[]; // FieldPlayerShotBullet tables, indexed by type - 2
 extern s8
     byte_83A0CD6[8][4]; // FieldPlayerShotBullet::sub_804EA68: sides to check per direction, ended by -1
+extern s8 byte_83A0D14[4]; // FieldBlock::sub_8051208: idle height offsets, per 8 frames
+extern s8 byte_83A0D18[]; // FieldBlock::sub_8051208: height offsets of the bounce, ended by 0
+extern u16 word_83A0CF8[]; // FieldBlock::method2: sprite ID and animation pairs, indexed by field_33C_3
 extern s16 word_83A0C66[];
 extern u8 byte_83A0C6C[];
 extern s16 word_83A0C70[];
