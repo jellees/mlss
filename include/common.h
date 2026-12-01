@@ -235,7 +235,7 @@ struct SaveSlotData {
     u32 field_0_0 : 1;
     u32 field_0_1 : 1;
     u32 field_0_2 : 1;
-    u32 luigiLeads : 1;
+    u32 leadingBrother : 1; // enum Brother
     u32 field_0_4 : 1;
     u32 brothersTogether : 1;
     u32 field_0_6 : 3;
@@ -416,7 +416,7 @@ struct struc_83BCDC4 {
 struct struc_16 {
     u8 pad0[0x208];
     u8 field_208_0 : 2;
-    u8 luigiLeads : 1;
+    u8 leadingBrother : 1; // enum Brother
     u8 field_208_3 : 1;
     u8 brothersTogether : 1;
     u8 field_208_5 : 1;
@@ -850,7 +850,7 @@ extern int dword_84E8A28;
 extern u16 word_83A2978[];
 extern u8* off_839EC80;
 extern u16 word_839F5A4[]; // Up, Up, Down, Down, Left, Right, Left, Right, B, A
-extern u8 byte_839F5B8[];
+extern u8 dItemPopOutSounds[]; // Sound per item type (FieldManager::showItemPopOut): coins, items, beans
 extern u8 byte_83A05EC[];
 extern u8 byte_83A061C[];
 extern u8 byte_83A0636[];
@@ -873,7 +873,7 @@ extern s8
     byte_83A0CD6[8][4]; // FieldPlayerShotBullet::sub_804EA68: sides to check per direction, ended by -1
 extern s8 byte_83A0D14[4]; // FieldBlock::sub_8051208: idle height offsets, per 8 frames
 extern s8 byte_83A0D18[]; // FieldBlock::sub_8051208: height offsets of the bounce, ended by 0
-extern u16 word_83A0CF8[]; // FieldBlock::method2: sprite ID and animation pairs, indexed by field_33C_3
+extern u16 word_83A0CF8[]; // FieldBlock::createSprite: sprite ID and animation pairs, indexed by field_33C_3
 extern s16 word_83A0C66[];
 extern u8 byte_83A0C6C[];
 extern s16 word_83A0C70[];

@@ -875,7 +875,7 @@ _0803F080:
 	strb r7, [r0, #0x00]
 	mov r0, r8
 	adds r1, r6, #0x0
-	bl sub_802973C__12FieldManagerP11FieldObjectibiT3
+	bl showItemPopOutAbove__12FieldManagerP11FieldObjectibiT3
 	ldrh r0, [r4, #0x00]
 	lsls r0, r0, #0x16
 	lsrs r2, r0, #0x1C

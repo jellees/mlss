@@ -60,16 +60,16 @@ class FieldMonster : public FieldObject {
             method4();
         }
     }
-    virtual void method2(u16* arg1, u16* arg2, void* arg3) { // 0x080507A4
-        FieldObject::method2(arg1, arg2, arg3);
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3) { // 0x080507A4
+        FieldObject::createSprite(arg1, arg2, arg3);
         if (field_344 != NULL) {
-            field_344->method2(arg1, arg2, arg3);
+            field_344->createSprite(arg1, arg2, arg3);
         }
     }
-    virtual void method3() { // 0x08050774
-        FieldObject::method3();
+    virtual void saveSpriteState() { // 0x08050774
+        FieldObject::saveSpriteState();
         if (field_344 != NULL) {
-            field_344->method3();
+            field_344->saveSpriteState();
         }
     }
     virtual void method6(int arg) { // 0x08050740

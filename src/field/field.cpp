@@ -93,7 +93,7 @@ FieldManager::FieldManager(u8 priority, char* label, int roomId, bool arg4, bool
     field_28D = 0x6A;
     field_28E = 0x26;
     field_28F = 0x6A;
-    luigiLeads = 0;
+    leadingBrother = BROTHER_MARIO;
     field_208_3 = 1;
     field_209_0 = 0;
     brothersTogether = 0;
@@ -212,7 +212,7 @@ void FieldManager::update() {
             field_280 = 0;
             field_208_1 = 1;
             field_F8_6 = 1;
-            field_FA_5 = luigiLeads;
+            field_FA_5 = leadingBrother;
             field_E8 = 0;
             field_EC = 0;
             field_20A_2 = 0;
@@ -224,7 +224,7 @@ void FieldManager::update() {
                 field_F8_6 = data->field_0_0;
                 field_208_0 = data->field_0_1;
                 field_208_1 = data->field_0_2;
-                luigiLeads = data->luigiLeads;
+                leadingBrother = data->leadingBrother;
                 field_208_3 = data->field_0_4;
                 brothersTogether = data->brothersTogether;
                 shotBulletIndex = data->field_0_6;
@@ -233,10 +233,10 @@ void FieldManager::update() {
                 field_208_6 = data->field_0_18;
                 field_208_7 = data->field_0_19;
                 GameMode::setBuzzerKeys(data->field_0_20);
-                dword_3000FD0->engineRegisters[30] = luigiLeads;
+                dword_3000FD0->engineRegisters[30] = leadingBrother;
                 dword_3000FD0->engineRegisters[32] = field_FA_5;
                 {
-                    struct SaveSlotPlayer* saved = &data->field_4[luigiLeads];
+                    struct SaveSlotPlayer* saved = &data->field_4[leadingBrother];
                     roomId = saved->roomId;
                 }
             }
@@ -254,11 +254,11 @@ void FieldManager::update() {
 
             if (field_F8_1) {
                 struct SaveSlotData* data = &dword_3000FFC->slots[stru_3000D40.slot].data;
-                struct SaveSlotPlayer* saved = &data->field_4[luigiLeads];
+                struct SaveSlotPlayer* saved = &data->field_4[leadingBrother];
                 struct SaveSlotPlayer* followerSaved;
 
-                leader = (FieldPlayerCharacter*)objects[luigiLeads];
-                follower = (FieldPlayerCharacter*)objects[luigiLeads ^ 1];
+                leader = (FieldPlayerCharacter*)objects[leadingBrother];
+                follower = (FieldPlayerCharacter*)objects[leadingBrother ^ 1];
                 leader->initialDirection = saved->field_2_0;
                 leader->x = saved->field_4 << 8;
                 leader->y = saved->field_6 << 8;
@@ -267,7 +267,7 @@ void FieldManager::update() {
                 leader->blocksBrothers = 0;
                 leader->collidesWithBrothers = leader->field_20C_7 = brothersTogether ^ 1;
 
-                followerSaved = &data->field_4[luigiLeads ^ 1];
+                followerSaved = &data->field_4[leadingBrother ^ 1];
                 if (followerSaved->roomId == roomId) {
                     follower->initialDirection = followerSaved->field_2_0;
                     follower->x = followerSaved->field_4 << 8;
@@ -278,7 +278,7 @@ void FieldManager::update() {
                     follower->collidesWithBrothers = follower->field_20C_7 = brothersTogether ^ 1;
                     field_2D8_0 = 31;
                 } else {
-                    field_2D8_0 = luigiLeads ^ 1;
+                    field_2D8_0 = leadingBrother ^ 1;
                     followerRoomId = followerSaved->roomId;
                     field_2D8_5 = followerSaved->field_2_0;
                     field_2DC = followerSaved->field_4 << 8;
@@ -305,7 +305,7 @@ void FieldManager::update() {
                 }
 
                 if (!brothersTogether) {
-                    field_20C[luigiLeads ^ 1].field_14 = 0;
+                    field_20C[leadingBrother ^ 1].field_14 = 0;
                 }
             }
 
@@ -403,7 +403,7 @@ void FieldManager::update() {
             break;
 
         case 10:
-            sub_80265EC(field_126);
+            createObjectSprites(field_126);
             sprites_draw();
             state = 11;
             break;
@@ -481,8 +481,8 @@ void FieldManager::update() {
             field_30C = new (0, "FMDR", 0) FMDR(8, "FMDR");
             field_310 = new (0, "FMPR", 0) FieldProcess803EA00(5, "FMPR");
 
-            leader = (FieldPlayerCharacter*)objects[luigiLeads];
-            follower = (FieldPlayerCharacter*)objects[luigiLeads ^ 1];
+            leader = (FieldPlayerCharacter*)objects[leadingBrother];
+            follower = (FieldPlayerCharacter*)objects[leadingBrother ^ 1];
             leader->otherBrother = follower;
             follower->otherBrother = leader;
 
@@ -682,16 +682,16 @@ void FieldManager::update() {
             field_F9_3 = 0;
             field_F9_6 = 0;
 
-            field_20C[0].actionButton = luigiLeads == 0 ? A_BUTTON : B_BUTTON;
-            field_20C[0].switchButton = luigiLeads == 0 ? R_BUTTON : L_BUTTON;
+            field_20C[0].actionButton = leadingBrother == BROTHER_MARIO ? A_BUTTON : B_BUTTON;
+            field_20C[0].switchButton = leadingBrother == BROTHER_MARIO ? R_BUTTON : L_BUTTON;
             sub_803C788(leader);
             if (leader->field_368->field_17_7) {
                 sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
                             (void*)(leader->objectIndex * 0x400 + 0x6010FC0), 0x80, 0x20, 0);
             }
 
-            field_20C[1].actionButton = luigiLeads == 0 ? B_BUTTON : A_BUTTON;
-            field_20C[1].switchButton = luigiLeads == 0 ? L_BUTTON : R_BUTTON;
+            field_20C[1].actionButton = leadingBrother == BROTHER_MARIO ? B_BUTTON : A_BUTTON;
+            field_20C[1].switchButton = leadingBrother == BROTHER_MARIO ? L_BUTTON : R_BUTTON;
             sub_803C788(follower);
             if (follower->field_368->field_17_7) {
                 sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
@@ -909,15 +909,15 @@ void FieldManager::update_field_8023DD4() {
                 leader->field_368->field_14 = leader->field_368->field_10[0];
                 leader->field_368->field_10[0] = 0;
 
-                if (field_FA_5 == luigiLeads) {
-                    field_FA_5 = luigiLeads ^ 1;
+                if (field_FA_5 == leadingBrother) {
+                    field_FA_5 = leadingBrother ^ 1;
                 }
 
-                luigiLeads ^= 1;
-                dword_3000FD0->engineRegisters[30] = luigiLeads;
+                leadingBrother ^= 1;
+                dword_3000FD0->engineRegisters[30] = leadingBrother;
                 dword_3000FD0->engineRegisters[32] = field_FA_5;
-                leader = (FieldPlayerCharacter*)objects[luigiLeads];
-                follower = (FieldPlayerCharacter*)objects[luigiLeads ^ 1];
+                leader = (FieldPlayerCharacter*)objects[leadingBrother];
+                follower = (FieldPlayerCharacter*)objects[leadingBrother ^ 1];
                 leader->field_352_7 = 1;
                 follower->field_352_7 = 0;
                 leader->field_368->actionButton = A_BUTTON;
@@ -1021,9 +1021,9 @@ void FieldManager::update_field_8023DD4() {
                 case FIELD_MODE_17: {
                     sub_802DDB4(leader, 0, 0);
                     sub_802DDB4(follower, 0, 0);
-                    luigiLeads ^= 1;
-                    dword_3000FD0->engineRegisters[30] = luigiLeads;
-                    follower = (FieldPlayerCharacter*)objects[luigiLeads ^ 1];
+                    leadingBrother ^= 1;
+                    dword_3000FD0->engineRegisters[30] = leadingBrother;
+                    follower = (FieldPlayerCharacter*)objects[leadingBrother ^ 1];
                     int oldRoomId = followerRoomId;
                     u8 oldDirection = field_2D8_5;
                     s32 oldX = field_2DC;
@@ -1031,7 +1031,7 @@ void FieldManager::update_field_8023DD4() {
                     s32 oldZ = field_2E4;
                     s32 oldHeight = field_2E8;
 
-                    field_2D8_0 = luigiLeads ^ 1;
+                    field_2D8_0 = leadingBrother ^ 1;
                     followerRoomId = roomId;
                     field_2D8_5 = follower->direction;
                     field_2DC = follower->x;
@@ -1077,12 +1077,12 @@ void FieldManager::update_field_8023DD4() {
             if (field_208_0) {
                 if (brothersTogether) {
                     if (!leader->sub_8047C18(follower)) {
-                        play_sfx_80195B4(luigiLeads == 0 ? 0x1B : 9, -1);
+                        play_sfx_80195B4(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
                         sub_802E854(0);
                     }
                 } else {
                     if (field_2D8_0 == 0x1F) {
-                        play_sfx_80195B4(luigiLeads == 0 ? 0x1B : 9, -1);
+                        play_sfx_80195B4(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
                     } else if (follower->field_368->field_14 != -1) {
                         follower->field_368->field_10[0] = follower->field_368->field_14;
                         follower->field_368->field_14 = 0xFF;
@@ -1301,7 +1301,7 @@ void FieldManager::update_field_8023DD4() {
             player->sub_8049C38(list, listCount);
         }
 
-        sub_8029624();
+        updateItemPopOutPositions();
         sprites_update();
 
         if (leader->field_350_0 || leader->field_350_4) {
@@ -1324,7 +1324,7 @@ void FieldManager::sub_80254C0() {
     CpuCopy32(CommonEvent::instance, field_20->data, 0x574);
     field_20->field_0_1 = field_208_0;
     field_20->field_0_2 = field_208_1;
-    field_20->luigiLeads = luigiLeads;
+    field_20->leadingBrother = leadingBrother;
     field_20->field_0_4 = field_208_3;
     field_20->brothersTogether = brothersTogether;
     field_20->field_0_6 = field_208_6;
@@ -1337,7 +1337,7 @@ void FieldManager::sub_8025584() {
     CpuCopy32(field_20->data, CommonEvent::instance, 0x574);
     field_208_0 = field_20->field_0_1;
     field_208_1 = field_20->field_0_2;
-    luigiLeads = field_20->luigiLeads;
+    leadingBrother = field_20->leadingBrother;
     field_208_3 = field_20->field_0_4;
     brothersTogether = field_20->brothersTogether;
     field_208_6 = field_20->field_0_6;
@@ -1359,10 +1359,10 @@ void FieldManager::sub_802563C() {
             do {
                 if (field_209_0 == 0) {
                     if (brothersForm != BROTHERS_FORM_MOLE_LUIGI) {
-                        (*objects)->method12(&this->objects[luigiLeads], 1, 0);
+                        (*objects)->method12(&this->objects[leadingBrother], 1, 0);
                     }
                     if (brothersTogether == 0 || brothersForm == BROTHERS_FORM_MOLE_LUIGI) {
-                        (*objects)->method12(&this->objects[luigiLeads ^ 1], 1, 0);
+                        (*objects)->method12(&this->objects[leadingBrother ^ 1], 1, 0);
                     }
                 }
                 (*objects++)->method12(&this->objects[2], objectCount - 2, 0);
@@ -1609,7 +1609,7 @@ void FieldManager::sub_8025F28() {
     data->field_0_0 = field_F8_6;
     data->field_0_1 = field_208_0;
     data->field_0_2 = field_208_1;
-    data->luigiLeads = luigiLeads;
+    data->leadingBrother = leadingBrother;
     data->field_0_4 = field_208_3;
     data->brothersTogether = brothersTogether;
     data->field_0_6 = shotBulletIndex;
@@ -1619,7 +1619,7 @@ void FieldManager::sub_8025F28() {
     data->field_0_19 = field_208_7;
     data->field_0_20 = gBuzzerKeys;
 
-    leaderData = &data->field_4[luigiLeads];
+    leaderData = &data->field_4[leadingBrother];
     leaderData->roomId = roomId;
     leaderData->field_2_0 = leader->direction;
     leaderData->field_4 = leader->x / 256;
@@ -1627,7 +1627,7 @@ void FieldManager::sub_8025F28() {
     leaderData->field_8 = leader->z / 256;
     leaderData->field_A = leader->height / 256;
 
-    followerData = &data->field_4[luigiLeads ^ 1];
+    followerData = &data->field_4[leadingBrother ^ 1];
     if (field_2D8_0 == 31) {
         followerData->roomId = roomId;
         followerData->field_2_0 = follower->direction;
@@ -1680,25 +1680,26 @@ int FieldManager::findDigSpot(FieldObject* object) {
     return -1;
 }
 
-void FieldManager::sub_80262CC(int x, int y, int z, int height, int type, bool arg6, bool playSound) {
+void FieldManager::showItemPopOut(int x, int y, int z, int height, int type, bool arg6,
+                                  bool playSound) {
     int i;
 
     if (type != 0) {
-        FieldStruct1* entry = 0;
+        ItemPopOut* entry = 0;
         int animation = type - 1;
 
-        for (i = 0; i < 4; i++) {
-            if (field_1C->field_25C[i].sprite->hidden) {
-                entry = &field_1C->field_25C[i];
+        for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
+            if (field_1C->itemPopOuts[i].sprite->hidden) {
+                entry = &field_1C->itemPopOuts[i];
                 break;
             }
         }
         if (entry == 0) {
             int max = -1;
-            for (i = 0; i < 4; i++) {
-                if (field_1C->field_25C[i].sprite->frame > max) {
-                    entry = &field_1C->field_25C[i];
-                    max = field_1C->field_25C[i].sprite->frame;
+            for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
+                if (field_1C->itemPopOuts[i].sprite->frame > max) {
+                    entry = &field_1C->itemPopOuts[i];
+                    max = field_1C->itemPopOuts[i].sprite->frame;
                 }
             }
         }
@@ -1709,10 +1710,10 @@ void FieldManager::sub_80262CC(int x, int y, int z, int height, int type, bool a
         entry->sprite->animationEndAction = ANIMATION_END_HIDE;
         entry->sprite->field_E = 0x800 - y;
         entry->sprite->field_1F_0 = 1;
-        entry->field_4 = x;
-        entry->field_6 = y;
+        entry->x = x;
+        entry->y = y;
         if (playSound) {
-            play_sfx_80195B4(byte_839F5B8[type], -1);
+            play_sfx_80195B4(dItemPopOutSounds[type], -1);
         }
     }
 }
@@ -1781,24 +1782,24 @@ void FieldManager::sub_80264F4(u16 arg1) {
     sub_8021574(0, PALETTE_ID(7, 1), 0, 0, 0, buffer, 15);
 }
 
-void FieldManager::sub_80265EC(u16 arg1) {
+void FieldManager::createObjectSprites(u16 arg1) {
     FieldObject* follower;
     int i;
 
-    for (i = 0; i < 4; i++) {
-        field_1C->field_25C[i].sprite = sprite_create(0, SPRITE_ID(7, 9));
-        sprite_set_animation(field_1C->field_25C[i].sprite, 0);
+    for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
+        field_1C->itemPopOuts[i].sprite = sprite_create(0, SPRITE_ID(7, 9));
+        sprite_set_animation(field_1C->itemPopOuts[i].sprite, 0);
     }
 
-    objects[luigiLeads]->method2(field_C8, field_CC, field_314);
+    objects[leadingBrother]->createSprite(field_C8, field_CC, field_314);
 
-    follower = objects[luigiLeads ^ 1];
+    follower = objects[leadingBrother ^ 1];
     if (follower != 0) {
-        follower->method2(field_C8, field_CC, field_314);
+        follower->createSprite(field_C8, field_CC, field_314);
     }
 
     for (i = 2; i < objectCount; i++) {
-        objects[i]->method2(field_C8, field_CC, field_314);
+        objects[i]->createSprite(field_C8, field_CC, field_314);
     }
 
     for (i = 0; i < 8; i++) {
@@ -1927,7 +1928,7 @@ void FieldManager::make_field_objects_80267C0(int roomId) {
         objects[i]->field_239 = 16 >> isUnderwater;
         objects[i]->objectIndex = i;
     }
-    ((FieldPlayerCharacter*)objects[luigiLeads])->field_352_7 = 1;
+    ((FieldPlayerCharacter*)objects[leadingBrother])->field_352_7 = 1;
     field_11C = field_10E != 0 ? field_10E : field_110 != 0 ? field_110 : field_112;
     field_11D = field_10F + field_111 + field_113;
     for (int i = 0; i < 8; i++) {
@@ -2177,7 +2178,7 @@ void FieldManager::sub_80273E4() {
     bevs->disable();
     disable();
     for (i = 0; i < objectCount; i++) {
-        objects[i]->method3();
+        objects[i]->saveSpriteState();
     }
     field_F9_7 = 1;
 }
@@ -2280,9 +2281,9 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
     stop_all_sfx_801959C();
     sub_80F032C(evts);
     fmex = field_1C;
-    for (i = 0; i < 4; i++) {
-        if (!fmex->field_25C[i].sprite->hidden) {
-            sprite_remove(fmex->field_25C[i].sprite);
+    for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
+        if (!fmex->itemPopOuts[i].sprite->hidden) {
+            sprite_remove(fmex->itemPopOuts[i].sprite);
         }
     }
     field_10A = 0;
@@ -2335,7 +2336,7 @@ void FieldManager::start_battle_8027AC4() {
     sub_801A6B0();
     field_2B0 = field_2A9_2;
     if (brothersTogether) {
-        field_2B1_2 = luigiLeads;
+        field_2B1_2 = leadingBrother;
     } else if (field_208_6) {
         field_2B1_2 = 0;
     } else {
@@ -2348,7 +2349,7 @@ void FieldManager::start_battle_8027AC4() {
     for (i = 0; i < 2; i++) {
         FieldPlayerCharacter* player = i == 0 ? leader : follower;
 
-        if (player->field_298_0) {
+        if (player->spriteStateSaved) {
             player->field_218 = player->field_356;
             player->direction = player->field_358_0;
             player->sprite->hFlip = player->field_298_1;
@@ -2363,7 +2364,7 @@ void FieldManager::start_battle_8027AC4() {
             player->sprite->animationTicks = player->field_2A0;
             player->sprite->xScale = player->field_2A2;
             player->sprite->yScale = player->field_2A4;
-            player->field_298_0 = 0;
+            player->spriteStateSaved = 0;
             player->field_212_5 = 0;
         }
     }
@@ -2434,7 +2435,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
     sub_801A6B0();
 
     if (arg10 == true && !brothersTogether && !field_208_6 && field_2D8_0 == 0x1F) {
-        field_2D8_0 = luigiLeads ^ 1;
+        field_2D8_0 = leadingBrother ^ 1;
         followerRoomId = this->roomId;
         field_2D8_5 = follower->direction;
         field_2DC = follower->x;
@@ -3147,33 +3148,34 @@ void FieldManager::sub_802955C() {
     dword_3000C78 = sub_800063C;
 }
 
-void FieldManager::sub_8029624() {
+void FieldManager::updateItemPopOutPositions() {
     FieldStruct2* fmex = field_1C;
-    FieldStruct1* entry = fmex->field_25C;
+    ItemPopOut* entry = fmex->itemPopOuts;
     int i;
 
-    for (i = 0; i < 4; i++, entry++) {
+    for (i = 0; i < ITEM_POP_OUT_COUNT; i++, entry++) {
         if (!entry->sprite->hidden) {
-            entry->sprite->xPosition = entry->field_4 - field_27E;
-            entry->sprite->yPosition = entry->field_6 - field_280;
+            entry->sprite->xPosition = entry->x - field_27E;
+            entry->sprite->yPosition = entry->y - field_280;
         }
     }
 }
 
-void FieldManager::sub_80296D0() {
+void FieldManager::hideItemPopOuts() {
     FieldStruct2* fmex = field_1C;
     int i;
 
-    for (i = 0; i < 4; i++) {
-        if (!fmex->field_25C[i].sprite->hidden) {
-            sprite_remove(fmex->field_25C[i].sprite);
+    for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
+        if (!fmex->itemPopOuts[i].sprite->hidden) {
+            sprite_remove(fmex->itemPopOuts[i].sprite);
         }
     }
 }
 
-void FieldManager::sub_802973C(FieldObject* object, int type, bool arg3, int offset, bool playSound) {
-    sub_80262CC(object->x, object->y, object->z, object->height + ((offset * 16 + 240) * 16), type,
-                arg3, playSound);
+void FieldManager::showItemPopOutAbove(FieldObject* object, int type, bool arg3, int offset,
+                                       bool playSound) {
+    showItemPopOut(object->x, object->y, object->z, object->height + ((offset * 16 + 240) * 16), type,
+                   arg3, playSound);
 }
 
 static inline int get_Field_FC_7(FieldManager* manager) {
@@ -3858,7 +3860,7 @@ void FieldManager::sub_802A740() {
             u8 resetHeight;
 
             if (follower->blocksBrothers || follower->collidesWithBrothers) {
-                follower->method12(&objects[luigiLeads], 1, 0);
+                follower->method12(&objects[leadingBrother], 1, 0);
             }
             if (brothersForm == BROTHERS_FORM_MOLE_LUIGI && field_10E != 0) {
                 follower->method12(&objects[field_10E], field_10F, 0);
@@ -3923,7 +3925,7 @@ void FieldManager::sub_802A740() {
                 || (leader->field_26_4 & follower->field_26_4))) {
             s8 value = (s8)(leader->field_33C_0 << 1) >> 1;
 
-            if (value == (luigiLeads ^ 1) && (s8)(leader->field_33D_0 << 1) >> 1 == value
+            if (value == (leadingBrother ^ 1) && (s8)(leader->field_33D_0 << 1) >> 1 == value
                 && (s8)leader->field_342 == -1) {
                 leader->sub_804FC90();
                 follower->field_368->actionMode = leader->field_368->actionMode;
@@ -5410,7 +5412,7 @@ void FieldManager::sub_802E854(int arg) {
     }
 
     field_F8_7 = field_F8_6;
-    if (field_F8_6 && field_FA_5 == luigiLeads) {
+    if (field_F8_6 && field_FA_5 == leadingBrother) {
         field_F8_6 = 0;
         field_FA_5 ^= 1;
     }
@@ -5423,15 +5425,15 @@ void FieldManager::sub_802E854(int arg) {
 void FieldManager::sub_802EA70() {
     u16 trailIndex;
 
-    luigiLeads ^= 1;
+    leadingBrother ^= 1;
     field_209_0 = 0;
     brothersTogether = true;
     field_208_6 = 0;
     field_F8_6 = field_F8_7;
-    dword_3000FD0->engineRegisters[30] = luigiLeads;
+    dword_3000FD0->engineRegisters[30] = leadingBrother;
     dword_3000FD0->engineRegisters[32] = field_FA_5;
-    leader = (FieldPlayerCharacter*)objects[luigiLeads];
-    follower = (FieldPlayerCharacter*)objects[luigiLeads ^ 1];
+    leader = (FieldPlayerCharacter*)objects[leadingBrother];
+    follower = (FieldPlayerCharacter*)objects[leadingBrother ^ 1];
     leader->field_368->actionButton = A_BUTTON;
     leader->field_368->switchButton = R_BUTTON;
     follower->field_368->actionButton = B_BUTTON;
@@ -7356,8 +7358,8 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
         flag = (result >> 4) & 1;
         arg3 = (result >> 5) & 0x7F;
         //! Possible fake match: flag's value recomputed for the call instead of passing flag (permuter)
-        sub_80262CC(spot->tileX * 0x1000 + 0x800, spot->tileY * 0x1000 - 0x800, spot->layer << 11,
-                    0xC00, type, (result >> 4) & 1, 1);
+        showItemPopOut(spot->tileX * 0x1000 + 0x800, spot->tileY * 0x1000 - 0x800, spot->layer << 11,
+                       0xC00, type, (result >> 4) & 1, 1);
         sub_802641C(1, type, arg3, player->sprite->yPosition < 64);
         if (flag) {
             CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x1360 + spot->index, 1);
@@ -8107,7 +8109,7 @@ void FieldManager::sub_8035DB0() {
                             dword_3000FF4[2].field_10++;
                         }
                         dword_3000FF4[1].field_E--;
-                        sub_802973C(leader, 1, true, 0, false);
+                        showItemPopOutAbove(leader, 1, true, 0, false);
                         play_sfx_80195B4(0x2C, -1);
                     } else {
                         play_sfx_80195B4(0x104, -1);

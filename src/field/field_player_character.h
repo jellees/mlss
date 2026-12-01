@@ -157,14 +157,14 @@ class FieldPlayerCharacter : public FieldObject {
     u8 pad_366[0x2];
     struct PlayerAction* field_368;
     // A second sprite that follows the main one (method8), saved and restored through the fields below
-    // (method2).
+    // (createSprite).
     struct Sprite* field_36C;
     u16 field_370;
     s8 field_372; // Offsets from sprite (method8)
     s8 field_373;
     s8 field_374;
     u8 pad_375[0x3];
-    u8 field_378_0 : 1; // Restore field_36C's state in method2
+    u8 field_378_0 : 1; // Restore field_36C's state in createSprite
     u8 field_378_1 : 1;
     u8 field_378_2 : 2;
     u8 field_378_4 : 2;
@@ -221,8 +221,8 @@ class FieldPlayerCharacter : public FieldObject {
 
     // Overridden vtable slots; the others are inherited from FieldObject. The destructor (slot 1) is
     // compiler-generated (a linkonce copy at 0x081DD5B0).
-    virtual void method2(u16* arg1, u16* arg2, void* arg3);                // 0x0804857C
-    virtual void method3();                                                // 0x08048704
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3);           // 0x0804857C
+    virtual void saveSpriteState();                                        // 0x08048704
     virtual void method5();                                                // 0x080482E0
     virtual void method7(u8 force);                                        // 0x080487F0
     virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects); // 0x08048438

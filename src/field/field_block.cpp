@@ -9,7 +9,7 @@ FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
     field_33C_3 = 0;
     field_33C_1 = 0;
     field_33C_2 = 0;
-    field_33C_6 = 0;
+    itemType = 0;
     field_23B = 0;
     field_33E_1 = -1;
     field_340 = 1;
@@ -64,7 +64,7 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     }
     field_33C_1 = 0;
     field_33C_2 = 1;
-    field_33C_6 = 0;
+    itemType = 0;
     field_23B = 0;
     field_33E_1 = -1;
     field_340 = 1;
@@ -74,14 +74,14 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_34C = 0;
 }
 
-void FieldBlock::method2(u16* arg1, u16* arg2, void* arg3) {
+void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
     struct Sprite* sprite;
     int id;
     int animation;
     int index;
 
     if (!field_33C_2) {
-        FieldObject::method2(arg1, arg2, arg3);
+        FieldObject::createSprite(arg1, arg2, arg3);
         if (field_218 == SPRITE_ID(7, 0)) {
             return;
         }
@@ -119,7 +119,7 @@ void FieldBlock::method2(u16* arg1, u16* arg2, void* arg3) {
                 sprite->field_28_0 = value;
             }
         }
-        if (field_298_0) {
+        if (spriteStateSaved) {
             sprite->field_1F_0 = field_298_2;
             sprite->field_1F_2 = field_298_4;
         } else {
@@ -127,12 +127,12 @@ void FieldBlock::method2(u16* arg1, u16* arg2, void* arg3) {
             sprite->field_1F_0 = 1;
         }
         this->sprite = sprite;
-        field_298_0 = 0;
+        spriteStateSaved = 0;
         sub_80415A0();
     }
 }
 
-void FieldBlock::method3() {
+void FieldBlock::saveSpriteState() {
     if (!field_33C_0 && !field_33C_2 && field_34C != NULL) {
         field_298_1 = field_34C->hFlip;
         field_298_2 = field_34C->field_1F_0;
@@ -146,9 +146,9 @@ void FieldBlock::method3() {
         field_2A0 = field_34C->animationTicks;
         field_2A2 = field_34C->xScale;
         field_2A4 = field_34C->yScale;
-        field_298_0 = 1;
+        spriteStateSaved = 1;
     } else {
-        FieldObject::method3();
+        FieldObject::saveSpriteState();
     }
 }
 
@@ -156,9 +156,9 @@ bool FieldBlock::sub_8050EAC(int arg) {
     u16 result = sub_8116A2C(field_348[7] << 8 | field_348[6], field_348[0], arg);
     u32 value = (result >> 5) & 0x7F;
 
-    field_33C_6 = result & 0xF;
+    itemType = result & 0xF;
     if (result & 0x10) {
-        if (field_33C_6 != 0 && field_33C_6 <= 2) {
+        if (itemType != 0 && itemType <= 2) {
             if (value > 1) {
                 if (field_342 == -1) {
                     field_342 = value * 17;
@@ -206,7 +206,7 @@ void FieldBlock::sub_8050FD0() {
     } else {
         sprite_set_animation(sprite, word_83A0CF8[field_33C_3 * 2 + 1], 1);
         CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360, 0);
-        field_33C_6 = 0;
+        itemType = 0;
         field_23B = 0;
         field_33E_1 = -1;
         field_340 = 1;

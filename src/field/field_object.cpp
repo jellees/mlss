@@ -158,12 +158,12 @@ void FieldObject::sub_804034C() {
 }
 
 // https://decomp.me/scratch/TODO
-// Only constant sharing differs: the original tests field_298_0 with its own 1 but shares another 1 for
-// the `& 1` of the copied 1-bit fields, and derives some masks from each other (-7 from -13).
+// Only constant sharing differs: the original tests spriteStateSaved with its own 1 but shares another
+// 1 for the `& 1` of the copied 1-bit fields, and derives some masks from each other (-7 from -13).
 #ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/method2__11FieldObjectPUsT1Pv.s\"");
+asm_unified(".include \"asm/nonmatching/createSprite__11FieldObjectPUsT1Pv.s\"");
 #else
-void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
+void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
     struct Sprite* sprite;
     struct SpriteInfo* entry;
     int animation;
@@ -173,7 +173,7 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
     field_2A8 = arg1;
     field_2AC = arg2;
     field_334 = arg3;
-    if (field_298_0) {
+    if (spriteStateSaved) {
         sprite = sprite_create(0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
         field_26C = sub_81152FC(arg3, field_218);
     } else if (field_222 != 0xFF) {
@@ -193,7 +193,7 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
     field_214_18 = entry->field_0_29;
     field_214_20 = entry->field_0_28;
     animation2 = -1;
-    if (field_298_0) {
+    if (spriteStateSaved) {
         animation = field_29B;
         animation2 = field_29C;
         flag = field_298_1;
@@ -221,7 +221,7 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
         }
     }
     sprite->hFlip = flag;
-    if (field_298_0) {
+    if (spriteStateSaved) {
         sprite->field_1F_0 = field_298_2;
         sprite->field_1F_2 = field_298_4;
         sprite->animationEndAction = field_298_6;
@@ -236,7 +236,7 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
         sprite->field_1F_0 = 1;
     }
     sprite->speed = field_239;
-    field_298_0 = 0;
+    spriteStateSaved = 0;
     if (field_214_0 == 0 || field_214_0 == 2 || field_214_0 == 3 || field_214_0 == 5) {
         sprite->paused = true;
     }
@@ -248,8 +248,9 @@ void FieldObject::method2(u16* arg1, u16* arg2, void* arg3) {
 }
 #endif
 
-//! Possible fake match: field_214_17 is passed as `field_214_17 != 0` here and in method2 (the original
-//! reads it as `(x >> 1) & 1`); the source probably passed the result of an inline bool getter.
+//! Possible fake match: field_214_17 is passed as `field_214_17 != 0` here and in createSprite (the
+//! original reads it as `(x >> 1) & 1`); the source probably passed the result of an inline bool
+//! getter.
 void FieldObject::sub_8040790() {
     field_214_23 =
         field_218 == SPRITE_ID(0, 1) || field_218 == SPRITE_ID(0, 2) || field_218 == SPRITE_ID(0, 40);
@@ -306,8 +307,8 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
 #endif
 
 //! Possible fake match: the `& 1` on the field_299_1 copy only places the constant 1 (used for
-//! field_298_0) where the original has it.
-void FieldObject::method3() {
+//! spriteStateSaved) where the original has it.
+void FieldObject::saveSpriteState() {
     field_298_1 = sprite->hFlip;
     field_298_2 = sprite->field_1F_0;
     field_298_4 = sprite->field_1F_2;
@@ -320,7 +321,7 @@ void FieldObject::method3() {
     field_2A0 = sprite->animationTicks;
     field_2A2 = sprite->xScale;
     field_2A4 = sprite->yScale;
-    field_298_0 = 1;
+    spriteStateSaved = 1;
 }
 
 void FieldObject::method6(int arg) {

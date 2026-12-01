@@ -70,10 +70,15 @@ struct SurfboardExit {
     struct Warp warp;
 };
 
-struct FieldStruct1 {
+// Size of the item pop-out pool (FieldStruct2::itemPopOuts)
+#define ITEM_POP_OUT_COUNT 4
+
+// One of the pooled sprites of an item popping out of a block or out of the ground.
+// The sprite is SPRITE_ID(7, 9), with one animation per item type 1-15.
+struct ItemPopOut {
     struct Sprite* sprite;
-    s16 field_4;
-    s16 field_6;
+    s16 x; // Pixel position, offset by the camera in updateItemPopOutPositions
+    s16 y;
 };
 
 struct FieldStruct5 {
@@ -88,7 +93,7 @@ struct FieldStruct2 {
     u8 pad_58[0x4];
     void* field_5C[64];
     void* field_15C[64];
-    struct FieldStruct1 field_25C[4];
+    struct ItemPopOut itemPopOuts[ITEM_POP_OUT_COUNT];
     u8 field_27C[0x44];
 };
 
@@ -112,7 +117,7 @@ struct FieldBackup {
     u8 field_0_0 : 1;
     u8 field_0_1 : 1;
     u8 field_0_2 : 1;
-    u8 luigiLeads : 1;
+    u8 leadingBrother : 1; // enum Brother
     u8 field_0_4 : 1;
     u8 brothersTogether : 1;
     u8 field_0_6 : 1;
@@ -230,7 +235,7 @@ class FieldManager : public Process {
     FieldPlayerCharacter* follower;
     u32 field_208_0 : 1;
     u32 field_208_1 : 1;
-    u32 luigiLeads : 1;
+    u32 leadingBrother : 1; // enum Brother
     u32 field_208_3 : 1;
     // If brothersTogether is false, the leader is separated from the follower and the follower stays
     // where they are.
@@ -401,10 +406,10 @@ class FieldManager : public Process {
     bool sub_8025E94();
     void sub_8025F28();
     int findDigSpot(FieldObject* object);
-    void sub_80262CC(int x, int y, int z, int height, int type, bool arg6, bool playSound);
+    void showItemPopOut(int x, int y, int z, int height, int type, bool arg6, bool playSound);
     void sub_802641C(int arg1, int arg2, int arg3, int arg4);
     void sub_80264F4(u16 arg1);
-    void sub_80265EC(u16 arg1);
+    void createObjectSprites(u16 arg1);
     void make_field_objects_80267C0(int roomId);
     void sub_8026C78();
     void sub_8026E94();
@@ -458,9 +463,9 @@ class FieldManager : public Process {
     void sub_8029460();
     void sub_80294A0();
     void sub_802955C();
-    void sub_8029624();
-    void sub_80296D0();
-    void sub_802973C(FieldObject* object, int type, bool arg3, int offset, bool playSound);
+    void updateItemPopOutPositions();
+    void hideItemPopOuts();
+    void showItemPopOutAbove(FieldObject* object, int type, bool arg3, int offset, bool playSound);
     void sub_8029788();
     void sub_80297B8();
     void sub_80297D8(int arg);

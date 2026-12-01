@@ -16,7 +16,7 @@ class FieldBlock : public FieldObject {
     u32 field_33C_1 : 1;
     u32 field_33C_2 : 1;
     u32 field_33C_3 : 3;
-    u32 field_33C_6 : 4;
+    u32 itemType : 4; // Item that popped out of the block last (showItemPopOut type, 1-15)
     u32 field_33C_10 : 7;
     s32 field_33E_1 : 8; // Index into byte_83A0D18, -1 = not bouncing
     u32 field_33E_9 : 7;
@@ -29,9 +29,9 @@ class FieldBlock : public FieldObject {
 
     FieldBlock(int roomId, int index);
     FieldBlock(u8* data, u16 dataIndex, int roomId, int index);
-    virtual void method2(u16* arg1, u16* arg2, void* arg3); // 0x08050BC0
-    virtual void method3();                                 // 0x08050DB0
-    virtual void method4();                                 // 0x08051368
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3); // 0x08050BC0
+    virtual void saveSpriteState();                              // 0x08050DB0
+    virtual void method4();                                      // 0x08051368
 
     bool sub_8050EAC(int arg);
     void sub_8050FD0();

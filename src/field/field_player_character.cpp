@@ -139,8 +139,8 @@ void FieldPlayerCharacter::method8(s16 cameraX, s16 cameraY, FieldObject** objec
     }
 }
 
-void FieldPlayerCharacter::method2(u16* arg1, u16* arg2, void* arg3) {
-    FieldObject::method2(arg1, arg2, arg3);
+void FieldPlayerCharacter::createSprite(u16* arg1, u16* arg2, void* arg3) {
+    FieldObject::createSprite(arg1, arg2, arg3);
     if (field_378_0) {
         field_36C = sprite_create(0, field_370);
         sprite_set_animation(field_36C, field_37B);
@@ -162,8 +162,8 @@ void FieldPlayerCharacter::method2(u16* arg1, u16* arg2, void* arg3) {
     }
 }
 
-void FieldPlayerCharacter::method3() {
-    FieldObject::method3();
+void FieldPlayerCharacter::saveSpriteState() {
+    FieldObject::saveSpriteState();
     if (!field_36C->hidden) {
         field_378_1 = field_36C->hFlip;
         field_378_2 = field_36C->field_1F_0;
@@ -629,7 +629,7 @@ void FieldPlayerCharacter::sub_8049AB4(int mode, int animation) {
             field_36C->field_E = sprite->field_E;
             break;
         case 1:
-            FieldObject::method3();
+            FieldObject::saveSpriteState();
             field_356 = field_218;
             field_358_0 = direction;
             sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 61) : SPRITE_ID(0, 50))

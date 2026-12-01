@@ -457,8 +457,8 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             return sub_80F1A1C(this, object, script, arguments);
         case 92:
             ((FieldManager*)parentProcess)
-                ->sub_802973C(((FieldManager*)parentProcess)->objects[arguments[0]], arguments[1],
-                              arguments[2] != 0, arguments[3], false);
+                ->showItemPopOutAbove(((FieldManager*)parentProcess)->objects[arguments[0]],
+                                      arguments[1], arguments[2] != 0, arguments[3], false);
             break;
         case 85:
             object->sub_80477A8(arguments[0], arguments[1]);
@@ -1078,7 +1078,7 @@ s8 FieldEventScript::sub_80ED4EC(FieldObjectEvent* script, s32* arguments) {
         case 0:
             if (*arguments & 0x40) {
                 object = *(((FieldManager*)parentProcess)->objects
-                           + ((FieldManager*)parentProcess)->luigiLeads);
+                           + ((FieldManager*)parentProcess)->leadingBrother);
             } else {
                 object = *(((FieldManager*)parentProcess)->objects + *arguments);
             }
@@ -1134,7 +1134,7 @@ s8 FieldEventScript::sub_80ED6A8(FieldObjectEvent* script, s32* arguments) {
         ((FieldManager*)parentProcess)->field_FA_5 = arguments[0];
         ((FieldManager*)parentProcess)->sub_8028EE8();
     } else {
-        ((FieldManager*)parentProcess)->field_FA_5 = ((FieldManager*)parentProcess)->luigiLeads;
+        ((FieldManager*)parentProcess)->field_FA_5 = ((FieldManager*)parentProcess)->leadingBrother;
         ((FieldManager*)parentProcess)->field_F8_6 = arguments[1];
     }
     if (((FieldManager*)parentProcess)->field_F8_6) {
@@ -1439,7 +1439,7 @@ s8 FieldEventScript::sub_80EDEB4(FieldObject* object, FieldObjectEvent* script, 
             FieldObject* other;
 
             if (*arguments == -1) {
-                *arguments = ((FieldManager*)parentProcess)->luigiLeads;
+                *arguments = ((FieldManager*)parentProcess)->leadingBrother;
             }
             other = *(((FieldManager*)parentProcess)->objects + *arguments);
             direction = sub_80EA670(object->x, object->y, other->x, other->y);
@@ -1863,10 +1863,10 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     if (!(flags & 0x300)) {
         u8 position;
         FieldObject* leader =
-            ((FieldManager*)parentProcess)->objects[((FieldManager*)parentProcess)->luigiLeads];
+            ((FieldManager*)parentProcess)->objects[((FieldManager*)parentProcess)->leadingBrother];
 
         ((FieldManager*)parentProcess)
-            ->get_fobj_screen_pos(((FieldManager*)parentProcess)->luigiLeads, &leaderX, &leaderY);
+            ->get_fobj_screen_pos(((FieldManager*)parentProcess)->leadingBrother, &leaderX, &leaderY);
         if ((speaker->field_283 >> 1) + 0x50 < y) {
             position = 2;
             if (y - speaker->field_283 + leader->field_283 > leaderY) {

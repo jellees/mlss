@@ -160,7 +160,7 @@ class FieldObject {
     s16 field_50;
     s16 field_52;
     u8 objectIndex;      // Slot in FieldManager::objects (0 = Mario, 1 = Luigi)
-    u8 initialDirection; // Starting direction, used by method2
+    u8 initialDirection; // Starting direction, used by createSprite
     u8 pad_56[0x2];
     struct FieldObjectEvent script;
     u8 field_1EC[0x20];
@@ -283,7 +283,7 @@ class FieldObject {
     s32 field_28C;
     S_MP* field_290;
     struct Sprite* sprite;
-    u32 field_298_0 : 1;
+    u32 spriteStateSaved : 1;
     u32 field_298_1 : 1;
     u32 field_298_2 : 2;
     u32 field_298_4 : 2;
@@ -422,12 +422,12 @@ class FieldObject {
     void sub_8040804(bool mode, int animation, int flag);
     virtual ~FieldObject() {
     }
-    virtual void method2(u16* arg1, u16* arg2, void* arg3); // 0x080403C4
-    virtual void method3();                                 // 0x080409F4
-    virtual void method4();                                 // 0x08047FDC, inline in field_object.cpp
-    virtual void method5();                                 // 0x08040020
-    virtual void method6(int arg);                          // 0x08040AE0
-    virtual void method7(u8 force);                         // 0x08040C50
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3); // 0x080403C4
+    virtual void saveSpriteState();                              // 0x080409F4
+    virtual void method4();         // 0x08047FDC, inline in field_object.cpp
+    virtual void method5();         // 0x08040020
+    virtual void method6(int arg);  // 0x08040AE0
+    virtual void method7(u8 force); // 0x08040C50
     virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects);        // 0x08040CF4
     virtual void method9();                                                       // 0x08040FA0
     virtual struct OamNode* method10(struct OamNode* oam, FieldObject** objects); // 0x08041368

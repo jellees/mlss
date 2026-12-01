@@ -715,7 +715,7 @@ void FieldManager::sub_803E070() {
             } else if (battleTransitionFromEncounter) {
                 play_sfx_80195B4(word_839FE64[(field_2A9_5 + 1) * 6 + field_2A9_2], -1);
             } else {
-                play_sfx_80195B4(word_839FE64[(luigiLeads + 1) * 6 + field_2A9_2], -1);
+                play_sfx_80195B4(word_839FE64[(leadingBrother + 1) * 6 + field_2A9_2], -1);
             }
             field_290++;
             break;

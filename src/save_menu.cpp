@@ -486,14 +486,15 @@ u8 SaveMenu::sub_8128D74() {
             gGameState.field_88A_5 = 0;
             gGameState.field_88A_3 = 0;
             if (this->save->slots[stru_3000D40.slot]
-                    .data.field_4[this->save->slots[stru_3000D40.slot].data.luigiLeads]
+                    .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
                     .roomId
                 == 0x113) {
                 this->field_AF |= 2;
             }
-            name = sub_8123308(this->save->slots[stru_3000D40.slot]
-                                   .data.field_4[this->save->slots[stru_3000D40.slot].data.luigiLeads]
-                                   .roomId);
+            name =
+                sub_8123308(this->save->slots[stru_3000D40.slot]
+                                .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
+                                .roomId);
             this->field_B6 = 0;
             this->field_B5 = 0;
             if (name) {
@@ -555,10 +556,10 @@ u8 SaveMenu::sub_8128D74() {
             //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             if ((this->field_B0 & 1) == 0) {
                 u8* name1 = sub_8123308(this->entry.field_12);
-                name =
-                    sub_8123308(this->save->slots[stru_3000D40.slot]
-                                    .data.field_4[this->save->slots[stru_3000D40.slot].data.luigiLeads]
-                                    .roomId);
+                name = sub_8123308(
+                    this->save->slots[stru_3000D40.slot]
+                        .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
+                        .roomId);
 
                 if (name1 && name) {
                     if (name1 == name) {
@@ -846,7 +847,8 @@ void SaveMenu::sub_812936C() {
 
             for (i = 0; i < 2; i++) {
                 if (dword_3000FF8[i].id == 0
-                    || (!parent->brothersTogether && !parent->field_208_6 && parent->luigiLeads != i)) {
+                    || (!parent->brothersTogether && !parent->field_208_6
+                        && parent->leadingBrother != i)) {
                     sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_60, -1);
                     this->currentSprites[i] = sprite_create(5, SPRITE_ID(5, 6), 0);
                     sprite_set_animation(this->currentSprites[i], i);
@@ -1030,10 +1032,10 @@ void SaveMenu::sub_8129C98() {
             if (this->field_BA == 0xFFFF || this->entry.field_12 == 0xFFFF) {
                 name = get_text(texts, 10);
             } else if (this->field_B8 == 1 || this->field_B7) {
-                name =
-                    sub_8123308(this->save->slots[stru_3000D40.slot]
-                                    .data.field_4[this->save->slots[stru_3000D40.slot].data.luigiLeads]
-                                    .roomId);
+                name = sub_8123308(
+                    this->save->slots[stru_3000D40.slot]
+                        .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
+                        .roomId);
                 this->field_B2 = 1;
                 //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             } else if ((this->field_B0 & 1) == 0) {
