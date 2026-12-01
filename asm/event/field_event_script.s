@@ -781,7 +781,7 @@ sub_80F01D4:
 	movs r1, #0x00
 	movs r3, #0x00
 	bl __nw__FUliPcUc
-	bl sub_80E87E4
+	bl __13struc_3000FC8
 	str r0, [r4, #0x00]
 	pop {r4}
 	pop {r0}

@@ -380,17 +380,26 @@ struct Popup {
 
 struct struc_15 {
     u32 field_0;
-    u32 field_4;
+    // Font table: [0] is the default font, [n] (n = 1-5) the font of characters after 0xFF - n. A font
+    // starts with a header word (bits 0-3: line height / 4, bits 4-7: character width / 4), followed
+    // by 4-bit character widths - 1 (sub_8199624, sub_80E8944).
+    u32** field_4;
     // Probably a char string but not sure.
     u8* field_8;
-    u8 field_C;
-    u8 field_D;
+    u8 field_C; // x
+    u8 field_D; // y
     u8 field_E;
     u8 field_F;
-    u8 field_10;
+    u8 field_10_0 : 4; // Letter spacing
+    s8 field_10_4 : 4; // Line spacing
     u8 field_11;
-    u8 field_12;
-    u8 field_13;
+    u16 field_12_0 : 1; // Double line height
+    u16 field_12_1 : 1; // Double character width
+    u16 field_12_2 : 2; // Alignment (sub_8199624)
+    u16 field_12_4 : 1; // Proportional font (widths from the font)
+    u16 field_12_5 : 1; // Clear at the start of a line (sub_8199624 moves to the next line)
+    u16 field_12_6 : 4; // Space width
+    u16 field_12_10 : 6; // Width in tiles (sub_8199624)
 };
 
 struct struc_83BBDD0 {
@@ -504,26 +513,17 @@ void sub_80196E0(void);
 void sub_80FC198(void);
 void sub_812335C(void);
 void sub_8018A4C(u32);
-u8 sub_80E8878(struct struc_3000FC8*, u8, u8, u8, s16, s16, u8);
 void sub_80E8E78(struct struc_3000FC8*, u8);
 u8 sub_80E8EA0(struct struc_3000FC8*, u8);
 void sub_80F03C8(struct BEVS*);
 void sub_80E57FC();
 void sub_80E5810();
 void* sub_80E3FD8(void* buffer);
-void sub_80E76B8(struct struc_3000FCC*, struct struc_3000FB8*);
-void sub_80E7A84(struct struc_3000FCC*, struct struc_3000FCCEntry*, u16 index);
-void sub_80E85C4(struct struc_3000FCC*, struct struc_3000FCCEntry*);
-u32 sub_80E8944(struct struc_15 printer, int);
+void sub_8199888(struct struc_15*, int);
 u8* sub_80E8C28(void*, u16, u32);
 u8* sub_80E8D20(void*, u16);
 void sub_80E8F38(struct struc_3000FCC*, u16, u16);
 void sub_80E8FB8(struct struc_3000FCC*, struct struc_3000FCCEntry*, u16 x, u16 y, u8 width, u8 height);
-void sub_80E84BC(struct struc_3000FCC*, struct struc_3000FCCEntry*, u8 index, u8 width, u8 height,
-                 u16 arg5, u16 flags);
-void sub_80E7B48(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
-void sub_80E7E0C(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
-void sub_80E8228(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
 void sub_80E90CC(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
 void sub_80E91B4(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 height);
 void sub_80EFC08(struct EVTS*);
@@ -777,6 +777,11 @@ extern struct EVTS* dword_3000D78;
 extern u8 sub_8000DB4[];
 extern u8 sub_8000F9C[];
 extern u8 sub_8001010[];
+extern u8 sub_800112C[]; // Message window frame drawing routines (struc_3000FCC::sub_80E7B48)
+extern u8 sub_80013E4[];
+extern u8 sub_8001778[];
+extern u8 sub_80018A8[];
+extern u8 sub_8001A60[];
 extern u8 sub_8001AF8[];
 extern u8* dword_83D6C58[]; // Object list header per list index (see init_fobj_with_data_80FB128)
 // Callbacks a field object's script can install in FieldObjectEvent::field_140 (sub_80EE440, 0x34
@@ -799,6 +804,10 @@ extern void (*dword_3000C84)(void*, void*);
 extern struct struc_3000D18 stru_3000D18;
 extern void (*dword_3001034)(int, void*, int);
 extern int (*dword_3001038)();
+// IWRAM routine that fills the pixel rectangle (left, top)-(right, bottom) of 4bpp tiles (columns
+// tiles wide) with color (8 pixels per word).
+extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right, int bottom,
+                             u32 color);
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room

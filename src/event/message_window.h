@@ -30,13 +30,13 @@ struct struc_3000FCCEntry {
     u32 field_42_1 : 1;
     u32 field_42_2 : 1; // sub_80EB05C waits until it is set
     u32 field_42_3 : 4;
-    u32 field_42_7 : 1;
-    u32 field_43_0 : 1;
-    u32 field_43_1 : 1;
-    u32 field_43_2 : 1;
-    u32 field_43_3 : 5;
-    u32 field_44;
-    u32 field_48;
+    u32 field_42_7 : 1; // Sprite OAM bit 13 (sub_80E7A84); set for sprites at the top (sub_80E84BC)
+    u32 field_43_0 : 1; // Sprite horizontal flip (OAM bit 12)
+    u32 field_43_1 : 1; // Sprite OAM attr1 bit 14 (size)
+    u32 field_43_2 : 1; // Sprite OAM attr0 bit 15 (shape)
+    u32 field_43_3 : 5; // Sprite tile
+    u32 field_44;       // Sprite x offset (sub_80E84BC, sub_80E7A84)
+    u32 field_48;       // Sprite y offset
 };
 
 struct struc_3000FCCData {
@@ -48,9 +48,18 @@ struct struc_3000FCCData {
     u16* bgHorizontalOffset;              // Shadow BGxHOFS
     u16* bgVerticalOffset;                // Shadow BGxVOFS
     u32 field_194;                        // field_17C aligned to 32 bytes, minus the tiles address
-    u16 field_198;                        // Cleared with field_19A by sub_80E6E68
-    u16 field_19A;
-    u8 pad_19C[0x14];
+    s16 field_198;                        // Cleared with field_19A by sub_80E6E68
+    s16 field_19A;
+    s16 field_19C; // field_19C-field_1A6: window move distance, step and progress? (sub_80E71D0)
+    s16 field_19E;
+    s16 field_1A0;
+    s16 field_1A2;
+    s16 field_1A4;
+    s16 field_1A6;
+    s16 left; // Window 0 bounds around the open windows (sub_80E71D0)
+    s16 top;
+    s16 right;
+    s16 bottom;
     u16 field_1B0;
     u8 field_1B2; // Flags tested by sub_80EAEBC
     u8 field_1B3; // Passed to sub_80E7118 by sub_80EB09C
@@ -64,11 +73,11 @@ struct struc_3000FCCData {
     u16 bg : 2;
     u16 palette : 4;
     u16 field_1B6_13 : 3;
-    u8 field_1B8_0 : 1;
-    u8 field_1B8_1 : 1; // sub_80E635C doesn't call sub_80E7118 while set
-    u8 field_1B8_2 : 1; // Window 0 is on (sub_80E6E68 turns it off)
-    u8 field_1B8_3 : 5;
-    u8 pad_1B9[0x3];
+    u32 field_1B8_0 : 1;
+    u32 field_1B8_1 : 1; // sub_80E635C doesn't call sub_80E7118 while set
+    u32 field_1B8_2 : 1; // Window 0 is on (sub_80E6E68 turns it off)
+    u32 field_1B8_3 : 5;
+    u32 field_1B8_8 : 24;
 };
 
 // The 0x34-byte "AMS2" buffer (dword_3000FBC).
@@ -110,8 +119,16 @@ class struc_3000FCC {
     void sub_80E6E68();
     void sub_80E6FB8(u16 arg1);
     void sub_80E7118(u8 arg1);
-    void sub_80E71D0(u8 arg1, s16 arg2, s16 arg3, s16 arg4);
+    void sub_80E71D0(u8 flags, s16 x, s16 y, s16 speed);
     void sub_80E7438();
+    void sub_80E76B8(struct struc_3000FB8* cursor);
+    void sub_80E7A84(struct struc_3000FCCEntry* entry, u16 index);
+    void sub_80E7B48(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E7E0C(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E8228(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E85C4(struct struc_3000FCCEntry* entry);
+    void sub_80E84BC(struct struc_3000FCCEntry* entry, u8 index, u8 width, u8 height, u16 arg5,
+                     u16 flags);
     u32 sub_80E92AC(u8* text, int arg2);
     u32 sub_80E9310(u8** texts);
     void sub_80E9330(u16 arg1);
@@ -125,13 +142,19 @@ struct struc_3000FC8Entry {
     u16 field_8; // Screen position (script_cmd_show_reaction_bubble)
     u16 field_A;
     u8 field_C; // Id (sub_80EADEC, sub_80EAE30); EVTS::sub_80EF70C uses it as an object index
-    u8 pad_D;
+    u8 field_D; // Set by struc_3000FC8::sub_80E8878 (arguments[5] of script_cmd_show_reaction_bubble)
     u8 field_E; // EVTS::sub_80EF70C keeps field_8/A at the screen position of object field_C
     u8 field_F; // Active
 };
 
+// The reaction bubbles ("ABPW" entries).
 struct struc_3000FC8 {
     struct struc_3000FC8Entry* entries;
+
+    struc_3000FC8(); // 0x080E87E4
+    u8 sub_80E8878(u8 id, u8 animation, u8 follow, s16 x, s16 y, u8 arg6);
 };
+
+u32 sub_80E8944(struct struc_15 printer, int arg1);
 
 #endif

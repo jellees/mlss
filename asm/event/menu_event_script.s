@@ -270,7 +270,7 @@ sub_80F92DC:
 	movs r1, #0x00
 	movs r3, #0x00
 	bl __nw__FUliPcUc
-	bl sub_80E87E4
+	bl __13struc_3000FC8
 	str r0, [r7, #0x20]
 	ldr r2, [r7, #0x24]
 	movs r3, #0x00
@@ -1825,7 +1825,7 @@ _080FA668:
 	str r4, [sp, #0x004]
 	ldrb r4, [r5, #0x14]
 	str r4, [sp, #0x008]
-	bl sub_80E8878
+	bl sub_80E8878__13struc_3000FC8UcUcUcssUc
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
 	cmp r2, #0x3F

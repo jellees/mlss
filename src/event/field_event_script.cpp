@@ -2012,8 +2012,10 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
     if (arguments[5] == 0xFF) {
         arguments[5] = byte_83B950C[arguments[1]];
     }
-    index = sub_80E8878(dword_3000FC8, arguments[0], arguments[1], arguments[2], arguments[3],
-                        arguments[4], arguments[5]);
+    index = dword_3000FC8->sub_80E8878(arguments[0], arguments[1], arguments[2], arguments[3],
+                                       arguments[4], arguments[5]);
+    //! \bug sub_80E8878 returns 0xFF when all bubbles are in use, so this check never fails and
+    //! entry 0xFF (past the 4 entries) gets written.
     if (index != 0x3F) {
         struc_3000FC8Entry* entry = &dword_3000FC8->entries[index];
 

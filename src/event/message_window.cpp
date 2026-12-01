@@ -1,6 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "heap.h"
+#include "sprite.h"
 #include "event/message_window.h"
 
 void* dword_3000FB4; // "AMSF" buffer (sub_80E5810)
@@ -193,7 +194,7 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     tiles = entry->tiles = (u8*)sub_80E9414(field_0, columns * rows * 32) + field_4->field_194;
     dword_3001034(0, tiles, columns * rows * 32);
     sub_80E8FB8(this, entry, x, y, columns, rows);
-    sub_80E84BC(this, entry, index, width, height, arg6, flags);
+    sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
     x %= 8;
     y %= 8;
@@ -203,15 +204,15 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     field_4->field_1B4 |= field_4->field_1B2 |= 1 << index;
     switch (flags & 7) {
         case 1:
-            sub_80E7B48(this, tiles, x, y, width, height);
+            sub_80E7B48(tiles, x, y, width, height);
             sub_80E91B4(this, tiles, x, y, width, height);
             break;
         case 2:
-            sub_80E7E0C(this, tiles, x, y, width, height);
+            sub_80E7E0C(tiles, x, y, width, height);
             sub_80E91B4(this, tiles, x, y, width, height);
             break;
         case 3:
-            sub_80E8228(this, tiles, x, y, width, height);
+            sub_80E8228(tiles, x, y, width, height);
             sub_80E90CC(this, tiles, x, y, width, height);
             break;
         default:
@@ -272,7 +273,7 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
         (u8*)sub_80E9414(field_0, (width + 1) * (height + 1) * 32) + field_4->field_194;
     dword_3001034(0, tiles, (width + 1) * (height + 1) * 32);
     sub_80E8FB8(this, entry, x, y, width + 1, height + 1);
-    sub_80E84BC(this, entry, index, width, height, arg6, flags);
+    sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
     x %= 8;
     y %= 8;
@@ -282,15 +283,15 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     field_4->field_1B4 |= field_4->field_1B2 |= 1 << index;
     switch (flags & 7) {
         case 1:
-            sub_80E7B48(this, tiles, x, y, width, height);
+            sub_80E7B48(tiles, x, y, width, height);
             sub_80E91B4(this, tiles, x, y, width, height);
             break;
         case 2:
-            sub_80E7E0C(this, tiles, x, y, width, height);
+            sub_80E7E0C(tiles, x, y, width, height);
             sub_80E91B4(this, tiles, x, y, width, height);
             break;
         case 3:
-            sub_80E8228(this, tiles, x, y, width, height);
+            sub_80E8228(tiles, x, y, width, height);
             sub_80E90CC(this, tiles, x, y, width, height);
             break;
         default:
@@ -405,7 +406,7 @@ u16 struc_3000FCC::sub_80E635C() {
             field_4->field_1B6_4 = 1;
             dword_3000FB8->field_31 = 0;
         }
-        sub_80E76B8(this, cursor);
+        sub_80E76B8(cursor);
     } else if (dword_3000FB8->field_2E & gGameState.rawInput.pressed) {
         field_4->field_1B6_5 = 1;
     }
@@ -422,12 +423,12 @@ u16 struc_3000FCC::sub_80E635C() {
             continue;
         }
         if (skipText) {
-            sub_80E7A84(this, entry, i);
+            sub_80E7A84(entry, i);
             result |= 1 << i;
             continue;
         }
         if (entry->field_42_1) {
-            sub_80E7A84(this, entry, i);
+            sub_80E7A84(entry, i);
             field_4->field_1B2 &= ~(1 << i);
             field_4->field_1B3 |= 1 << i;
             entry->field_41_3 = 0;
@@ -437,19 +438,19 @@ u16 struc_3000FCC::sub_80E635C() {
             continue;
         }
         if (entry->field_42_2) {
-            sub_80E7A84(this, entry, i);
+            sub_80E7A84(entry, i);
             entry->field_41_3 = 0;
             result |= 1 << i;
             continue;
         }
         if (field_4->field_1B6_6 && field_4->field_1B5 == i) {
-            sub_80E7A84(this, entry, i);
+            sub_80E7A84(entry, i);
             entry->field_41_3 = 0;
             result |= 1 << i;
             continue;
         }
         if (entry->field_3A != 0) {
-            sub_80E7A84(this, entry, i);
+            sub_80E7A84(entry, i);
             entry->field_41_3 = 0;
             entry->field_3A--;
             result |= 1 << i;
@@ -482,7 +483,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     }
                     break;
                 case 1:
-                    sub_80E85C4(this, entry);
+                    sub_80E85C4(entry);
                     entry->field_42_1 = 1;
                     entry->field_42_0 = 0;
                     state = 0;
@@ -610,7 +611,7 @@ u16 struc_3000FCC::sub_80E635C() {
                         if (entry->field_42_0 | entry->field_42_1) {
                             break;
                         }
-                        sub_80E7A84(this, entry, i);
+                        sub_80E7A84(entry, i);
                         result |= 1 << i;
                         sub_80E8F38(this, entry->field_41_5, state);
                         entry->field_41_3 = 0;
@@ -626,7 +627,7 @@ u16 struc_3000FCC::sub_80E635C() {
                         (entry->width + 1) * (entry->height + 1) * 32, 0x20, 0);
             entry->field_32 = 0;
         }
-        sub_80E7A84(this, entry, i);
+        sub_80E7A84(entry, i);
         result |= 1 << i;
         sub_80E8F38(this, entry->field_41_5, state);
         entry->field_41_3 = (state == 0 || state == 2) ? 0 : 3;
@@ -682,5 +683,752 @@ void struc_3000FCC::sub_80E6E68() {
         data->field_19A = 0;
         data->field_198 = 0;
         data->field_1B8_2 = 0;
+    }
+}
+
+// Closes window index like sub_80E6E68, and turns window 0 off if it was the last one open.
+void struc_3000FCC::sub_80E6FB8(u16 index) {
+    struc_3000FCCData* data;
+    struc_3000FCCEntry* entry;
+    u16 x;
+    u16 y;
+    u8 right;
+    u8 bottom;
+    u16 row;
+    u16 column;
+
+    if (!((field_4->field_1B2 >> index) & 1)) {
+        return;
+    }
+    entry = &field_4->entries[index];
+    x = entry->x >> 3;
+    y = entry->y >> 3;
+    right = entry->width + x + 1;
+    bottom = entry->height + y + 1;
+    sub_80E9384(field_0, (int)(entry->tiles - field_4->field_194));
+    entry->tiles = NULL;
+    for (row = y; row < bottom; row++) {
+        for (column = x; column < right; column++) {
+            field_4->tilemap[row * 32 + column] = field_4->field_1B0;
+        }
+    }
+    field_4->field_1B2 &= ~(1 << index);
+    field_4->field_1B4 &= field_4->field_1B2;
+    entry->printer.field_8 = NULL;
+    data = field_4;
+    //! Possible fake match: & 1 on a 1-bit field.
+    if (data->field_1B2 == 0 && data->field_1B8_2 & 1) {
+        BUFFER_REG_DISPCNT ^= DISPCNT_WIN0_ON;
+        *data->bgHorizontalOffset = 0;
+        *data->bgVerticalOffset = 0;
+        data->field_19A = 0;
+        data->field_198 = 0;
+        data->field_1B8_2 = 0;
+    }
+}
+
+// Copies the tile map areas of the windows in mask (bits 0-4) to the background's screen block in
+// VRAM (sub_8018218).
+// Regalloc: x gets r5 instead of r4 (and the byte offset r1 instead of r5). Reusing offset for
+// *bgControl & 0x1F00 gets one step closer; the permuter found nothing else.
+// https://decomp.me/scratch/TODO
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_80E7118__13struc_3000FCCUc.s\"");
+#else
+void struc_3000FCC::sub_80E7118(u8 mask) {
+    struc_3000FCCEntry* entry;
+    s16 i;
+    u8* screen;
+    u16 x;
+    u16 y;
+    u32 offset;
+    u16* start;
+    u32 size;
+
+    if (mask == 0) {
+        return;
+    }
+    screen = (u8*)(VRAM + ((*field_4->bgControl & 0x1F00) << 3));
+    for (i = 0, entry = field_4->entries; i < 5; i++, entry++) {
+        if (!((mask >> i) & 1)) {
+            continue;
+        }
+        x = entry->x >> 3;
+        y = entry->y >> 3;
+        offset = y * 32 + x;
+        start = &field_4->tilemap[offset];
+        size = (u8*)(field_4->tilemap + (y + entry->height + 1) * 32 + (entry->width + x + 2))
+               - (u8*)start;
+        sub_8018218(start, screen + offset * 2, size, 0x20, 0);
+    }
+}
+#endif
+
+// Probably starts moving the windows by (x, y) (pixels, or tiles when flags & 1): field_19C/19E =
+// distance and field_1A0/1A2 = step per frame (1/16 pixels), field_1A4/1A6 = progress. With
+// (flags >> 1) & 3 == 1 the step has length speed ((speed & 0xF) * 4 if speed & 0x40, else
+// speed * 64) along (x, y); otherwise the move takes speed frames. Window 0 is turned on around
+// the open windows the first time.
+void struc_3000FCC::sub_80E71D0(u8 flags, s16 x, s16 y, s16 speed) {
+    struc_3000FCCData* data;
+    struc_3000FCCEntry* entry;
+    s16 i;
+    int length;
+
+    if (flags & 1) {
+        x <<= 4;
+        y <<= 4;
+    }
+    if (((flags >> 1) & 3) == 1) {
+        length = ((int (*)(int))dword_3001038)((x * x + y * y) << 4);
+        if (speed & 0x40) {
+            speed = (speed & 0xF) << 2;
+        } else {
+            speed <<= 6;
+        }
+        field_4->field_1A0 = speed * x / length;
+        field_4->field_1A2 = speed * y / length;
+    } else {
+        field_4->field_1A0 = (x << 4) / speed;
+        field_4->field_1A2 = (y << 4) / speed;
+    }
+    field_4->field_19C = x << 4;
+    field_4->field_19E = y << 4;
+    if (field_4->field_1B8_2) {
+        return;
+    }
+    field_4->right = field_4->bottom = field_4->field_1A4 = field_4->field_1A6 = 0;
+    field_4->left = 240;
+    field_4->top = 160;
+    field_4->field_1B8_2 = 1;
+    for (i = 0, entry = field_4->entries; i < 5; i++, entry++) {
+        if (!((field_4->field_1B2 >> i) & 1)) {
+            continue;
+        }
+        if (entry->x < field_4->left) {
+            field_4->left = entry->x;
+        }
+        if (entry->y < field_4->top) {
+            field_4->top = entry->y;
+        }
+        if (entry->x + entry->width * 8 > field_4->right) {
+            field_4->right = entry->x + entry->width * 8;
+        }
+        if (entry->y + entry->height * 8 > field_4->bottom) {
+            field_4->bottom = entry->y + entry->height * 8;
+        }
+    }
+    data = field_4;
+    *data->bgHorizontalOffset = 0;
+    *data->bgVerticalOffset = 0;
+    BUFFER_REG_DISPCNT |= DISPCNT_WIN0_ON;
+    BUFFER_REG_WIN0H = (data->left << 8) | data->right;
+    BUFFER_REG_WIN0V = (data->top << 8) | data->bottom;
+    BUFFER_REG_WININ = 0x3F;
+    BUFFER_REG_WINOUT = 0x3E;
+}
+
+// Moves the windows started by sub_80E71D0 one step: advances field_1A4/1A6 by field_1A0/1A2 until
+// they reach field_19C/19E, moves window 0 along (kept on screen) and scrolls BG0.
+void struc_3000FCC::sub_80E7438() {
+    struc_3000FCCData* data;
+    struc_3000FCCData* window;
+    s16 dx;
+    s16 dy;
+
+    if (!field_4->field_1B8_2) {
+        return;
+    }
+    field_4->field_1A4 += field_4->field_1A0;
+    field_4->field_1A6 += field_4->field_1A2;
+    data = field_4;
+    dx = data->field_1A4 / 16 - data->field_198;
+    dy = data->field_1A6 / 16 - data->field_19A;
+    data->left += dx;
+    field_4->top += dy;
+    field_4->right += dx;
+    field_4->bottom += dy;
+    if (field_4->field_1A0 >= 0) {
+        if (field_4->field_1A4 >= field_4->field_19C) {
+            field_4->field_1A4 = field_4->field_19C;
+            field_4->field_1A0 = 0;
+        }
+        if (field_4->left > 240) {
+            field_4->left = 240;
+        }
+        if (field_4->right > 240) {
+            field_4->right = 240;
+        }
+    } else {
+        if (field_4->field_1A4 <= field_4->field_19C) {
+            field_4->field_1A4 = field_4->field_19C;
+            field_4->field_1A0 = 0;
+        }
+        if (field_4->left < 0) {
+            field_4->left = 0;
+        }
+        if (field_4->right < 0) {
+            field_4->right = 0;
+        }
+    }
+    if (field_4->field_1A2 >= 0) {
+        if (field_4->field_1A6 >= field_4->field_19E) {
+            field_4->field_1A6 = field_4->field_19E;
+            field_4->field_1A2 = 0;
+        }
+        if (field_4->top > 160) {
+            field_4->top = 160;
+        }
+        if (field_4->bottom > 160) {
+            field_4->bottom = 160;
+        }
+    } else {
+        if (field_4->field_1A6 <= field_4->field_19E) {
+            field_4->field_1A6 = field_4->field_19E;
+            field_4->field_1A2 = 0;
+        }
+        if (field_4->top < 0) {
+            field_4->top = 0;
+        }
+        if (field_4->bottom < 0) {
+            field_4->bottom = 0;
+        }
+    }
+    BUFFER_REG_BG0HOFS = -(field_4->field_198 = field_4->field_1A4 / 16);
+    BUFFER_REG_BG0VOFS = -(field_4->field_19A = field_4->field_1A6 / 16);
+    //! Possible fake match: assigning window inside the expression loads the register address first.
+    BUFFER_REG_WIN0H = ((window = field_4)->left << 8) | window->right;
+    BUFFER_REG_WIN0V = (window->top << 8) | window->bottom;
+}
+
+// Draws the choice cursor (one OAM entry at gGameState.oamCursor) at its position plus the window
+// offset (field_198/field_19A), in style field_4_1 (0-2), animated by field_4_3 (frame) and field_4_6
+// (frame timer).
+void struc_3000FCC::sub_80E76B8(struc_3000FB8* cursor) {
+    u16* oam;
+    s16 x;
+    s16 y;
+
+    oam = gGameState.oamCursor;
+    x = cursor->field_0 + field_4->field_198;
+    y = cursor->field_2 + field_4->field_19A;
+    if (x < -12 || x > 252 || y < -12 || y > 172) {
+        return;
+    }
+    switch (cursor->field_4_1) {
+        case 0:
+            switch (cursor->field_4_3) {
+                case 0:
+                    *oam++ = (y + 3) & 0xFF;
+                    break;
+                case 1:
+                    *oam++ = (y + 6) & 0xFF;
+                    break;
+            }
+            *oam++ = (x + 1) & 0x1FF;
+            if (cursor->field_4_6 > 20) {
+                cursor->field_4_3 ^= 1;
+                cursor->field_4_6 = 0;
+            }
+            *oam++ = 0xF004;
+            break;
+        case 1:
+            *oam++ = (y + 3) & 0x1FF;
+            *oam++ = (cursor->field_0 + field_4->field_198 + 1) & 0xFF;
+            switch (cursor->field_4_3) {
+                case 0:
+                    if (cursor->field_4_6 > 40) {
+                        cursor->field_4_3 = 1;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 1:
+                    if (cursor->field_4_6 > 20) {
+                        cursor->field_4_3 = 0;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+            }
+            *oam++ = (cursor->field_4_3 + 17) | 0xF000;
+            break;
+        case 2:
+            *oam++ = (y - 8) & 0xFF;
+            switch (cursor->field_4_3) {
+                case 0:
+                    *oam++ = ((x - 16) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 != 0) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 1:
+                    *oam++ = ((x - 15) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 != 0) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 2:
+                    *oam++ = ((x - 14) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 > 2) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 3:
+                    *oam++ = ((x - 13) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 > 4) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 4:
+                    *oam++ = ((x - 12) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 > 6) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 5:
+                    *oam++ = ((x - 13) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 > 4) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 6:
+                    *oam++ = ((x - 14) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 > 2) {
+                        cursor->field_4_3++;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+                case 7:
+                    *oam++ = ((x - 15) & 0x1FF) | 0x4000;
+                    if (cursor->field_4_6 != 0) {
+                        cursor->field_4_3 = 0;
+                        cursor->field_4_6 = 0;
+                    }
+                    break;
+            }
+            *oam++ = 0xF000;
+            break;
+    }
+    cursor->field_4_6++;
+    oam++;
+    gGameState.oamCursor = oam;
+}
+
+// Draws the sprite of window entry (one OAM entry at gGameState.oamCursor, if flags & 0x38) at its
+// position plus field_44/field_48 and the window offset. index is unused.
+void struc_3000FCC::sub_80E7A84(struc_3000FCCEntry* entry, u16 index) {
+    u16* oam;
+    s16 x;
+    s16 y;
+
+    if (!(entry->flags & 0x38)) {
+        return;
+    }
+    x = entry->x + entry->field_44 + field_4->field_198;
+    y = entry->y + entry->field_48 + field_4->field_19A;
+    if (x < -12 || x > 252 || y < -12 || y > 172) {
+        return;
+    }
+    oam = gGameState.oamCursor;
+    *oam++ = (entry->field_43_2 << 15) | (y & 0xFF);
+    *oam++ =
+        (entry->field_43_1 << 14) | (x & 0x1FF) | (entry->field_42_7 << 13) | (entry->field_43_0 << 12);
+    *oam++ = entry->field_43_3 | 0xF000;
+    oam++;
+    gGameState.oamCursor = oam;
+}
+
+// ARM routines of the "AMSF" buffer (sub_80E5810) that draw frame tiles into a window's tiles
+// (columns tiles wide): AMSF_FUNC(type, func) is the RAM copy of the ROM routine func.
+#define AMSF_FUNC(type, func) ((type)((u8*)dword_3000FB4 + (func - sub_8001010)))
+// sub_8001010
+typedef void (*FrameDrawFunc5)(u8* tiles, u8* frame, u16 x, u16 y, u8 columns);
+// sub_800112C, sub_8001778, sub_80018A8
+typedef void (*FrameDrawFunc)(u8* tiles, u8* frame, u16 x, u16 y, u8 columns, u16 count);
+// sub_80013E4, sub_8001A60
+typedef void (*FrameDrawFunc7)(u8* tiles, u8* frame, u16 x, u16 y, u8 columns, u16 arg5, u16 count);
+#define FRAME_DRAW_FUNC(func) AMSF_FUNC(FrameDrawFunc, func)
+
+// Draws frame style 1 into tiles (window at (x, y), width x height tiles): copies each piece's
+// frame tiles (field_180) into an "AMCG" buffer and draws it with the AMSF routines.
+void struc_3000FCC::sub_80E7B48(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    u8* frame;
+    u8 columns;
+    u8* buffer;
+
+    frame = field_4->field_180;
+    columns = width + 1;
+    buffer = (u8*)heap_alloc(1, 0x80, "AMCG");
+    DmaCopy32(3, frame + 0xC0, buffer, 0x20);
+    DmaCopy32(3, frame + 0xE0, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x40, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y + 4, columns, 3);
+    DmaCopy32(3, frame + 0x40, buffer, 0x20);
+    DmaCopy32(3, frame + 0x100, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x120, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 3) * 8, y + 4, columns, 3);
+    FRAME_DRAW_FUNC(sub_8001778)(tiles, buffer, 24, y + 4, columns, width - 5);
+    DmaCopy32(3, frame + 0x140, buffer, 0x20);
+    DmaCopy32(3, frame + 0x160, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x60, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y + (height - 1) * 8 - 4, columns, 3);
+    DmaCopy32(3, frame + 0x60, buffer, 0x20);
+    DmaCopy32(3, frame + 0x180, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x1A0, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 3) * 8, y + (height - 1) * 8 - 4, columns,
+                                 3);
+    FRAME_DRAW_FUNC(sub_8001778)(tiles, buffer, 24, y + (height - 1) * 8 - 4, columns, width - 5);
+    DmaCopy32(3, frame + 0x80, buffer, 0x20);
+    FRAME_DRAW_FUNC(sub_80018A8)(tiles, buffer, x, y + 12, columns, height - 3);
+    DmaCopy32(3, frame + 0xA0, buffer, 0x20);
+    FRAME_DRAW_FUNC(sub_80018A8)(tiles, buffer, x + (width - 1) * 8, y + 12, columns, height - 3);
+    heap_free(buffer);
+}
+
+// Draws frame style 2 into tiles like sub_80E7B48 (window at (x, y), width x height tiles).
+void struc_3000FCC::sub_80E7E0C(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    u8* frame;
+    u8 columns;
+    u8* buffer;
+
+    frame = field_4->field_180;
+    columns = width + 1;
+    buffer = (u8*)heap_alloc(1, 0x80, "AMCG");
+    DmaCopy32(3, frame + 0x320, buffer, 0x20);
+    DmaCopy32(3, frame + 0x340, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x1C0, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y, columns, 3);
+    DmaCopy32(3, frame + 0x300, buffer, 0x20);
+    AMSF_FUNC(FrameDrawFunc5, sub_8001010)(tiles, buffer, x, y + 8, columns);
+    DmaCopy32(3, frame + 0x3E0, buffer, 0x20);
+    DmaCopy32(3, frame + 0x400, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x220, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y + (height - 1) * 8, columns, 3);
+    DmaCopy32(3, frame + 0x3C0, buffer, 0x20);
+    AMSF_FUNC(FrameDrawFunc5, sub_8001010)(tiles, buffer, x, y + (height - 2) * 8, columns);
+    DmaCopy32(3, frame + 0x200, buffer, 0x20);
+    DmaCopy32(3, frame + 0x360, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x380, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 3) * 8, y, columns, 3);
+    DmaCopy32(3, frame + 0x3A0, buffer, 0x20);
+    AMSF_FUNC(FrameDrawFunc5, sub_8001010)(tiles, buffer, x + (width - 1) * 8, y + 8, columns);
+    DmaCopy32(3, frame + 0x260, buffer, 0x20);
+    DmaCopy32(3, frame + 0x420, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x440, buffer + 0x40, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 3) * 8, y + (height - 1) * 8, columns, 3);
+    DmaCopy32(3, frame + 0x460, buffer, 0x20);
+    AMSF_FUNC(FrameDrawFunc5, sub_8001010)(tiles, buffer, x + (width - 1) * 8, y + (height - 2) * 8,
+                                           columns);
+    DmaCopy32(3, frame + 0x280, buffer, 0x20);
+    DmaCopy32(3, frame + 0x2A0, buffer + 0x20, 0x20);
+    AMSF_FUNC(FrameDrawFunc7, sub_8001A60)(tiles, buffer, x, y + 16, columns, 2, (height - 3) >> 1);
+    DmaCopy32(3, frame + 0x1C0, buffer, 0x20);
+    DmaCopy32(3, frame + 0x1E0, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x200, buffer + 0x40, 0x20);
+    AMSF_FUNC(FrameDrawFunc7, sub_80013E4)(tiles, buffer, x + 24, y, columns, 3, (width - 4) / 3);
+    DmaCopy32(3, frame + 0x220, buffer, 0x20);
+    DmaCopy32(3, frame + 0x240, buffer + 0x20, 0x20);
+    DmaCopy32(3, frame + 0x260, buffer + 0x40, 0x20);
+    AMSF_FUNC(FrameDrawFunc7, sub_80013E4)(tiles, buffer, x + 24, y + (height - 1) * 8, columns, 3,
+                                           (width - 4) / 3);
+    DmaCopy32(3, frame + 0x2C0, buffer, 0x20);
+    DmaCopy32(3, frame + 0x2E0, buffer + 0x20, 0x20);
+    AMSF_FUNC(FrameDrawFunc7, sub_8001A60)(tiles, buffer, x + (width - 1) * 8, y + 16, columns, 2,
+                                           (height - 3) >> 1);
+    heap_free(buffer);
+}
+
+// Draws frame style 3 into tiles like sub_80E7B48 (window at (x, y), width x height tiles).
+void struc_3000FCC::sub_80E8228(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    u8* frame;
+    u8 columns;
+    u8* buffer;
+
+    frame = field_4->field_180;
+    columns = width + 1;
+    buffer = (u8*)heap_alloc(1, 0x80, "AMCG");
+    DmaCopy32(3, frame + 0x480, buffer, 0x20);
+    DmaCopy32(3, frame + 0x4A0, buffer + 0x20, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y, columns, 2);
+    DmaCopy32(3, frame + 0x4A0, buffer, 0x20);
+    DmaCopy32(3, frame + 0x4C0, buffer + 0x20, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 2) * 8, y, columns, 2);
+    FRAME_DRAW_FUNC(sub_8001778)(tiles, buffer, 16, y, columns, width - 3);
+    DmaCopy32(3, frame + 0x540, buffer, 0x20);
+    DmaCopy32(3, frame + 0x560, buffer + 0x20, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x, y + (height - 1) * 8, columns, 2);
+    DmaCopy32(3, frame + 0x560, buffer, 0x20);
+    DmaCopy32(3, frame + 0x580, buffer + 0x20, 0x20);
+    FRAME_DRAW_FUNC(sub_800112C)(tiles, buffer, x + (width - 2) * 8, y + (height - 1) * 8, columns, 2);
+    FRAME_DRAW_FUNC(sub_8001778)(tiles, buffer, 16, y + (height - 1) * 8, columns, width - 3);
+    DmaCopy32(3, frame + 0x4E0, buffer, 0x20);
+    FRAME_DRAW_FUNC(sub_80018A8)(tiles, buffer, x, y + 8, columns, height - 2);
+    DmaCopy32(3, frame + 0x520, buffer, 0x20);
+    FRAME_DRAW_FUNC(sub_80018A8)(tiles, buffer, x + (width - 1) * 8, y + 8, columns, height - 2);
+    heap_free(buffer);
+}
+
+// Sets up the sprite of window entry (drawn by sub_80E7A84) from flags: bits 3-6 = sprite type,
+// bit 7 = horizontal flip, bits 8-10 = placement (0: at the top, field_42_7 set; 1: at the bottom of
+// a window height tiles high), arg5 = x offset.
+void struc_3000FCC::sub_80E84BC(struc_3000FCCEntry* entry, u8 index, u8 width, u8 height, u16 arg5,
+                                u16 flags) {
+    int placement;
+
+    if (!(flags & 0x38)) {
+        return;
+    }
+    placement = (flags & 0x700) >> 8;
+    if (placement > 1) {
+        return;
+    }
+    if (placement < 0) {
+        return;
+    }
+    entry->field_44 = arg5;
+    entry->field_43_0 = (flags & 0x80) >> 7;
+    if (placement == 0) {
+        entry->field_42_7 = 1;
+    } else {
+        entry->field_48 = height * 8;
+    }
+    entry->field_48 -= 8;
+    switch ((flags & 0x78) >> 3) {
+        case 1:
+        case 3:
+            entry->field_43_3 = 5;
+            entry->field_43_2 = 1;
+            entry->field_44 -= 4;
+            break;
+        case 9:
+        case 11:
+            entry->field_43_3 = 9;
+            entry->field_43_1 = 1;
+            entry->field_44 -= 8;
+            break;
+        case 2:
+            entry->field_43_3 = 7;
+            entry->field_43_2 = 1;
+            entry->field_44 -= 4;
+            break;
+        case 10:
+            entry->field_43_3 = 13;
+            entry->field_43_1 = 1;
+            entry->field_44 -= 8;
+            break;
+    }
+}
+
+// Fills the window's tiles inside a border of border tiles with palette color color (inlined into
+// sub_80E85C4).
+static inline void sub_80E85EA(struc_3000FCCEntry* entry, s16 x, s16 y, u8 width, u8 height, u16 border,
+                               u8 color) {
+    u8* tiles = entry->tiles;
+
+    dword_3000F8C(tiles, entry->width + 1, x + border * 8, y + border * 8,
+                  x + (u16)(width - border) * 8, y + (u16)(height - border) * 8, color * 0x11111111);
+}
+
+// Clears the text area of window entry (inside the frame for frame styles 1-3) and its VRAM tiles,
+// and moves its text printer back to the first line.
+void struc_3000FCC::sub_80E85C4(struc_3000FCCEntry* entry) {
+    struc_15* printer;
+
+    switch (entry->flags & 7) {
+        case 1:
+        case 2:
+            sub_80E85EA(entry, entry->x % 8, entry->y % 8, entry->width, entry->height, 1, 5);
+            break;
+        case 3:
+            sub_80E85EA(entry, entry->x % 8, entry->y % 8, entry->width, entry->height, 1, 8);
+            break;
+        default:
+            sub_80E85EA(entry, entry->x % 8, entry->y % 8, entry->width, entry->height, 0, 0);
+            break;
+    }
+    sub_8018218(entry->tiles, entry->tiles - field_4->field_194,
+                (entry->width + 1) * ((entry->height + 1) << 2) * 8, 0x20, 0);
+    printer = &entry->printer;
+    printer->field_C = 0;
+    printer->field_D =
+        entry->y % 8 + 9 + (entry->height - 4 <= 5 ? byte_83B9530[entry->height - 4] : 3);
+    printer->field_12_5 = 0;
+    printer->field_8++;
+    printer->field_12_0 = 0;
+    printer->field_12_1 = 0;
+    printer->field_12_2 = 0;
+    printer->field_12_4 = 1;
+}
+
+// Allocates the 4 reaction bubble entries, loads their palette and creates their sprites.
+struc_3000FC8::struc_3000FC8() {
+    struc_3000FC8Entry* entry;
+    s16 i;
+    u32 mask;
+
+    entry = entries = (struc_3000FC8Entry*)heap_alloc(1, 4 * sizeof(struc_3000FC8Entry), "ABPW");
+    dword_3001034(0, entry, 4 * sizeof(struc_3000FC8Entry));
+    sub_8021574(7, PALETTE_ID(7, 1), 1, 0, 0, &mask, 15);
+    for (i = 4; i > 0; i--, entry++) {
+        entry->field_C = 0xFF;
+        Sprite* sprite = entry->sprite = sprite_create(0, SPRITE_ID(7, 4));
+        sprite->field_1F_0 = 0;
+        sprite->field_1F_2 = 0;
+        sprite->field_1F_4 = 0;
+        sprite->field_1F_6 = 0;
+        sprite_set_animation(sprite, 0);
+    }
+}
+
+// Shows a reaction bubble with animation over object id (follow: keep it at the object's screen
+// position, EVTS::sub_80EF70C) at offset (x, y) in the first free entry. Returns the entry index, or
+// 0xFF when all 4 are in use.
+u8 struc_3000FC8::sub_80E8878(u8 id, u8 animation, u8 follow, s16 x, s16 y, u8 arg6) {
+    struc_3000FC8Entry* entry;
+    s16 i;
+
+    for (i = 0, entry = entries; i < 4; i++, entry++) {
+        if (entry->field_F == 0) {
+            Sprite* sprite = entry->sprite;
+
+            sprite_set_animation(sprite, animation);
+            entry->field_C = id;
+            entry->field_E = follow;
+            entry->field_4 = x;
+            entry->field_6 = y;
+            entry->field_8 = 0;
+            entry->field_A = 0;
+            entry->field_D = arg6;
+            entry->field_F = 1;
+            sprite->field_1F_6 = 1;
+            sprite->field_1F_4 = 1;
+            sprite->field_1F_2 = 1;
+            sprite->field_1F_0 = 1;
+            sprite->field_E = 0;
+            sprite_show(sprite);
+            return i;
+        }
+    }
+    return 0xFF;
+}
+
+// Measures text printed by printer (passed by value, so it isn't changed): returns the width of the
+// widest line << 16 | the height. With arg1 & 1, control code 0x11 argument 1 ends a block (the
+// size is taken over the largest block) instead of ending the text.
+u32 sub_80E8944(struc_15 printer, int arg1) {
+    u32 maxX;
+    u32 width;
+    u32 height;
+    u32 startX;
+    u32 startY;
+    u32 bottom;
+    u32 lineHeight;
+    u8 c;
+    u32 end = 0; // Never set: the original tests a variable that is always 0 here
+
+    if (printer.field_8 == NULL) {
+        return 0;
+    }
+    bottom = 0;
+    maxX = 0;
+    height = 0;
+    width = 0;
+    lineHeight = (**printer.field_4 & 0xF) * 4;
+    printer.field_D = 32;
+    startX = printer.field_C;
+    startY = printer.field_D;
+    printer.field_12_5 = 1;
+    c = *printer.field_8;
+    while (1) {
+        if (maxX < printer.field_C) {
+            maxX = printer.field_C;
+        }
+        if (!printer.field_12_5) {
+            printer.field_C = 0;
+            printer.field_D += printer.field_10_4 + lineHeight;
+            lineHeight = (**printer.field_4 & 0xF) * 4;
+            printer.field_12_5 = 1;
+        }
+        if (bottom < printer.field_D + lineHeight) {
+            bottom = printer.field_D + lineHeight;
+        }
+        if (c == 0) {
+            bottom -= 32;
+            if (width < maxX) {
+                width = maxX;
+            }
+            if (height < bottom) {
+                height = bottom;
+            }
+            return (height & 0xFFFF) | (width << 16);
+        }
+        if (c == 0xFF) {
+            u8 code = (printer.field_8[1] & 0xE0) == 0 ? printer.field_8[1] & 0x1F : 0;
+
+            c = printer.field_8[2];
+            printer.field_8 += 2;
+            sub_8199888(&printer, 1);
+            if (code == 0x11 && c == 1) {
+                if (c & arg1) {
+                    printer.field_C = startX;
+                    printer.field_D = startY;
+                    printer.field_12_5 = 1;
+                    bottom -= 32;
+                    if (width < maxX) {
+                        width = maxX;
+                    }
+                    if (height < bottom) {
+                        height = bottom;
+                    }
+                    bottom = 0;
+                    maxX = 0;
+                } else {
+                    c = 0;
+                    continue;
+                }
+            }
+        } else if (c == ' ') {
+            printer.field_C += printer.field_12_6;
+            printer.field_8++;
+        } else {
+            u32* font;
+            u8 header;
+            u32 fontHeight;
+            int index = 0xFF - c;
+
+            if (index <= 5 && printer.field_4[index] != NULL) {
+                printer.field_8++;
+                font = printer.field_4[index];
+            } else {
+                font = printer.field_4[0];
+            }
+            header = *font;
+            c = *printer.field_8;
+            fontHeight = (header & 0xF) * 4;
+            if (printer.field_12_0) {
+                fontHeight = (header & 0xF) * 8;
+            }
+            if (lineHeight < fontHeight) {
+                lineHeight = fontHeight;
+            }
+            printer.field_C += printer.field_10_0;
+            if (printer.field_12_4) {
+                printer.field_C += (((font[c / 8 + 1] >> ((c & 7) * 4)) & 0xF) + 1)
+                                   << printer.field_12_1;
+            } else {
+                // (header >> 4) * 4, written so it masks like the original
+                printer.field_C += ((header >> 2) & 0xFC) << printer.field_12_1;
+            }
+            printer.field_8++;
+        }
+        if (end && *printer.field_8 == 0) {
+            printer.field_8 = (u8*)end;
+        }
+        c = *printer.field_8;
     }
 }
