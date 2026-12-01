@@ -642,3 +642,45 @@ u16 struc_3000FCC::sub_80E635C() {
     field_4->field_1B6_5 = 0;
     return result;
 }
+
+// Closes all open windows: fills their tile map areas with field_1B0, frees their tiles and turns
+// window 0 off if field_1B8_2 is set.
+void struc_3000FCC::sub_80E6E68() {
+    struc_3000FCCData* data;
+    struc_3000FCCEntry* entry;
+    u16 i;
+    u16 x;
+    u16 y;
+    u8 right;
+    u8 bottom;
+    u16 row;
+    u16 column;
+
+    for (i = 0, entry = field_4->entries; i < 5; i++, entry++) {
+        if (!((field_4->field_1B2 >> i) & 1)) {
+            continue;
+        }
+        x = entry->x >> 3;
+        y = entry->y >> 3;
+        right = entry->width + x + 1;
+        bottom = entry->height + y + 1;
+        sub_80E9384(field_0, (int)(entry->tiles - field_4->field_194));
+        entry->tiles = NULL;
+        for (row = y; row < bottom; row++) {
+            for (column = x; column < right; column++) {
+                field_4->tilemap[row * 32 + column] = field_4->field_1B0;
+            }
+        }
+        entry->printer.field_8 = NULL;
+    }
+    field_4->field_1B2 = field_4->field_1B4 = 0;
+    data = field_4;
+    if (data->field_1B8_2) {
+        BUFFER_REG_DISPCNT ^= DISPCNT_WIN0_ON;
+        *data->bgHorizontalOffset = 0;
+        *data->bgVerticalOffset = 0;
+        data->field_19A = 0;
+        data->field_198 = 0;
+        data->field_1B8_2 = 0;
+    }
+}

@@ -48,7 +48,9 @@ struct struc_3000FCCData {
     u16* bgHorizontalOffset;              // Shadow BGxHOFS
     u16* bgVerticalOffset;                // Shadow BGxVOFS
     u32 field_194;                        // field_17C aligned to 32 bytes, minus the tiles address
-    u8 pad_198[0x18];
+    u16 field_198;                        // Cleared with field_19A by sub_80E6E68
+    u16 field_19A;
+    u8 pad_19C[0x14];
     u16 field_1B0;
     u8 field_1B2; // Flags tested by sub_80EAEBC
     u8 field_1B3; // Passed to sub_80E7118 by sub_80EB09C
@@ -64,7 +66,8 @@ struct struc_3000FCCData {
     u16 field_1B6_13 : 3;
     u8 field_1B8_0 : 1;
     u8 field_1B8_1 : 1; // sub_80E635C doesn't call sub_80E7118 while set
-    u8 field_1B8_2 : 6;
+    u8 field_1B8_2 : 1; // Window 0 is on (sub_80E6E68 turns it off)
+    u8 field_1B8_3 : 5;
     u8 pad_1B9[0x3];
 };
 
