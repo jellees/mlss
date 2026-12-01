@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      # Secrets aren't passed to pull requests from forks; those runs skip the ROM build.
+      HAS_ROM: ${{ secrets.BASEROM_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@master
@@ -19,11 +22,12 @@ jobs:
           ref: 'refs/tags/cp'
           path: 'agbcc'
 
-      - name: Install binutils
-        run: sudo apt install gcc-arm-none-eabi binutils-arm-none-eabi
-        # build-essential, git, and libpng-dev are already installed
-        # gcc-arm-none-eabi is only needed for the modern build
-        # as an alternative to dkP
+      - name: Install packages
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi pkg-config libpng-dev
+        # gcc-arm-none-eabi provides arm-none-eabi-cpp, used as the preprocessor
 
       - name: Install agbcc
         run: |
@@ -31,7 +35,23 @@ jobs:
           ./install.sh ../
         working-directory: ./agbcc
 
+      - name: Checkout baserom
+        if: env.HAS_ROM == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: 'jellees/mlss-baserom'
+          token: ${{ secrets.BASEROM_TOKEN }}
+          path: 'baserom'
+
+      - name: Extract assets
+        if: env.HAS_ROM == 'true'
+        run: |
+          cp baserom/baserom.gba .
+          make tools
+          python3 tools/extractor.py
+
       - name: Build
+        if: env.HAS_ROM == 'true'
         run: |
           make
 
