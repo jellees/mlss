@@ -10,29 +10,31 @@
 // A 0x4C-byte entry of struc_3000FCC::field_4 (windows? see sub_80E9D50)
 struct struc_3000FCCEntry {
     struct struc_15 printer; // Text printer (sub_8199D78, sub_8199D5C)
-    u8 pad_14[0x14];
-    u32 field_28;
+    u8 field_14[0x14];       // Buffer of sub_80E8C28/sub_80E8D20 (control codes 14-16)
+    u8* field_28;            // Text position to resume at after an inserted text (control codes 13-16)
     u8* tiles; // Tile buffer of the window, at its VRAM address + struc_3000FCCData::field_194
-    u8 pad_30[0x4];
+    u8 pad_30[0x2];
+    u16 field_32; // Set when characters were printed this frame; the tiles are then copied to VRAM
     s16 x;
     s16 y;
     u8 width; // In tiles, frame included
     u8 height;
     u16 field_3A;
     u16 flags; // Bits 0-2: frame style (sub_80E5BCC)
-    u8 pad_3E[0x3];
-    u8 field_41_0 : 3;
-    u8 field_41_3 : 2;
-    u8 field_41_5 : 3; // Sound effect index (word_83B9512), stopped by the destructor
-    u8 field_42_0 : 1;
-    u8 field_42_1 : 1;
-    u8 field_42_2 : 1; // sub_80EB05C waits until it is set
-    u8 field_42_3 : 4;
-    u8 field_42_7 : 1;
-    u8 field_43_0 : 1;
-    u8 field_43_1 : 1;
-    u8 field_43_2 : 1;
-    u8 field_43_3 : 5;
+    u8 pad_3E[0x2];
+    u32 field_40 : 8;
+    u32 field_41_0 : 3;
+    u32 field_41_3 : 2;
+    u32 field_41_5 : 3; // Sound effect index (word_83B9512), stopped by the destructor
+    u32 field_42_0 : 1;
+    u32 field_42_1 : 1;
+    u32 field_42_2 : 1; // sub_80EB05C waits until it is set
+    u32 field_42_3 : 4;
+    u32 field_42_7 : 1;
+    u32 field_43_0 : 1;
+    u32 field_43_1 : 1;
+    u32 field_43_2 : 1;
+    u32 field_43_3 : 5;
     u32 field_44;
     u32 field_48;
 };
@@ -51,12 +53,19 @@ struct struc_3000FCCData {
     u8 field_1B2; // Flags tested by sub_80EAEBC
     u8 field_1B3; // Passed to sub_80E7118 by sub_80EB09C
     u8 field_1B4; // Flags: commandWaitForUserInput waits while one is set
-    u8 pad_1B5;
-    u16 field_1B6_0 : 7;
+    u8 field_1B5; // Window index of control code 17 (sub_80E635C)
+    u16 field_1B6_0 : 1;
+    u16 field_1B6_1 : 3; // Frame counter (sub_80E635C)
+    u16 field_1B6_4 : 1;
+    u16 field_1B6_5 : 1;
+    u16 field_1B6_6 : 1;
     u16 bg : 2;
     u16 palette : 4;
     u16 field_1B6_13 : 3;
-    u8 pad_1B8[0x4];
+    u8 field_1B8_0 : 1;
+    u8 field_1B8_1 : 1; // sub_80E635C doesn't call sub_80E7118 while set
+    u8 field_1B8_2 : 6;
+    u8 pad_1B9[0x3];
 };
 
 // The 0x34-byte "AMS2" buffer (dword_3000FBC).
@@ -94,7 +103,7 @@ class struc_3000FCC {
                      s32 text);
     void sub_80E5FB0(u8 arg1, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags, u8 arg8,
                      u8* text);
-    u8 sub_80E635C();
+    u16 sub_80E635C();
     void sub_80E6E68();
     void sub_80E6FB8(u16 arg1);
     void sub_80E7118(u8 arg1);

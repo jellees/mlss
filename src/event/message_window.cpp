@@ -43,7 +43,8 @@ u8 byte_83B8F64[] = {
 #include "assets/message_window/tiles_83B93E4.4bpp.inc"
 };
 
-const u8* off_83B9504[] = { byte_8200138, byte_8200140 };
+const u8* off_83B9504 = byte_8200138;
+const u8* off_83B9508 = byte_8200140;
 
 // Default last argument of script_cmd_show_reaction_bubble per bubble.
 u8 byte_83B950C[] = { 40, 40, 40, 76, 40, 40 };
@@ -303,3 +304,341 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     }
 }
 #endif
+
+// Updates the open windows once per frame: the choice cursor (dword_3000FB8) and the text printers,
+// which print characters and handle control codes (sub_8199624 returns 0xFF00 | code for them).
+// Text advances on one frame of every 8 (field_1B6_1) unless field_1B6_5 is set. Returns the
+// windows that are still busy.
+u16 struc_3000FCC::sub_80E635C() {
+    struc_3000FCCEntry* entry;
+    struc_3000FB8* cursor;
+    struc_15* printer;
+    u16 lineY;
+    u16 result;
+    u16 skipText;
+    u16 closedMask;
+    s16 i;
+    u16 c;
+    u8 state;
+    u32 width;
+
+    if (field_4->field_1B2 == 0) {
+        return 0;
+    }
+    field_4->field_1B6_1++;
+    if (field_4->field_1B6_4) {
+        dword_3000FB8->field_4_1 = 0;
+        dword_3000FB8->field_4_0 = 0;
+        field_4->field_1B6_4 = 0;
+    } else if (field_4->field_1B6_6) {
+        cursor = dword_3000FB8;
+        if (cursor->field_31 > 1) {
+            if (gGameState.rawInput.held & 0x40) {
+                if (gGameState.rawInput.repeated & 0x40) {
+                    if (cursor->field_30 != 0) {
+                        cursor->field_30--;
+                    } else {
+                        cursor->field_30 = cursor->field_31 - 1;
+                    }
+                    play_sfx_80195B4(0x4E, -1);
+                }
+            } else if (gGameState.rawInput.held & 0x20) {
+                if (gGameState.rawInput.repeated & 0x20) {
+                    if (cursor->field_30 != 0) {
+                        cursor->field_30--;
+                    } else {
+                        cursor->field_30 = cursor->field_31 - 1;
+                    }
+                    play_sfx_80195B4(0x4E, -1);
+                }
+            } else if (gGameState.rawInput.held & 0x80) {
+                if (gGameState.rawInput.repeated & 0x80) {
+                    if (cursor->field_30 < cursor->field_31 - 1) {
+                        cursor->field_30++;
+                    } else {
+                        cursor->field_30 = 0;
+                    }
+                    play_sfx_80195B4(0x4E, -1);
+                }
+            } else if (gGameState.rawInput.held & 0x10) {
+                if (gGameState.rawInput.repeated & 0x10) {
+                    if (cursor->field_30 < cursor->field_31 - 1) {
+                        cursor->field_30++;
+                    } else {
+                        cursor->field_30 = 0;
+                    }
+                    play_sfx_80195B4(0x4E, -1);
+                }
+            }
+            cursor->field_0 = dword_3000FB8->field_8[dword_3000FB8->field_30];
+            cursor->field_2 = dword_3000FB8->field_18[dword_3000FB8->field_30];
+        } else if (cursor->field_31 == 0) {
+            entry = &field_4->entries[field_4->field_1B5];
+            cursor->field_0 = entry->width * 8 + entry->x - 17;
+            cursor->field_2 = entry->height * 8 + entry->y - 20;
+            field_4->field_1B6_0++;
+            dword_3000FB8->field_31++;
+        }
+        if (field_4->field_1B6_0) {
+            cursor->field_4_0 = 1;
+            cursor->field_4_3 = 0;
+            cursor->field_4_6 = 1;
+            field_4->field_1B6_0 = 0;
+        } else if (dword_3000FB8->field_31 > 1) {
+            if (dword_3000FB8->field_2A & gGameState.rawInput.pressed) {
+                play_sfx_80195B4(0x60, -1);
+                field_4->field_1B6_6 = 0;
+                field_4->field_1B6_4 = 1;
+                dword_3000FB8->field_32 = 1;
+                dword_3000FB8->field_31 = 0;
+            } else if (dword_3000FB8->field_32 < dword_3000FB8->field_31
+                       && (dword_3000FB8->field_2C & gGameState.rawInput.pressed)) {
+                play_sfx_80195B4(0x61, -1);
+                field_4->field_1B6_6 = 0;
+                field_4->field_1B6_4 = 1;
+                dword_3000FB8->field_30 = dword_3000FB8->field_32;
+                dword_3000FB8->field_32 = 1;
+                dword_3000FB8->field_31 = 0;
+            }
+        } else if (dword_3000FB8->field_28 & gGameState.rawInput.pressed) {
+            field_4->field_1B6_6 = 0;
+            field_4->field_1B6_4 = 1;
+            dword_3000FB8->field_31 = 0;
+        }
+        sub_80E76B8(this, cursor);
+    } else if (dword_3000FB8->field_2E & gGameState.rawInput.pressed) {
+        field_4->field_1B6_5 = 1;
+    }
+
+    closedMask = 0;
+    result = 0;
+    skipText = 0;
+    field_4->field_1B4 = 0x7F;
+    if (!field_4->field_1B6_5) {
+        skipText = field_4->field_1B6_1 != 1;
+    }
+    for (i = 0, entry = field_4->entries; i < 5; i++, entry++) {
+        if (!((field_4->field_1B2 >> i) & 1)) {
+            continue;
+        }
+        if (skipText) {
+            sub_80E7A84(this, entry, i);
+            result |= 1 << i;
+            continue;
+        }
+        if (entry->field_42_1) {
+            sub_80E7A84(this, entry, i);
+            field_4->field_1B2 &= ~(1 << i);
+            field_4->field_1B3 |= 1 << i;
+            entry->field_41_3 = 0;
+            entry->field_42_1 = 0;
+            closedMask |= 1 << i;
+            result |= 1 << i;
+            continue;
+        }
+        if (entry->field_42_2) {
+            sub_80E7A84(this, entry, i);
+            entry->field_41_3 = 0;
+            result |= 1 << i;
+            continue;
+        }
+        if (field_4->field_1B6_6 && field_4->field_1B5 == i) {
+            sub_80E7A84(this, entry, i);
+            entry->field_41_3 = 0;
+            result |= 1 << i;
+            continue;
+        }
+        if (entry->field_3A != 0) {
+            sub_80E7A84(this, entry, i);
+            entry->field_41_3 = 0;
+            entry->field_3A--;
+            result |= 1 << i;
+            continue;
+        }
+        printer = &entry->printer;
+        entry->field_32 = 0;
+        state = entry->field_41_3;
+    // A label, not a while loop: a loop moves the first exit test to the bottom and changes
+    // the register allocation.
+    loop:
+        c = sub_8199624(printer);
+        if (c == 0) {
+            continue;
+        }
+        if (c != 0xFF00) {
+            switch ((c & 0xFFE0) == 0xFF00 ? c & 0x1F : 0) {
+                case 0:
+                    entry->field_42_0 |= field_4->field_1B6_5;
+                    if (state != 0) {
+                        if (entry->field_42_0) {
+                            state = 2;
+                        }
+                    } else {
+                        state = 1;
+                    }
+                    entry->field_32 = 1;
+                    if (entry->field_42_0 || c == 0xFF) {
+                        goto loop;
+                    }
+                    break;
+                case 1:
+                    sub_80E85C4(this, entry);
+                    entry->field_42_1 = 1;
+                    entry->field_42_0 = 0;
+                    state = 0;
+                    if (entry->field_41_5 > 4) {
+                        stop_sfx_80195A8(word_83B9512[entry->field_41_5]);
+                        entry->field_41_5 = 1;
+                    }
+                    goto loop;
+                case 3:
+                    entry->field_42_0 = 1;
+                    state = 2;
+                    goto loop;
+                case 4:
+                    if (dword_3000FB8->field_31 == 0) {
+                        if (entry->field_42_0 && (state & 1)) {
+                            state = 2;
+                        }
+                        dword_3000FB8->field_4_1 = 2;
+                        dword_3000FB8->field_30 = 0;
+                        field_4->field_1B6_4 = 0;
+                        field_4->field_1B6_0++;
+                    }
+                    {
+                        struc_3000FB8* choices = dword_3000FB8;
+                        choices->field_8[choices->field_31] = (entry->x & ~7) + printer->field_C + 11;
+                        //! Possible fake match: - 7 gives subs instead of adding 0xFFF9.
+                        choices->field_18[choices->field_31] =
+                            (entry->y & ~7) + printer->field_D + 0xFFF9u;
+                        choices->field_31++;
+                    }
+                    goto loop;
+                case 5:
+                    if (entry->field_42_3) {
+                        entry->field_42_3--;
+                        goto loop;
+                    }
+                    if (state & 1) {
+                        state = 0;
+                    }
+                    entry->field_42_2 = 1;
+                    break;
+                case 11:
+                    c = *printer->field_8++;
+                    //! \bug skipText doubles as the y offset here, so when it isn't 0 the
+                    //! windows after this one skip their text this frame.
+                    skipText = entry->y % 8;
+                    width = sub_80E8944(*printer, 0) & 0xFFFF;
+                    switch (c) {
+                        case 0:
+                            lineY = 9;
+                            break;
+                        case 1:
+                            lineY = (u16)((entry->height - 1) * 8 - width + 10) >> 1;
+                            break;
+                        case 2:
+                            lineY = (entry->height - 1) * 8 - width - 4;
+                            break;
+                    }
+                    sub_8199D5C(printer, 0, skipText + lineY, (int)printer->field_8);
+                    goto loop;
+                case 12:
+                    if (state & 1) {
+                        state = 0;
+                    }
+                    entry->field_3A = *printer->field_8++;
+                    break;
+                case 13:
+                    c = *printer->field_8++;
+                    entry->field_28 = printer->field_8;
+                    if (*dword_3000FBC->field_8 != c) {
+                        printer->field_8 = (u8*)off_83B9504;
+                    } else {
+                        printer->field_8 = (u8*)off_83B9508;
+                    }
+                    goto loop;
+                case 14:
+                    printer->field_8++;
+                    entry->field_28 = printer->field_8;
+                    printer->field_8 = sub_80E8D20(entry->field_14, *(u16*)dword_3000FBC->field_4);
+                    goto loop;
+                case 15:
+                    printer->field_8++;
+                    entry->field_28 = printer->field_8;
+                    printer->field_8 = sub_80E8C28(entry->field_14, 0, *dword_3000FBC->field_0);
+                    goto loop;
+                case 16:
+                    c = *printer->field_8++;
+                    entry->field_28 = printer->field_8;
+                    printer->field_8 = sub_80E8C28(entry->field_14, (u8)c, *dword_3000FBC->field_0);
+                    goto loop;
+                case 17: {
+                    struc_3000FB8* choices = dword_3000FB8;
+                    if (choices->field_31 == 0) {
+                        choices->field_4_1 = *printer->field_8++;
+                    } else {
+                        printer->field_8++;
+                    }
+                    if (state & 1) {
+                        state = 0;
+                    }
+                    entry->field_42_0 = 0;
+                    field_4->field_1B6_6 = 1;
+                    field_4->field_1B5 = i;
+                    break;
+                }
+                case 10:
+                    if (state & 1) {
+                        state = 0;
+                    }
+                    if (entry->field_28 == NULL) {
+                        if (entry->flags & 0x800) {
+                            if (!(field_4->field_1B6_4 || field_4->field_1B6_6)) {
+                                field_4->field_1B2 |= closedMask;
+                                sub_80E6FB8(i);
+                                field_4->field_1B2 &= ~closedMask;
+                                closedMask = 0;
+                                sub_80E8F38(this, entry->field_41_5, state);
+                                entry->field_41_3 = 0;
+                                continue;
+                            }
+                        } else {
+                            field_4->field_1B4 &= ~(1 << i);
+                        }
+                        printer->field_8 -= 2;
+                        if (entry->field_42_0 | entry->field_42_1) {
+                            break;
+                        }
+                        sub_80E7A84(this, entry, i);
+                        result |= 1 << i;
+                        sub_80E8F38(this, entry->field_41_5, state);
+                        entry->field_41_3 = 0;
+                        continue;
+                    }
+                    printer->field_8 = entry->field_28;
+                    entry->field_28 = NULL;
+                    goto loop;
+            }
+        }
+        if (entry->field_32) {
+            sub_8018218(entry->tiles, entry->tiles - field_4->field_194,
+                        (entry->width + 1) * (entry->height + 1) * 32, 0x20, 0);
+            entry->field_32 = 0;
+        }
+        sub_80E7A84(this, entry, i);
+        result |= 1 << i;
+        sub_80E8F38(this, entry->field_41_5, state);
+        entry->field_41_3 = (state == 0 || state == 2) ? 0 : 3;
+    }
+    if (result == 0 || field_4->field_1B6_1 > 1) {
+        field_4->field_1B6_1 = 0;
+    }
+    if (!field_4->field_1B8_1) {
+        sub_80E7118(field_4->field_1B2 ^ field_4->field_1B3);
+    }
+    field_4->field_1B3 = field_4->field_1B2;
+    field_4->field_1B4 &= result;
+    field_4->field_1B6_5 = 0;
+    return result;
+}

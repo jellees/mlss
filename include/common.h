@@ -349,7 +349,16 @@ struct struc_3000D44 {
 };
 
 struct struc_3000FB8 {
-    u8 pad_0[0x28];
+    u16 field_0; // Cursor position, set by sub_80E635C from field_8/field_18 or the field_1B5 window
+    u16 field_2;
+    u32 field_4_0 : 1;
+    u32 field_4_1 : 2;
+    u32 field_4_3 : 3;
+    u32 field_4_6 : 8;
+    u32 field_4_14 : 2;
+    u8 pad_6[0x2];
+    u16 field_8[8]; // Choice cursor positions added by control code 4 (sub_80E635C)
+    u16 field_18[8];
     u16 field_28; // field_28-field_2E and field_32 are set by struc_3000FCC's constructor
     u16 field_2A;
     u16 field_2C;
@@ -502,6 +511,13 @@ void sub_80F03C8(struct BEVS*);
 void sub_80E57FC();
 void sub_80E5810();
 void* sub_80E3FD8(void* buffer);
+void sub_80E76B8(struct struc_3000FCC*, struct struc_3000FB8*);
+void sub_80E7A84(struct struc_3000FCC*, struct struc_3000FCCEntry*, u16 index);
+void sub_80E85C4(struct struc_3000FCC*, struct struc_3000FCCEntry*);
+u32 sub_80E8944(struct struc_15 printer, int);
+u8* sub_80E8C28(void*, u16, u32);
+u8* sub_80E8D20(void*, u16);
+void sub_80E8F38(struct struc_3000FCC*, u16, u16);
 void sub_80E8FB8(struct struc_3000FCC*, struct struc_3000FCCEntry*, u16 x, u16 y, u8 width, u8 height);
 void sub_80E84BC(struct struc_3000FCC*, struct struc_3000FCCEntry*, u8 index, u8 width, u8 height,
                  u16 arg5, u16 flags);
