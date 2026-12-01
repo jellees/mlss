@@ -313,13 +313,13 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
 
     sprite_context_init(0x3000, 8, 0, 0x80u);
 
-    this->sprite = sprite_create(5, SPRITE_ID(5, 5), 1, -1, -1, -1, -1);
+    this->sprite = sprite_create(5, SPRITE_ID(5, 5));
     sprite_set_animation(this->sprite, 0);
     sprite_show(this->sprite);
     this->sprite->xPosition = 40;
     this->sprite->yPosition = 55;
 
-    if (gGameState.field_888_1 == 0) {
+    if (gGameState.isGameBoyPlayer == false) {
         CpuFastSet(off_83A2880, (void*)0x2000280, 16);
         CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
     } else {
@@ -451,7 +451,7 @@ void OptionsMenu::update() {
                     break;
 
                 case 1:
-                    if (gGameState.field_888_1 == 1) {
+                    if (gGameState.isGameBoyPlayer == true) {
                         if (!(this->options_4 & OPTION_FLAGS_RUMBLE_FEATURE)) {
                             if (gGameState.rawInput.pressed & DPAD_LEFT) {
                                 this->options_4 |= OPTION_FLAGS_RUMBLE_FEATURE;
@@ -628,7 +628,7 @@ void OptionsMenu::drawLabels(int a2) {
     dword_3001034(0, (void*)this->field_28, 6144);
 
     for (i = 0; i < 3; i++) {
-        if (gGameState.field_888_1 != 1 && i == 1) {
+        if (gGameState.isGameBoyPlayer != true && i == 1) {
             sub_8199D78(this->bbwi, this->field_28, 32, 4, 0, 0, 1, 2, 7, 0);
         } else {
             sub_8199D78(this->bbwi, this->field_28, 32, 4, 0, 0, 1, 2, 5, 0);
@@ -798,7 +798,7 @@ void OptionsRenderer::update() {
     oam = gOamNodesCopy(gSpriteContext.oamNodes, oam);
 
     for (i = 0; i <= 2; i++, y += 24) {
-        if (gGameState.field_888_1 != 1 && i == 1) {
+        if (gGameState.isGameBoyPlayer != true && i == 1) {
             leftPalette = 1;
         } else {
             leftPalette = (u16)((optn->options_4 >> i) ^ 1) & 1;
@@ -809,7 +809,7 @@ void OptionsRenderer::update() {
         oam += 4;
 
         rightPalette = leftPalette;
-        if (gGameState.field_888_1 == 1 || i != 1) {
+        if (gGameState.isGameBoyPlayer == true || i != 1) {
             rightPalette ^= 1;
         }
         oam[0] = OAM_SHAPE(ST_OAM_H_RECTANGLE) | y;
@@ -893,13 +893,13 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
 
     sprite_context_init(0x2000, 8, 0, 0);
 
-    this->sprite = sprite_create(5, SPRITE_ID(5, 5), 1, -1, -1, -1, -1);
+    this->sprite = sprite_create(5, SPRITE_ID(5, 5));
     sprite_set_animation(this->sprite, 0);
     sprite_show(this->sprite);
     this->sprite->xPosition = 140;
     this->sprite->yPosition = 90;
 
-    if (gGameState.field_888_1 == 0) {
+    if (gGameState.isGameBoyPlayer == false) {
         CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
     } else {
         CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);
@@ -1183,7 +1183,7 @@ MarioBrosSaveError::MarioBrosSaveError(u8 priority, char* label) : Process(prior
         operator delete[](cgdw);
     }
 
-    if (gGameState.field_888_1 == 0) {
+    if (gGameState.isGameBoyPlayer == false) {
         CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
     } else {
         CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);

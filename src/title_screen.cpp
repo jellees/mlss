@@ -10,13 +10,122 @@
 #include "title_screen.h"
 #include "options_menu.h"
 
+// Number of horizontal bands the sky (BG1) scrolls in.
+#define SKY_BAND_COUNT 5
+
+// Horizontal scroll of the title screen sky (BG1), which moves in SKY_BAND_COUNT bands at different
+// speeds. Heap label "ORST".
+struct TitleScreenSkyScroll {
+    s32 bandScroll[SKY_BAND_COUNT]; // BG1HOFS of each band, with 8 fractional bits
+    u16 lineScroll[DISPLAY_HEIGHT]; // BG1HOFS of each scanline, for the HBlank DMA
+};
+
+u8 dNintendoLogoTiles[] ALIGNED(4) = {
+#include "assets/title_screen/nintendo_logo.4bpp.mlz.inc"
+};
+
+u8 dNintendoLogoTilemap[] ALIGNED(4) = {
+#include "assets/title_screen/nintendo_logo_tilemap.bin.inc"
+};
+
+u16 dNintendoLogoPalette[] ALIGNED(4) = {
+#include "assets/title_screen/nintendo_logo.gbapal.inc"
+};
+
+u8 dAlphaDreamLogoTiles[] ALIGNED(4) = {
+#include "assets/title_screen/alphadream_logo.4bpp.mlz.inc"
+};
+
+u8 dAlphaDreamLogoTilemap[] ALIGNED(4) = {
+#include "assets/title_screen/alphadream_logo_tilemap.bin.inc"
+};
+
+u16 dAlphaDreamLogoPalette[] ALIGNED(4) = {
+#include "assets/title_screen/alphadream_logo.gbapal.inc"
+};
+
+u8 dTitleScreenBackgroundTiles[] ALIGNED(4) = {
+#include "assets/title_screen/background.4bpp.mlz.inc"
+};
+
+u8 dMarioAndLuigiLogoTiles[] ALIGNED(4) = {
+#include "assets/title_screen/mario_and_luigi_logo.8bpp.mlz.inc"
+};
+
+u8 dTitleScreenCopyrightTilemap[] ALIGNED(4) = {
+#include "assets/title_screen/copyright_tilemap.bin.inc"
+};
+
+u8 dTitleScreenSkyTilemap[] ALIGNED(4) = {
+#include "assets/title_screen/sky_tilemap.bin.inc"
+};
+
+// The file the developers' tool saved the affine tile map as ("IS-ASC03"): the 32x32 map, followed
+// by tagged chunks (CLRF, LINK to "BG_op12.acg", CMNT, CLRC, MODE, VER, END). The game copies
+// the whole file into VRAM.
+u8 dMarioAndLuigiLogoTilemap[] ALIGNED(4) = {
+#include "assets/title_screen/mario_and_luigi_logo_tilemap.bin.inc"
+};
+
+u16 dTitleScreenPalette[] ALIGNED(4) = {
+#include "assets/title_screen/palette.gbapal.inc"
+};
+
+u16 dTitleScreenPaletteGameBoyPlayer[] ALIGNED(4) = {
+#include "assets/title_screen/palette_game_boy_player.gbapal.inc"
+};
+
+// Sprite id and useTileMap of each TitleScreenSprites sprite.
+u16 dTitleScreenSprites[] = {
+    SPRITE_ID(9, 5),  1, // TS_SPRITE_PRESS_START_TEXT
+    SPRITE_ID(9, 1),  0, // TS_SPRITE_BEAN_POINTER
+    SPRITE_ID(9, 11), 0, // TS_SPRITE_ML_GAME_TEXT
+    SPRITE_ID(9, 11), 0, // TS_SPRITE_MB_GAME_TEXT
+    SPRITE_ID(9, 11), 0, // TS_SPRITE_OPTIONS_TEXT
+    SPRITE_ID(9, 0),  1, // TS_SPRITE_SUITCASE
+    SPRITE_ID(9, 1),  0, // TS_SPRITE_LICENSE_TEXT
+    SPRITE_ID(9, 2),  1, // TS_SPRITE_SUITCASE_VISUAL
+    SPRITE_ID(9, 10), 0, // TS_SPRITE_SS_TEXT
+};
+
+// Last scanline of each sky band.
+u8 dSkyScrollBandEnds[SKY_BAND_COUNT] = { 15, 63, 95, 111, 158 };
+
+// State the title screen enters after fading in, per entryStateIdx.
+u8 dTitleScreenEntryStates[] = { TS_STATE_TITLE_ANIMATION, TS_STATE_PRESS_START_SHOW,
+                                 TS_STATE_GAME_SELECT };
+
+// Scale x and y per step of mlTextProgression.
+s16 dMarioAndLuigiTextScales[] = {
+    256, 256, 261, 250, 266, 245, 271, 240, 276, 235, 281, 230, 284, 227, 286, 225, 289,
+    222, 286, 225, 284, 227, 281, 230, 276, 235, 271, 240, 266, 245, 261, 250, 256, 256,
+};
+
+// Scale x and y per step of ssTextProgression.
+s16 dSuperstarSagaTextScales[] = {
+    256, 256, 261, 250, 266, 245, 271, 240, 276, 235, 281, 230, 284, 227, 286, 225, 289,
+    222, 286, 225, 284, 227, 281, 230, 276, 235, 271, 240, 266, 245, 261, 250, 256, 256,
+};
+
+// Scale x and y per step of nTextProgression.
+s16 dLicenseTextScales[] = {
+    256, 256, 261, 250, 266, 245, 271, 240, 276, 235, 281, 230, 284, 227, 286, 225, 289,
+    222, 286, 225, 284, 227, 281, 230, 276, 235, 271, 240, 266, 245, 261, 250, 256, 256,
+};
+
+// Y positions of the Mario Bros. top score and score digits, which follow the suitcase contents,
+// indexed by its sprite's field_22 - 10.
+s16 dMarioBrosTopScoreY[] = { 175, 168, 162, 153, 148, 140, 138, 139 };
+s16 dMarioBrosScoreY[] = { 175, 168, 162, 153, 148, 140, 139, 140 };
+
+struct TitleScreenSkyScroll* gTitleScreenSkyScroll;
+
 CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) {
     Process* renderer;
     void* cgdw;
     struct struc_203FFF8* v11;
-    vu32 zero;
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 1;
     BUFFER_REG_DISPCNT = 0;
     sub_8017E34();
@@ -29,18 +138,18 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     sprite_context_init(0, 0, 0, 0x80);
     gSpriteContext.field_0_2 = 1;
 
-    mario = sprite_create(2, SPRITE_ID(0, 1), 1, -1, -1, -1, -1);
+    mario = sprite_create(2, SPRITE_ID(0, 1));
     sprite_set_animation(mario, 12);
     mario->xPosition = 80;
     mario->yPosition = -35;
     mario->hFlip = true;
 
-    luigi = sprite_create(2, SPRITE_ID(0, 2), 1, -1, -1, -1, -1);
+    luigi = sprite_create(2, SPRITE_ID(0, 2));
     sprite_set_animation(luigi, 12);
     luigi->xPosition = 160;
     luigi->yPosition = -35;
 
-    alphaDreamLogo = sprite_create(7, SPRITE_ID(7, 335), 1, -1, -1, -1, -1);
+    alphaDreamLogo = sprite_create(7, SPRITE_ID(7, 335));
     sprite_set_animation(alphaDreamLogo, 0);
     alphaDreamLogo->xPosition = 120;
     alphaDreamLogo->yPosition = 74;
@@ -53,14 +162,14 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     yPosLuigi = -8960;
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
-    dword_3000C84(dword_83A2B48, cgdw);
-    CpuFastSet(cgdw, (void*)BG_CHAR_ADDR(2), (sub_80198B0(dword_83A2B48) >> 2) & 0x1FFFFF);
-    CpuFastSet(dword_83A2F98, (void*)BG_SCREEN_ADDR(28), 320);
-    zero = 0;
-    CpuFastSet((int*)&zero, (void*)0x600E500, 0x10000C0);
-    dword_3000C84(dword_83A34B8, cgdw);
-    CpuFastSet(cgdw, (void*)BG_CHAR_ADDR(3), (sub_80198B0(dword_83A34B8) >> 2) & 0x1FFFFF);
-    CpuFastSet(dword_83A3860, (void*)BG_SCREEN_ADDR(29), 320);
+    dword_3000C84(dNintendoLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(2), sub_80198B0(dNintendoLogoTiles));
+    CpuFastCopy(dNintendoLogoTilemap, (void*)BG_SCREEN_ADDR(28), sizeof(dNintendoLogoTilemap));
+    CpuFastFill(0, (void*)(BG_SCREEN_ADDR(28) + sizeof(dNintendoLogoTilemap)),
+                BG_SCREEN_SIZE - sizeof(dNintendoLogoTilemap));
+    dword_3000C84(dAlphaDreamLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(3), sub_80198B0(dAlphaDreamLogoTiles));
+    CpuFastCopy(dAlphaDreamLogoTilemap, (void*)BG_SCREEN_ADDR(29), sizeof(dAlphaDreamLogoTilemap));
     operator delete(cgdw);
 
     dword_3000C78 = sub_800063C;
@@ -71,15 +180,15 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
     stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
     stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
-    stru_203FFF8.field_7_7 = gGameState.field_888_1;
+    stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
     BUFFER_REG_BG0CNT = BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(28);
     BUFFER_REG_BG0HOFS = 0;
     BUFFER_REG_BG0VOFS = 99;
 
     verticalOffset = 25344;
-    CpuFastSet(&dword_83A3498, (void*)(0x2000000 + 0x80), 8);
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    CpuFastCopy(dNintendoLogoPalette, (void*)BUFFER_BG_PLTT, sizeof(dNintendoLogoPalette));
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
 
     sprite_show(mario);
@@ -138,7 +247,7 @@ void CompanyIntro::update() {
             brightness--;
             if (brightness == 0) {
                 brightness = 16;
-                BUFFER_REG_BLDCNT = 191;
+                BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
                 BUFFER_REG_BLDY = 0;
                 state = 3;
             }
@@ -150,7 +259,8 @@ void CompanyIntro::update() {
             if (brightness == 0) {
                 sprite_hide(mario);
                 sprite_hide(luigi);
-                CpuFastSet(dword_83A3D60, (void*)(0x2000000 + 0x80), 8);
+                CpuFastCopy(dAlphaDreamLogoPalette, (void*)BUFFER_BG_PLTT,
+                            sizeof(dAlphaDreamLogoPalette));
                 gGameState.field_2 = 0xFFFF;
                 BUFFER_REG_BG0CNT = BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(29);
                 sprite_show(alphaDreamLogo);
@@ -207,7 +317,7 @@ void CompanyIntro::update() {
                 bool32 temp;
                 yPosMario = 24064;
                 yPosLuigi = 24064;
-                sprite_change(mario, 2, SPRITE_ID(0, 13), 1, -1, -1, -1, -1);
+                sprite_change(mario, 2, SPRITE_ID(0, 13));
                 sprite_set_animation(mario, 0);
                 sprite_show(mario);
                 temp = mario->hFlip;
@@ -215,7 +325,7 @@ void CompanyIntro::update() {
                 mario->hFlip = temp;
                 mario->animationEndAction = ANIMATION_END_STOP;
 
-                sprite_change(luigi, 2, SPRITE_ID(0, 14), 1, -1, -1, -1, -1);
+                sprite_change(luigi, 2, SPRITE_ID(0, 14));
                 sprite_set_animation(luigi, 0);
                 sprite_show(luigi);
                 luigi->animationEndAction = ANIMATION_END_STOP;
@@ -248,7 +358,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     void* cgdw;
     u32 i;
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 1;
     BUFFER_REG_DISPCNT = 0;
     sub_8017E34();
@@ -261,9 +371,9 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
     stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
     stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
-    stru_203FFF8.field_7_7 = gGameState.field_888_1;
+    stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
-    dword_3000DA0 = new (0, "ORST", 1) ORSTData;
+    gTitleScreenSkyScroll = new (0, "ORST", 1) TitleScreenSkyScroll;
     mbsv =
         new (0, "OPDR", 0) MarioBrosScoreVisual(8, "OPDR", stru_203FFF8.field_0, stru_203FFF8.field_4);
     mbsv->parentProcess = this;
@@ -281,18 +391,20 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     dword_3000C78 = 0;
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
-    dword_3000C84(dword_83A3D80, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (sub_80198B0(dword_83A3D80) >> 2) & 0x1FFFFF);
-    dword_3000C84(dword_83A4874, cgdw);
-    CpuFastSet(cgdw, (void*)0x6004000, (sub_80198B0(dword_83A4874) >> 2) & 0x1FFFFF);
-    CpuFastSet(dword_83A575C, (void*)0x600C000, 320);
-    CpuFastSet(dword_83A5C5C, (void*)0x600D000, 1024);
-    CpuFastSet(dword_83A6C5C, (void*)0x600C800, 312);
+    dword_3000C84(dTitleScreenBackgroundTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(0), sub_80198B0(dTitleScreenBackgroundTiles));
+    dword_3000C84(dMarioAndLuigiLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(1), sub_80198B0(dMarioAndLuigiLogoTiles));
+    CpuFastCopy(dTitleScreenCopyrightTilemap, (void*)BG_SCREEN_ADDR(24),
+                sizeof(dTitleScreenCopyrightTilemap));
+    CpuFastCopy(dTitleScreenSkyTilemap, (void*)BG_SCREEN_ADDR(26), sizeof(dTitleScreenSkyTilemap));
+    CpuFastCopy(dMarioAndLuigiLogoTilemap, (void*)BG_SCREEN_ADDR(25),
+                sizeof(dMarioAndLuigiLogoTilemap));
     operator delete(cgdw);
     sprite_context_init(0, 0, 0, 0);
 
     for (i = 0; i < 9; i++) {
-        sprites[i] = sprite_create(0, word_83A74C0[i * 2], word_83A74C0[i * 2 + 1], -1, -1, -1, -1);
+        sprites[i] = sprite_create(0, dTitleScreenSprites[i * 2], dTitleScreenSprites[i * 2 + 1]);
         sprite_set_animation(sprites[i], 0);
     }
 
@@ -313,30 +425,34 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
 
     dword_3000C78 = sub_800063C;
 
-    BUFFER_REG_BLDCNT = 191;
+    BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     BUFFER_REG_BLDY = 16;
-    BUFFER_REG_BG0CNT = 6146;
-    BUFFER_REG_BG1CNT = 23043;
-    BUFFER_REG_BG2CNT = 22916;
+    BUFFER_REG_BG0CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24);
+    BUFFER_REG_BG1CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(26) | BGCNT_TXT512x256;
+    BUFFER_REG_BG2CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(25)
+                        | BGCNT_AFF256x256;
     BUFFER_REG_BG0HOFS = 0;
     BUFFER_REG_BG0VOFS = 0;
     BUFFER_REG_BG1HOFS = 0;
     BUFFER_REG_BG1VOFS = 0;
 
-    CpuFastSet(gGameState.field_888_1 == 0 ? dword_83A7140 : dword_83A7300, (void*)0x2000080, 112);
+    CpuFastCopy(gGameState.isGameBoyPlayer == false ? dTitleScreenPalette
+                                                    : dTitleScreenPaletteGameBoyPlayer,
+                (void*)BUFFER_BG_PLTT, sizeof(dTitleScreenPalette));
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 = 0xFFFF;
     gGameState.field_0 = 0xFFFF;
-    runtime_install_interrupt_callback(2, title_screen_scroll_background_hblank);
+    runtime_install_interrupt_callback(2, title_screen_scroll_sky_vblank);
     sub_8019308(0, 41, -1);
 
     if (selection == 0) {
         entryStateIdx = 0;
-        BUFFER_REG_DISPCNT |= 4673;
+        BUFFER_REG_DISPCNT |= DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
     } else {
         entryStateIdx = 2;
-        BUFFER_REG_DISPCNT |= 5953;
+        BUFFER_REG_DISPCNT |= DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
+                              | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
     }
 }
 
@@ -348,11 +464,11 @@ inline TitleScreen::~TitleScreen() {
         delete mbsv;
     }
 
-    delete dword_3000DA0;
+    delete gTitleScreenSkyScroll;
 
     sprite_context_release();
 
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    BUFFER_BACKDROP_COLOR = RGB_WHITE;
     gGameState.field_2 |= 1;
     BUFFER_REG_DISPCNT = 0;
     gGameState.rawInput.repeatInterval = 2;
@@ -486,49 +602,50 @@ void TitleScreen::prepareGameSelect(int selection) {
     multiplayer_serial_enable();
 }
 
-void title_screen_scroll_background_hblank(void) {
-    u16* dst;
-    s32 i;
-    u8 j;
-    const u8* table;
-    s32 value;
-    u16 out;
-    u8 limit;
-    dword_3000DA0->field_0[0] -= 0x40;
-    dword_3000DA0->field_0[1] -= 0x80;
-    dword_3000DA0->field_0[2] -= 0x40;
-    dword_3000DA0->field_0[3] -= 0x20;
-    j = 0;
-    dst = &dword_3000DA0->field_14;
-    i = 0;
-    table = dword_83A74E4;
-    do {
-        value = dword_3000DA0->field_0[i];
-        if (value < 0) {
-            value += 0xFF;
-        }
-        value <<= 8;
-        out = ((u32)value) >> 16;
-        limit = *(const u8*)((u32)i + (u32)table);
-        while (j <= limit) {
-            *dst = out;
-            j = (u8)(j + 1);
-            dst++;
-        }
+/**
+ * VBlank callback of the title screen: moves the sky bands and sets up an HBlank DMA that gives
+ * every scanline of BG1 the scroll of its band.
+ */
+void title_screen_scroll_sky_vblank(void) {
+    u16* lineScroll;
+    s32 band;
+    u8 line;
+    u16 scroll;
+    u8 lastLine;
+    vu16* bg1hofs;
+    struct TitleScreenSkyScroll* sky;
+    vu32* dma;
 
-        i += 1;
-    } while (i <= 4);
-    {
-        vu16* bg = (vu16*)0x04000014;
-        struct ORSTData* data = dword_3000DA0;
-        vu32* dma;
-        *bg = data->field_14;
-        dma = (vu32*)0x040000B0;
-        *((vu16*)0x040000BA) = 0;
-        dma[0] = (u32)(&data->field_16);
-        dma[1] = (u32)bg;
-        dma[2] = 0xA2400001;
-    }
+    // Move the sky bands to the left, each at its own speed. The bottom band stays in place.
+    gTitleScreenSkyScroll->bandScroll[0] -= 0x40;
+    gTitleScreenSkyScroll->bandScroll[1] -= 0x80;
+    gTitleScreenSkyScroll->bandScroll[2] -= 0x40;
+    gTitleScreenSkyScroll->bandScroll[3] -= 0x20;
+
+    // Give every scanline the scroll of the band it is in.
+    line = 0;
+    lineScroll = gTitleScreenSkyScroll->lineScroll;
+    band = 0;
+    do {
+        scroll = gTitleScreenSkyScroll->bandScroll[band] / 256;
+        lastLine = dSkyScrollBandEnds[band];
+        while (line <= lastLine) {
+            *lineScroll = scroll;
+            line++;
+            lineScroll++;
+        }
+        band++;
+    } while (band < SKY_BAND_COUNT);
+
+    // Scroll line 0 now, and let an HBlank DMA scroll each following line.
+    bg1hofs = (vu16*)REG_ADDR_BG1HOFS;
+    sky = gTitleScreenSkyScroll;
+    *bg1hofs = sky->lineScroll[0];
+    dma = (vu32*)REG_ADDR_DMA0;
+    REG_DMA0CNT_H = 0;
+    dma[0] = (u32)&sky->lineScroll[1];
+    dma[1] = (u32)bg1hofs;
+    dma[2] = ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_FIXED | DMA_16BIT) << 16) | 1;
 }
 
 void TitleScreen::update() {
@@ -541,7 +658,7 @@ void TitleScreen::update() {
             brightness--;
             BUFFER_REG_BLDY = brightness;
             if (brightness == 0) {
-                state = byte_83A74E9[entryStateIdx];
+                state = dTitleScreenEntryStates[entryStateIdx];
                 if (state == TS_STATE_PRESS_START_SHOW) {
                     brightness = 60;
                 }
@@ -688,8 +805,8 @@ void TitleScreen::update() {
                                 break;
 
                             case 1:
-                                mlTextScaleX = word_83A74EC[2 * mlTextProgression];
-                                mlTextScaleY = word_83A74EC[2 * mlTextProgression + 1];
+                                mlTextScaleX = dMarioAndLuigiTextScales[2 * mlTextProgression];
+                                mlTextScaleY = dMarioAndLuigiTextScales[2 * mlTextProgression + 1];
                                 mlTextProgression++;
                                 // Is the cast really necessary here?
                                 if ((u16)mlTextProgression == 17) {
@@ -728,8 +845,8 @@ void TitleScreen::update() {
                                 break;
 
                             case 1:
-                                ssTextScaleX = word_83A7530[2 * ssTextProgression];
-                                ssTextScaleY = word_83A7530[2 * ssTextProgression + 1];
+                                ssTextScaleX = dSuperstarSagaTextScales[2 * ssTextProgression];
+                                ssTextScaleY = dSuperstarSagaTextScales[2 * ssTextProgression + 1];
                                 ssTextProgression++;
                                 if ((u16)ssTextProgression == 17) {
                                     states[TS_ITEM_SS_TEXT] = -1;
@@ -760,8 +877,8 @@ void TitleScreen::update() {
                                 break;
 
                             case 1:
-                                nTextScaleX = word_83A7574[2 * nTextProgression];
-                                nTextScaleY = word_83A7574[2 * nTextProgression + 1];
+                                nTextScaleX = dLicenseTextScales[2 * nTextProgression];
+                                nTextScaleY = dLicenseTextScales[2 * nTextProgression + 1];
                                 nTextProgression++;
                                 if ((u16)nTextProgression == 17) {
                                     sprite_set_animation(sprites[TS_SPRITE_SUITCASE], 5, 0);
@@ -1057,7 +1174,8 @@ void MarioBrosScoreVisual::update() {
         || titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_21 == 5) {
         struct SpriteContext* context = &gSpriteContext;
         struct OamNode* node = context->field_38;
-        s16 topScoreY = word_83A75B8[titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_22 - 10];
+        s16 topScoreY =
+            dMarioBrosTopScoreY[titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_22 - 10];
         int scoreY;
         int i;
         int j;
@@ -1071,7 +1189,7 @@ void MarioBrosScoreVisual::update() {
             node = node->next;
         }
 
-        scoreY = word_83A75C8[titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_22 - 10] - 21;
+        scoreY = dMarioBrosScoreY[titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_22 - 10] - 21;
         for (j = 0; j < 2; j++) {
             node->attr0 = scoreY;
             node->attr1 = 64 + j * 7;

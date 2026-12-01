@@ -1,6 +1,8 @@
 #ifndef TITLE_SCREEN_H
 #define TITLE_SCREEN_H
 
+#pragma interface
+
 #include "process.h"
 
 enum TitleScreenStates {
@@ -65,10 +67,6 @@ enum TitleScreenSuitcaseVisualStates {
     TS_SV_STATE_DISAPPEAR,
 };
 
-#ifdef __cplusplus
-#pragma interface
-
-// Declared in reverse order of their vtables in the ROM: g++ emits vtables in reverse.
 class CompanyIntroRenderer : public Process {
   public:
     CompanyIntroRenderer(u8 priority, char* label) : Process(priority, label) {
@@ -77,7 +75,6 @@ class CompanyIntroRenderer : public Process {
 };
 
 class CompanyIntro : public Process {
-  public:
     s8 brightness;
     u8 flags : 1;
     s32 verticalOffset;
@@ -92,6 +89,7 @@ class CompanyIntro : public Process {
     struct Sprite* luigi;
     struct Sprite* alphaDreamLogo;
 
+  public:
     CompanyIntro(u8 priority, char* label);
     ~CompanyIntro();
     virtual void update();
@@ -107,7 +105,6 @@ class MarioBrosScoreVisual : public Process {
 };
 
 class TitleScreen : public Process {
-  public:
     s8 brightness;
     u8 suitcaseVisualState : 2;
     // Index to the state after fade in.
@@ -156,6 +153,8 @@ class TitleScreen : public Process {
     struct BgAffineDstData mlTextAffineDst;
     MarioBrosScoreVisual* mbsv;
     s8 selection;
+
+  public:
     struct Sprite* sprites[9];
 
     TitleScreen(u8 priority, char* label, int entryState);
@@ -164,7 +163,5 @@ class TitleScreen : public Process {
     void preparePressStart();
     void prepareGameSelect(int selection);
 };
-
-#endif
 
 #endif

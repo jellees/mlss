@@ -2,8 +2,9 @@
 #define MESSAGE_WINDOW_H
 
 // The message windows (text boxes) shared by the field, battle and menu event scripts, and the
-// reaction bubbles. Implemented in asm/event/message_window.s (0x080E57FC-0x080E9714, rodata
-// 0x08200130-0x0820018F, .data 0x083B8F24-0x083B954F, .bss 0x03000FB4-0x03000FBF). The field's
+// reaction bubbles. Implemented in message_window.cpp and asm/event/message_window.s (0x080E57FC-
+// 0x080E9714, rodata 0x08200130-0x0820018F, .data 0x083B8F24-0x083B954F, .bss 0x03000FB4-
+// 0x03000FBF); the .data is all in message_window.cpp. The field's
 // instances (dword_3000FC8, dword_3000FCC) are globals of src/event/field_event_script.cpp.
 
 // A 0x4C-byte entry of struc_3000FCC::field_4 (windows? see sub_80E9D50)

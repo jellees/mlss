@@ -13,6 +13,7 @@ SECTIONS
     ALIGN(0)
     {
         . = 0x00000D48; src/sprite.o(.bss);
+        . = 0x00000DA0; src/title_screen.o(.bss);
         . = 0x00000FB4; src/event/message_window.o(.bss);
         . = 0x00000FC0; src/event/event.o(.bss);
         . = 0x00000FC8; src/event/field_event_script.o(.bss);
@@ -153,9 +154,9 @@ SECTIONS
         asm/data083A0508.o(.data);
         asm/system_screens_data.o(.data);
         asm/data083A297C.o(.data);
-        asm/title_screen_data.o(.data);
+        src/title_screen.o(.data);
         asm/data083A75D8.o(.data);
-        asm/event/message_window.o(.data);
+        src/event/message_window.o(.data);
         asm/event/field_event_script.o(.data);
         asm/data083BA4FC.o(.data);
         asm/libgcc2_data.o(.data);

@@ -142,7 +142,7 @@ void FieldPlayerCharacter::method8(s16 cameraX, s16 cameraY, FieldObject** objec
 void FieldPlayerCharacter::method2(u16* arg1, u16* arg2, void* arg3) {
     FieldObject::method2(arg1, arg2, arg3);
     if (field_378_0) {
-        field_36C = sprite_create(0, field_370, 1, -1, -1, -1, -1);
+        field_36C = sprite_create(0, field_370);
         sprite_set_animation(field_36C, field_37B);
         sprite_set_animation(field_36C, field_37B, field_37C);
         sprite_restore(field_36C);
@@ -158,7 +158,7 @@ void FieldPlayerCharacter::method2(u16* arg1, u16* arg2, void* arg3) {
         field_36C->yScale = field_384;
         field_378_0 = 0;
     } else {
-        field_36C = sprite_create(0, -1, 1, -1, -1, -1, -1);
+        field_36C = sprite_create(0, -1);
     }
 }
 
@@ -424,7 +424,7 @@ void FieldPlayerCharacter::sub_8049000(u16 spriteId) {
         }
         field_214_23 = field_218 == SPRITE_ID(0, 1) || field_218 == SPRITE_ID(0, 2)
                        || field_218 == SPRITE_ID(0, 40);
-        sprite_change(sprite, 0, field_218, 1, -1, -1, -1, -1);
+        sprite_change(sprite, 0, field_218);
         field_21E = (sprite->paletteBank + 1) << 12 | sprite->paletteIndex;
         sub_8040804(true, -1, -1);
     }
@@ -526,7 +526,7 @@ void FieldPlayerCharacter::showHandPowerSprite(int type) {
     s8(*offsets)[3];
 
     field_370 = objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 89) : SPRITE_ID(0, 90);
-    sprite_change(field_36C, 0, field_370, 1, -1, -1, -1, -1);
+    sprite_change(field_36C, 0, field_370);
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
     offsets = byte_83A09E4[type];
@@ -545,7 +545,7 @@ void FieldPlayerCharacter::showHandPowerSprite(int type) {
 
 void FieldPlayerCharacter::showBarrelBreakingSprite() { // Show barrel breaking
     field_370 = SPRITE_ID(0, 69);
-    sprite_change(field_36C, 0, SPRITE_ID(0, 69), 1, -1, -1, -1, -1);
+    sprite_change(field_36C, 0, SPRITE_ID(0, 69));
     sprite_set_animation(field_36C, 1);
     sprite_restore(field_36C);
     field_353_0 = 1;
@@ -563,7 +563,7 @@ void FieldPlayerCharacter::showBarrelBreakingSprite() { // Show barrel breaking
 
 void FieldPlayerCharacter::sub_80497A8() { // ! balloon
     field_370 = SPRITE_ID(0, 84);
-    sprite_change(field_36C, 0, SPRITE_ID(0, 84), 1, -1, -1, -1, -1);
+    sprite_change(field_36C, 0, SPRITE_ID(0, 84));
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
     field_353_0 = 1;
@@ -581,7 +581,7 @@ void FieldPlayerCharacter::sub_80497A8() { // ! balloon
 
 void FieldPlayerCharacter::showExclamationBalloon() {
     field_370 = SPRITE_ID(7, 4);
-    sprite_change(field_36C, 0, field_370, 1, -1, -1, -1, -1);
+    sprite_change(field_36C, 0, field_370);
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
     field_353_0 = 1;
@@ -599,7 +599,7 @@ void FieldPlayerCharacter::showExclamationBalloon() {
 
 void FieldPlayerCharacter::sub_80499B8() { // show bean star pieces
     field_370 = SPRITE_ID(7, 11);
-    sprite_change(field_36C, 2, field_370, 1, -1, -1, -1, -1);
+    sprite_change(field_36C, 2, field_370);
     sprite_set_animation(field_36C, 2);
     sprite_restore(field_36C);
     field_353_0 = 0;
@@ -619,7 +619,7 @@ void FieldPlayerCharacter::sub_8049AB4(int mode, int animation) {
     switch (mode) {
         case 0:
             field_370 = SPRITE_ID(7, 11);
-            sprite_change(field_36C, 2, field_370, 1, -1, -1, -1, -1);
+            sprite_change(field_36C, 2, field_370);
             sprite_set_animation(field_36C, animation);
             sprite_restore(field_36C);
             field_353_0 = 0;
@@ -2806,12 +2806,12 @@ void FieldPlayerShotBullet::sub_804DFE8() {
     int flag;
 
     if (!active) {
-        sprite = sprite_create(0, -1, 1, -1, -1, -1, -1);
+        sprite = sprite_create(0, -1);
         return;
     }
     animationSet = word_83A0C5A[type - 2];
     sub_8021574(0, PALETTE_ID(0, 4), 0, 0, 0, &buffer, 12);
-    sprite = sprite_create(0, animationSet, 1, -1, -1, -1, -1);
+    sprite = sprite_create(0, animationSet);
     value = byte_83A05EC[direction + 32];
     animation = value & 0x7F;
     flag = value >> 7;
@@ -2839,7 +2839,7 @@ void FieldPlayerShotBullet::sub_804E0D8(int type, FieldObject* owner, int frame)
     this->type = type;
     type -= 2;
     animationSet = word_83A0C5A[type];
-    sprite_change(sprite, 0, animationSet, 1, -1, -1, -1, -1);
+    sprite_change(sprite, 0, animationSet);
     newSprite = sprite;
     direction = owner->direction;
     value = byte_83A05EC[direction + 32];

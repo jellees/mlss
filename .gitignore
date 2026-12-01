@@ -17,9 +17,11 @@ tools/binutils
 # scripts
 *.py
 !score.py
+!tools/extractor.py
 *.pl
 
 # graphics
+assets/
 *.1bpp
 *.4bpp
 *.8bpp

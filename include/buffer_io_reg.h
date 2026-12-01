@@ -3,6 +3,14 @@
 
 #define BUFFER_REG_BASE 0x2000000
 
+// The register buffer is followed by a copy of palette RAM.
+#define BUFFER_PLTT     (BUFFER_REG_BASE + 0x80)
+#define BUFFER_BG_PLTT  BUFFER_PLTT
+#define BUFFER_OBJ_PLTT (BUFFER_PLTT + BG_PLTT_SIZE)
+
+// BG color 0, shown wherever no BG or sprite is drawn.
+#define BUFFER_BACKDROP_COLOR (*(vu16 *)BUFFER_BG_PLTT)
+
 #define BUFFER_REG_ADDR_DISPCNT     (BUFFER_REG_BASE + REG_OFFSET_DISPCNT)
 #define BUFFER_REG_ADDR_DISPSTAT    (BUFFER_REG_BASE + REG_OFFSET_DISPSTAT)
 #define BUFFER_REG_ADDR_VCOUNT      (BUFFER_REG_BASE + REG_OFFSET_VCOUNT)

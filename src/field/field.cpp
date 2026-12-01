@@ -1786,7 +1786,7 @@ void FieldManager::sub_80265EC(u16 arg1) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        field_1C->field_25C[i].sprite = sprite_create(0, SPRITE_ID(7, 9), 1, -1, -1, -1, -1);
+        field_1C->field_25C[i].sprite = sprite_create(0, SPRITE_ID(7, 9));
         sprite_set_animation(field_1C->field_25C[i].sprite, 0);
     }
 
@@ -5854,11 +5854,11 @@ void FieldManager::sub_802F834() {
         level--;
         context = dword_3000D74;
         if ((context->field_C[0] & 0x1FF) == 1 && ((context->field_C[0] >> 9) & 0xF) == 0) {
-            *(u16*)0x02000282 = word_839FA3C[gGameState.field_888_1][level];
+            *(u16*)0x02000282 = word_839FA3C[gGameState.isGameBoyPlayer][level];
             gGameState.field_0 |= 1;
         }
         if ((context->field_C[1] & 0x1FF) == 2 && ((context->field_C[1] >> 9) & 0xF) == 0) {
-            *(u16*)0x020002A2 = word_839FA3C[gGameState.field_888_1][level];
+            *(u16*)0x020002A2 = word_839FA3C[gGameState.isGameBoyPlayer][level];
             gGameState.field_0 |= 2;
         }
     }

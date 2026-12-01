@@ -61,7 +61,7 @@ struct GameState {
     u16* oamCursor; // Where gOamNodesCopy writes next in oamBuffers
     u32 field_884;
     u16 field_888_0 : 1;
-    u16 field_888_1 : 2;
+    u16 isGameBoyPlayer : 2; // Keep an eye on this, is probably an enum.
     u16 field_888_3 : 1;
     u16 field_888_4 : 1;
     u16 field_888_5 : 1;
@@ -406,14 +406,6 @@ struct struc_16 {
     u8 field_208_7 : 1;
 };
 
-// ORST (options/open-screen runtime data) — 340 bytes, tagged "ORST"
-struct ORSTData {
-    s32 field_0[5]; /* palette scroll accumulators, fixed-point */
-    u16 field_14;   /* BG1HOFS value */
-    u16 field_16;   /* BG0HOFS source for DMA */
-    u8 _pad[316];
-};
-
 // Function prototypes
 void sub_800063C();
 void sub_8017E34(void);
@@ -468,7 +460,7 @@ void stop_all_sfx_801959C(void);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);
 void popup_animate(struct Popup*);
-void title_screen_scroll_background_hblank(void);
+void title_screen_scroll_sky_vblank(void);
 int sub_812454C(void);
 struct struc_203FFF8* sub_81251DC();
 struct Process* init_ybpa_process_8114B4C(void*, u8, char*, u8);
@@ -663,7 +655,6 @@ extern struct struc_203FFF8 stru_203FFF8;
 extern u16 word_203FFC4[];
 
 // IWRAM
-extern struct ORSTData* dword_3000DA0;
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct LoadMenuItem* dword_3000FF8;
@@ -704,7 +695,7 @@ extern u8
 extern s8 byte_839FA34[]; // FieldManager::sub_802EF18: distance per BrothersForm
 extern s16 word_839FA48[]; // FieldManager::sub_802FD70: 4 (x, y) offsets of the probed collision cells
 extern u8 byte_839F930[]; // FieldManager::sub_802FD70: field_16_0 mask per [field_2 * 2 + follower]
-extern u16 word_839FA3C[][3]; // sub_802F834: color per [gGameState.field_888_1][level - 1]
+extern u16 word_839FA3C[][3]; // sub_802F834: color per [gGameState.isGameBoyPlayer][level - 1]
 extern void (*dword_3000D80[2])(void);
 extern u16 word_839F5CC[];
 extern u16 word_839F5E2[];
@@ -833,27 +824,6 @@ extern int* off_83A2964[];
 extern int dword_84E8B18;
 extern int dword_84E8A28;
 extern u16 word_83A2978[];
-extern int dword_83A2B48[];
-extern int dword_83A2F98[];
-extern int dword_83A3498[];
-extern int dword_83A34B8[];
-extern int dword_83A3860[];
-extern int dword_83A3D60[];
-extern int dword_83A3D80[];
-extern int dword_83A4874[];
-extern int dword_83A575C[];
-extern int dword_83A5C5C[];
-extern int dword_83A6C5C[];
-extern int dword_83A7140[];
-extern int dword_83A7300[];
-extern u16 word_83A74C0[];
-extern u8 byte_83A74E9[];
-extern u8 dword_83A74E4[];
-extern s16 word_83A74EC[];
-extern s16 word_83A7530[];
-extern s16 word_83A7574[];
-extern s16 word_83A75B8[];
-extern s16 word_83A75C8[];
 extern u8* off_839EC80;
 extern u16 word_839F5A4[]; // Up, Up, Down, Down, Left, Right, Left, Right, B, A
 extern u8 byte_839F5B8[];

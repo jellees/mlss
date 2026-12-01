@@ -1,0 +1,215 @@
+# Credits to biosp4rk for this extractor.
+# Original copy taken from https://github.com/testyourmine/cvaos.
+#
+# Extracts the assets listed in assets.json from the base ROM into the assets folder. The file
+# name says what an asset is and how the build turns it back into data:
+#   foo.bin             raw bytes
+#   foo.gbapal          raw GBA palette
+#   foo.pal             GBA palette as an editable JASC palette, converted with gbagfx
+#   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
+# Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
+# foo.bin.mlz.inc) and the build compresses it again with gbagfx.
+#
+# Database entries:
+#   path          output path, relative to the assets folder
+#   addr          ROM address per region, as a hex string
+#   size          size in bytes (of one element when count is given)
+#   count         optional number of elements, an int or a per-region dict
+#   compressed    true when the data is compressed (MLSS format); size is the compressed size
+#   Graphics only:
+#   width         width of the png in tiles (default 1)
+#   palette       path of a palette entry (.pal or .gbapal), used to color the png (default
+#                 grayscale)
+#   palette_bank  16-color bank of that palette to use for 4bpp graphics (default 0)
+#   mwidth        metatile width in tiles (passed to gbagfx both ways)
+#   mheight       metatile height in tiles (passed to gbagfx both ways)
+#   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+ROM_PATH = "baserom.gba"
+ASSETS_PATH = "assets"
+DATABASE_PATH = "assets.json"
+GBAGFX_PATH = "tools/gbagfx/gbagfx"
+ROM_BASE = 0x08000000
+
+GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
+PALETTE_SUFFIX = ".pal"
+
+
+def read_entry(rom: bytes, entry: dict, region: str) -> bytes | None:
+    addr = entry["addr"].get(region)
+    if addr is None:
+        return None
+
+    count = entry.get("count", 1)
+    if isinstance(count, dict):
+        count = count[region]
+
+    offset = int(addr, 16)
+    if offset >= ROM_BASE:
+        offset -= ROM_BASE
+
+    size = entry["size"] * count
+    data = rom[offset:offset + size]
+    if len(data) != size:
+        sys.exit(f"{entry['path']}: {addr} + {size:#x} is outside of the ROM")
+    return data
+
+
+def gbagfx(*args: str) -> None:
+    if not Path(GBAGFX_PATH).exists():
+        sys.exit(f"{GBAGFX_PATH} not found, run `make tools` first")
+    result = subprocess.run([GBAGFX_PATH, *args], capture_output=True, text=True)
+    if result.returncode != 0:
+        sys.exit(f"gbagfx {' '.join(args)} failed:\n{result.stderr}")
+
+
+def decompress(entry: dict, data: bytes, temp_dir: Path) -> bytes:
+    compressed = temp_dir / "data.mlz"
+    compressed.write_bytes(data)
+    gbagfx(str(compressed), str(temp_dir / "data.bin"))
+    decompressed = (temp_dir / "data.bin").read_bytes()
+
+    # Check that the build can recreate the original bytes.
+    gbagfx(str(temp_dir / "data.bin"), str(temp_dir / "check.mlz"))
+    if (temp_dir / "check.mlz").read_bytes() != data:
+        sys.exit(f"{entry['path']}: recompressing doesn't give the original data (wrong size or address?)")
+    return decompressed
+
+
+def extract_palette(entry: dict, data: bytes, output: Path, temp_dir: Path) -> None:
+    if len(data) % 2 != 0:
+        sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of 2")
+    # A JASC palette can't store bit 15 of a color, so the build couldn't recreate it.
+    for i in range(0, len(data), 2):
+        if data[i + 1] & 0x80:
+            sys.exit(f"{entry['path']}: color {i // 2} has bit 15 set, extract it as .gbapal instead")
+
+    raw = temp_dir / "palette.gbapal"
+    raw.write_bytes(data)
+    gbagfx(str(raw), str(output))
+
+
+def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict, temp_dir: Path) -> None:
+    bit_depth = int(GRAPHICS_PATTERN.search(entry["path"]).group(1))
+    tile_size = bit_depth * 8
+    if len(data) % tile_size != 0:
+        sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of the tile size ({tile_size})")
+
+    tiles = len(data) // tile_size
+    width = entry.get("width", 1)
+    if tiles % width != 0 and "num_tiles" not in entry:
+        sys.exit(f"{entry['path']}: {tiles} tiles don't fill rows of {width}; change width or set num_tiles")
+
+    raw = temp_dir / f"graphics.{bit_depth}bpp"
+    raw.write_bytes(data)
+    args = [str(raw), str(output), "-width", str(width)]
+
+    if "palette" in entry:
+        palette = palettes.get(entry["palette"])
+        if palette is None:
+            sys.exit(f"{entry['path']}: palette {entry['palette']} is not in the database for this region")
+        if bit_depth == 4:
+            bank = entry.get("palette_bank", 0)
+            palette = palette[bank * 32:(bank + 1) * 32]
+            if len(palette) != 32:
+                sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {bank}")
+        palette_path = temp_dir / "palette.gbapal"
+        palette_path.write_bytes(palette)
+        args += ["-palette", str(palette_path)]
+
+    for option in ("mwidth", "mheight"):
+        if option in entry:
+            args += [f"-{option}", str(entry[option])]
+
+    gbagfx(*args)
+
+
+def make_rules(entry: dict, out_dir: Path) -> str | None:
+    """Returns the gbagfx flags the Makefile needs to turn the png back into binary data."""
+    flags = []
+    for option in ("num_tiles", "mwidth", "mheight"):
+        if option in entry:
+            flags.append(f"-{option} {entry[option]}")
+    if not flags:
+        return None
+    target = out_dir / GRAPHICS_PATTERN.sub(lambda m: f".{m.group(1)}bpp", entry["path"])
+    return f"{target.as_posix()}: GFX_FLAGS := {' '.join(flags)}\n"
+
+
+def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: bool) -> None:
+    rom = Path(rom_path).read_bytes()
+    with open(DATABASE_PATH, "r") as f:
+        db = json.load(f)
+
+    out_dir = Path(out_path)
+    rules = []
+    extracted = skipped = 0
+
+    # Graphics are colored with the palettes from the ROM, so an edited palette file doesn't matter.
+    palettes = {}
+    for entry in db:
+        if entry["path"].endswith((PALETTE_SUFFIX, ".gbapal")):
+            data = read_entry(rom, entry, region)
+            if data is not None:
+                palettes[entry["path"]] = data
+
+    with tempfile.TemporaryDirectory() as temp:
+        for entry in db:
+            path: str = entry["path"]
+            is_graphics = GRAPHICS_PATTERN.search(path) is not None
+
+            if is_graphics:
+                rule = make_rules(entry, out_dir)
+                if rule is not None:
+                    rules.append(rule)
+
+            output = out_dir / path
+            if output.exists() and not force:
+                skipped += 1
+                continue
+
+            data = read_entry(rom, entry, region)
+            if data is None:
+                continue
+
+            if not quiet:
+                print(f"Extracting {path}")
+
+            output.parent.mkdir(parents=True, exist_ok=True)
+            if entry.get("compressed", False):
+                data = decompress(entry, data, Path(temp))
+            if is_graphics:
+                extract_graphics(entry, data, output, palettes, Path(temp))
+            elif path.endswith(PALETTE_SUFFIX):
+                extract_palette(entry, data, output, Path(temp))
+            else:
+                output.write_bytes(data)
+            extracted += 1
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "assets.mk").write_text("# Generated by tools/extractor.py from assets.json\n" + "".join(rules))
+
+    if not quiet:
+        print(f"Extracted {extracted} assets, skipped {skipped} existing ones (use --force to overwrite)")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-r", "--region", type=str, choices=["us"],
+        default="us", help="The region of the rom to extract from")
+    parser.add_argument("--rom", default=ROM_PATH, help="The rom to extract from")
+    parser.add_argument("--out", default=ASSETS_PATH, help="The folder to extract the assets to")
+    parser.add_argument("-f", "--force", action="store_true", help="Overwrite assets that already exist")
+    parser.add_argument("-q", "--quiet", action="store_true", help="Suppress output")
+
+    args = parser.parse_args()
+    extract_data(args.rom, args.out, args.region, args.force, args.quiet)

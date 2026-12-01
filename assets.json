@@ -1,0 +1,103 @@
+[
+    {
+        "path": "title_screen/nintendo_logo.4bpp.png",
+        "addr": {"us": "0x083A2B48"},
+        "size": 1102,
+        "compressed": true,
+        "width": 7,
+        "palette": "title_screen/nintendo_logo.pal"
+    },
+    {
+        "path": "title_screen/nintendo_logo_tilemap.bin",
+        "addr": {"us": "0x083A2F98"},
+        "size": 1280
+    },
+    {
+        "path": "title_screen/nintendo_logo.pal",
+        "addr": {"us": "0x083A3498"},
+        "size": 32
+    },
+    {
+        "path": "title_screen/alphadream_logo.4bpp.png",
+        "addr": {"us": "0x083A34B8"},
+        "size": 936,
+        "compressed": true,
+        "width": 9,
+        "palette": "title_screen/alphadream_logo.pal"
+    },
+    {
+        "path": "title_screen/alphadream_logo_tilemap.bin",
+        "addr": {"us": "0x083A3860"},
+        "size": 1280
+    },
+    {
+        "path": "title_screen/alphadream_logo.pal",
+        "addr": {"us": "0x083A3D60"},
+        "size": 32
+    },
+    {
+        "path": "title_screen/background.4bpp.png",
+        "addr": {"us": "0x083A3D80"},
+        "size": 2804,
+        "compressed": true,
+        "width": 9,
+        "palette": "title_screen/palette.pal"
+    },
+    {
+        "path": "title_screen/mario_and_luigi_logo.8bpp.png",
+        "addr": {"us": "0x083A4874"},
+        "size": 3814,
+        "compressed": true,
+        "width": 16,
+        "palette": "title_screen/palette.pal"
+    },
+    {
+        "path": "title_screen/copyright_tilemap.bin",
+        "addr": {"us": "0x083A575C"},
+        "size": 1280
+    },
+    {
+        "path": "title_screen/sky_tilemap.bin",
+        "addr": {"us": "0x083A5C5C"},
+        "size": 4096
+    },
+    {
+        "path": "title_screen/mario_and_luigi_logo_tilemap.bin",
+        "addr": {"us": "0x083A6C5C"},
+        "size": 1250
+    },
+    {
+        "path": "title_screen/palette.pal",
+        "addr": {"us": "0x083A7140"},
+        "size": 448
+    },
+    {
+        "path": "title_screen/palette_game_boy_player.pal",
+        "addr": {"us": "0x083A7300"},
+        "size": 448
+    },
+    {
+        "path": "message_window/palette.pal",
+        "addr": {"us": "0x083B8F24"},
+        "size": 32
+    },
+    {
+        "path": "message_window/palette_game_boy_player.pal",
+        "addr": {"us": "0x083B8F44"},
+        "size": 32
+    },
+    {
+        "path": "message_window/frame.4bpp.png",
+        "addr": {"us": "0x083B8F64"},
+        "size": 1152,
+        "width": 9,
+        "palette": "message_window/palette.pal"
+    },
+    {
+        "path": "message_window/tiles_83B93E4.4bpp.png",
+        "addr": {"us": "0x083B93E4"},
+        "size": 288,
+        "width": 3,
+        "palette": "message_window/palette.pal"
+    }
+]
