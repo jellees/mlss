@@ -15,7 +15,6 @@ struct EVTS;
 struct BEVS;
 struct MapEventInfo;
 struct FieldMonster;
-struct SignMapEntry;
 struct struc_3000FC8;
 struct struc_3000FCC;
 struct struc_3000FCCEntry;
@@ -813,11 +812,8 @@ extern struct RoomHeader stru_83A78D4[]; // Header of each room
 extern u8 dword_839EF80[];
 extern u8 dword_839F024[];
 extern u8 dword_821F808[];
-extern u8 byte_83AAA6C[];                  // 3 archive entries per room (0xFF: none) + 1 unused?
-extern u32 dword_86527F4[];                // Archive: offsets from its start
-extern struct SignMapEntry stru_83A0D2C[]; // Sign zoom and center per room
-extern u16 word_83A0E64[];                 // Sign arrow positions (x, y)
-extern s8 byte_83A0E74[];                  // Sign scroll steps (x, y) per D-pad state
+extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
+extern u32 dword_86527F4[]; // Archive: offsets from its start
 extern int loc_8198220();
 // ARM routines in ROM that sprite_routines_copy copies to IWRAM (gOamNodesSort, gOamNodesCopy,
 // gOamNodesReset)

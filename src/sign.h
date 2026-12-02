@@ -21,8 +21,7 @@ class SignRenderer : public Process {
     virtual void update();
 };
 
-// Entries of stru_83A0D2C, terminated by room 0xFFFF.
-// Should check where these entries are stored in rom later. Maybe they are part of this file.
+// Entries of dSignMaps, terminated by room 0xFFFF.
 // Ok this is trippy so I should explain it here:
 // This struct is basically a conversion from the roomId you're in, to the roomId that has the map
 // graphics. So a map is basically just a normal room that only has graphics, the map that you can view.
@@ -39,9 +38,9 @@ class Sign : public Process {
     s16 scrollY;
     u16 width;
     u16 height;
-    u16 mapRoomId; // Room whose map is shown: 0x200 unless roomId is in stru_83A0D2C
+    u16 mapRoomId; // Room whose map is shown: 0x200 unless roomId is in dSignMaps
     // Position of the sign ("you are here") on the map; the map opens centered on it.
-    // (120, 80) unless the room is in stru_83A0D2C
+    // (120, 80) unless the room is in dSignMaps
     u16 mapPositionX;
     u16 mapPositionY;
     u16 roomId;
