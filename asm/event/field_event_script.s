@@ -3843,7 +3843,7 @@ sub_80F1A1C:
 	beq _080F1A32
 	b _080F1A36
 _080F1A2C:
-	bl setSpent__10FieldBlock
+	bl setEmpty__10FieldBlock
 	b _080F1A36
 _080F1A32:
 	bl reset__10FieldBlock

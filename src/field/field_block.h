@@ -20,11 +20,11 @@ class FieldBlock : public FieldObject {
     u32 itemId : 7;      // Item (itemType 4-11) or bean (12-15) that popped out last, for showItemName
     s32 bounceFrame : 8; // Frame of the hit bounce (index into dBlockBounceOffsets), -1 = not bouncing
     s16 hitsLeft;        // 0 = can't bounce any more
-    s16 hitTimer; // Frames left to hit a multi-coin block, -1 = not started, 0 = spent after the bounce
+    s16 hitTimer; // Frames left to hit a multi-coin block, -1 = not started, 0 = empty after the bounce
     s16 blockTableIndex; // SBLK: index in the block table (event flag 0x1360 + it), FBLK: -1
     u8 pad_346[0x2];
     u8* blockTableEntry;       // SBLK: the 8-byte entry it was created from, FBLK: NULL
-    struct Sprite* swapSprite; // FBLK: look for the other state (spent or not), swapped with sprite
+    struct Sprite* swapSprite; // FBLK: look for the other state (empty or not), swapped with sprite
 
     FieldBlock(int roomId, int index);
     FieldBlock(u8* data, u16 dataIndex, int roomId, int index);
@@ -34,7 +34,7 @@ class FieldBlock : public FieldObject {
 
     bool takeItem(int brother);
     void reset();
-    void setSpent();
+    void setEmpty();
     void update(u32 frames);
     void startBounce();
 };

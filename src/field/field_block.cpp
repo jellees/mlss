@@ -12,7 +12,7 @@ u16 dBlockSprites[7 * 2] = {
     SPRITE_ID(7, 0), 0, // Yellow
     SPRITE_ID(7, 0), 0, // Yellow
     SPRITE_ID(7, 8), 0, // Save block
-    SPRITE_ID(7, 0), 3, // Spent
+    SPRITE_ID(7, 0), 3, // Empty
 };
 
 // spriteYOffset while the block isn't bouncing, 8 frames each
@@ -23,18 +23,18 @@ s8 dBlockBounceOffsets[18] = { 0,   -2,  -4,  -6,  -8, -9, -10, -11, -11,
                                -12, -12, -12, -10, -8, -6, -4,  -2,  0 };
 
 FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
-    hittable = 1;
+    hittable = true;
     blockType = 0;
     field_33C_1 = 0;
-    fromBlockTable = 0;
+    fromBlockTable = false;
     itemType = 0;
     spriteYOffset = 0;
     bounceFrame = -1;
     hitsLeft = 1;
     hitTimer = -1;
     blockTableIndex = -1;
-    blockTableEntry = 0;
-    swapSprite = 0;
+    blockTableEntry = NULL;
+    swapSprite = NULL;
 }
 
 FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldObject(roomId, index) {
@@ -73,15 +73,17 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_20C_0 = 1;
     field_20C_24 = 0;
     field_214_0 = 1;
+
     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, (u16)(dataIndex + 0x1360))
         == 0) {
         blockType = data[0] == 0x20 ? 2 : data[0] == 0x40 ? 1 : 0;
-        hittable = 1;
+        hittable = true;
     } else {
-        hittable = 0;
+        hittable = false;
     }
+
     field_33C_1 = 0;
-    fromBlockTable = 1;
+    fromBlockTable = true;
     itemType = 0;
     spriteYOffset = 0;
     bounceFrame = -1;
@@ -89,7 +91,7 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     hitTimer = -1;
     blockTableIndex = dataIndex;
     blockTableEntry = data;
-    swapSprite = 0;
+    swapSprite = NULL;
 }
 
 void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
@@ -215,7 +217,9 @@ void FieldBlock::reset() {
     if (hittable) {
         return;
     }
-    hittable = 1;
+
+    hittable = true;
+
     if (swapSprite != NULL) {
         blockType = 0;
         sprite_remove(sprite);
@@ -244,9 +248,9 @@ void FieldBlock::reset() {
     }
 }
 
-void FieldBlock::setSpent() {
+void FieldBlock::setEmpty() {
     if (hittable) {
-        hittable = 0;
+        hittable = false;
         spriteYOffset = 0;
 
         if (swapSprite != NULL) {
@@ -277,7 +281,7 @@ void FieldBlock::update(u32 frames) {
             if (spriteYOffset == 0) {
                 bounceFrame = -1;
                 if (fromBlockTable && hitTimer == 0) {
-                    setSpent();
+                    setEmpty();
                 }
             }
         }
