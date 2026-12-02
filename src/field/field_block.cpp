@@ -4,9 +4,27 @@
 #include "sprite.h"
 #include "field/field_block.h"
 
+// Sprite ID and animation per blockType. Only types 0-2 are used.
+u16 dBlockSprites[7 * 2] = {
+    SPRITE_ID(7, 0), 0, // Yellow
+    SPRITE_ID(7, 0), 1, // Red
+    SPRITE_ID(7, 0), 2, // Green
+    SPRITE_ID(7, 0), 0, // Yellow
+    SPRITE_ID(7, 0), 0, // Yellow
+    SPRITE_ID(7, 8), 0, // Save block
+    SPRITE_ID(7, 0), 3, // Spent
+};
+
+// spriteYOffset while the block isn't bouncing, 8 frames each
+s8 dBlockIdleOffsets[4] = { 0, -1, -2, -1 };
+
+// spriteYOffset per bounceFrame, ended by 0
+s8 dBlockBounceOffsets[18] = { 0,   -2,  -4,  -6,  -8, -9, -10, -11, -11,
+                               -12, -12, -12, -10, -8, -6, -4,  -2,  0 };
+
 FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
     hittable = 1;
-    color = 0;
+    blockType = 0;
     field_33C_1 = 0;
     fromBlockTable = 0;
     itemType = 0;
@@ -57,7 +75,7 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_214_0 = 1;
     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, (u16)(dataIndex + 0x1360))
         == 0) {
-        color = data[0] == 0x20 ? 2 : data[0] == 0x40 ? 1 : 0;
+        blockType = data[0] == 0x20 ? 2 : data[0] == 0x40 ? 1 : 0;
         hittable = 1;
     } else {
         hittable = 0;
@@ -105,7 +123,7 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
         if (hittable) {
             // Assigning index inside the subscript loads the table address before extracting the
             // bitfield, as the original does.
-            id = dBlockSprites[(index = color) * 2];
+            id = dBlockSprites[(index = blockType) * 2];
             animation = dBlockSprites[index * 2 + 1];
         } else {
             id = SPRITE_ID(7, 0);
@@ -199,7 +217,7 @@ void FieldBlock::reset() {
     }
     hittable = 1;
     if (swapSprite != NULL) {
-        color = 0;
+        blockType = 0;
         sprite_remove(sprite);
         sprite_restore(swapSprite);
         swapSprite->field_E = sprite->field_E;
@@ -216,7 +234,7 @@ void FieldBlock::reset() {
             sprite_remove(temp);
         }
     } else {
-        sprite_set_animation(sprite, dBlockSprites[color * 2 + 1], 1);
+        sprite_set_animation(sprite, dBlockSprites[blockType * 2 + 1], 1);
         CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, blockTableIndex + 0x1360, 0);
         itemType = 0;
         spriteYOffset = 0;
@@ -270,7 +288,7 @@ void FieldBlock::update(u32 frames) {
     } else if (fromBlockTable) {
         if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0,
                                   blockTableIndex + 0x1360)) {
-            sprite_set_animation(sprite, dBlockSprites[color * 2 + 1], 0);
+            sprite_set_animation(sprite, dBlockSprites[blockType * 2 + 1], 0);
         }
     }
 }

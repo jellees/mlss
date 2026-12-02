@@ -15,7 +15,7 @@ class FieldBlock : public FieldObject {
     u32 hittable : 1;       // Still has items to give (stays set across the hits of a multi-coin block)
     u32 field_33C_1 : 1;    // Unused, always 0
     u32 fromBlockTable : 1; // SBLK (created from the block table at 0x0851FA00), 0 = FBLK
-    u32 color : 3;          // 0 = yellow, 1 = red, 2 = green (index into dBlockSprites)
+    u32 blockType : 3;      // 0 = yellow, 1 = red, 2 = green (index into dBlockSprites)
     u32 itemType : 4;       // Item that popped out of the block last (showItemPopOut type, 1-15)
     u32 itemId : 7;      // Item (itemType 4-11) or bean (12-15) that popped out last, for showItemName
     s32 bounceFrame : 8; // Frame of the hit bounce (index into dBlockBounceOffsets), -1 = not bouncing

@@ -151,6 +151,8 @@ SECTIONS
         asm/data0839EF68.o(.data);
         asm/field/field.o(.data);
         asm/data083A0508.o(.data);
+        src/field/field_block.o(.data);
+        asm/data083A0D2C.o(.data);
         asm/system_screens_data.o(.data);
         asm/data083A297C.o(.data);
         src/title_screen.o(.data);

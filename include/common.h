@@ -871,9 +871,6 @@ extern u16 word_83A0C5A[]; // FieldPlayerShotBullet animations, indexed by type 
 extern u16 word_83A0C60[]; // FieldPlayerShotBullet tables, indexed by type - 2
 extern s8
     byte_83A0CD6[8][4]; // FieldPlayerShotBullet::sub_804EA68: sides to check per direction, ended by -1
-extern s8 dBlockIdleOffsets[4]; // FieldBlock::update: idle height offsets, per 8 frames
-extern s8 dBlockBounceOffsets[]; // FieldBlock::update: height offsets of the bounce, ended by 0
-extern u16 dBlockSprites[]; // FieldBlock::createSprite: sprite ID and animation pairs, indexed by color
 extern s16 word_83A0C66[];
 extern u8 byte_83A0C6C[];
 extern s16 word_83A0C70[];
