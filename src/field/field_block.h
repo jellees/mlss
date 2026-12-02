@@ -12,32 +12,31 @@
 
 class FieldBlock : public FieldObject {
   public:
-    u32 field_33C_0 : 1;
-    u32 field_33C_1 : 1;
-    u32 field_33C_2 : 1;
-    u32 field_33C_3 : 3;
-    u32 itemType : 4; // Item that popped out of the block last (showItemPopOut type, 1-15)
-    u32 field_33C_10 : 7;
-    s32 field_33E_1 : 8; // Index into byte_83A0D18, -1 = not bouncing
-    u32 field_33E_9 : 7;
-    s16 field_340;
-    s16 field_342;
-    s16 field_344;
+    u32 hittable : 1;       // Still has items to give (stays set across the hits of a multi-coin block)
+    u32 field_33C_1 : 1;    // Unused, always 0
+    u32 fromBlockTable : 1; // SBLK (created from the block table at 0x0851FA00), 0 = FBLK
+    u32 color : 3;          // 0 = yellow, 1 = red, 2 = green (index into dBlockSprites)
+    u32 itemType : 4;       // Item that popped out of the block last (showItemPopOut type, 1-15)
+    u32 itemId : 7;      // Item (itemType 4-11) or bean (12-15) that popped out last, for showItemName
+    s32 bounceFrame : 8; // Frame of the hit bounce (index into dBlockBounceOffsets), -1 = not bouncing
+    s16 hitsLeft;        // 0 = can't bounce any more
+    s16 hitTimer; // Frames left to hit a multi-coin block, -1 = not started, 0 = spent after the bounce
+    s16 blockTableIndex; // SBLK: index in the block table (event flag 0x1360 + it), FBLK: -1
     u8 pad_346[0x2];
-    u8* field_348; // SBLK: the 8-byte entry it was created from
-    struct Sprite* field_34C;
+    u8* blockTableEntry;       // SBLK: the 8-byte entry it was created from, FBLK: NULL
+    struct Sprite* swapSprite; // FBLK: look for the other state (spent or not), swapped with sprite
 
     FieldBlock(int roomId, int index);
     FieldBlock(u8* data, u16 dataIndex, int roomId, int index);
     virtual void createSprite(u16* arg1, u16* arg2, void* arg3); // 0x08050BC0
     virtual void saveSpriteState();                              // 0x08050DB0
-    virtual void method4();                                      // 0x08051368
+    virtual void showSprite();                                   // 0x08051368
 
-    bool sub_8050EAC(int arg);
-    void sub_8050FD0();
-    void sub_805113C();
-    void sub_8051208(u32 frames);
-    void sub_8051330();
+    bool takeItem(int brother);
+    void reset();
+    void setSpent();
+    void update(u32 frames);
+    void startBounce();
 };
 
 #endif

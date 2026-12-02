@@ -57,7 +57,7 @@ class FieldMonster : public FieldObject {
         CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_22C_10 + 0x960, 0);
         if (field_33E_4) {
             field_344->field_20C_0 = 1;
-            method4();
+            showSprite();
         }
     }
     virtual void createSprite(u16* arg1, u16* arg2, void* arg3) { // 0x080507A4
@@ -84,10 +84,10 @@ class FieldMonster : public FieldObject {
             field_344->method5();
         }
     }
-    virtual void method4() { // 0x080506D0
-        FieldObject::method4();
+    virtual void showSprite() { // 0x080506D0
+        FieldObject::showSprite();
         if (field_344 != NULL && field_344->field_20C_0) {
-            field_344->method4();
+            field_344->showSprite();
         }
     }
     virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects) { // 0x0805068C

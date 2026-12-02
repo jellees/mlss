@@ -407,7 +407,7 @@ class FieldManager : public Process {
     void sub_8025F28();
     int findDigSpot(FieldObject* object);
     void showItemPopOut(int x, int y, int z, int height, int type, bool arg6, bool playSound);
-    void sub_802641C(int arg1, int arg2, int arg3, int arg4);
+    void showItemName(int arg1, int arg2, int arg3, int arg4);
     void sub_80264F4(u16 arg1);
     void createObjectSprites(u16 arg1);
     void make_field_objects_80267C0(int roomId);

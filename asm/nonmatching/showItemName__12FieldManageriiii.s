@@ -4,8 +4,8 @@
 
 	.text
 
-	thumb_func_start sub_802641C__12FieldManageriiii
-sub_802641C__12FieldManageriiii:
+	thumb_func_start showItemName__12FieldManageriiii
+showItemName__12FieldManageriiii:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0x0
 	ldr r6, [sp, #0x010]

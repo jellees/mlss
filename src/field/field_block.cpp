@@ -5,18 +5,18 @@
 #include "field/field_block.h"
 
 FieldBlock::FieldBlock(int roomId, int index) : FieldObject(roomId, index) {
-    field_33C_0 = 1;
-    field_33C_3 = 0;
+    hittable = 1;
+    color = 0;
     field_33C_1 = 0;
-    field_33C_2 = 0;
+    fromBlockTable = 0;
     itemType = 0;
-    field_23B = 0;
-    field_33E_1 = -1;
-    field_340 = 1;
-    field_342 = -1;
-    field_344 = -1;
-    field_348 = 0;
-    field_34C = 0;
+    spriteYOffset = 0;
+    bounceFrame = -1;
+    hitsLeft = 1;
+    hitTimer = -1;
+    blockTableIndex = -1;
+    blockTableEntry = 0;
+    swapSprite = 0;
 }
 
 FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldObject(roomId, index) {
@@ -57,21 +57,21 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_214_0 = 1;
     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, (u16)(dataIndex + 0x1360))
         == 0) {
-        field_33C_3 = data[0] == 0x20 ? 2 : data[0] == 0x40 ? 1 : 0;
-        field_33C_0 = 1;
+        color = data[0] == 0x20 ? 2 : data[0] == 0x40 ? 1 : 0;
+        hittable = 1;
     } else {
-        field_33C_0 = 0;
+        hittable = 0;
     }
     field_33C_1 = 0;
-    field_33C_2 = 1;
+    fromBlockTable = 1;
     itemType = 0;
-    field_23B = 0;
-    field_33E_1 = -1;
-    field_340 = 1;
-    field_342 = -1;
-    field_344 = dataIndex;
-    field_348 = data;
-    field_34C = 0;
+    spriteYOffset = 0;
+    bounceFrame = -1;
+    hitsLeft = 1;
+    hitTimer = -1;
+    blockTableIndex = dataIndex;
+    blockTableEntry = data;
+    swapSprite = 0;
 }
 
 void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
@@ -80,38 +80,43 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
     int animation;
     int index;
 
-    if (!field_33C_2) {
+    if (!fromBlockTable) {
         FieldObject::createSprite(arg1, arg2, arg3);
+
         if (field_218 == SPRITE_ID(7, 0)) {
             return;
         }
-        field_34C = sprite_create(0, SPRITE_ID(7, 0), 0);
-        sprite_set_animation(field_34C, 3);
-        if (!field_33C_0) {
-            field_34C->field_E = this->sprite->field_E;
-            field_34C->priority0 = this->sprite->priority0;
-            field_34C->priority1 = this->sprite->priority1;
-            field_34C->priority2 = this->sprite->priority2;
-            field_34C->priority3 = this->sprite->priority3;
-            struct Sprite* temp = field_34C;
 
-            field_34C = this->sprite;
+        swapSprite = sprite_create(0, SPRITE_ID(7, 0), 0);
+        sprite_set_animation(swapSprite, 3);
+
+        if (!hittable) {
+            swapSprite->field_E = this->sprite->field_E;
+            swapSprite->priority0 = this->sprite->priority0;
+            swapSprite->priority1 = this->sprite->priority1;
+            swapSprite->priority2 = this->sprite->priority2;
+            swapSprite->priority3 = this->sprite->priority3;
+            struct Sprite* temp = swapSprite;
+
+            swapSprite = this->sprite;
             this->sprite = temp;
         }
     } else {
-        if (field_33C_0) {
+        if (hittable) {
             // Assigning index inside the subscript loads the table address before extracting the
             // bitfield, as the original does.
-            id = word_83A0CF8[(index = field_33C_3) * 2];
-            animation = word_83A0CF8[index * 2 + 1];
+            id = dBlockSprites[(index = color) * 2];
+            animation = dBlockSprites[index * 2 + 1];
         } else {
             id = SPRITE_ID(7, 0);
             animation = 3;
         }
+
         sprite = sprite_create(2, id, 0);
         field_214_18 = 0;
         field_214_20 = 0;
         sprite_set_animation(sprite, animation);
+
         if (sprite->field_48 != 0) {
             int value = sub_80198B0(sprite->field_48->src) >> 5;
 
@@ -119,6 +124,7 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
                 sprite->field_28_0 = value;
             }
         }
+
         if (spriteStateSaved) {
             sprite->priority0 = savedPriority0;
             sprite->priority1 = savedPriority1;
@@ -126,6 +132,7 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
             sprite->priority1 = 1;
             sprite->priority0 = 1;
         }
+
         this->sprite = sprite;
         spriteStateSaved = 0;
         sub_80415A0();
@@ -133,102 +140,108 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
 }
 
 void FieldBlock::saveSpriteState() {
-    if (!field_33C_0 && !field_33C_2 && field_34C != NULL) {
-        savedHFlip = field_34C->hFlip;
-        savedPriority0 = field_34C->priority0;
-        savedPriority1 = field_34C->priority1;
-        savedAnimationEndAction = field_34C->animationEndAction;
-        savedAnimationComplete = field_34C->animationComplete;
-        savedPaused = field_34C->paused;
-        savedAnimation = field_34C->animation;
-        savedFrame = field_34C->frame;
-        savedFrameTicksLeft = field_34C->frameTicksLeft;
-        savedAnimationTicks = field_34C->animationTicks;
-        savedXScale = field_34C->xScale;
-        savedYScale = field_34C->yScale;
+    if (!hittable && !fromBlockTable && swapSprite != NULL) {
+        savedHFlip = swapSprite->hFlip;
+        savedPriority0 = swapSprite->priority0;
+        savedPriority1 = swapSprite->priority1;
+        savedAnimationEndAction = swapSprite->animationEndAction;
+        savedAnimationComplete = swapSprite->animationComplete;
+        savedPaused = swapSprite->paused;
+        savedAnimation = swapSprite->animation;
+        savedFrame = swapSprite->frame;
+        savedFrameTicksLeft = swapSprite->frameTicksLeft;
+        savedAnimationTicks = swapSprite->animationTicks;
+        savedXScale = swapSprite->xScale;
+        savedYScale = swapSprite->yScale;
         spriteStateSaved = 1;
     } else {
         FieldObject::saveSpriteState();
     }
 }
 
-bool FieldBlock::sub_8050EAC(int arg) {
-    u16 result = sub_8116A2C(field_348[7] << 8 | field_348[6], field_348[0], arg);
+bool FieldBlock::takeItem(int brother) {
+    u16 result = sub_8116A2C(blockTableEntry[7] << 8 | blockTableEntry[6], blockTableEntry[0], brother);
     u32 value = (result >> 5) & 0x7F;
 
     itemType = result & 0xF;
     if (result & 0x10) {
         if (itemType != 0 && itemType <= 2) {
             if (value > 1) {
-                if (field_342 == -1) {
-                    field_342 = value * 17;
-                    field_340 = value - 1;
-                } else if (--field_340 == 0) {
-                    field_342 = 0;
+                if (hitTimer == -1) {
+                    hitTimer = value * 17;
+                    hitsLeft = value - 1;
+                } else if (--hitsLeft == 0) {
+                    hitTimer = 0;
                 }
             } else {
-                field_340 = 0;
-                field_342 = 0;
+                hitsLeft = 0;
+                hitTimer = 0;
             }
-            field_33C_10 = 0;
+
+            itemId = 0;
         } else {
-            field_33C_10 = value;
-            field_340 = 0;
-            field_342 = 0;
+            itemId = value;
+            hitsLeft = 0;
+            hitTimer = 0;
         }
-        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360, 1);
+
+        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, blockTableIndex + 0x1360, 1);
+
         return true;
     }
+
     return false;
 }
 
-void FieldBlock::sub_8050FD0() {
-    if (field_33C_0) {
+void FieldBlock::reset() {
+    if (hittable) {
         return;
     }
-    field_33C_0 = 1;
-    if (field_34C != NULL) {
-        field_33C_3 = 0;
+    hittable = 1;
+    if (swapSprite != NULL) {
+        color = 0;
         sprite_remove(sprite);
-        sprite_restore(field_34C);
-        field_34C->field_E = sprite->field_E;
-        field_34C->priority0 = sprite->priority0;
-        field_34C->priority1 = sprite->priority1;
-        field_34C->priority2 = sprite->priority2;
-        field_34C->priority3 = sprite->priority3;
-        struct Sprite* temp = field_34C;
+        sprite_restore(swapSprite);
+        swapSprite->field_E = sprite->field_E;
+        swapSprite->priority0 = sprite->priority0;
+        swapSprite->priority1 = sprite->priority1;
+        swapSprite->priority2 = sprite->priority2;
+        swapSprite->priority3 = sprite->priority3;
+        struct Sprite* temp = swapSprite;
 
-        field_34C = sprite;
+        swapSprite = sprite;
         sprite = temp;
+
         if (!spriteActive) {
             sprite_remove(temp);
         }
     } else {
-        sprite_set_animation(sprite, word_83A0CF8[field_33C_3 * 2 + 1], 1);
-        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360, 0);
+        sprite_set_animation(sprite, dBlockSprites[color * 2 + 1], 1);
+        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, blockTableIndex + 0x1360, 0);
         itemType = 0;
-        field_23B = 0;
-        field_33E_1 = -1;
-        field_340 = 1;
-        field_342 = -1;
+        spriteYOffset = 0;
+        bounceFrame = -1;
+        hitsLeft = 1;
+        hitTimer = -1;
     }
 }
 
-void FieldBlock::sub_805113C() {
-    if (field_33C_0) {
-        field_33C_0 = 0;
-        field_23B = 0;
-        if (field_34C != NULL) {
-            sprite_remove(sprite);
-            sprite_restore(field_34C);
-            field_34C->field_E = sprite->field_E;
-            field_34C->priority0 = sprite->priority0;
-            field_34C->priority1 = sprite->priority1;
-            field_34C->priority2 = sprite->priority2;
-            field_34C->priority3 = sprite->priority3;
-            struct Sprite* temp = field_34C;
+void FieldBlock::setSpent() {
+    if (hittable) {
+        hittable = 0;
+        spriteYOffset = 0;
 
-            field_34C = sprite;
+        if (swapSprite != NULL) {
+            sprite_remove(sprite);
+            sprite_restore(swapSprite);
+            swapSprite->field_E = sprite->field_E;
+            swapSprite->priority0 = sprite->priority0;
+            swapSprite->priority1 = sprite->priority1;
+            swapSprite->priority2 = sprite->priority2;
+            swapSprite->priority3 = sprite->priority3;
+            struct Sprite* temp = swapSprite;
+
+            swapSprite = sprite;
             sprite = temp;
         } else {
             sprite_set_animation(sprite, 3, 0);
@@ -236,39 +249,41 @@ void FieldBlock::sub_805113C() {
     }
 }
 
-void FieldBlock::sub_8051208(u32 frames) {
-    if (field_33C_0) {
-        if (field_33E_1 == -1) {
-            field_23B = byte_83A0D14[(frames >> 3) & 3];
-        } else if (field_33E_1 >= 0) {
-            field_33E_1++;
-            field_23B = byte_83A0D18[field_33E_1];
-            if (field_23B == 0) {
-                field_33E_1 = -1;
-                if (field_33C_2 && field_342 == 0) {
-                    sub_805113C();
+void FieldBlock::update(u32 frames) {
+    if (hittable) {
+        if (bounceFrame == -1) {
+            spriteYOffset = dBlockIdleOffsets[(frames >> 3) & 3];
+        } else if (bounceFrame >= 0) {
+            bounceFrame++;
+            spriteYOffset = dBlockBounceOffsets[bounceFrame];
+            if (spriteYOffset == 0) {
+                bounceFrame = -1;
+                if (fromBlockTable && hitTimer == 0) {
+                    setSpent();
                 }
             }
         }
-        if (field_342 > 0) {
-            field_342--;
+
+        if (hitTimer > 0) {
+            hitTimer--;
         }
-    } else if (field_33C_2) {
-        if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, field_344 + 0x1360)) {
-            sprite_set_animation(sprite, word_83A0CF8[field_33C_3 * 2 + 1], 0);
+    } else if (fromBlockTable) {
+        if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0,
+                                  blockTableIndex + 0x1360)) {
+            sprite_set_animation(sprite, dBlockSprites[color * 2 + 1], 0);
         }
     }
 }
 
-void FieldBlock::sub_8051330() {
-    if (field_340 != 0) {
-        field_23B = 0;
-        field_33E_1 = 0;
+void FieldBlock::startBounce() {
+    if (hitsLeft != 0) {
+        spriteYOffset = 0;
+        bounceFrame = 0;
     }
 }
 
-void FieldBlock::method4() {
+void FieldBlock::showSprite() {
     spriteActive = 1;
     sprite_restore(sprite);
-    field_23D = 7;
+    shadowType = 7;
 }

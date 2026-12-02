@@ -5,7 +5,7 @@
 // (0x0803FEB8-0x08048064), which has `#pragma implementation` for this header: it emits the vtable
 // (0x08CDBDE8) and the out-of-line copies of the inline members at the end of its .text. g++ emits
 // those in reverse order of definition: the inline members defined in field_object.cpp (sub_8047DC8
-// first, method4 last), then the ones defined in this class (~FieldObject).
+// first, showSprite last), then the ones defined in this class (~FieldObject).
 #pragma interface
 
 class S_MP;
@@ -242,9 +242,9 @@ class FieldObject {
     s8 field_238;
     s8 field_239; // Sprite animation speed (sprite->speed, sub_804790C)
     s8 field_23A;
-    s8 field_23B;
+    s8 spriteYOffset; // In pixels, negative = up. Only moves the sprite, not the object
     u8 field_23C;
-    u8 field_23D;
+    u8 shadowType; // Shadow drawn by method10 (index into stru_83A065C + 1), 0 = none
     u16 field_23E;
     u16 field_240;
     s16 velocityX;
@@ -423,7 +423,7 @@ class FieldObject {
     }
     virtual void createSprite(u16* arg1, u16* arg2, void* arg3); // 0x080403C4
     virtual void saveSpriteState();                              // 0x080409F4
-    virtual void method4();         // 0x08047FDC, inline in field_object.cpp
+    virtual void showSprite();      // 0x08047FDC, inline in field_object.cpp
     virtual void method5();         // 0x08040020
     virtual void method6(int arg);  // 0x08040AE0
     virtual void method7(u8 force); // 0x08040C50

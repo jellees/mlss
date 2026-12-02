@@ -124,7 +124,7 @@ void FieldPlayerCharacter::method8(s16 cameraX, s16 cameraY, FieldObject** objec
             field_6 = x / 256 - cameraX;
             field_8 = (y - z) / 256 - cameraY - 3;
             sprite->xPosition = field_6 + field_23A;
-            sprite->yPosition = field_8 - height / 256 + 4 + field_23B;
+            sprite->yPosition = field_8 - height / 256 + 4 + spriteYOffset;
             sprite->field_E = 0xFFFF;
             field_A = 0;
         }

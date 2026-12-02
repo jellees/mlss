@@ -825,7 +825,7 @@ _0803F040:
 	cmp r0, #0x00
 	beq _0803F056
 	adds r0, r6, #0x0
-	bl sub_8051330__10FieldBlock
+	bl startBounce__10FieldBlock
 _0803F056:
 	ldrb r1, [r4, #0x00]
 	adds r0, r7, #0x0
@@ -861,7 +861,7 @@ _0803F080:
 	adds r0, #0x54
 	ldrb r1, [r0, #0x00]
 	adds r0, r6, #0x0
-	bl sub_8050EAC__10FieldBlocki
+	bl takeItem__10FieldBlocki
 	adds r3, r0, #0x0
 	lsls r3, r3, #0x18
 	lsrs r3, r3, #0x18
@@ -896,7 +896,7 @@ _0803F0D8:
 	str r1, [sp, #0x000]
 	mov r0, r8
 	movs r1, #0x00
-	bl sub_802641C__12FieldManageriiii
+	bl showItemName__12FieldManageriiii
 	b _0803F390
 _0803F0E4: .4byte 0x01FE0001
 _0803F0E8: .4byte 0x00000352

@@ -548,7 +548,7 @@ void FieldManager::sub_803DBE4(FieldPlayerCharacter* player) {
     player->field_210_2 = 1;
     player->state = 62;
     player->field_350_14 = 1;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     player->field_352_6 = 0;
     player->field_214_0 = 4;
     player->sub_8049000(SPRITE_ID(0, 68));
@@ -569,11 +569,11 @@ void FieldManager::sub_803DC88(FieldPlayerCharacter* player) {
     player->field_214_0 = 0;
     player->state = 107;
     player->field_350_14 = 1;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     if (player->field_358_3) {
         player->otherBrother->state = 107;
         player->otherBrother->field_350_14 = 1;
-        player->otherBrother->field_23B = 0;
+        player->otherBrother->spriteYOffset = 0;
     }
     player->field_355 = 0;
     play_sfx_80195B4(0x4A, -1);
@@ -583,16 +583,16 @@ void FieldManager::sub_803DD68(FieldPlayerCharacter* player) {
     sub_802C4D4(1, 1);
     player->state = 72;
     player->field_350_14 = 1;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     if (player->field_358_3) {
         player->otherBrother->state = 72;
         player->otherBrother->field_350_14 = 1;
-        player->otherBrother->field_23B = 0;
+        player->otherBrother->spriteYOffset = 0;
     }
     player->sub_8049000(SPRITE_ID(0, 2));
     player->jumpToHeight(24, 0x75, (s16)walkSpeed);
     player->method7(1);
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     player->showBarrelBreakingSprite();
     player->field_36C->speed = field_FA_11;
     play_sfx_80195B4(0x46, -1);
@@ -602,7 +602,7 @@ void FieldManager::sub_803DE2C() {
     sub_802C4D4(1, 1);
     follower->state = leader->state = 88;
     follower->field_350_14 = leader->field_350_14 = 1;
-    follower->field_23B = leader->field_23B = 0;
+    follower->spriteYOffset = leader->spriteYOffset = 0;
     leader->sub_8049000(SPRITE_ID(0, 2));
     leader->jumpToHeight(24, 0x75, (s16)walkSpeed);
     leader->method7(1);
@@ -616,7 +616,7 @@ void FieldManager::sub_803DF00(FieldPlayerCharacter* player) {
     sub_802C4D4(1, 1);
     player->state = 58;
     player->field_350_14 = 1;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     player->field_214_0 = 4;
     player->sub_8049000(SPRITE_ID(0, 48));
     player->field_239 = player->sprite->speed = field_FA_11;
@@ -637,7 +637,7 @@ void FieldManager::sub_803DF9C(FieldPlayerCharacter* player) {
     }
     player->sub_8049000(player->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 1) : SPRITE_ID(0, 2));
     player->sprite->xScale = player->sprite->yScale = 0x100;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     player->startFlicker(FIELD_OBJECT_FLICKER_IN);
     play_sfx_80195B4(0x49, -1);
 }

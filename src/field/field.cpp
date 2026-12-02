@@ -474,7 +474,7 @@ void FieldManager::update() {
 
             for (i = 0; i < objectCount; i++) {
                 if (objects[i]->spriteActive) {
-                    objects[i]->method4();
+                    objects[i]->showSprite();
                 }
             }
 
@@ -1123,7 +1123,7 @@ void FieldManager::update_field_8023DD4() {
 
             for (int blockCount = field_11B; blockCount != 0; blockCount--, block++) {
                 if (!(*block)->field_214_21) {
-                    ((FieldBlock*)*block)->sub_8051208(frames);
+                    ((FieldBlock*)*block)->update(frames);
                 }
             }
         }
@@ -1721,9 +1721,9 @@ void FieldManager::showItemPopOut(int x, int y, int z, int height, int type, boo
 // Only the order of two instructions differs: in the first branch, the original shifts arg3 before
 // loading the table address and adding 12 (pointer arithmetic gives that order for the second table).
 #ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_802641C__12FieldManageriiii.s\"");
+asm_unified(".include \"asm/nonmatching/showItemName__12FieldManageriiii.s\"");
 #else
-void FieldManager::sub_802641C(int arg1, int arg2, int arg3, int arg4) {
+void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
     u8* text = 0;
     u8* dst;
     u8* src;
@@ -1955,7 +1955,7 @@ void FieldManager::sub_8026C78() {
             case 0x40: {
                 FieldBlock* object = new (1, "SBLK", 1) FieldBlock(entry, index, -1, -1);
 
-                if ((flags & 0x10) && object->field_33C_0) {
+                if ((flags & 0x10) && object->hittable) {
                     object->spriteActive = 0;
                 }
                 object->objectIndex = objectCount;
@@ -3329,7 +3329,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
                                                                      : SPRITE_ID(0, 2));
             leader->sprite->xScale = leader->sprite->yScale = 0x100;
             leader->field_212_6 = 0;
-            leader->field_23B = 0;
+            leader->spriteYOffset = 0;
             leader->isMini = false;
             leader->isMole = false;
             leader->isPump = false;
@@ -3361,7 +3361,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
                                                                          : SPRITE_ID(0, 2));
             follower->sprite->xScale = follower->sprite->yScale = 0x100;
             follower->field_212_6 = 0;
-            follower->field_23B = 0;
+            follower->spriteYOffset = 0;
             follower->field_35A_1 = 0;
 
             if (brothersTogether) {
@@ -6321,7 +6321,7 @@ void FieldManager::sub_80306A0() {
             } else {
                 follower->state = leader->state = 22;
             }
-            leader->field_23B = -1;
+            leader->spriteYOffset = -1;
             follower->field_20C_15 = 0;
             field_250 = 0;
             follower->angle = leader->angle;
@@ -6338,7 +6338,7 @@ void FieldManager::sub_80306A0() {
                 if (field_250 >= 4 && field_250 <= 21) {
                     follower->height = leader->height + 0x1C00;
                     leader->sprite->yScale = 0x100;
-                    leader->field_23B = 0;
+                    leader->spriteYOffset = 0;
                     follower->field_350_14 = leader->field_350_14 = 0;
                     leader->x &= ~0xFF;
                     leader->y &= ~0xFF;
@@ -6369,7 +6369,7 @@ void FieldManager::sub_80306A0() {
             if (follower->state == 22) {
                 follower->jumpToHeight(4, 0xEE >> isUnderwater, (s16)walkSpeed);
                 follower->sub_8045A94(2, 0, field_248, field_24A, 0, isUnderwater ? 16 : 10);
-                leader->field_23B = 0;
+                leader->spriteYOffset = 0;
                 follower->field_20C_15 = 1;
                 follower->field_214_0 = 2;
                 follower->state = leader->state = 27;
@@ -6540,7 +6540,7 @@ void FieldManager::sub_8031650(FieldPlayerCharacter* player) {
     sub_802C4D4(1, 1);
     player->state = 58;
     player->field_350_14 = 1;
-    player->field_23B = 0;
+    player->spriteYOffset = 0;
     player->field_214_0 = 4;
     player->sub_8049000(SPRITE_ID(0, 48));
     player->field_239 = player->sprite->speed = field_FA_11;
@@ -7360,7 +7360,7 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
         //! Possible fake match: flag's value recomputed for the call instead of passing flag (permuter)
         showItemPopOut(spot->tileX * 0x1000 + 0x800, spot->tileY * 0x1000 - 0x800, spot->layer << 11,
                        0xC00, type, (result >> 4) & 1, 1);
-        sub_802641C(1, type, arg3, player->sprite->yPosition < 64);
+        showItemName(1, type, arg3, player->sprite->yPosition < 64);
         if (flag) {
             CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x1360 + spot->index, 1);
             if (!spot->hidden) {
@@ -7517,7 +7517,7 @@ void FieldManager::sub_8033F5C() {
                     }
                     follower->jumpToHeight(20, 0xEE >> isUnderwater, (s16)walkSpeed);
                     follower->sub_8045A94(2, 0, field_248, field_24A, 0, isUnderwater ? 18 : 12);
-                    leader->field_23B = 0;
+                    leader->spriteYOffset = 0;
                     follower->field_20C_15 = 1;
                     follower->field_214_0 = 2;
                     follower->state = leader->state = 68;
@@ -7734,7 +7734,7 @@ void FieldManager::sub_8034BF4() {
 void FieldManager::sub_8034FE8() {
     follower->jumpToHeight(4, 0xEE >> isUnderwater, (s16)walkSpeed);
     follower->sub_8045A94(2, 1, field_24C, field_24E, 0, isUnderwater ? 16 : 10);
-    leader->field_23B = 0;
+    leader->spriteYOffset = 0;
     follower->field_20C_26 = 1;
     follower->state = leader->state = 86;
     field_209_7 = 0;
@@ -8201,7 +8201,7 @@ void FieldManager::sub_8035DB0() {
                     leader->sprite->yScale = word_839FACC[follower->sprite->frame];
                 }
                 if (leader->sprite->yScale <= 255) {
-                    leader->field_23B = -1;
+                    leader->spriteYOffset = -1;
                 }
                 if (!follower->sprite->animationComplete) {
                     break;
@@ -8228,7 +8228,7 @@ void FieldManager::sub_8035DB0() {
                     f->field_260 = speed;
                 }
                 leader->sprite->yScale = 0x100;
-                leader->field_23B = 0;
+                leader->spriteYOffset = 0;
                 follower->field_212_6 = 0;
                 follower->field_20C_14 = 0;
                 if (!field_209_6) {
@@ -8270,7 +8270,7 @@ void FieldManager::sub_8035DB0() {
                     mario->sprite->yScale = word_839FAEC[follower->sprite->frame];
                 }
                 if (mario->sprite->yScale <= 255) {
-                    mario->field_23B = -1;
+                    mario->spriteYOffset = -1;
                 }
                 if (!luigi->sprite->animationComplete) {
                     break;
@@ -8300,7 +8300,7 @@ void FieldManager::sub_8035DB0() {
             case 94:
                 mario->sprite->yScale = byte_839F65A[field_26E] << 4;
                 if (mario->sprite->yScale > 255) {
-                    mario->field_23B = 0;
+                    mario->spriteYOffset = 0;
                 }
                 if ((u16)field_26E <= 16) {
                     field_26E += 1 << field_20A_1;
@@ -8317,7 +8317,7 @@ void FieldManager::sub_8035DB0() {
             case 95:
                 mario->sprite->yScale = byte_839F65A[field_26E] << 4;
                 if (mario->sprite->yScale > 255) {
-                    mario->field_23B = 0;
+                    mario->spriteYOffset = 0;
                 }
                 if (luigi->field_214_0 == 0) {
                     if (!field_209_6 && luigi->height <= mario->z + mario->height - luigi->z) {
@@ -8349,7 +8349,7 @@ void FieldManager::sub_8035DB0() {
                     f->field_260 = l->field_260 = walkSpeed;
                 }
                 mario->sprite->yScale = 0x100;
-                mario->field_23B = 0;
+                mario->spriteYOffset = 0;
                 if (leader->objectIndex == BROTHER_MARIO && !field_209_6) {
                     luigi->field_20C_14 = 0;
                     luigi->sub_8045A94(1, 0, mario->x / 256, mario->y / 256,
@@ -9270,7 +9270,7 @@ void FieldManager::sub_8039250() {
 
         leader->sprite->xScale = table[field_26E * 2] * 16;
         leader->sprite->yScale = table[field_26E * 2 + 1] * 256 / divisor;
-        leader->field_23B = leader->sprite->yScale < 0x100 ? -1 : 0;
+        leader->spriteYOffset = leader->sprite->yScale < 0x100 ? -1 : 0;
         if (field_26E < lastStep) {
             field_26E++;
         }
@@ -9335,7 +9335,7 @@ void FieldManager::sub_8039250() {
                 field_208_0 = 1;
                 leader->sprite->xScale = 0x100;
                 leader->sprite->yScale = 0x100;
-                leader->field_23B = 0;
+                leader->spriteYOffset = 0;
                 follower->field_214_0 = 3;
                 leader->field_214_0 = 3;
                 if (follower->objectIndex == BROTHER_MARIO) {

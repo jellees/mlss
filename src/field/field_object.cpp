@@ -28,7 +28,7 @@ FieldObject::FieldObject(int roomId, int index) {
     field_234 = -1;
     field_238 = -1;
     field_239 = 16;
-    field_23D = 0;
+    shadowType = 0;
     field_26C = 0xFFFF;
     field_26E = 0xFF;
     savedDefaultGravity = -1;
@@ -411,7 +411,7 @@ void FieldObject::method8(s16 cameraX, s16 cameraY, FieldObject** objects) {
     screenY = (y - z) / 256 - cameraY - byte_83A0656[field_20C_15];
     field_8 = screenY;
     spriteX = field_6 + field_23A;
-    spriteY = (screenY - height / 256) + byte_83A0656[field_20C_15] + (field_23B + 1);
+    spriteY = (screenY - height / 256) + byte_83A0656[field_20C_15] + (spriteYOffset + 1);
     sprite->xPosition = spriteX;
     sprite->yPosition = spriteY;
     sprite->field_E = field_214_13 << 12 | (0x800 - y / 256);
@@ -427,7 +427,7 @@ void FieldObject::method8(s16 cameraX, s16 cameraY, FieldObject** objects) {
         field_A = 0;
     }
     // Type 7 objects are FieldBlocks (FBLK/SBLK; their constructors set it).
-    if (type == FIELD_OBJECT_TYPE_FBLK && ((FieldBlock*)this)->field_33C_2) {
+    if (type == FIELD_OBJECT_TYPE_FBLK && ((FieldBlock*)this)->fromBlockTable) {
         return;
     }
     if (field_211_0 != 0
@@ -452,7 +452,7 @@ void FieldObject::method8(s16 cameraX, s16 cameraY, FieldObject** objects) {
             if (field_26E != 0xFF) {
                 sub_8116680(field_334, field_26E);
             }
-            field_23D = 0;
+            shadowType = 0;
             sprite_remove(sprite);
         }
     }
@@ -574,30 +574,30 @@ struct OamNode* FieldObject::method10(struct OamNode* oam, FieldObject** objects
                     s16 distance = height / 256 - field_A;
 
                     if (distance <= 10) {
-                        field_23D = 1;
+                        shadowType = 1;
                     } else if (distance <= 20) {
-                        field_23D = 2;
+                        shadowType = 2;
                     } else {
-                        field_23D = 3;
+                        shadowType = 3;
                     }
                     if (field_20C_15 == 2) {
-                        field_23D += 3;
+                        shadowType += 3;
                     }
                     break;
                 }
                 case 3:
-                    field_23D = 7;
+                    shadowType = 7;
                     break;
                 case 4:
-                    field_23D = 8;
+                    shadowType = 8;
                     break;
             }
         } else {
-            field_23D = 0;
+            shadowType = 0;
         }
-        if (field_23D != 0) {
-            oamX = stru_83A065C[field_23D - 1].x + field_6;
-            oamY = (field_8 - field_A) + stru_83A065C[field_23D - 1].y;
+        if (shadowType != 0) {
+            oamX = stru_83A065C[shadowType - 1].x + field_6;
+            oamY = (field_8 - field_A) + stru_83A065C[shadowType - 1].y;
             if ((u16)(oamX + 16) <= 272 && oamY >= -16 && oamY <= 176) {
                 other = field_238 >= 0 ? objects[field_238]->sprite : 0;
                 layer = field_23C;
@@ -612,11 +612,11 @@ struct OamNode* FieldObject::method10(struct OamNode* oam, FieldObject** objects
                 } else {
                     oam->sortKey = layer << 30 | 0x3FFFC000;
                 }
-                oam->attr0 = stru_83A065C[field_23D - 1].attr0 | (oamY & 0xFF);
+                oam->attr0 = stru_83A065C[shadowType - 1].attr0 | (oamY & 0xFF);
                 //! Possible fake match: the original masks x to 9 bits with a shift pair (maybe a
                 //! macro).
-                oam->attr1 = stru_83A065C[field_23D - 1].attr1 | ((u32)(oamX << 23) >> 23);
-                oam->attr2 = OAM_PRIORITY(layer) | OAM_PALETTE(15) | stru_83A065C[field_23D - 1].attr2;
+                oam->attr1 = stru_83A065C[shadowType - 1].attr1 | ((u32)(oamX << 23) >> 23);
+                oam->attr2 = OAM_PRIORITY(layer) | OAM_PALETTE(15) | stru_83A065C[shadowType - 1].attr2;
                 oam->unused = false;
                 oam = oam->next;
             }
@@ -741,9 +741,9 @@ void FieldObject::sub_80418E8(FieldObject** objects) {
     }
 }
 
-// Inline, but defined here instead of in the class, so that other files (FieldMonster::method4) call
+// Inline, but defined here instead of in the class, so that other files (FieldMonster::showSprite) call
 // it instead of inlining it. Its out-of-line copy is emitted after the inline members below.
-inline void FieldObject::method4() {
+inline void FieldObject::showSprite() {
     if (field_222 != 0xFF) {
         int endAction;
 
@@ -3469,7 +3469,7 @@ void FieldObject::setSpriteActive(bool32 enable) {
         if (field_26E != 0xFF) {
             sub_8116680(field_334, field_26E);
         }
-        field_23D = 0;
+        shadowType = 0;
         sprite_remove(sprite);
     }
 }
