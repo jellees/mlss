@@ -18,7 +18,7 @@ extern "C" {
 typedef u8 bool;
 #endif
 
-#define ARRAY_COUNT(a) ((s32)(sizeof((a)) / sizeof((a)[0])))
+#define ARRAY_COUNT(a) (sizeof((a)) / sizeof((a)[0]))
 
 // OAM attribute 0 (bits 0-7 are the y position)
 #define OAM_SHAPE(n) ((n) << 14)

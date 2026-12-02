@@ -269594,7 +269594,7 @@ sub_80E2F40:
 	mov r6, r12
 	ldr r5, _080E3004 @ =0x00005470
 	ldr r4, _080E3008 @ =0x80008000
-	ldr r2, _080E300C @ =dword_839FFE8
+	ldr r2, _080E300C @ =dPrototypeBattleTransitionTilemap
 _080E2F68:
 	ldr r1, [r6, #0x00]
 	lsls r0, r3, #0x02
@@ -269648,7 +269648,7 @@ _080E2F68:
 	subs r0, r0, r1
 	ldr r3, [r2, #0x00]
 	adds r3, r3, r0
-	ldr r0, _080E3020 @ =word_83A04E8
+	ldr r0, _080E3020 @ =dPrototypeBattleTransitionPalette
 	ldr r1, _080E3024 @ =0x02000180
 	movs r2, #0x20
 	bl _call_via_r3
@@ -269670,12 +269670,12 @@ _080E2FFC: .4byte 0x0000014F
 _080E3000: .4byte 0x03000FDC
 _080E3004: .4byte 0x00005470
 _080E3008: .4byte 0x80008000
-_080E300C: .4byte dword_839FFE8
+_080E300C: .4byte dPrototypeBattleTransitionTilemap
 _080E3010: .4byte 0x0600F000
 _080E3014: .4byte 0x03001034
 _080E3018: .4byte 0x08198154
 _080E301C: .4byte 0x081980D8
-_080E3020: .4byte word_83A04E8
+_080E3020: .4byte dPrototypeBattleTransitionPalette
 _080E3024: .4byte 0x02000180
 _080E3028: .4byte 0x0300034C
 _080E302C: .4byte 0x0000FFFF
@@ -270749,7 +270749,7 @@ _080E389C: .4byte 0x0000CFFF
 	.byte 0x00, 0xE0, 0x43, 0x20, 0xC8, 0x82, 0x08, 0x1C, 0x10, 0xBC, 0x02, 0xBC, 0x08, 0x47, 0x00, 0x00
 	.byte 0x00, 0xB5, 0x82, 0xB0, 0x06, 0x49, 0x07, 0x4A, 0x01, 0x23, 0x5B, 0x42, 0x00, 0x20, 0x00, 0x90
 	.byte 0x01, 0x90, 0x02, 0x20, 0x9E, 0xF7, 0x8C, 0xFF, 0x02, 0xB0, 0x01, 0xBC, 0x00, 0x47, 0x00, 0x00
-	.4byte dword_839FE88
+	.4byte dPrototypeBattleTransitionTiles
 	.4byte 0x06004000
 	thumb_func_start sub_80E38E8
 sub_80E38E8:

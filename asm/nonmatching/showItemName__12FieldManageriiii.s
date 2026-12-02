@@ -50,7 +50,7 @@ _0802645A:
 	movs r1, #0x9F
 	lsls r1, r1, #0x02
 	adds r2, r0, r1
-	ldr r0, _08026498 @ =0x0839F5C8
+	ldr r0, _08026498 @ =dItemNamePrefix
 	ldr r0, [r0, #0x00]
 	ldrb r1, [r0, #0x00]
 	adds r3, r5, #0x0
@@ -68,7 +68,7 @@ _08026480:
 	.byte 0x00, 0x00
 _08026490: .4byte 0x083BCDC4
 _08026494: .4byte 0x0300034C
-_08026498: .4byte 0x0839F5C8
+_08026498: .4byte dItemNamePrefix
 _0802649C:
 	adds r4, #0x01
 _0802649E:

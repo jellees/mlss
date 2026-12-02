@@ -94,7 +94,7 @@ u16 word_839FD40[5] = {
 };
 
 // Battle start star (sub_803E070): 20 vertices (x, y, z), 10 for the front and 10 for the back
-s16 word_839FD4A[20 * 3] = {
+s16 dBattleStarVertices[20 * 3] = {
     0,   -32, 8,  // 0
     30,  -9,  8,  // 1
     18,  25,  8,  // 2
@@ -118,7 +118,7 @@ s16 word_839FD4A[20 * 3] = {
 };
 
 // Faces of the star: 0 = triangle, 1 = quad, then the vertex indices
-u8 byte_839FDC2[26][5] = {
+u8 dBattleStarFaces[26][5] = {
     { 0, 0, 5, 9, 0 },    // Front
     { 0, 1, 6, 5, 0 },    // Front
     { 0, 2, 7, 6, 0 },    // Front
@@ -148,12 +148,12 @@ u8 byte_839FDC2[26][5] = {
 };
 
 // Palette of the star
-u16 word_839FE44[16] = {
+u16 dBattleStarPalette[16] = {
 #include "assets/field/battle_start_star.gbapal.inc"
 };
 
 // Battle start sound per field_2A9_2
-u16 word_839FE64[3 * 6] = {
+u16 dBattleStartSounds[3 * 6] = {
     0x91,  0x91,  0x91,  0x4B, 0x4B, 0x91,  // Brothers together
     0x150, 0x150, 0x150, 0x4B, 0x4B, 0x150, // Mario
     0x14F, 0x14F, 0x14F, 0x4B, 0x4B, 0x14F, // Luigi
@@ -162,15 +162,15 @@ u16 word_839FE64[3 * 6] = {
 // Checkerboard of Mario and Luigi emblems that slid into the screen in an older version of the battle
 // transition, instead of the star. Unused: its code is still in the ROM (0x080E2F40-0x080E38E7), but
 // nothing calls it.
-u8 dword_839FE88[] ALIGNED(4) = {
+u8 dPrototypeBattleTransitionTiles[] ALIGNED(4) = {
 #include "assets/field/emblem_checkerboard.4bpp.mlz.inc"
 };
 
-u8 dword_839FFE8[] ALIGNED(4) = {
+u8 dPrototypeBattleTransitionTilemap[] ALIGNED(4) = {
 #include "assets/field/emblem_checkerboard_tilemap.bin.inc"
 };
 
-u16 word_83A04E8[16] ALIGNED(4) = {
+u16 dPrototypeBattleTransitionPalette[16] ALIGNED(4) = {
 #include "assets/field/emblem_checkerboard.gbapal.inc"
 };
 
@@ -870,15 +870,15 @@ void FieldManager::sub_803E070() {
             buffer->field_12_0 = 0;
             buffer->field_10_0 = 0;
             BUFFER_REG_BG0CNT = 0x1508;
-            CpuSet(word_839FE44, (void*)0x02000260, 0x04000008);
+            CpuSet(dBattleStarPalette, (void*)0x02000260, 0x04000008);
             gGameState.field_2 |= 0x8000;
             ((struct struc_839EC80*)off_839EC80)->field_1_0 = 1;
             if (brothersTogether || field_208_6) {
-                play_sfx_80195B4(word_839FE64[field_2A9_2], -1);
+                play_sfx_80195B4(dBattleStartSounds[field_2A9_2], -1);
             } else if (battleTransitionFromEncounter) {
-                play_sfx_80195B4(word_839FE64[(field_2A9_5 + 1) * 6 + field_2A9_2], -1);
+                play_sfx_80195B4(dBattleStartSounds[(field_2A9_5 + 1) * 6 + field_2A9_2], -1);
             } else {
-                play_sfx_80195B4(word_839FE64[(leadingBrother + 1) * 6 + field_2A9_2], -1);
+                play_sfx_80195B4(dBattleStartSounds[(leadingBrother + 1) * 6 + field_2A9_2], -1);
             }
             field_290++;
             break;
@@ -907,7 +907,7 @@ void FieldManager::sub_803E070() {
                 break;
             }
             sub_801DC00(dword_3000D88, 0);
-            CpuSet(word_839FD4A, dword_3000D8C, 0x3C);
+            CpuSet(dBattleStarVertices, dword_3000D8C, 0x3C);
             vertex = dword_3000D8C;
             for (i = 0; i < 20; vertex += 3, i++) {
                 s32 z1;
@@ -950,7 +950,7 @@ void FieldManager::sub_803E070() {
             }
             order = dword_3000D90;
             depth = dword_3000D94;
-            face = byte_839FDC2[0];
+            face = dBattleStarFaces[0];
             for (j = 0; j < 26; face += 5, j++) {
                 *order++ = j;
                 if (face[0] == 0) {
@@ -980,7 +980,7 @@ void FieldManager::sub_803E070() {
             for (l = 0; l < 26; l++) {
                 u8 index = *order++;
 
-                face = byte_839FDC2[index];
+                face = dBattleStarFaces[index];
                 if (face[0] == 0) {
                     sub_801DD80(dword_3000D88, dword_3000D8C[face[1] * 3],
                                 dword_3000D8C[face[1] * 3 + 1], dword_3000D8C[face[2] * 3],

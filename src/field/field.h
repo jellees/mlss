@@ -62,11 +62,10 @@ struct Warp {
     u8 field_B;
 };
 
-// Where the surfboard ride leaves the room (FieldManager::sub_803AFCC, table at 0x0839FBC4). The
+// Where the surfboard ride leaves the room (FieldManager::sub_803AFCC, dSurfboardExits). The
 // list has no end marker: the current room must be in it.
 struct SurfboardExit {
     u16 roomId;
-    u16 pad_2;
     struct Warp warp;
 };
 
@@ -226,8 +225,8 @@ class FieldManager : public Process {
     DigSpot digSpots[16];
     u8 digSpotCount;
     u8 pad_1F5;
-    s16 field_1F6;
-    u8 field_1F8;
+    s16 konamiCodeTimer; // Frames left to press the next button, -1 = not started
+    s8 konamiCodeIndex;  // Next button in dKonamiCode
     u8 pad_1F9;
     u16 field_1FA;
     S_FX* field_1FC;
@@ -403,7 +402,7 @@ class FieldManager : public Process {
     void sub_8025ACC();
     int sub_8025C04(int index);
     bool sub_8025D24(int type);
-    bool sub_8025E94();
+    bool checkKonamiCode();
     void sub_8025F28();
     int findDigSpot(FieldObject* object);
     void showItemPopOut(int x, int y, int z, int height, int type, bool arg6, bool playSound);

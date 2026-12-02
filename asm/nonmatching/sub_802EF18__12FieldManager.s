@@ -210,7 +210,7 @@ _0802F098:
 	movs r5, #0x10
 	b _0802F0A8
 _0802F09C:
-	ldr r1, _0802F0E0 @ =0x0839FA34
+	ldr r1, _0802F0E0 @ =byte_839FA34
 	lsls r0, r3, #0x1B
 	lsrs r0, r0, #0x1D
 	adds r0, r0, r1
@@ -247,7 +247,7 @@ _0802F0C4:
 	beq _0802F0EE
 	b _0802F16A
 	.byte 0x00, 0x00
-_0802F0E0: .4byte 0x0839FA34
+_0802F0E0: .4byte byte_839FA34
 _0802F0E4:
 	cmp r0, #0x04
 	beq _0802F0FE

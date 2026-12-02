@@ -80,8 +80,8 @@ struct PlayerAction {
     u8 pad_3;
     u16 actionButton; // Key mask: 1 (A) for the brother in front, 2 (B) for the one behind
     u16 switchButton; // Key mask: 0x100 (R) for the leader, 0x200 (L) for the follower
-    s8** field_8[2];  // Lists of selectedAction values, ended by -1, per actionMode (dword_839F900)
-    u8 field_10[2];   // Indexed by !FieldPlayerCharacter::field_352_7
+    s8** field_8[2]; // Lists of selectedAction values, ended by -1, per actionMode (dSelectableActions)
+    u8 field_10[2];  // Indexed by !FieldPlayerCharacter::field_352_7
     s8 field_12 : 8;
     s8 field_13 : 8;
     s8 field_14 : 8;

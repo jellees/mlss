@@ -297,7 +297,7 @@ _0803E2C4:
 	ldr r2, _0803E33C @ =0x00001508
 	adds r0, r2, #0x0
 	strh r0, [r1, #0x00]
-	ldr r0, _0803E340 @ =0x0839FE44
+	ldr r0, _0803E340 @ =dBattleStarPalette
 	ldr r1, _0803E344 @ =0x02000260
 	ldr r2, _0803E348 @ =0x04000008
 	bl CpuSet
@@ -321,7 +321,7 @@ _0803E2C4:
 	ands r0, r3
 	cmp r0, #0x00
 	beq _0803E358
-	ldr r1, _0803E350 @ =0x0839FE64
+	ldr r1, _0803E350 @ =dBattleStartSounds
 	ldr r5, _0803E354 @ =0x000002A9
 	adds r0, r7, r5
 	ldrb r0, [r0, #0x00]
@@ -335,11 +335,11 @@ _0803E330: .4byte 0x0839EC80
 _0803E334: .4byte 0xFFFFFE00
 _0803E338: .4byte 0x02000008
 _0803E33C: .4byte 0x00001508
-_0803E340: .4byte 0x0839FE44
+_0803E340: .4byte dBattleStarPalette
 _0803E344: .4byte 0x02000260
 _0803E348: .4byte 0x04000008
 _0803E34C: .4byte 0x0300034C
-_0803E350: .4byte 0x0839FE64
+_0803E350: .4byte dBattleStartSounds
 _0803E354: .4byte 0x000002A9
 _0803E358:
 	ldr r6, _0803E390 @ =0x00000291
@@ -349,7 +349,7 @@ _0803E358:
 	ands r0, r1
 	cmp r0, #0x00
 	beq _0803E39C
-	ldr r3, _0803E394 @ =0x0839FE64
+	ldr r3, _0803E394 @ =dBattleStartSounds
 	ldr r1, _0803E398 @ =0x000002A9
 	adds r0, r7, r1
 	ldrb r2, [r0, #0x00]
@@ -371,10 +371,10 @@ _0803E384:
 	bl play_sfx_80195B4
 	b _0803E3C4
 _0803E390: .4byte 0x00000291
-_0803E394: .4byte 0x0839FE64
+_0803E394: .4byte dBattleStartSounds
 _0803E398: .4byte 0x000002A9
 _0803E39C:
-	ldr r2, _0803E3D4 @ =0x0839FE64
+	ldr r2, _0803E3D4 @ =dBattleStartSounds
 	lsls r0, r3, #0x1D
 	lsrs r0, r0, #0x1F
 	adds r0, #0x01
@@ -403,7 +403,7 @@ _0803E3CA:
 	strb r0, [r1, #0x00]
 	b _0803E9BC
 	.byte 0x00, 0x00
-_0803E3D4: .4byte 0x0839FE64
+_0803E3D4: .4byte dBattleStartSounds
 _0803E3D8: .4byte 0x000002A9
 _0803E3DC:
 	ldr r5, _0803E438 @ =0x03000D9C
@@ -464,7 +464,7 @@ _0803E45C:
 	ldr r0, [r0, #0x00]
 	movs r1, #0x00
 	bl sub_801DC00
-	ldr r0, _0803E658 @ =0x0839FD4A
+	ldr r0, _0803E658 @ =dBattleStarVertices
 	ldr r4, _0803E65C @ =0x03000D8C
 	ldr r1, [r4, #0x00]
 	movs r2, #0x3C
@@ -673,7 +673,7 @@ _0803E5F2:
 	ldr r7, [r1, #0x00]
 	ldr r0, _0803E690 @ =0x03000D94
 	ldr r4, [r0, #0x00]
-	ldr r6, _0803E694 @ =0x0839FDC2
+	ldr r6, _0803E694 @ =dBattleStarFaces
 	mov r8, r6
 	movs r6, #0x00
 	ldr r0, _0803E65C @ =0x03000D8C
@@ -719,7 +719,7 @@ _0803E606:
 	adds r4, #0x02
 	b _0803E6EE
 _0803E654: .4byte 0x03000D88
-_0803E658: .4byte 0x0839FD4A
+_0803E658: .4byte dBattleStarVertices
 _0803E65C: .4byte 0x03000D8C
 _0803E660: .4byte 0x08198584
 _0803E664: .4byte 0x08198504
@@ -734,7 +734,7 @@ _0803E684: .4byte 0x08198220
 _0803E688: .4byte 0x03000D9C
 _0803E68C: .4byte 0x03000D90
 _0803E690: .4byte 0x03000D94
-_0803E694: .4byte 0x0839FDC2
+_0803E694: .4byte dBattleStarFaces
 _0803E698:
 	adds r5, r4, #0x0
 	mov r3, r8
@@ -911,7 +911,7 @@ _0803E7D8:
 	adds r7, #0x01
 	lsls r0, r1, #0x02
 	adds r0, r0, r1
-	ldr r1, _0803E858 @ =0x0839FDC2
+	ldr r1, _0803E858 @ =dBattleStarFaces
 	adds r0, r0, r1
 	mov r8, r0
 	ldrb r0, [r0, #0x00]
@@ -969,7 +969,7 @@ _0803E7D8:
 	b _0803E8EC
 	.byte 0x00, 0x00
 _0803E854: .4byte 0x03000D94
-_0803E858: .4byte 0x0839FDC2
+_0803E858: .4byte dBattleStarFaces
 _0803E85C: .4byte 0x03000D88
 _0803E860: .4byte 0x03000D8C
 _0803E864:

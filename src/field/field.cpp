@@ -20,14 +20,14 @@
 #include "load_menu.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
-extern const u8 byte_81E2614[];
+extern const u8 sItemNamePrefix[];
 
 // Black screen with a round hole, loaded on BG0 in room 0x1C1
-u8 dword_839EF80[] ALIGNED(4) = {
+u8 dSpotlightTiles[] ALIGNED(4) = {
 #include "assets/field/spotlight.4bpp.mlz.inc"
 };
 
-u8 dword_839F024[] ALIGNED(4) = {
+u8 dSpotlightTilemap[] ALIGNED(4) = {
 #include "assets/field/spotlight_tilemap.bin.inc"
 };
 
@@ -75,8 +75,8 @@ s16 word_839F584[8][2] = {
     { -192, -192 }, // Up left
 };
 
-// Konami code (sub_8025E94)
-u16 word_839F5A4[10] = {
+// Buttons of the Konami code, in order (checkKonamiCode)
+u16 dKonamiCode[10] = {
     DPAD_UP,    DPAD_UP,   DPAD_DOWN,  DPAD_DOWN, DPAD_LEFT,
     DPAD_RIGHT, DPAD_LEFT, DPAD_RIGHT, B_BUTTON,  A_BUTTON,
 };
@@ -86,7 +86,7 @@ u8 dItemPopOutSounds[16] = {
     0, 0x2C, 0x2C, 0x2C, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x43, 0x43, 0x43, 0x43,
 };
 
-const u8* off_839F5C8 = byte_81E2614;
+const u8* dItemNamePrefix = sItemNamePrefix;
 
 // Sprites loaded by sub_802955C
 u16 word_839F5CC[11] = {
@@ -103,7 +103,7 @@ u16 word_839F5E2[11] = {
 };
 
 // startEncounter sound per [field_2A9_2][brother]
-u16 word_839F5F8[6 * 2] = {
+u16 dEncounterSounds[6 * 2] = {
     0, 0, 0x2A, 0x2A, 0x7D, 0x7D, 0xF2, 0x101, 0xF2, 0x101, 0x2A, 0x2A,
 };
 
@@ -269,13 +269,13 @@ s8* off_839F8B0[20] = {
 };
 
 // PlayerAction::field_8 per brother
-s8** dword_839F900[2][2] = {
+s8** dSelectableActions[2][2] = {
     { off_839F7C0, off_839F810 },
     { off_839F860, off_839F8B0 },
 };
 
 // Angle per D-pad state (held >> 4), 0xFF: none. Only the first 16 are used.
-u8 byte_839F910[2 * 16] = {
+u8 dDpadAngles[2 * 16] = {
     0xFF, 64,   192,  0xFF, 0,  32,   224,  0xFF, 128, 96,   160,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
     0xFF, 0xFF, 0xFF, 0xFF, 32, 0xFF, 0xFF, 0xFF, 160, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
@@ -305,12 +305,12 @@ u8 byte_839F94C[8] = {
 };
 
 // Tile offset of the action icon per PlayerAction::selectedAction
-u8 byte_839F954[14] = {
+u8 dActionIconTileOffsets[14] = {
     0, 8, 24, 40, 48, 56, 140, 64, 80, 88, 104, 172, 188, 120,
 };
 
 // Tile count of the action icon per PlayerAction::selectedAction
-u8 byte_839F962[14] = {
+u8 dActionIconTileCounts[14] = {
     8, 16, 16, 8, 8, 8, 32, 16, 8, 16, 16, 16, 16, 4,
 };
 
@@ -336,7 +336,7 @@ u16 word_839F984[2 * 2] = {
 };
 
 // Flag that unlocks the action per [brother][index][selectedAction], 0: always unlocked
-u16 word_839F98C[2 * 2 * 14] = {
+u16 dActionUnlockFlags[2 * 2 * 14] = {
     0, 0x203, 0x208, 0,     0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Mario in front
     0, 0x203, 0x208, 0x202, 0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Mario behind
     0, 0x203, 0x209, 0,     0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Luigi in front
@@ -344,7 +344,7 @@ u16 word_839F98C[2 * 2 * 14] = {
 };
 
 // Sound when switching to the action per [brother][index][selectedAction], 0: none
-u8 byte_839F9FC[2 * 2 * 14] = {
+u8 dActionSwitchSounds[2 * 2 * 14] = {
     0xE,  0x10, 0xD,  0,   0,    0, 0, 0,    0, 0,    0, 0, 0, 0, // Mario in front
     0xE,  0x10, 0xD,  0xF, 0,    0, 0, 0x11, 0, 0x12, 0, 0, 0, 0, // Mario behind
     0x1E, 0x20, 0x1D, 0,   0,    0, 0, 0,    0, 0,    0, 0, 0, 0, // Luigi in front
@@ -440,13 +440,13 @@ u16 word_839FBAC[4 * 3] = {
 };
 
 // Surfboard exit per room (sub_803AFCC)
-struct SurfboardExit stru_839FBC4[] = {
-    { 0xD0, 0, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCD, 0, 0, 7, 9, 8, 2, 0, 1, 0, 0 } },
-    { 0xD8, 0, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCE, 0, 0, 39, 8, 8, 4, 0, 1, 0, 0 } },
+struct SurfboardExit dSurfboardExits[] = {
+    { 0xD0, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCD, 0, 0, 7, 9, 8, 2, 0, 1, 0, 0 } },
+    { 0xD8, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCE, 0, 0, 39, 8, 8, 4, 0, 1, 0, 0 } },
 };
 
 // D-pad states that turn the surfboard per direction (sub_803AFCC)
-u16 word_839FBE4[8][4] = {
+u16 dSurfboardTurnKeys[8][4] = {
     { DPAD_LEFT, DPAD_UP | DPAD_LEFT, DPAD_UP | DPAD_RIGHT, DPAD_RIGHT },     // Up
     { DPAD_UP | DPAD_LEFT, DPAD_UP, DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT },     // Up right
     { DPAD_UP, DPAD_UP | DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN },     // Right
@@ -457,8 +457,8 @@ u16 word_839FBE4[8][4] = {
     { DPAD_DOWN | DPAD_LEFT, DPAD_LEFT, DPAD_UP, DPAD_UP | DPAD_RIGHT },      // Up left
 };
 
-// Angle change per word_839FBE4 column
-s8 byte_839FC24[4] = {
+// Angle change per dSurfboardTurnKeys column
+s8 dSurfboardTurnAngles[4] = {
     -64,
     -32,
     32,
@@ -466,7 +466,7 @@ s8 byte_839FC24[4] = {
 };
 
 // D-pad states that brake the surfboard per direction (sub_803AFCC)
-u16 word_839FC28[8][3] = {
+u16 dSurfboardBrakeKeys[8][3] = {
     { DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN, DPAD_DOWN | DPAD_LEFT }, // Up
     { DPAD_DOWN, DPAD_DOWN | DPAD_LEFT, DPAD_LEFT },              // Up right
     { DPAD_DOWN | DPAD_LEFT, DPAD_LEFT, DPAD_UP | DPAD_LEFT },    // Right
@@ -592,8 +592,8 @@ FieldManager::FieldManager(u8 priority, char* label, int roomId, bool arg4, bool
     field_30C = 0;
     field_310 = 0;
     field_314 = 0;
-    field_1F6 = -1;
-    field_1F8 = 0;
+    konamiCodeTimer = -1;
+    konamiCodeIndex = 0;
     field_2B2 = -2;
     field_318 = 0;
     sub_8029934();
@@ -886,11 +886,11 @@ void FieldManager::update() {
             int none;
 
             if (roomId == 0x1C1) {
-                u8* graphics = new (1, "CGDW", 0) u8[sub_80198B0(dword_839EF80)];
-                dword_3000C84(dword_839EF80, graphics);
-                CpuFastCopy(graphics, (void*)(VRAM + 0xC000), sub_80198B0(dword_839EF80));
+                u8* graphics = new (1, "CGDW", 0) u8[sub_80198B0(dSpotlightTiles)];
+                dword_3000C84(dSpotlightTiles, graphics);
+                CpuFastCopy(graphics, (void*)(VRAM + 0xC000), sub_80198B0(dSpotlightTiles));
                 delete[] graphics;
-                sub_8018218(dword_839F024, (void*)(VRAM + 0xF000), 0x500, 0x20, 0);
+                sub_8018218(dSpotlightTilemap, (void*)(VRAM + 0xF000), 0x500, 0x20, 0);
                 BUFFER_REG_BG0CNT = 0x1E0C;
                 field_F9_2 = 1;
             } else {
@@ -1219,7 +1219,8 @@ void FieldManager::update() {
     }
 }
 
-extern const u8 byte_81E2614[] ALIGNED(4) = { 0xFF, 0x0B, 0x01, 0xFF, 0x35, 0xFF, 0x41, 0xFF, 0x25, 0 };
+extern const u8
+    sItemNamePrefix[] ALIGNED(4) = { 0xFF, 0x0B, 0x01, 0xFF, 0x35, 0xFF, 0x41, 0xFF, 0x25, 0 };
 
 void FieldManager::update_field_8023DD4() {
     FieldPlayerShotBullet** bullet;
@@ -1301,7 +1302,7 @@ void FieldManager::update_field_8023DD4() {
                 gGameState.field_2 |= 0x8000;
             }
             GameMode::playBuzzerForKeys();
-            sub_8025E94();
+            checkKonamiCode();
             if (!leader->field_358_3 && sub_8025D24(6)) {
                 sub_803C720(3);
             }
@@ -2030,25 +2031,29 @@ bool FieldManager::sub_8025D24(int type) {
     return 0;
 }
 
-bool FieldManager::sub_8025E94() {
+/**
+ * Returns true when the Konami code has just been completed, with at most 30 frames between two
+ * presses. Its only caller, update, ignores the result, so the code does nothing.
+ */
+bool FieldManager::checkKonamiCode() {
     u16 keys = gGameState.rawInput.pressed;
 
     if (keys != 0) {
-        if (keys == word_839F5A4[(s8)field_1F8]) {
-            if (++field_1F8 == 10) {
-                field_1F8 = 0;
-                field_1F6 = -1;
+        if (keys == dKonamiCode[konamiCodeIndex]) {
+            if (++konamiCodeIndex == ARRAY_COUNT(dKonamiCode)) {
+                konamiCodeIndex = 0;
+                konamiCodeTimer = -1;
                 return 1;
             }
-            field_1F6 = 30;
+            konamiCodeTimer = 30;
         } else {
-            field_1F8 = 0;
-            field_1F6 = -1;
+            konamiCodeIndex = 0;
+            konamiCodeTimer = -1;
         }
     }
-    if (--field_1F6 <= 0) {
-        field_1F8 = 0;
-        field_1F6 = -1;
+    if (--konamiCodeTimer <= 0) {
+        konamiCodeIndex = 0;
+        konamiCodeTimer = -1;
     }
     return 0;
 }
@@ -2189,7 +2194,7 @@ void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
     if (text != 0) {
         sub_80F032C(evts);
         dst = field_1C->field_27C;
-        src = off_839F5C8;
+        src = dItemNamePrefix;
         while (*src != 0) {
             *dst++ = *src++;
         }
@@ -2759,7 +2764,7 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
         monster->field_344->field_214_0 = 0;
     }
     field_2AA = monster->field_22C_0;
-    play_sfx_80195B4(word_839F5F8[field_2A9_2 * 2 + player->objectIndex], -1);
+    play_sfx_80195B4(dEncounterSounds[field_2A9_2 * 2 + player->objectIndex], -1);
     field_2A9_6 = arg4;
     field_2A9_7 = arg4;
     startBattleTransition(0, 1);
@@ -3709,8 +3714,8 @@ void FieldManager::sub_8029934() {
     dword_3001034(0, field_20C, 0x30);
     for (i = 0; i < 2; i++) {
         field_20C[i].actionMode = ACTION_MODE_NORMAL;
-        field_20C[i].field_8[0] = dword_839F900[i][0];
-        field_20C[i].field_8[1] = dword_839F900[i][1];
+        field_20C[i].field_8[0] = dSelectableActions[i][0];
+        field_20C[i].field_8[1] = dSelectableActions[i][1];
         field_20C[i].field_10[0] = 0;
         field_20C[i].field_10[1] = 0;
         field_20C[i].field_12 = -1;
@@ -4445,9 +4450,10 @@ inline void FieldManager::sub_803C7D8(FieldPlayerCharacter* player) {
 }
 
 inline void FieldManager::sub_803C788(FieldPlayerCharacter* player) {
-    sub_8018218(field_1C->field_0[4]->field_8 + byte_839F954[player->field_368->selectedAction] * 32,
+    sub_8018218(field_1C->field_0[4]->field_8
+                    + dActionIconTileOffsets[player->field_368->selectedAction] * 32,
                 (void*)(0x6010DC0 + player->objectIndex * 0x400),
-                byte_839F962[player->field_368->selectedAction] * 32, 0x20, 0);
+                dActionIconTileCounts[player->field_368->selectedAction] * 32, 0x20, 0);
 }
 
 inline void FieldManager::sub_803C720(int mask) {
@@ -4757,7 +4763,7 @@ void FieldManager::sub_802C068(struct KeyInput* arg1) {
 
     if (fieldMode == FIELD_MODE_NORMAL && !leader->field_350_14 && arg1 != NULL) {
         index = (arg1->held & DPAD_ANY) >> 4;
-        angle = byte_839F910[index];
+        angle = dDpadAngles[index];
         if (angle != 0xFF) {
             sub_802BFB0(angle);
             return;
@@ -5552,7 +5558,7 @@ void FieldManager::sub_802DDB4(FieldPlayerCharacter* player, int index, struct K
                 data->field_10[index] = 0;
                 value = list[0];
             }
-            flag = word_839F98C[player->objectIndex * 28 + index * 14 + value];
+            flag = dActionUnlockFlags[player->objectIndex * 28 + index * 14 + value];
         } while (flag != 0 && !CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, flag));
         changed = 1;
     }
@@ -5560,7 +5566,8 @@ void FieldManager::sub_802DDB4(FieldPlayerCharacter* player, int index, struct K
     if (data->selectedAction != previous) {
         sub_803C788(player);
         if (changed) {
-            int sound = byte_839F9FC[player->objectIndex * 28 + index * 14 + data->selectedAction];
+            int sound =
+                dActionSwitchSounds[player->objectIndex * 28 + index * 14 + data->selectedAction];
 
             if (sound != 0) {
                 play_sfx_80195B4(sound, -1);
@@ -7446,7 +7453,7 @@ void FieldManager::sub_8032A90() {
             break;
         case 33:
             direction = (input->held & DPAD_ANY) >> 4;
-            angle = byte_839F910[direction];
+            angle = dDpadAngles[direction];
             if (angle != 0xFF) {
                 leader->angle = angle;
                 field_246_5 = angle >> 5;
@@ -8208,7 +8215,7 @@ void FieldManager::sub_80350B4() {
             break;
         case 85: {
             int index = (input->held & DPAD_ANY) >> 4;
-            u8 angle = byte_839F910[index];
+            u8 angle = dDpadAngles[index];
 
             if (angle != 0xFF) {
                 follower->angle = angle;
@@ -9369,7 +9376,7 @@ void FieldManager::sub_80382CC() {
             if (!leader->field_350_14 && input != NULL) {
                 int index = (input->held & DPAD_ANY) >> 4;
 
-                angle = byte_839F910[index];
+                angle = dDpadAngles[index];
                 if (angle != 0xFF) {
                     velocityX = word_839F524[index * 2];
                     velocityY = word_839F524[index * 2 + 1];
@@ -10417,17 +10424,17 @@ void FieldManager::sub_803AFCC() {
                         && leader->field_2B5_3 == 0) {
                         if (field_26E == 0 && (s16)leader->field_23E > 24) {
                             if (leader->state == 164) {
-                                u16* keys = word_839FBE4[leader->direction];
+                                u16* keys = dSurfboardTurnKeys[leader->direction];
                                 int i;
 
                                 for (i = 0; i < 4; i++) {
                                     if ((input->held & DPAD_ANY) == keys[i]) {
-                                        leader->direction += byte_839FC24[i] / 32;
+                                        leader->direction += dSurfboardTurnAngles[i] / 32;
                                         break;
                                     }
                                 }
                             } else if (leader->state == 165 || leader->state == 166) {
-                                u8 angle = byte_839F910[(input->held & DPAD_ANY) >> 4];
+                                u8 angle = dDpadAngles[(input->held & DPAD_ANY) >> 4];
 
                                 if (angle != 0xFF) {
                                     leader->direction = angle >> 5;
@@ -10439,7 +10446,7 @@ void FieldManager::sub_803AFCC() {
                         }
                         field_26A_2 = 0;
                         if ((s16)leader->field_23E > 0xFF && field_261 == 0) {
-                            u16* keys = word_839FC28[leader->direction];
+                            u16* keys = dSurfboardBrakeKeys[leader->direction];
                             int i;
 
                             for (i = 0; i < 3; i++) {
@@ -10570,7 +10577,7 @@ void FieldManager::sub_803AFCC() {
                     if (!leader->spriteActive && !follower->spriteActive && field_26A_1) {
                         SurfboardExit* exit;
 
-                        for (exit = stru_839FBC4; exit->roomId != roomId; exit++) {
+                        for (exit = dSurfboardExits; exit->roomId != roomId; exit++) {
                         }
                         currentWarp = &exit->warp;
                         sub_803AE38();

@@ -240,7 +240,7 @@ _08027984:
 	ldr r2, _080279FC @ =0x000002AA
 	adds r1, r6, r2
 	strh r0, [r1, #0x00]
-	ldr r1, _08027A00 @ =0x0839F5F8
+	ldr r1, _08027A00 @ =dEncounterSounds
 	adds r3, #0x7D
 	adds r4, r6, r3
 	ldrb r0, [r4, #0x00]
@@ -287,4 +287,4 @@ _080279F0: .4byte 0x000002A9
 _080279F4: .4byte 0x0000033D
 _080279F8: .4byte 0x000003FF
 _080279FC: .4byte 0x000002AA
-_08027A00: .4byte 0x0839F5F8
+_08027A00: .4byte dEncounterSounds
