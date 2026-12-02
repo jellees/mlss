@@ -2043,19 +2043,22 @@ bool FieldManager::checkKonamiCode() {
             if (++konamiCodeIndex == ARRAY_COUNT(dKonamiCode)) {
                 konamiCodeIndex = 0;
                 konamiCodeTimer = -1;
-                return 1;
+                return true;
             }
+
             konamiCodeTimer = 30;
         } else {
             konamiCodeIndex = 0;
             konamiCodeTimer = -1;
         }
     }
+
     if (--konamiCodeTimer <= 0) {
         konamiCodeIndex = 0;
         konamiCodeTimer = -1;
     }
-    return 0;
+
+    return false;
 }
 
 void FieldManager::sub_8025F28() {
