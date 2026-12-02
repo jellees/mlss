@@ -89,10 +89,10 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
         sprite_set_animation(field_34C, 3);
         if (!field_33C_0) {
             field_34C->field_E = this->sprite->field_E;
-            field_34C->field_1F_0 = this->sprite->field_1F_0;
-            field_34C->field_1F_2 = this->sprite->field_1F_2;
-            field_34C->field_1F_4 = this->sprite->field_1F_4;
-            field_34C->field_1F_6 = this->sprite->field_1F_6;
+            field_34C->priority0 = this->sprite->priority0;
+            field_34C->priority1 = this->sprite->priority1;
+            field_34C->priority2 = this->sprite->priority2;
+            field_34C->priority3 = this->sprite->priority3;
             struct Sprite* temp = field_34C;
 
             field_34C = this->sprite;
@@ -120,11 +120,11 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
             }
         }
         if (spriteStateSaved) {
-            sprite->field_1F_0 = field_298_2;
-            sprite->field_1F_2 = field_298_4;
+            sprite->priority0 = savedPriority0;
+            sprite->priority1 = savedPriority1;
         } else {
-            sprite->field_1F_2 = 1;
-            sprite->field_1F_0 = 1;
+            sprite->priority1 = 1;
+            sprite->priority0 = 1;
         }
         this->sprite = sprite;
         spriteStateSaved = 0;
@@ -134,18 +134,18 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
 
 void FieldBlock::saveSpriteState() {
     if (!field_33C_0 && !field_33C_2 && field_34C != NULL) {
-        field_298_1 = field_34C->hFlip;
-        field_298_2 = field_34C->field_1F_0;
-        field_298_4 = field_34C->field_1F_2;
-        field_298_6 = field_34C->animationEndAction;
-        field_299_0 = field_34C->animationComplete;
-        field_299_1 = field_34C->paused;
-        field_29B = field_34C->field_21;
-        field_29C = field_34C->frame;
-        field_29E = field_34C->frameTicksLeft;
-        field_2A0 = field_34C->animationTicks;
-        field_2A2 = field_34C->xScale;
-        field_2A4 = field_34C->yScale;
+        savedHFlip = field_34C->hFlip;
+        savedPriority0 = field_34C->priority0;
+        savedPriority1 = field_34C->priority1;
+        savedAnimationEndAction = field_34C->animationEndAction;
+        savedAnimationComplete = field_34C->animationComplete;
+        savedPaused = field_34C->paused;
+        savedAnimation = field_34C->animation;
+        savedFrame = field_34C->frame;
+        savedFrameTicksLeft = field_34C->frameTicksLeft;
+        savedAnimationTicks = field_34C->animationTicks;
+        savedXScale = field_34C->xScale;
+        savedYScale = field_34C->yScale;
         spriteStateSaved = 1;
     } else {
         FieldObject::saveSpriteState();
@@ -192,10 +192,10 @@ void FieldBlock::sub_8050FD0() {
         sprite_remove(sprite);
         sprite_restore(field_34C);
         field_34C->field_E = sprite->field_E;
-        field_34C->field_1F_0 = sprite->field_1F_0;
-        field_34C->field_1F_2 = sprite->field_1F_2;
-        field_34C->field_1F_4 = sprite->field_1F_4;
-        field_34C->field_1F_6 = sprite->field_1F_6;
+        field_34C->priority0 = sprite->priority0;
+        field_34C->priority1 = sprite->priority1;
+        field_34C->priority2 = sprite->priority2;
+        field_34C->priority3 = sprite->priority3;
         struct Sprite* temp = field_34C;
 
         field_34C = sprite;
@@ -222,10 +222,10 @@ void FieldBlock::sub_805113C() {
             sprite_remove(sprite);
             sprite_restore(field_34C);
             field_34C->field_E = sprite->field_E;
-            field_34C->field_1F_0 = sprite->field_1F_0;
-            field_34C->field_1F_2 = sprite->field_1F_2;
-            field_34C->field_1F_4 = sprite->field_1F_4;
-            field_34C->field_1F_6 = sprite->field_1F_6;
+            field_34C->priority0 = sprite->priority0;
+            field_34C->priority1 = sprite->priority1;
+            field_34C->priority2 = sprite->priority2;
+            field_34C->priority3 = sprite->priority3;
             struct Sprite* temp = field_34C;
 
             field_34C = sprite;

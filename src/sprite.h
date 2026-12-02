@@ -67,17 +67,28 @@ struct Sprite {
     u16 paletteIndex;
     u8 bank : 4;
     u8 paletteBank : 4;
-    u8 field_1F_0 : 2;
-    u8 field_1F_2 : 2;
-    u8 field_1F_4 : 2;
-    u8 field_1F_6 : 2;
+
+    /**
+     * OBJ priorities (0-3) the frame objects pick from. Draw routine 0 selects one of all four per
+     * object, routines 1 and 3 choose between priority0 and priority1, and the others only use
+     * priority0.
+     */
+    u8 priority0 : 2;
+    u8 priority1 : 2;
+    u8 priority2 : 2;
+    u8 priority3 : 2;
 
     /**
      * How many ticks are advanced per update.
      */
     s8 speed;
 
-    u8 field_21; // Animation index (sprite_set_animation)
+    /**
+     * The animation playing, an index into the animation file (sprite_set_animation). Not to be
+     * confused with animationIndex, the animation file of the sprite.
+     */
+    u8 animation;
+
     u8 field_22;
     u8 frame; // Current frame of the animation
     u8 field_24;

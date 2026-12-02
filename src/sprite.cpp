@@ -231,7 +231,7 @@ void sprite_set_animation(struct Sprite* sprite, int animation, int frame,
     sprite->field_22 = frameEntry[0];
     sprite->frameTicksLeft =
         (frameEntry[1] << 4) + (sprite->speed < 0 ? -sprite->speed : sprite->speed);
-    sprite->field_21 = animation;
+    sprite->animation = animation;
     sprite->field_25 = frameCount;
     sprite->animationTicks = 0;
     sprite->field_3C = entry;
@@ -660,10 +660,10 @@ static struct OamNode* sub_801EEBC(struct OamNode* oam, struct Sprite* sprite, u
         mode = *(u32*)&sprite->field_8 != 0x01000100;
     }
 
-    priorities[0] = sprite->field_1F_0;
-    priorities[1] = sprite->field_1F_2;
-    priorities[2] = sprite->field_1F_4;
-    priorities[3] = sprite->field_1F_6;
+    priorities[0] = sprite->priority0;
+    priorities[1] = sprite->priority1;
+    priorities[2] = sprite->priority2;
+    priorities[3] = sprite->priority3;
 
     entry = *cursor;
     for (i = 0; i < count; i++, entry += 6) {
@@ -918,9 +918,9 @@ static struct OamNode* sub_801F370(struct OamNode* oam, struct Sprite* sprite, u
             u16* attributes;
 
             if ((entry[4] >> 1) & 1) {
-                priorityBits = OAM_PRIORITY(sprite->field_1F_2);
+                priorityBits = OAM_PRIORITY(sprite->priority1);
             } else {
-                priorityBits = OAM_PRIORITY(sprite->field_1F_0);
+                priorityBits = OAM_PRIORITY(sprite->priority0);
             }
             oam->sortKey = (priorityBits << 20) | (sprite->field_E << 14) | (*depth << 7) | i;
             (*depth)++;
@@ -1004,7 +1004,7 @@ static struct OamNode* sub_801F7D0(struct OamNode* oam, struct Sprite* sprite, u
         }
     }
 
-    priorityBits = OAM_PRIORITY(sprite->field_1F_0);
+    priorityBits = OAM_PRIORITY(sprite->priority0);
     entry = *cursor;
     for (i = 0; i < count; i++, entry += 4) {
         int width;
@@ -1209,9 +1209,9 @@ static struct OamNode* sub_801FBAC(struct OamNode* oam, struct Sprite* sprite, u
             u16* attributes;
 
             if ((flags >> 1) & 1) {
-                priorityBits = OAM_PRIORITY(sprite->field_1F_2);
+                priorityBits = OAM_PRIORITY(sprite->priority1);
             } else {
-                priorityBits = OAM_PRIORITY(sprite->field_1F_0);
+                priorityBits = OAM_PRIORITY(sprite->priority0);
             }
 
             oam->sortKey = (priorityBits << 20) | (sprite->field_E << 14) | (*depth << 7) | i;
@@ -1281,7 +1281,7 @@ static struct OamNode* sub_801FFA8(struct OamNode* oam, struct Sprite* sprite, u
         }
     }
 
-    priorityBits = OAM_PRIORITY(sprite->field_1F_0);
+    priorityBits = OAM_PRIORITY(sprite->priority0);
     entry = *cursor;
     for (i = 0; i < count; i++, entry += 3) {
         int width;
@@ -1424,7 +1424,7 @@ static struct OamNode* sub_802039C(struct OamNode* oam, struct Sprite* sprite, u
         }
     }
 
-    priorityBits = OAM_PRIORITY(sprite->field_1F_0);
+    priorityBits = OAM_PRIORITY(sprite->priority0);
     entry = *cursor;
     for (i = 0; i < count; i++, entry += 3) {
         int width;

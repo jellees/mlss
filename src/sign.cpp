@@ -79,7 +79,7 @@ void Sign::update() {
 
             youAreHere = sprite_create(0, SPRITE_ID(7, 253));
             sprite_set_animation(youAreHere, 0);
-            youAreHere->field_1F_0 = 2;
+            youAreHere->priority0 = 2;
             renderer->enable();
             sub_805A0EC(map, 2, &width, &height);
             state = 1;

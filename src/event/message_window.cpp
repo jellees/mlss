@@ -1277,10 +1277,10 @@ struc_3000FC8::struc_3000FC8() {
     for (i = 4; i > 0; i--, entry++) {
         entry->field_C = 0xFF;
         Sprite* sprite = entry->sprite = sprite_create(0, SPRITE_ID(7, 4));
-        sprite->field_1F_0 = 0;
-        sprite->field_1F_2 = 0;
-        sprite->field_1F_4 = 0;
-        sprite->field_1F_6 = 0;
+        sprite->priority0 = 0;
+        sprite->priority1 = 0;
+        sprite->priority2 = 0;
+        sprite->priority3 = 0;
         sprite_set_animation(sprite, 0);
     }
 }
@@ -1305,10 +1305,10 @@ u8 struc_3000FC8::sub_80E8878(u8 id, u8 animation, u8 follow, s16 x, s16 y, u8 a
             entry->field_A = 0;
             entry->field_D = arg6;
             entry->field_F = 1;
-            sprite->field_1F_6 = 1;
-            sprite->field_1F_4 = 1;
-            sprite->field_1F_2 = 1;
-            sprite->field_1F_0 = 1;
+            sprite->priority3 = 1;
+            sprite->priority2 = 1;
+            sprite->priority1 = 1;
+            sprite->priority0 = 1;
             sprite->field_E = 0;
             sprite_show(sprite);
             return i;

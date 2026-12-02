@@ -135,7 +135,7 @@ void FieldPlayerCharacter::method8(s16 cameraX, s16 cameraY, FieldObject** objec
         field_36C->xPosition = sprite->xPosition + field_372;
         field_36C->yPosition = sprite->yPosition + field_373;
         field_36C->field_E = sprite->field_E + field_374;
-        field_36C->field_1F_0 = sprite->field_1F_0;
+        field_36C->priority0 = sprite->priority0;
     }
 }
 
@@ -147,8 +147,8 @@ void FieldPlayerCharacter::createSprite(u16* arg1, u16* arg2, void* arg3) {
         sprite_set_animation(field_36C, field_37B, field_37C);
         sprite_restore(field_36C);
         field_36C->hFlip = field_378_1;
-        field_36C->field_1F_0 = field_378_2;
-        field_36C->field_1F_2 = field_378_4;
+        field_36C->priority0 = field_378_2;
+        field_36C->priority1 = field_378_4;
         field_36C->animationEndAction = field_378_6;
         field_36C->animationComplete = field_379_0;
         field_36C->paused = field_379_1;
@@ -166,12 +166,12 @@ void FieldPlayerCharacter::saveSpriteState() {
     FieldObject::saveSpriteState();
     if (!field_36C->hidden) {
         field_378_1 = field_36C->hFlip;
-        field_378_2 = field_36C->field_1F_0;
-        field_378_4 = field_36C->field_1F_2;
+        field_378_2 = field_36C->priority0;
+        field_378_4 = field_36C->priority1;
         field_378_6 = field_36C->animationEndAction;
         field_379_0 = field_36C->animationComplete;
         field_379_1 = field_36C->paused;
-        field_37B = field_36C->field_21;
+        field_37B = field_36C->animation;
         field_37C = field_36C->frame;
         field_37E = field_36C->frameTicksLeft;
         field_380 = field_36C->animationTicks;
@@ -189,7 +189,7 @@ void FieldPlayerCharacter::method7(u8 force) {
         int arg = 0;
 
         if (field_214_18 == 0) {
-            animation = sprite->field_21;
+            animation = sprite->animation;
             flag = 0;
         } else {
             u8 value = byte_83A05EC[field_214_18 * 16 + field_214_20 * 8 + direction];
@@ -203,7 +203,7 @@ void FieldPlayerCharacter::method7(u8 force) {
         if (state == 1 && previousState == 0 && (field_214_0 == 2 || field_214_0 == 3)) {
             arg = 1;
         }
-        if (sprite->field_21 != animation || sprite->hFlip != flag || force) {
+        if (sprite->animation != animation || sprite->hFlip != flag || force) {
             sprite_set_animation(sprite, animation, arg);
             sprite->hFlip = flag;
         }
@@ -407,7 +407,7 @@ void FieldPlayerCharacter::method7(u8 force) {
                     break;
             }
         }
-        if (sprite->field_21 != animation || sprite->hFlip != flag || force) {
+        if (sprite->animation != animation || sprite->hFlip != flag || force) {
             sprite_set_animation(sprite, animation, 0);
             sprite->hFlip = flag;
         }
@@ -535,8 +535,8 @@ void FieldPlayerCharacter::showHandPowerSprite(int type) {
     field_373 = offsets[direction][1];
     field_374 = offsets[direction][2];
     field_36C->hFlip = false;
-    field_36C->field_1F_0 = sprite->field_1F_0;
-    field_36C->field_1F_2 = sprite->field_1F_2;
+    field_36C->priority0 = sprite->priority0;
+    field_36C->priority1 = sprite->priority1;
     field_36C->xPosition = sprite->xPosition + field_372;
     field_36C->yPosition = sprite->yPosition + field_373;
     field_36C->field_E = sprite->field_E + field_374;
@@ -553,8 +553,8 @@ void FieldPlayerCharacter::showBarrelBreakingSprite() { // Show barrel breaking
     field_373 = 0;
     field_374 = -4;
     field_36C->hFlip = false;
-    field_36C->field_1F_0 = sprite->field_1F_0;
-    field_36C->field_1F_2 = sprite->field_1F_2;
+    field_36C->priority0 = sprite->priority0;
+    field_36C->priority1 = sprite->priority1;
     field_36C->xPosition = sprite->xPosition;
     field_36C->yPosition = sprite->yPosition;
     field_36C->field_E = sprite->field_E;
@@ -571,8 +571,8 @@ void FieldPlayerCharacter::sub_80497A8() { // ! balloon
     field_373 = -16;
     field_374 = -4;
     field_36C->hFlip = false;
-    field_36C->field_1F_0 = sprite->field_1F_0;
-    field_36C->field_1F_2 = sprite->field_1F_2;
+    field_36C->priority0 = sprite->priority0;
+    field_36C->priority1 = sprite->priority1;
     field_36C->xPosition = sprite->xPosition + field_372;
     field_36C->yPosition = sprite->yPosition + field_373;
     field_36C->field_E = sprite->field_E + field_374;
@@ -589,8 +589,8 @@ void FieldPlayerCharacter::showExclamationBalloon() {
     field_373 = -32;
     field_374 = -4;
     field_36C->hFlip = false;
-    field_36C->field_1F_0 = sprite->field_1F_0;
-    field_36C->field_1F_2 = sprite->field_1F_2;
+    field_36C->priority0 = sprite->priority0;
+    field_36C->priority1 = sprite->priority1;
     field_36C->xPosition = sprite->xPosition + field_372;
     field_36C->yPosition = sprite->yPosition + field_373;
     field_36C->field_E = sprite->field_E + field_374;
@@ -607,8 +607,8 @@ void FieldPlayerCharacter::sub_80499B8() { // show bean star pieces
     field_373 = 0;
     field_374 = 0;
     field_36C->hFlip = false;
-    field_36C->field_1F_0 = sprite->field_1F_0;
-    field_36C->field_1F_2 = sprite->field_1F_2;
+    field_36C->priority0 = sprite->priority0;
+    field_36C->priority1 = sprite->priority1;
     field_36C->xPosition = sprite->xPosition;
     field_36C->yPosition = sprite->yPosition;
     field_36C->field_E = sprite->field_E;
@@ -624,8 +624,8 @@ void FieldPlayerCharacter::sub_8049AB4(int mode, int animation) {
             sprite_restore(field_36C);
             field_353_0 = 0;
             field_36C->hFlip = false;
-            field_36C->field_1F_0 = sprite->field_1F_0;
-            field_36C->field_1F_2 = sprite->field_1F_2;
+            field_36C->priority0 = sprite->priority0;
+            field_36C->priority1 = sprite->priority1;
             field_36C->field_E = sprite->field_E;
             break;
         case 1:
@@ -674,43 +674,43 @@ void FieldPlayerCharacter::sub_8049C38(FieldObject** objects, int count) {
         if (!((y / 256 < other->y / 256 && z + height < other->z + other->height + other->field_274)
               || field_352_6)) {
             if (sprite->yPosition - 16 < other->sprite->yPosition
-                && sprite->field_1F_2 > other->sprite->field_1F_2) {
-                sprite->field_1F_2 = other->sprite->field_1F_2;
+                && sprite->priority1 > other->sprite->priority1) {
+                sprite->priority1 = other->sprite->priority1;
             }
             if (sprite->yPosition - field_283 < other->sprite->yPosition - 16
-                && sprite->field_1F_0 > other->sprite->field_1F_0) {
-                sprite->field_1F_0 = other->sprite->field_1F_0;
+                && sprite->priority0 > other->sprite->priority0) {
+                sprite->priority0 = other->sprite->priority0;
             }
             if (sprite->yPosition - 16 > other->sprite->yPosition
-                && sprite->field_1F_0 > other->sprite->field_1F_2) {
-                sprite->field_1F_0 = other->sprite->field_1F_2;
+                && sprite->priority0 > other->sprite->priority1) {
+                sprite->priority0 = other->sprite->priority1;
             }
             if (sprite->yPosition < other->sprite->yPosition
-                && sprite->field_1F_2 > other->sprite->field_1F_0) {
-                sprite->field_1F_2 = other->sprite->field_1F_0;
+                && sprite->priority1 > other->sprite->priority0) {
+                sprite->priority1 = other->sprite->priority0;
             }
             if (field_214_13 == other->field_214_13 && sprite->field_E >= other->sprite->field_E) {
                 sprite->field_E = other->sprite->field_E - 1;
             }
         } else {
             if (other->sprite->yPosition - 16 < sprite->yPosition
-                && other->sprite->field_1F_2 > sprite->field_1F_2) {
-                other->sprite->field_1F_2 = sprite->field_1F_2;
+                && other->sprite->priority1 > sprite->priority1) {
+                other->sprite->priority1 = sprite->priority1;
                 other->field_214_24 = 1;
             }
             if (other->sprite->yPosition - other->field_283 < sprite->yPosition - 16
-                && other->sprite->field_1F_0 > sprite->field_1F_0) {
-                other->sprite->field_1F_0 = sprite->field_1F_0;
+                && other->sprite->priority0 > sprite->priority0) {
+                other->sprite->priority0 = sprite->priority0;
                 other->field_214_24 = 1;
             }
             if (other->sprite->yPosition - 16 > sprite->yPosition
-                && other->sprite->field_1F_0 > sprite->field_1F_2) {
-                other->sprite->field_1F_0 = sprite->field_1F_2;
+                && other->sprite->priority0 > sprite->priority1) {
+                other->sprite->priority0 = sprite->priority1;
                 other->field_214_24 = 1;
             }
             if (other->sprite->yPosition < sprite->yPosition
-                && other->sprite->field_1F_2 > sprite->field_1F_0) {
-                other->sprite->field_1F_2 = sprite->field_1F_0;
+                && other->sprite->priority1 > sprite->priority0) {
+                other->sprite->priority1 = sprite->priority0;
                 other->field_214_24 = 1;
             }
             if (other->field_214_13 == field_214_13 && other->sprite->field_E >= sprite->field_E) {
@@ -2886,14 +2886,14 @@ void FieldPlayerShotBullet::sub_804E33C(FieldObject** objects, int count) {
     if (!active) {
         return;
     }
-    if (sprite->field_21 > 4) {
+    if (sprite->animation > 4) {
         if (sprite->hidden) {
             active = 0;
         }
         return;
     }
     if (type == FIELD_PLAYER_SHOT_BULLET_SPIT) {
-        sprite_set_animation(sprite, sprite->field_21 + 5, 0);
+        sprite_set_animation(sprite, sprite->animation + 5, 0);
         sub_804E6E0(objects, count);
         return;
     }
@@ -2905,14 +2905,14 @@ void FieldPlayerShotBullet::sub_804E33C(FieldObject** objects, int count) {
     }
     sub_804E6E0(objects, count);
     if (sub_804EA68() || sides) {
-        sprite_set_animation(sprite, sprite->field_21 + 5, 0);
+        sprite_set_animation(sprite, sprite->animation + 5, 0);
         if (frame != 0) {
             int i = frame;
 
             while (i >= sprite->field_25) {
                 i -= sprite->field_25;
             }
-            sprite_set_animation(sprite, sprite->field_21, i);
+            sprite_set_animation(sprite, sprite->animation, i);
         }
         sprite->animationEndAction = ANIMATION_END_HIDE;
     }
@@ -2959,7 +2959,7 @@ void FieldPlayerShotBullet::sub_804E450() {
             }
         }
     }
-    sprite->field_1F_0 = priority;
+    sprite->priority0 = priority;
 }
 
 // Like FieldPlayerCharacter::sub_8049FF4: returns the box of data that contains this object, if any.

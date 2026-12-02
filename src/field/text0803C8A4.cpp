@@ -42,7 +42,7 @@ void FieldManager::startBattleTransition(int unused, bool fromEncounter) {
                         || player->field_218 == SPRITE_ID(0, 2)) {
                         Sprite* sprite = player->sprite;
 
-                        sprite_set_animation(sprite, (u8)(sprite->field_21 % 5) + 5, 0);
+                        sprite_set_animation(sprite, (u8)(sprite->animation % 5) + 5, 0);
                     }
                     player->field_36C->xPosition = x + 1;
                     player->field_36C->yPosition = y - target->field_283 + 2;
@@ -314,7 +314,7 @@ void FieldManager::sub_803D05C(FieldPlayerCharacter* player) {
         case 12: {
             Sprite* sprite = player->field_36C;
 
-            if (sprite->field_21 == 5 && sprite->animationComplete) {
+            if (sprite->animation == 5 && sprite->animationComplete) {
                 sprite_set_animation(sprite, 6, 0);
             }
             if (player->field_355 != 0 && --player->field_355 == 0) {
@@ -377,7 +377,7 @@ void FieldManager::sub_803D05C(FieldPlayerCharacter* player) {
         case 107: {
             u8 step = byte_839FC68[player->field_355 / 4];
             u8 last = step & 0x80;
-            u8 animation = player->sprite->field_21;
+            u8 animation = player->sprite->animation;
             u8 frame = player->sprite->frame;
             u8 index = step & 0x7F;
 
@@ -476,7 +476,7 @@ void FieldManager::sub_803D6D8() {
         case 107: {
             u8 step = byte_839FCB0[leader->field_355 / 4];
             u8 last = step & 0x80;
-            u8 animation = leader->sprite->field_21;
+            u8 animation = leader->sprite->animation;
             u8 frame = leader->sprite->frame;
             u8 index = step & 0x7F;
 
@@ -526,7 +526,7 @@ void FieldManager::sub_803D6D8() {
 void FieldManager::sub_803DB0C(FieldPlayerCharacter* player) {
     u8 step = byte_839FCF8[player->field_355 / 4];
     u8 last = step & 0x80;
-    u8 animation = player->sprite->field_21;
+    u8 animation = player->sprite->animation;
     u8 frame = player->sprite->frame;
     u8 index = step & 0x7F;
 

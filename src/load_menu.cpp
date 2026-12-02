@@ -349,10 +349,10 @@ void LoadMenu::update() {
                             }
                             this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_E =
                                 0xEFFF;
-                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_1F_0 = 3;
-                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_1F_2 = 3;
-                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_1F_4 = 3;
-                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_1F_6 = 3;
+                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->priority0 = 3;
+                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->priority1 = 3;
+                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->priority2 = 3;
+                            this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->priority3 = 3;
                             this->sprites[this->field_154[this->field_FB - 1] * 2 + i]->field_10_1 = 0;
                             this->sprites[this->field_154[this->field_FB - 1] * 2 + i]
                                 ->callbackEveryFrame = false;
@@ -733,10 +733,10 @@ void LoadMenu::sub_8126C3C() {
         this->cursor->xPosition = this->field_FA * 32 + 32;
         this->cursor->yPosition = 22;
         this->cursor->field_E = 0xEFFF;
-        this->cursor->field_1F_0 = 0;
-        this->cursor->field_1F_2 = 0;
-        this->cursor->field_1F_4 = 0;
-        this->cursor->field_1F_6 = 0;
+        this->cursor->priority0 = 0;
+        this->cursor->priority1 = 0;
+        this->cursor->priority2 = 0;
+        this->cursor->priority3 = 0;
         this->cursor->field_10_1 = 0;
         this->cursor->callbackEveryFrame = false;
         this->cursor->field_28_13 = 0;
@@ -748,10 +748,10 @@ void LoadMenu::sub_8126C3C() {
         this->arrows[this->field_EC]->xPosition = arrowX[this->field_EC];
         this->arrows[this->field_EC]->yPosition = arrowY[this->field_EC];
         this->arrows[this->field_EC]->field_E = 0xEFFF;
-        this->arrows[this->field_EC]->field_1F_0 = 1;
-        this->arrows[this->field_EC]->field_1F_2 = 1;
-        this->arrows[this->field_EC]->field_1F_4 = 1;
-        this->arrows[this->field_EC]->field_1F_6 = 1;
+        this->arrows[this->field_EC]->priority0 = 1;
+        this->arrows[this->field_EC]->priority1 = 1;
+        this->arrows[this->field_EC]->priority2 = 1;
+        this->arrows[this->field_EC]->priority3 = 1;
         this->arrows[this->field_EC]->field_10_1 = 0;
         this->arrows[this->field_EC]->callbackEveryFrame = false;
         this->arrows[this->field_EC]->field_28_13 = 0;
@@ -777,10 +777,10 @@ void LoadMenu::sub_8126C3C() {
                     this->sprites[index]->xPosition = 0xBC - i * 40;
                     this->sprites[index]->yPosition = slot != 0 ? 0xB4 : 0x68;
                     this->sprites[index]->field_E = 0xEFFF;
-                    this->sprites[index]->field_1F_0 = 3;
-                    this->sprites[index]->field_1F_2 = 3;
-                    this->sprites[index]->field_1F_4 = 3;
-                    this->sprites[index]->field_1F_6 = 3;
+                    this->sprites[index]->priority0 = 3;
+                    this->sprites[index]->priority1 = 3;
+                    this->sprites[index]->priority2 = 3;
+                    this->sprites[index]->priority3 = 3;
                     this->sprites[index]->field_10_1 = 0;
                     this->sprites[index]->callbackEveryFrame = false;
                     this->sprites[index]->field_28_13 = 0;
@@ -794,10 +794,10 @@ void LoadMenu::sub_8126C3C() {
                     this->sprites[index]->xPosition = 0xBC - i * 40;
                     this->sprites[index]->yPosition = slot != 0 ? 0xB4 : 0x68;
                     this->sprites[index]->field_E = 0xEFFF;
-                    this->sprites[index]->field_1F_0 = 3;
-                    this->sprites[index]->field_1F_2 = 3;
-                    this->sprites[index]->field_1F_4 = 3;
-                    this->sprites[index]->field_1F_6 = 3;
+                    this->sprites[index]->priority0 = 3;
+                    this->sprites[index]->priority1 = 3;
+                    this->sprites[index]->priority2 = 3;
+                    this->sprites[index]->priority3 = 3;
                     this->sprites[index]->field_10_1 = 0;
                     this->sprites[index]->callbackEveryFrame = false;
                     this->sprites[index]->field_28_13 = 0;

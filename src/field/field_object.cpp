@@ -194,9 +194,9 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
     field_214_20 = entry->field_0_28;
     animation2 = -1;
     if (spriteStateSaved) {
-        animation = field_29B;
-        animation2 = field_29C;
-        flag = field_298_1;
+        animation = savedAnimation;
+        animation2 = savedFrame;
+        flag = savedHFlip;
     } else if (entry->field_0_29 != 0 && initialDirection <= 7) {
         u8 value;
 
@@ -222,18 +222,18 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
     }
     sprite->hFlip = flag;
     if (spriteStateSaved) {
-        sprite->field_1F_0 = field_298_2;
-        sprite->field_1F_2 = field_298_4;
-        sprite->animationEndAction = field_298_6;
-        sprite->animationComplete = field_299_0;
-        sprite->paused = field_299_1;
-        sprite->frameTicksLeft = field_29E;
-        sprite->animationTicks = field_2A0;
-        sprite->xScale = field_2A2;
-        sprite->yScale = field_2A4;
+        sprite->priority0 = savedPriority0;
+        sprite->priority1 = savedPriority1;
+        sprite->animationEndAction = savedAnimationEndAction;
+        sprite->animationComplete = savedAnimationComplete;
+        sprite->paused = savedPaused;
+        sprite->frameTicksLeft = savedFrameTicksLeft;
+        sprite->animationTicks = savedAnimationTicks;
+        sprite->xScale = savedXScale;
+        sprite->yScale = savedYScale;
     } else {
-        sprite->field_1F_2 = 1;
-        sprite->field_1F_0 = 1;
+        sprite->priority1 = 1;
+        sprite->priority0 = 1;
     }
     sprite->speed = field_239;
     spriteStateSaved = 0;
@@ -306,21 +306,21 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
 }
 #endif
 
-//! Possible fake match: the `& 1` on the field_299_1 copy only places the constant 1 (used for
+//! Possible fake match: the `& 1` on the savedPaused copy only places the constant 1 (used for
 //! spriteStateSaved) where the original has it.
 void FieldObject::saveSpriteState() {
-    field_298_1 = sprite->hFlip;
-    field_298_2 = sprite->field_1F_0;
-    field_298_4 = sprite->field_1F_2;
-    field_298_6 = sprite->animationEndAction;
-    field_299_0 = sprite->animationComplete;
-    field_299_1 = sprite->paused & 1;
-    field_29B = sprite->field_21;
-    field_29C = sprite->frame;
-    field_29E = sprite->frameTicksLeft;
-    field_2A0 = sprite->animationTicks;
-    field_2A2 = sprite->xScale;
-    field_2A4 = sprite->yScale;
+    savedHFlip = sprite->hFlip;
+    savedPriority0 = sprite->priority0;
+    savedPriority1 = sprite->priority1;
+    savedAnimationEndAction = sprite->animationEndAction;
+    savedAnimationComplete = sprite->animationComplete;
+    savedPaused = sprite->paused & 1;
+    savedAnimation = sprite->animation;
+    savedFrame = sprite->frame;
+    savedFrameTicksLeft = sprite->frameTicksLeft;
+    savedAnimationTicks = sprite->animationTicks;
+    savedXScale = sprite->xScale;
+    savedYScale = sprite->yScale;
     spriteStateSaved = 1;
 }
 
@@ -383,7 +383,7 @@ void FieldObject::method7(u8 force) {
     int flag;
 
     if (field_214_18 == 0) {
-        animation = sprite->field_21;
+        animation = sprite->animation;
         flag = 0;
     } else {
         u8 value = byte_83A05EC[field_214_18 * 16 + field_214_20 * 8 + direction];
@@ -391,7 +391,7 @@ void FieldObject::method7(u8 force) {
         animation = value & 0x7F;
         flag = value >> 7;
     }
-    if (sprite->field_21 != animation || sprite->hFlip != flag || force) {
+    if (sprite->animation != animation || sprite->hFlip != flag || force) {
         sprite_set_animation(sprite, animation, 0);
         sprite->hFlip = flag;
     }
@@ -491,7 +491,7 @@ void FieldObject::method9() {
             for (col = (cellX - (width >> 1)) / 16; col <= right; col++) {
                 coldef = get_coldef_ptr_by_xz(field_290, col, row);
                 if (coldef->priorityOverride) {
-                    sprite->field_1F_0 = sprite->field_1F_2 = field_23C =
+                    sprite->priority0 = sprite->priority1 = field_23C =
                         field_26_1 ? coldef->secondaryPriority : coldef->primaryPriority;
                     return;
                 }
@@ -549,10 +549,10 @@ void FieldObject::method9() {
             }
         }
     }
-    sprite->field_1F_0 = layer0 > 0 ? layer0 : 2;
-    sprite->field_1F_2 = layer1 > 0 ? layer1 : 2;
-    if (field_23C < sprite->field_1F_2) {
-        field_23C = sprite->field_1F_2;
+    sprite->priority0 = layer0 > 0 ? layer0 : 2;
+    sprite->priority1 = layer1 > 0 ? layer1 : 2;
+    if (field_23C < sprite->priority1) {
+        field_23C = sprite->priority1;
     }
     field_214_24 = 0;
 }
@@ -602,11 +602,11 @@ struct OamNode* FieldObject::method10(struct OamNode* oam, FieldObject** objects
                 other = field_238 >= 0 ? objects[field_238]->sprite : 0;
                 layer = field_23C;
                 if (other != 0) {
-                    if (layer > other->field_1F_0) {
-                        layer = other->field_1F_0;
+                    if (layer > other->priority0) {
+                        layer = other->priority0;
                     }
-                    if (layer > other->field_1F_2) {
-                        layer = other->field_1F_2;
+                    if (layer > other->priority1) {
+                        layer = other->priority1;
                     }
                     oam->sortKey = other->field_34->sortKey - 1;
                 } else {
@@ -3337,11 +3337,11 @@ void FieldObject::sub_8047154(int animation, int arg2) {
 
 void FieldObject::sub_8047258(int slot) {
     if (slot == 0) {
-        field_220 = sprite->field_21;
+        field_220 = sprite->animation;
         field_214_11 = sprite->hFlip;
         field_214_9 = 1;
     } else {
-        field_221 = sprite->field_21;
+        field_221 = sprite->animation;
         field_214_12 = sprite->hFlip;
         field_214_10 = 1;
     }
@@ -3370,7 +3370,7 @@ void FieldObject::sub_8047364(u8 type) {
     if (field_214_0 > 2) {
         angle = direction << 5;
         if (field_214_0 == 3) {
-            sprite_set_animation(sprite, sprite->field_21, 0);
+            sprite_set_animation(sprite, sprite->animation, 0);
         }
     }
     field_214_6 = 1;
@@ -3485,8 +3485,8 @@ void FieldObject::sub_8047784() {
 
 void FieldObject::sub_80477A8(int a, int b) {
     field_20C_12 = 0;
-    sprite->field_1F_0 = a;
-    sprite->field_1F_2 = b;
+    sprite->priority0 = a;
+    sprite->priority1 = b;
     field_23C = b;
 }
 
@@ -3528,7 +3528,7 @@ void FieldObject::sub_804790C(s8 value) {
 }
 
 void FieldObject::sub_8047928() {
-    sprite_set_animation(sprite, sprite->field_21, 0);
+    sprite_set_animation(sprite, sprite->animation, 0);
 }
 
 void FieldObject::sub_804794C(s16 value) {

@@ -1148,7 +1148,7 @@ s8 FieldEventScript::sub_80ED750(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
 
     object->sub_8047364(0);
-    sprite_set_animation(object->sprite, object->sprite->field_21, arguments[1]);
+    sprite_set_animation(object->sprite, object->sprite->animation, arguments[1]);
     object->field_214_7 = 0;
     object->field_214_9 = 0;
     object->sprite->animationEndAction = ANIMATION_END_LOOP;

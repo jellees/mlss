@@ -415,8 +415,8 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
         sprite_set_animation(sprites[TS_SPRITE_SUITCASE], 0, 0);
         sprites[TS_SPRITE_SUITCASE]->xPosition = 120;
         sprites[TS_SPRITE_SUITCASE]->yPosition = 0;
-        sprites[TS_SPRITE_SUITCASE]->field_1F_0 = 0;
-        sprites[TS_SPRITE_SUITCASE]->field_1F_2 = 1;
+        sprites[TS_SPRITE_SUITCASE]->priority0 = 0;
+        sprites[TS_SPRITE_SUITCASE]->priority1 = 1;
         sprites[TS_SPRITE_SUITCASE]->field_E = 2;
         sprite_show(sprites[TS_SPRITE_SUITCASE]);
     } else {
@@ -484,16 +484,16 @@ void TitleScreen::preparePressStart() {
     sprites[TS_SPRITE_SS_TEXT]->yPosition = 80;
     sprites[TS_SPRITE_SS_TEXT]->xScale = 256;
     sprites[TS_SPRITE_SS_TEXT]->yScale = 256;
-    sprites[TS_SPRITE_SS_TEXT]->field_1F_0 = 0;
-    sprites[TS_SPRITE_SS_TEXT]->field_1F_2 = 0;
+    sprites[TS_SPRITE_SS_TEXT]->priority0 = 0;
+    sprites[TS_SPRITE_SS_TEXT]->priority1 = 0;
     sprites[TS_SPRITE_SS_TEXT]->field_E = 2;
     sprite_show(sprites[TS_SPRITE_SS_TEXT]);
 
     sprite_set_animation(sprites[TS_SPRITE_SUITCASE], 2, 0);
     sprites[TS_SPRITE_SUITCASE]->xPosition = 120;
     sprites[TS_SPRITE_SUITCASE]->yPosition = 140;
-    sprites[TS_SPRITE_SUITCASE]->field_1F_0 = 0;
-    sprites[TS_SPRITE_SUITCASE]->field_1F_2 = 1;
+    sprites[TS_SPRITE_SUITCASE]->priority0 = 0;
+    sprites[TS_SPRITE_SUITCASE]->priority1 = 1;
     sprites[TS_SPRITE_SUITCASE]->field_E = 2;
     sprites[TS_SPRITE_SUITCASE]->paused = true;
     sprite_show(sprites[TS_SPRITE_SUITCASE]);
@@ -544,23 +544,23 @@ void TitleScreen::prepareGameSelect(int selection) {
     sprites[TS_SPRITE_SS_TEXT]->yPosition = 80;
     sprites[TS_SPRITE_SS_TEXT]->xScale = 256;
     sprites[TS_SPRITE_SS_TEXT]->yScale = 256;
-    sprites[TS_SPRITE_SS_TEXT]->field_1F_0 = 0;
-    sprites[TS_SPRITE_SS_TEXT]->field_1F_2 = 0;
+    sprites[TS_SPRITE_SS_TEXT]->priority0 = 0;
+    sprites[TS_SPRITE_SS_TEXT]->priority1 = 0;
     sprites[TS_SPRITE_SS_TEXT]->field_E = 2;
     sprite_show(sprites[TS_SPRITE_SS_TEXT]);
 
     sprite_set_animation(sprites[TS_SPRITE_SUITCASE], 4, 0);
     sprites[TS_SPRITE_SUITCASE]->xPosition = 64;
     sprites[TS_SPRITE_SUITCASE]->yPosition = 140;
-    sprites[TS_SPRITE_SUITCASE]->field_1F_0 = 0;
-    sprites[TS_SPRITE_SUITCASE]->field_1F_2 = 1;
+    sprites[TS_SPRITE_SUITCASE]->priority0 = 0;
+    sprites[TS_SPRITE_SUITCASE]->priority1 = 1;
     sprites[TS_SPRITE_SUITCASE]->field_E = 2;
     sprite_show(sprites[TS_SPRITE_SUITCASE]);
 
     sprite_set_animation(sprites[TS_SPRITE_SUITCASE_VISUAL], 3 * (selection - 1) + 1, 0);
     sprites[TS_SPRITE_SUITCASE_VISUAL]->xPosition = 64;
     sprites[TS_SPRITE_SUITCASE_VISUAL]->yPosition = 140;
-    sprites[TS_SPRITE_SUITCASE_VISUAL]->field_1F_0 = 1;
+    sprites[TS_SPRITE_SUITCASE_VISUAL]->priority0 = 1;
     sprites[TS_SPRITE_SUITCASE_VISUAL]->field_E = 1;
     sprite_show(sprites[TS_SPRITE_SUITCASE_VISUAL]);
 
@@ -738,8 +738,8 @@ void TitleScreen::update() {
                                             sprites[TS_SPRITE_SS_TEXT]->yPosition = 146;
                                             sprites[TS_SPRITE_SS_TEXT]->xScale = 51;
                                             sprites[TS_SPRITE_SS_TEXT]->yScale = 51;
-                                            sprites[TS_SPRITE_SS_TEXT]->field_1F_0 = 1;
-                                            sprites[TS_SPRITE_SS_TEXT]->field_1F_2 = 1;
+                                            sprites[TS_SPRITE_SS_TEXT]->priority0 = 1;
+                                            sprites[TS_SPRITE_SS_TEXT]->priority1 = 1;
                                             sprites[TS_SPRITE_SS_TEXT]->field_E = 0;
                                             sprite_show(sprites[TS_SPRITE_SS_TEXT]);
                                             states[TS_ITEM_SS_TEXT] = 0;
@@ -755,8 +755,8 @@ void TitleScreen::update() {
                                             sprites[TS_SPRITE_LICENSE_TEXT]->yPosition = 143;
                                             sprites[TS_SPRITE_LICENSE_TEXT]->xScale = 51;
                                             sprites[TS_SPRITE_LICENSE_TEXT]->yScale = 51;
-                                            sprites[TS_SPRITE_LICENSE_TEXT]->field_1F_0 = 1;
-                                            sprites[TS_SPRITE_LICENSE_TEXT]->field_1F_2 = 1;
+                                            sprites[TS_SPRITE_LICENSE_TEXT]->priority0 = 1;
+                                            sprites[TS_SPRITE_LICENSE_TEXT]->priority1 = 1;
                                             sprites[TS_SPRITE_LICENSE_TEXT]->field_E = 0;
                                             sprite_show(sprites[TS_SPRITE_LICENSE_TEXT]);
                                             states[TS_ITEM_LICENSE_TEXT] = 0;
@@ -863,8 +863,8 @@ void TitleScreen::update() {
                             case 0:
                                 nTextProgression -= 98;
                                 if (nTextProgression < 0) {
-                                    sprites[TS_SPRITE_LICENSE_TEXT]->field_1F_0 =
-                                        sprites[TS_SPRITE_LICENSE_TEXT]->field_1F_2 = 0;
+                                    sprites[TS_SPRITE_LICENSE_TEXT]->priority0 =
+                                        sprites[TS_SPRITE_LICENSE_TEXT]->priority1 = 0;
                                 }
                                 nTextPosY -= nTextProgression;
                                 nTextScaleX += 5;
@@ -923,8 +923,8 @@ void TitleScreen::update() {
                 sprite_set_animation(sprites[TS_SPRITE_PRESS_START_TEXT], 0, 0);
                 sprites[TS_SPRITE_PRESS_START_TEXT]->xPosition = 120;
                 sprites[TS_SPRITE_PRESS_START_TEXT]->yPosition = 120;
-                sprites[TS_SPRITE_PRESS_START_TEXT]->field_1F_0 = 0;
-                sprites[TS_SPRITE_PRESS_START_TEXT]->field_1F_2 = 0;
+                sprites[TS_SPRITE_PRESS_START_TEXT]->priority0 = 0;
+                sprites[TS_SPRITE_PRESS_START_TEXT]->priority1 = 0;
                 sprites[TS_SPRITE_PRESS_START_TEXT]->field_E = 0;
                 sprite_show(sprites[TS_SPRITE_PRESS_START_TEXT]);
                 state = TS_STATE_PRESS_START_WAIT;
@@ -977,8 +977,8 @@ void TitleScreen::update() {
                                         sprite_set_animation(sprites[TS_SPRITE_BEAN_POINTER], 11, 0);
                                         sprites[TS_SPRITE_BEAN_POINTER]->xPosition = 64;
                                         sprites[TS_SPRITE_BEAN_POINTER]->yPosition = 130;
-                                        sprites[TS_SPRITE_BEAN_POINTER]->field_1F_0 = 0;
-                                        sprites[TS_SPRITE_BEAN_POINTER]->field_1F_2 = 0;
+                                        sprites[TS_SPRITE_BEAN_POINTER]->priority0 = 0;
+                                        sprites[TS_SPRITE_BEAN_POINTER]->priority1 = 0;
                                         sprites[TS_SPRITE_BEAN_POINTER]->field_E = 0;
                                         sprite_show(sprites[TS_SPRITE_BEAN_POINTER]);
                                         states[TS_ITEM_POINTER] = 0;
@@ -1042,7 +1042,7 @@ void TitleScreen::update() {
                                     sprite_set_animation(sprites[TS_SPRITE_SUITCASE_VISUAL], 0, 0);
                                     sprites[TS_SPRITE_SUITCASE_VISUAL]->xPosition = 64;
                                     sprites[TS_SPRITE_SUITCASE_VISUAL]->yPosition = 140;
-                                    sprites[TS_SPRITE_SUITCASE_VISUAL]->field_1F_0 = 1;
+                                    sprites[TS_SPRITE_SUITCASE_VISUAL]->priority0 = 1;
                                     sprites[TS_SPRITE_SUITCASE_VISUAL]->field_E = 1;
                                     sprite_show(sprites[TS_SPRITE_SUITCASE_VISUAL]);
                                     suitcaseVisualState = TS_SV_STATE_APPEAR;
@@ -1169,9 +1169,9 @@ void MarioBrosScoreVisual::update() {
     sprites_draw();
     oam = gGameState.oamCursor;
 
-    if (titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_21 == 3
-        || titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_21 == 4
-        || titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->field_21 == 5) {
+    if (titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->animation == 3
+        || titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->animation == 4
+        || titleScreen->sprites[TS_SPRITE_SUITCASE_VISUAL]->animation == 5) {
         struct SpriteContext* context = &gSpriteContext;
         struct OamNode* node = context->field_38;
         s16 topScoreY =

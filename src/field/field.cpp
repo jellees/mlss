@@ -1225,22 +1225,22 @@ void FieldManager::update_field_8023DD4() {
 
         if ((s8)leader->field_1 != -1) {
             other = objects[(s8)leader->field_1];
-            layer = other->sprite->field_1F_2 > other->sprite->field_1F_0 ? other->sprite->field_1F_0
-                                                                          : other->sprite->field_1F_2;
-            if (layer < leader->sprite->field_1F_0) {
-                leader->sprite->field_1F_0 = layer;
+            layer = other->sprite->priority1 > other->sprite->priority0 ? other->sprite->priority0
+                                                                        : other->sprite->priority1;
+            if (layer < leader->sprite->priority0) {
+                leader->sprite->priority0 = layer;
             }
 
-            if (layer < leader->sprite->field_1F_2) {
-                leader->sprite->field_1F_2 = layer;
+            if (layer < leader->sprite->priority1) {
+                leader->sprite->priority1 = layer;
             }
 
-            if (layer < leader->field_36C->field_1F_0) {
-                leader->field_36C->field_1F_0 = layer;
+            if (layer < leader->field_36C->priority0) {
+                leader->field_36C->priority0 = layer;
             }
 
-            if (layer < leader->field_36C->field_1F_2) {
-                leader->field_36C->field_1F_2 = layer;
+            if (layer < leader->field_36C->priority1) {
+                leader->field_36C->priority1 = layer;
             }
 
             if (leader->sprite->field_E >= other->sprite->field_E) {
@@ -1254,22 +1254,22 @@ void FieldManager::update_field_8023DD4() {
 
         if ((s8)follower->field_1 != -1) {
             other = objects[(s8)follower->field_1];
-            layer = other->sprite->field_1F_2 > other->sprite->field_1F_0 ? other->sprite->field_1F_0
-                                                                          : other->sprite->field_1F_2;
-            if (layer < follower->sprite->field_1F_0) {
-                follower->sprite->field_1F_0 = layer;
+            layer = other->sprite->priority1 > other->sprite->priority0 ? other->sprite->priority0
+                                                                        : other->sprite->priority1;
+            if (layer < follower->sprite->priority0) {
+                follower->sprite->priority0 = layer;
             }
 
-            if (layer < follower->sprite->field_1F_2) {
-                follower->sprite->field_1F_2 = layer;
+            if (layer < follower->sprite->priority1) {
+                follower->sprite->priority1 = layer;
             }
 
-            if (layer < follower->field_36C->field_1F_0) {
-                follower->field_36C->field_1F_0 = layer;
+            if (layer < follower->field_36C->priority0) {
+                follower->field_36C->priority0 = layer;
             }
 
-            if (layer < follower->field_36C->field_1F_2) {
-                follower->field_36C->field_1F_2 = layer;
+            if (layer < follower->field_36C->priority1) {
+                follower->field_36C->priority1 = layer;
             }
 
             if (follower->sprite->field_E >= other->sprite->field_E) {
@@ -1425,7 +1425,7 @@ void FieldManager::sub_802563C() {
         int count = field_115 + field_117;
         if (count != 0) {
             do {
-                if ((*objects)->sprite->field_21 == 1 && (*objects)->sprite->animationComplete) {
+                if ((*objects)->sprite->animation == 1 && (*objects)->sprite->animationComplete) {
                     (*objects)->setSpriteActive(false);
                     (*objects)->field_214_0 = 0;
                     sprite_set_animation((*objects)->sprite, 0, 0);
@@ -1709,7 +1709,7 @@ void FieldManager::showItemPopOut(int x, int y, int z, int height, int type, boo
         sprite_restore(entry->sprite);
         entry->sprite->animationEndAction = ANIMATION_END_HIDE;
         entry->sprite->field_E = 0x800 - y;
-        entry->sprite->field_1F_0 = 1;
+        entry->sprite->priority0 = 1;
         entry->x = x;
         entry->y = y;
         if (playSound) {
@@ -2352,18 +2352,18 @@ void FieldManager::start_battle_8027AC4() {
         if (player->spriteStateSaved) {
             player->field_218 = player->field_356;
             player->direction = player->field_358_0;
-            player->sprite->hFlip = player->field_298_1;
-            player->sprite->field_1F_0 = player->field_298_2;
-            player->sprite->field_1F_2 = player->field_298_4;
-            player->sprite->animationEndAction = player->field_298_6;
-            player->sprite->animationComplete = player->field_299_0;
-            player->sprite->paused = player->field_299_1;
-            player->sprite->field_21 = player->field_29B;
-            player->sprite->frame = player->field_29C;
-            player->sprite->frameTicksLeft = player->field_29E;
-            player->sprite->animationTicks = player->field_2A0;
-            player->sprite->xScale = player->field_2A2;
-            player->sprite->yScale = player->field_2A4;
+            player->sprite->hFlip = player->savedHFlip;
+            player->sprite->priority0 = player->savedPriority0;
+            player->sprite->priority1 = player->savedPriority1;
+            player->sprite->animationEndAction = player->savedAnimationEndAction;
+            player->sprite->animationComplete = player->savedAnimationComplete;
+            player->sprite->paused = player->savedPaused;
+            player->sprite->animation = player->savedAnimation;
+            player->sprite->frame = player->savedFrame;
+            player->sprite->frameTicksLeft = player->savedFrameTicksLeft;
+            player->sprite->animationTicks = player->savedAnimationTicks;
+            player->sprite->xScale = player->savedXScale;
+            player->sprite->yScale = player->savedYScale;
             player->spriteStateSaved = 0;
             player->field_212_5 = 0;
         }
@@ -4584,7 +4584,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                 player->state = 7;
             }
             if (player->state != 5) {
-                int animation = player->sprite->field_21;
+                int animation = player->sprite->animation;
 
                 if (player->isMini) {
                     if (player->sprite->frame == 3) {
@@ -4667,7 +4667,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
             break;
 
         case 12:
-            if (player->field_36C->field_21 == 5 && player->field_36C->animationComplete) {
+            if (player->field_36C->animation == 5 && player->field_36C->animationComplete) {
                 sprite_set_animation(player->field_36C, 6, 0);
             }
             if (player->field_355 != 0 && --player->field_355 == 0) {
@@ -6649,7 +6649,7 @@ void FieldManager::sub_8031768() {
                     break;
                 }
                 field_26E = 20;
-                sprite_set_animation(follower->sprite, follower->sprite->field_21 + 5, 0, NULL, 0);
+                sprite_set_animation(follower->sprite, follower->sprite->animation + 5, 0, NULL, 0);
                 follower->state = leader->state = 56;
                 break;
             case 56:
@@ -6933,11 +6933,11 @@ void FieldManager::sub_80326F4() {
     field_20A_7 = 1;
     leader->collidesWithObjects = 1;
     leader->field_20C_12 = 0;
-    leader->sprite->field_1F_0 = leader->sprite->field_1F_2 =
-        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->field_1F_2;
+    leader->sprite->priority0 = leader->sprite->priority1 =
+        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->priority1;
     follower->field_20C_12 = 0;
-    follower->sprite->field_1F_0 = follower->sprite->field_1F_2 =
-        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->field_1F_0;
+    follower->sprite->priority0 = follower->sprite->priority1 =
+        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->priority0;
     stop_sfx_80195A8(0x5D);
     play_sfx_80195B4(0x8E, -1);
 }
@@ -6960,10 +6960,10 @@ void FieldManager::sub_80328B4() {
     field_252 = 2;
     leader->collidesWithObjects = 1;
     leader->field_20C_12 = 0;
-    leader->sprite->field_1F_0 = leader->sprite->field_1F_2 = other->sprite->field_1F_2;
+    leader->sprite->priority0 = leader->sprite->priority1 = other->sprite->priority1;
     follower->field_20C_12 = 0;
-    follower->sprite->field_1F_0 = follower->sprite->field_1F_2 = other->sprite->field_1F_2;
-    other->sprite->field_1F_0 = other->sprite->field_1F_2 - 1;
+    follower->sprite->priority0 = follower->sprite->priority1 = other->sprite->priority1;
+    other->sprite->priority0 = other->sprite->priority1 - 1;
     other->field_20C_12 = 0;
     leader->field_20C_14 = 0;
     follower->field_214_0 = leader->field_214_0 = 2;
@@ -7418,7 +7418,7 @@ void FieldManager::sub_8033F5C() {
                 break;
             }
             field_26E = 20;
-            sprite_set_animation(follower->sprite, follower->sprite->field_21 + 5, 0, NULL, 0);
+            sprite_set_animation(follower->sprite, follower->sprite->animation + 5, 0, NULL, 0);
             follower->state = leader->state = 60;
             break;
         case 60:
@@ -7661,7 +7661,7 @@ void FieldManager::sub_8034BF4() {
                 break;
             }
             field_26E = 20;
-            sprite_set_animation(follower->sprite, follower->sprite->field_21 + 10, 0, NULL, 0);
+            sprite_set_animation(follower->sprite, follower->sprite->animation + 10, 0, NULL, 0);
             leader->sub_8049000(SPRITE_ID(0, 2));
             leader->showBarrelBreakingSprite();
             follower->state = leader->state = 74;
@@ -7784,7 +7784,7 @@ void FieldManager::sub_80350B4() {
             if (follower->state != 5) {
                 sprite_set_animation(
                     follower->sprite,
-                    follower->sprite->field_21 + (follower->sprite->frame == 3 ? 10 : 5), 0);
+                    follower->sprite->animation + (follower->sprite->frame == 3 ? 10 : 5), 0);
                 follower->field_355 = 20;
             }
             break;
@@ -7851,7 +7851,7 @@ void FieldManager::sub_80350B4() {
             break;
 
         case 12:
-            if (follower->field_36C->field_21 == 5 && follower->field_36C->animationComplete) {
+            if (follower->field_36C->animation == 5 && follower->field_36C->animationComplete) {
                 sprite_set_animation(follower->field_36C, 6, 0);
             }
             if (follower->field_355 != 0 && --follower->field_355 == 0) {
@@ -8207,7 +8207,7 @@ void FieldManager::sub_8035DB0() {
                     break;
                 }
                 field_26E = 20;
-                sprite_set_animation(follower->sprite, follower->sprite->field_21 + 5, 0);
+                sprite_set_animation(follower->sprite, follower->sprite->animation + 5, 0);
                 follower->state = leader->state = 90;
                 break;
             case 90:
@@ -8570,7 +8570,7 @@ void FieldManager::sub_8036F84() {
             break;
 
         case 110:
-            if (follower->field_36C->field_21 != 5 || !follower->field_36C->animationComplete) {
+            if (follower->field_36C->animation != 5 || !follower->field_36C->animationComplete) {
                 break;
             }
             {
@@ -9071,7 +9071,7 @@ void FieldManager::sub_80382CC() {
                 FieldObject** object;
                 int i;
 
-                if (follower->field_36C->field_21 != 5 || !follower->field_36C->animationComplete) {
+                if (follower->field_36C->animation != 5 || !follower->field_36C->animationComplete) {
                     break;
                 }
                 follower->field_350_14 = leader->field_350_14 = 0;
@@ -9535,7 +9535,7 @@ void FieldManager::sub_8039C9C() {
 
         case 146:
         case 154:
-            if (follower->field_36C->field_21 == 5 && follower->field_36C->animationComplete) {
+            if (follower->field_36C->animation == 5 && follower->field_36C->animationComplete) {
                 leader->state++;
                 follower->state++;
                 leader->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 53)
@@ -9744,7 +9744,7 @@ void FieldManager::sub_803A584() {
         case 99: {
             Sprite* sprite = follower->field_36C;
 
-            if (sprite->field_21 == 5 && sprite->animationComplete) {
+            if (sprite->animation == 5 && sprite->animationComplete) {
                 sprite_set_animation(sprite, 6, 0);
             }
             if (field_26E != 0 && --field_26E == 0) {
