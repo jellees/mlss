@@ -40,7 +40,6 @@ SECTIONS
         asm/text0801B0B8.o(.text);
         src/sprite.o(.text);
         src/field/field.o(.text);
-        asm/field/field.o(.text);
         src/field/text0803C8A4.o(.text);
         asm/text0803EA00.o(.text);
         src/field/field_object.o(.text);
@@ -117,7 +116,6 @@ SECTIONS
         asm/rodata081E23B8.o(.rodata);
         src/sprite.o(.rodata);
         src/field/field.o(.rodata);
-        asm/field/field.o(.rodata);
         src/field/text0803C8A4.o(.rodata);
         src/field/field_monster.o(.rodata);
         src/sign.o(.rodata);
@@ -149,7 +147,8 @@ SECTIONS
         asm/data0821DC0C.o(.data);
         src/sprite.o(.data);
         asm/data0839EF68.o(.data);
-        asm/field/field.o(.data);
+        src/field/field.o(.data);
+        src/field/text0803C8A4.o(.data);
         asm/data083A0508.o(.data);
         src/field/field_block.o(.data);
         src/sign.o(.data);

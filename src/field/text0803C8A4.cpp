@@ -11,6 +11,169 @@
 #include "field/field_monster.h"
 #include "event/field_event_script.h"
 
+// Hand power animation: (frame, animation) (sub_803D05C)
+u16 word_839FC58[4 * 2] = {
+    14, 1, 29, 2, 44, 3, 59, 4,
+};
+
+// Index into word_839FC74 per 4 frames, 0x80: last step (sub_803D05C)
+u8 byte_839FC68[12] = {
+    0, 10, 0, 10, 0, 10, 20, 0, 10, 20, 0, 0x80 | 20,
+};
+
+// (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
+u16 word_839FC74[3 * 5 * 2] = {
+    SPRITE_ID(0, 40), 256, // Pose 0
+    SPRITE_ID(0, 41), 256, // Pose 0
+    SPRITE_ID(0, 42), 256, // Pose 0
+    SPRITE_ID(0, 60), 256, // Pose 0
+    SPRITE_ID(0, 61), 256, // Pose 0
+    SPRITE_ID(0, 1),  192, // Pose 1
+    SPRITE_ID(0, 37), 192, // Pose 1
+    SPRITE_ID(0, 38), 192, // Pose 1
+    SPRITE_ID(0, 59), 192, // Pose 1
+    SPRITE_ID(0, 50), 192, // Pose 1
+    SPRITE_ID(0, 1),  256, // Pose 2
+    SPRITE_ID(0, 37), 256, // Pose 2
+    SPRITE_ID(0, 38), 256, // Pose 2
+    SPRITE_ID(0, 59), 256, // Pose 2
+    SPRITE_ID(0, 50), 256, // Pose 2
+};
+
+// Index into word_839FCBC per 4 frames, 0x80: last step (sub_803D6D8)
+u8 byte_839FCB0[12] = {
+    0, 10, 0, 10, 0, 10, 20, 0, 10, 20, 0, 0x80 | 20,
+};
+
+// (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
+u16 word_839FCBC[3 * 5 * 2] = {
+    SPRITE_ID(0, 40), 256, // Pose 0
+    SPRITE_ID(0, 41), 256, // Pose 0
+    SPRITE_ID(0, 42), 256, // Pose 0
+    SPRITE_ID(0, 60), 256, // Pose 0
+    SPRITE_ID(0, 61), 256, // Pose 0
+    SPRITE_ID(0, 1),  192, // Pose 1
+    SPRITE_ID(0, 37), 192, // Pose 1
+    SPRITE_ID(0, 38), 192, // Pose 1
+    SPRITE_ID(0, 59), 192, // Pose 1
+    SPRITE_ID(0, 50), 192, // Pose 1
+    SPRITE_ID(0, 1),  256, // Pose 2
+    SPRITE_ID(0, 37), 256, // Pose 2
+    SPRITE_ID(0, 38), 256, // Pose 2
+    SPRITE_ID(0, 59), 256, // Pose 2
+    SPRITE_ID(0, 50), 256, // Pose 2
+};
+
+// Index into word_839FD04 per 4 frames, 0x80: last step (sub_803DB0C)
+u8 byte_839FCF8[12] = {
+    0, 10, 0, 10, 0, 10, 20, 0, 10, 20, 0, 0x80 | 20,
+};
+
+// (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
+u16 word_839FD04[3 * 5 * 2] = {
+    SPRITE_ID(0, 40), 256, // Pose 0
+    SPRITE_ID(0, 41), 256, // Pose 0
+    SPRITE_ID(0, 42), 256, // Pose 0
+    SPRITE_ID(0, 60), 256, // Pose 0
+    SPRITE_ID(0, 61), 256, // Pose 0
+    SPRITE_ID(0, 1),  192, // Pose 1
+    SPRITE_ID(0, 37), 192, // Pose 1
+    SPRITE_ID(0, 38), 192, // Pose 1
+    SPRITE_ID(0, 59), 192, // Pose 1
+    SPRITE_ID(0, 50), 192, // Pose 1
+    SPRITE_ID(0, 1),  256, // Pose 2
+    SPRITE_ID(0, 37), 256, // Pose 2
+    SPRITE_ID(0, 38), 256, // Pose 2
+    SPRITE_ID(0, 59), 256, // Pose 2
+    SPRITE_ID(0, 50), 256, // Pose 2
+};
+
+// Sprites selecting FieldPlayerCharacter::field_358_13 (sub_803DC88)
+u16 word_839FD40[5] = {
+    SPRITE_ID(0, 40), SPRITE_ID(0, 41), SPRITE_ID(0, 42), SPRITE_ID(0, 60), SPRITE_ID(0, 61),
+};
+
+// Battle start star (sub_803E070): 20 vertices (x, y, z), 10 for the front and 10 for the back
+s16 word_839FD4A[20 * 3] = {
+    0,   -32, 8,  // 0
+    30,  -9,  8,  // 1
+    18,  25,  8,  // 2
+    -18, 25,  8,  // 3
+    -30, -9,  8,  // 4
+    8,   -9,  8,  // 5
+    11,  4,   8,  // 6
+    0,   12,  8,  // 7
+    -11, 4,   8,  // 8
+    -8,  -9,  8,  // 9
+    0,   -32, -8, // 10
+    30,  -9,  -8, // 11
+    18,  25,  -8, // 12
+    -18, 25,  -8, // 13
+    -30, -9,  -8, // 14
+    8,   -9,  -8, // 15
+    11,  4,   -8, // 16
+    0,   12,  -8, // 17
+    -11, 4,   -8, // 18
+    -8,  -9,  -8, // 19
+};
+
+// Faces of the star: 0 = triangle, 1 = quad, then the vertex indices
+u8 byte_839FDC2[26][5] = {
+    { 0, 0, 5, 9, 0 },    // Front
+    { 0, 1, 6, 5, 0 },    // Front
+    { 0, 2, 7, 6, 0 },    // Front
+    { 0, 3, 8, 7, 0 },    // Front
+    { 0, 4, 9, 8, 0 },    // Front
+    { 0, 5, 6, 7, 0 },    // Front
+    { 0, 5, 7, 9, 0 },    // Front
+    { 0, 7, 8, 9, 0 },    // Front
+    { 0, 10, 19, 15, 0 }, // Back
+    { 0, 11, 15, 16, 0 }, // Back
+    { 0, 12, 16, 17, 0 }, // Back
+    { 0, 13, 17, 18, 0 }, // Back
+    { 0, 14, 18, 19, 0 }, // Back
+    { 0, 15, 17, 16, 0 }, // Back
+    { 0, 15, 19, 17, 0 }, // Back
+    { 0, 17, 19, 18, 0 }, // Back
+    { 1, 0, 10, 5, 15 },  // Side
+    { 1, 5, 15, 1, 11 },  // Side
+    { 1, 1, 11, 6, 16 },  // Side
+    { 1, 6, 16, 2, 12 },  // Side
+    { 1, 2, 12, 7, 17 },  // Side
+    { 1, 7, 17, 3, 13 },  // Side
+    { 1, 3, 13, 8, 18 },  // Side
+    { 1, 8, 18, 4, 14 },  // Side
+    { 1, 4, 14, 9, 19 },  // Side
+    { 1, 9, 19, 0, 10 },  // Side
+};
+
+// Palette of the star
+u16 word_839FE44[16] = {
+#include "assets/field/battle_start_star.gbapal.inc"
+};
+
+// Battle start sound per field_2A9_2
+u16 word_839FE64[3 * 6] = {
+    0x91,  0x91,  0x91,  0x4B, 0x4B, 0x91,  // Brothers together
+    0x150, 0x150, 0x150, 0x4B, 0x4B, 0x150, // Mario
+    0x14F, 0x14F, 0x14F, 0x4B, 0x4B, 0x14F, // Luigi
+};
+
+// Checkerboard of Mario and Luigi emblems that slid into the screen in an older version of the battle
+// transition, instead of the star. Unused: its code is still in the ROM (0x080E2F40-0x080E38E7), but
+// nothing calls it.
+u8 dword_839FE88[] ALIGNED(4) = {
+#include "assets/field/emblem_checkerboard.4bpp.mlz.inc"
+};
+
+u8 dword_839FFE8[] ALIGNED(4) = {
+#include "assets/field/emblem_checkerboard_tilemap.bin.inc"
+};
+
+u16 word_83A04E8[16] ALIGNED(4) = {
+#include "assets/field/emblem_checkerboard.gbapal.inc"
+};
+
 void FieldManager::startBattleTransition(int unused, bool fromEncounter) {
     battleTransitionActive = true;
     field_292 = 0;

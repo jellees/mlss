@@ -99,5 +99,40 @@
         "size": 288,
         "width": 3,
         "palette": "message_window/palette.pal"
+    },
+    {
+        "path": "field/spotlight.4bpp.png",
+        "addr": {"us": "0x0839EF80"},
+        "size": 163,
+        "compressed": true,
+        "width": 17
+    },
+    {
+        "path": "field/spotlight_tilemap.bin",
+        "addr": {"us": "0x0839F024"},
+        "size": 1280
+    },
+    {
+        "path": "field/battle_start_star.pal",
+        "addr": {"us": "0x0839FE44"},
+        "size": 32
+    },
+    {
+        "path": "field/emblem_checkerboard.4bpp.png",
+        "addr": {"us": "0x0839FE88"},
+        "size": 352,
+        "compressed": true,
+        "width": 31,
+        "palette": "field/emblem_checkerboard.pal"
+    },
+    {
+        "path": "field/emblem_checkerboard_tilemap.bin",
+        "addr": {"us": "0x0839FFE8"},
+        "size": 1280
+    },
+    {
+        "path": "field/emblem_checkerboard.pal",
+        "addr": {"us": "0x083A04E8"},
+        "size": 32
     }
 ]

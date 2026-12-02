@@ -19,6 +19,464 @@
 #include "game_mode.h"
 #include "load_menu.h"
 
+// Text before the item name in showItemName (control codes, then a '%')
+extern const u8 byte_81E2614[];
+
+// Black screen with a round hole, loaded on BG0 in room 0x1C1
+u8 dword_839EF80[] ALIGNED(4) = {
+#include "assets/field/spotlight.4bpp.mlz.inc"
+};
+
+u8 dword_839F024[] ALIGNED(4) = {
+#include "assets/field/spotlight_tilemap.bin.inc"
+};
+
+// Velocity (x, y) per D-pad state (held >> 4)
+s16 word_839F524[16 * 2] = {
+    0,    0,    // None
+    256,  0,    // Right
+    -256, 0,    // Left
+    0,    0,    // Right + left
+    0,    -256, // Up
+    192,  -192, // Up + right
+    -192, -192, // Up + left
+    0,    0,    // Up + left + right
+    0,    256,  // Down
+    192,  192,  // Down + right
+    -192, 192,  // Down + left
+    0,    0,    // Down + left + right
+    0,    0,    // Down + up
+    0,    0,    // Down + up + right
+    0,    0,    // Down + up + left
+    0,    0,    // All
+};
+
+// Direction vectors (x, y) of the shot bullets (FieldPlayerShotBullet::sub_804E0D8)
+s16 word_839F564[8 * 2] = {
+    0,    -256, // Up
+    180,  -180, // Up right
+    256,  0,    // Right
+    180,  180,  // Down right
+    0,    256,  // Down
+    -180, 180,  // Down left
+    -256, 0,    // Left
+    -180, -180, // Up left
+};
+
+// Direction vectors (x, y), scaled by speed / 256
+s16 word_839F584[8][2] = {
+    { 0, -256 },    // Up
+    { 192, -192 },  // Up right
+    { 256, 0 },     // Right
+    { 192, 192 },   // Down right
+    { 0, 256 },     // Down
+    { -192, 192 },  // Down left
+    { -256, 0 },    // Left
+    { -192, -192 }, // Up left
+};
+
+// Konami code (sub_8025E94)
+u16 word_839F5A4[10] = {
+    DPAD_UP,    DPAD_UP,   DPAD_DOWN,  DPAD_DOWN, DPAD_LEFT,
+    DPAD_RIGHT, DPAD_LEFT, DPAD_RIGHT, B_BUTTON,  A_BUTTON,
+};
+
+// Sound per item type (showItemPopOut): coins, items, beans
+u8 dItemPopOutSounds[16] = {
+    0, 0x2C, 0x2C, 0x2C, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x4A, 0x43, 0x43, 0x43, 0x43,
+};
+
+const u8* off_839F5C8 = byte_81E2614;
+
+// Sprites loaded by sub_802955C
+u16 word_839F5CC[11] = {
+    SPRITE_ID(7, 5),  SPRITE_ID(7, 0),  SPRITE_ID(7, 8),  SPRITE_ID(7, 1),
+    SPRITE_ID(7, 2),  SPRITE_ID(7, 3),  SPRITE_ID(7, 6),  SPRITE_ID(7, 9),
+    SPRITE_ID(0, 50), SPRITE_ID(0, 75), SPRITE_ID(7, 11),
+};
+
+// Sprites loaded by sub_80294A0
+u16 word_839F5E2[11] = {
+    SPRITE_ID(7, 5),  SPRITE_ID(7, 0),  SPRITE_ID(7, 8),  SPRITE_ID(7, 1),
+    SPRITE_ID(7, 2),  SPRITE_ID(7, 3),  SPRITE_ID(7, 6),  SPRITE_ID(7, 9),
+    SPRITE_ID(0, 50), SPRITE_ID(0, 75), SPRITE_ID(7, 11),
+};
+
+// startEncounter sound per [field_2A9_2][brother]
+u16 word_839F5F8[6 * 2] = {
+    0, 0, 0x2A, 0x2A, 0x7D, 0x7D, 0xF2, 0x101, 0xF2, 0x101, 0x2A, 0x2A,
+};
+
+// Follower states in which sub_8027D64 changes the brothers back to their normal form
+u16 word_839F610[8] = {
+    62, 63, 72, 92, 93, 94, 95, 96,
+};
+
+// Direction (0-7) per ArcTan2 result / 0x1000
+u8 byte_839F620[16] = {
+    0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 0,
+};
+
+// Height offset (x 256) per field_250 (sub_80306A0)
+s8 byte_839F630[25] = {
+    32, 24, 20, 16, 14, 12, 12, 10, 10, 10, 8, 8, 8, 8, 8, 10, 10, 10, 12, 12, 14, 16, 20, 24, 32,
+};
+
+// xScale / 16 per step (sub_8035DB0)
+s8 byte_839F649[17] = {
+    30, 34, 38, 38, 38, 36, 34, 32, 30, 28, 26, 24, 22, 20, 18, 17, 16,
+};
+
+// yScale / 16 per step (sub_8035DB0)
+s8 byte_839F65A[18] = {
+    4, 4, 4, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 20, 19, 18, 17, 16,
+};
+
+// Unused, same layout as the two tables below
+s8 byte_839F66C[49 * 2] = {
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 8,  16,
+    4,  16, 4,  16, 4,  16, 4,  30, 4,  34, 4,  38, 4,  38, 4,  38, 4,  36, 4,  34, 4,  32, 4,  30, 4,
+    28, 4,  26, 4,  24, 4,  22, 4,  20, 4,  18, 4,  17, 4,  16, 4,  16, 4,  16, 4,  16, 8,  16, 12, 16,
+    16, 16, 20, 16, 24, 16, 28, 16, 30, 16, 32, 16, 36, 16, 40, 16, 38, 16, 36, 16, 34, 16, 32,
+};
+
+// (xScale / 16, yScale * 36 / 256) per field_26E, Luigi (sub_8039250)
+s8 byte_839F6CE[49 * 2] = {
+    16, 36, 16, 36, 16, 36, 16, 36, 16, 36, 16, 36, 16, 36, 16, 36, 16, 32, 16, 28, 16, 16, 16, 8,  16,
+    5,  16, 5,  16, 5,  16, 5,  30, 5,  34, 5,  38, 5,  38, 5,  38, 5,  36, 5,  34, 5,  32, 5,  30, 5,
+    28, 5,  26, 5,  24, 5,  22, 5,  20, 5,  18, 5,  17, 5,  16, 5,  16, 5,  16, 5,  16, 8,  16, 12, 16,
+    16, 16, 20, 16, 24, 16, 28, 16, 32, 16, 36, 16, 41, 16, 45, 16, 42, 16, 41, 16, 38, 16, 36,
+};
+
+// (xScale / 16, yScale * 32 / 256) per field_26E, Mario (sub_8039250)
+s8 byte_839F730[49 * 2] = {
+    16, 32, 16, 32, 16, 32, 16, 32, 16, 32, 16, 32, 16, 32, 16, 32, 16, 30, 16, 28, 16, 16, 16, 8,  16,
+    4,  16, 4,  16, 4,  16, 4,  30, 4,  34, 4,  38, 4,  38, 4,  38, 4,  36, 4,  34, 4,  32, 4,  30, 4,
+    28, 4,  26, 4,  24, 4,  22, 4,  20, 4,  18, 4,  17, 4,  16, 4,  16, 4,  16, 4,  16, 8,  16, 12, 16,
+    16, 16, 20, 16, 24, 16, 28, 16, 30, 16, 32, 16, 36, 16, 40, 16, 38, 16, 36, 16, 34, 16, 32,
+};
+
+// Lists of selectable actions (PlayerActionType), ended by -1
+s8 byte_839F792[] = { ACTION_JUMP, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F796[] = { ACTION_JUMP, ACTION_SPIN_JUMP, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F79B[] = { ACTION_JUMP, ACTION_HIGH_JUMP, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F7A0[] = { ACTION_TALK, -1 };
+s8 byte_839F7A2[] = { ACTION_INTERACT, -1 };
+s8 byte_839F7A4[] = { -1 };
+s8 byte_839F7A5[] = { ACTION_DISABLED, -1 };
+s8 byte_839F7A7[] = { ACTION_DIG_OUT, -1 };
+s8 byte_839F7A9[] = { ACTION_JUMP, ACTION_SPIN_JUMP, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F7AE[] = { ACTION_BREAK_BARREL, -1 };
+s8 byte_839F7B0[] = { ACTION_JUMP_OFF_BARREL, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F7B4[] = { ACTION_JUMP, ACTION_JUMP_ON_BARREL, ACTION_HAMMER, ACTION_HAND, -1 };
+s8 byte_839F7B9[] = { ACTION_SURFBOARD_11, -1 };
+s8 byte_839F7BB[] = { ACTION_SURFBOARD_JUMP, -1 };
+
+// Selectable actions per action mode (PlayerActionMode): Mario in front
+s8* off_839F7C0[20] = {
+    byte_839F792, // ACTION_MODE_NORMAL
+    byte_839F7A0, // ACTION_MODE_TALK
+    byte_839F7A2, // ACTION_MODE_INTERACT
+    byte_839F7A4, // ACTION_MODE_HIGH_JUMP
+    NULL,         // ACTION_MODE_SPIN_JUMP
+    byte_839F7A5, // ACTION_MODE_PUMP_MARIO
+    byte_839F792, // ACTION_MODE_MOLE_LUIGI
+    NULL,         // ACTION_MODE_7
+    NULL,         // 8
+    byte_839F792, // ACTION_MODE_BARREL_LUIGI
+    NULL,         // ACTION_MODE_MARIO_ON_BARREL
+    byte_839F792, // ACTION_MODE_MINI_MARIO
+    NULL,         // ACTION_MODE_FIRE_DASH
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE
+    byte_839F7A4, // ACTION_MODE_14
+    byte_839F7A4, // ACTION_MODE_15
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH_LUIGI_ANGRY
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE_MARIO_ANGRY
+    NULL,         // ACTION_MODE_18
+    NULL,         // ACTION_MODE_SURFBOARD_LUIGI
+};
+
+// Selectable actions per action mode (PlayerActionMode): Mario behind
+s8* off_839F810[20] = {
+    byte_839F796, // ACTION_MODE_NORMAL
+    byte_839F7A0, // ACTION_MODE_TALK
+    byte_839F7A2, // ACTION_MODE_INTERACT
+    NULL,         // ACTION_MODE_HIGH_JUMP
+    byte_839F7A4, // ACTION_MODE_SPIN_JUMP
+    NULL,         // ACTION_MODE_PUMP_MARIO
+    byte_839F7A9, // ACTION_MODE_MOLE_LUIGI
+    byte_839F7A9, // ACTION_MODE_7
+    byte_839F7A9, // 8
+    byte_839F7B4, // ACTION_MODE_BARREL_LUIGI
+    byte_839F7B0, // ACTION_MODE_MARIO_ON_BARREL
+    byte_839F792, // ACTION_MODE_MINI_MARIO
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH
+    NULL,         // ACTION_MODE_THUNDER_TICKLE
+    byte_839F7A4, // ACTION_MODE_14
+    byte_839F7A4, // ACTION_MODE_15
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH_LUIGI_ANGRY
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE_MARIO_ANGRY
+    byte_839F7B9, // ACTION_MODE_18
+    byte_839F7A5, // ACTION_MODE_SURFBOARD_LUIGI
+};
+
+// Selectable actions per action mode (PlayerActionMode): Luigi in front
+s8* off_839F860[20] = {
+    byte_839F792, // ACTION_MODE_NORMAL
+    byte_839F7A0, // ACTION_MODE_TALK
+    byte_839F7A2, // ACTION_MODE_INTERACT
+    NULL,         // ACTION_MODE_HIGH_JUMP
+    byte_839F7A4, // ACTION_MODE_SPIN_JUMP
+    NULL,         // ACTION_MODE_PUMP_MARIO
+    byte_839F7A7, // ACTION_MODE_MOLE_LUIGI
+    byte_839F7A0, // ACTION_MODE_7
+    byte_839F7A5, // 8
+    byte_839F7AE, // ACTION_MODE_BARREL_LUIGI
+    byte_839F7A5, // ACTION_MODE_MARIO_ON_BARREL
+    byte_839F792, // ACTION_MODE_MINI_MARIO
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH
+    NULL,         // ACTION_MODE_THUNDER_TICKLE
+    byte_839F7A4, // ACTION_MODE_14
+    byte_839F7A4, // ACTION_MODE_15
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH_LUIGI_ANGRY
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE_MARIO_ANGRY
+    byte_839F7BB, // ACTION_MODE_18
+    byte_839F7BB, // ACTION_MODE_SURFBOARD_LUIGI
+};
+
+// Selectable actions per action mode (PlayerActionMode): Luigi behind
+s8* off_839F8B0[20] = {
+    byte_839F79B, // ACTION_MODE_NORMAL
+    NULL,         // ACTION_MODE_TALK
+    NULL,         // ACTION_MODE_INTERACT
+    byte_839F7A4, // ACTION_MODE_HIGH_JUMP
+    NULL,         // ACTION_MODE_SPIN_JUMP
+    byte_839F79B, // ACTION_MODE_PUMP_MARIO
+    byte_839F7A7, // ACTION_MODE_MOLE_LUIGI
+    NULL,         // ACTION_MODE_7
+    NULL,         // 8
+    byte_839F7AE, // ACTION_MODE_BARREL_LUIGI
+    NULL,         // ACTION_MODE_MARIO_ON_BARREL
+    byte_839F79B, // ACTION_MODE_MINI_MARIO
+    NULL,         // ACTION_MODE_FIRE_DASH
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE
+    byte_839F7A4, // ACTION_MODE_14
+    byte_839F7A4, // ACTION_MODE_15
+    byte_839F7A4, // ACTION_MODE_FIRE_DASH_LUIGI_ANGRY
+    byte_839F7A4, // ACTION_MODE_THUNDER_TICKLE_MARIO_ANGRY
+    NULL,         // ACTION_MODE_18
+    NULL,         // ACTION_MODE_SURFBOARD_LUIGI
+};
+
+// PlayerAction::field_8 per brother
+s8** dword_839F900[2][2] = {
+    { off_839F7C0, off_839F810 },
+    { off_839F860, off_839F8B0 },
+};
+
+// Angle per D-pad state (held >> 4), 0xFF: none. Only the first 16 are used.
+u8 byte_839F910[2 * 16] = {
+    0xFF, 64,   192,  0xFF, 0,  32,   224,  0xFF, 128, 96,   160,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xFF, 32, 0xFF, 0xFF, 0xFF, 160, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+};
+
+// PlayerAction::field_16_0 mask that disables the action, per [selectedAction][brothersTogether]
+// (sub_802FD70; the leader always uses the first)
+u8 byte_839F930[14 * 2] = {
+    1, 8,    // ACTION_JUMP
+    2, 0x20, // ACTION_HAMMER
+    4, 0x40, // ACTION_HAND
+    0, 0x10, // ACTION_SPIN_JUMP
+    0, 0x10, // ACTION_HIGH_JUMP
+    0, 0,    // ACTION_TALK
+    0, 0,    // ACTION_INTERACT
+    0, 0x10, // ACTION_JUMP_ON_BARREL
+    1, 0,    // ACTION_DIG_OUT
+    0, 0x10, // ACTION_JUMP_OFF_BARREL
+    1, 0,    // ACTION_BREAK_BARREL
+    0, 0,    // ACTION_SURFBOARD_11
+    0, 0,    // ACTION_SURFBOARD_JUMP
+    0, 0,    // ACTION_DISABLED
+};
+
+// Mask for FieldPlayerCharacter::field_350_0 per direction (angle / 32)
+u8 byte_839F94C[8] = {
+    1, 3, 2, 6, 4, 12, 8, 9,
+};
+
+// Tile offset of the action icon per PlayerAction::selectedAction
+u8 byte_839F954[14] = {
+    0, 8, 24, 40, 48, 56, 140, 64, 80, 88, 104, 172, 188, 120,
+};
+
+// Tile count of the action icon per PlayerAction::selectedAction
+u8 byte_839F962[14] = {
+    8, 16, 16, 8, 8, 8, 32, 16, 8, 16, 16, 16, 16, 4,
+};
+
+// sub_803C66C: per PlayerAction::field_10 value
+u8 byte_839F970[4] = {
+    0,
+    2,
+    3,
+    0,
+};
+
+// Hand power animation: (frame, animation) (sub_802C774)
+u16 word_839F974[4 * 2] = {
+    14, 1, 29, 2, 44, 3, 59, 4,
+};
+
+// Flag that unlocks switching actions per [brother][index] (sub_802DDB4)
+u16 word_839F984[2 * 2] = {
+    0x203,
+    0x202,
+    0x203,
+    0x201,
+};
+
+// Flag that unlocks the action per [brother][index][selectedAction], 0: always unlocked
+u16 word_839F98C[2 * 2 * 14] = {
+    0, 0x203, 0x208, 0,     0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Mario in front
+    0, 0x203, 0x208, 0x202, 0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Mario behind
+    0, 0x203, 0x209, 0,     0,     0, 0, 0, 0, 0, 0, 0, 0, 0, // Luigi in front
+    0, 0x203, 0x209, 0,     0x201, 0, 0, 0, 0, 0, 0, 0, 0, 0, // Luigi behind
+};
+
+// Sound when switching to the action per [brother][index][selectedAction], 0: none
+u8 byte_839F9FC[2 * 2 * 14] = {
+    0xE,  0x10, 0xD,  0,   0,    0, 0, 0,    0, 0,    0, 0, 0, 0, // Mario in front
+    0xE,  0x10, 0xD,  0xF, 0,    0, 0, 0x11, 0, 0x12, 0, 0, 0, 0, // Mario behind
+    0x1E, 0x20, 0x1D, 0,   0,    0, 0, 0,    0, 0,    0, 0, 0, 0, // Luigi in front
+    0x1E, 0x20, 0x1D, 0,   0x1F, 0, 0, 0,    0, 0,    0, 0, 0, 0, // Luigi behind
+};
+
+// Distance between the brothers per BrothersForm (sub_802EF18)
+s8 byte_839FA34[8] = {
+    32, 32, 32, 32, 32, 64, -16, 32,
+};
+
+// Color per [gGameState.isGameBoyPlayer][level - 1] (sub_802F834)
+u16 word_839FA3C[2][3] = {
+    { 0x214A, 0x56F7, 0x33BF },
+    { 0x14E6, 0x4A93, 0x275B },
+};
+
+// Offsets (x, y) of the probed collision cells (sub_802FD70)
+s16 word_839FA48[4 * 2] = {
+    -2048, 0, -2048, -1792, 1792, 0, 1792, -1792,
+};
+
+// yScale per sprite frame (sub_8031768)
+u16 word_839FA58[16] = {
+    256, 256, 256, 256, 76, 25, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51,
+};
+
+// (height, xScale) per step (sub_8031768)
+u16 word_839FA78[9 * 2] = {
+    32, 256, 30, 272, 28, 288, 26, 304, 24, 320, 22, 336, 20, 352, 18, 368, 16, 384,
+};
+
+// yScale per sprite frame (sub_8033F5C)
+u16 word_839FA9C[16] = {
+    256, 256, 256, 256, 128, 76, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256,
+};
+
+// Hand power animation: (frame, animation) (sub_80350B4)
+u16 word_839FABC[4 * 2] = {
+    14, 1, 29, 2, 44, 3, 59, 4,
+};
+
+// yScale per sprite frame (sub_8035DB0, state 89)
+u16 word_839FACC[16] = {
+    256, 256, 256, 256, 76, 25, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51,
+};
+
+// yScale per sprite frame (sub_8035DB0, state 92)
+u16 word_839FAEC[16] = {
+    256, 256, 256, 256, 76, 25, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51,
+};
+
+// Hand power animation: (frame, animation, leader animation speed) (sub_8036F84)
+u16 word_839FB0C[4 * 3] = {
+    14, 1, 12, 29, 2, 16, 44, 3, 20, 59, 4, 24,
+};
+
+// D-pad states that keep the brothers going per direction (sub_8036F84)
+u16 word_839FB24[8][3] = {
+    { DPAD_UP | DPAD_LEFT, DPAD_UP, DPAD_UP | DPAD_RIGHT },       // Up
+    { DPAD_UP, DPAD_UP | DPAD_RIGHT, DPAD_RIGHT },                // Up right
+    { DPAD_UP | DPAD_RIGHT, DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT }, // Right
+    { DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN },            // Down right
+    { DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN, DPAD_DOWN | DPAD_LEFT }, // Down
+    { DPAD_DOWN, DPAD_DOWN | DPAD_LEFT, DPAD_LEFT },              // Down left
+    { DPAD_DOWN | DPAD_LEFT, DPAD_LEFT, DPAD_UP | DPAD_LEFT },    // Left
+    { DPAD_LEFT, DPAD_UP | DPAD_LEFT, DPAD_UP },                  // Up left
+};
+
+// Hand power animation: (frame, animation) (sub_80382CC)
+u16 word_839FB54[4 * 2] = {
+    14, 1, 29, 2, 44, 3, 59, 4,
+};
+
+// Hand power animation: (frame, animation, leader animation speed) (sub_8039C9C, state 144)
+u16 word_839FB64[4 * 3] = {
+    14, 1, 12, 29, 2, 16, 44, 3, 20, 59, 4, 24,
+};
+
+// Hand power animation: (frame, animation, leader animation speed) (sub_8039C9C, state 152)
+u16 word_839FB7C[4 * 3] = {
+    14, 1, 16, 29, 2, 16, 44, 3, 16, 59, 4, 16,
+};
+
+// Hand power animation: (frame, animation, leader animation speed) (sub_803A584, never used)
+u16 word_839FB94[4 * 3] = {
+    14, 1, 12, 29, 2, 16, 44, 3, 20, 59, 4, 24,
+};
+
+// Hand power animation: (frame, animation, leader animation speed) (sub_803A584)
+u16 word_839FBAC[4 * 3] = {
+    14, 1, 16, 29, 2, 16, 44, 3, 16, 59, 4, 16,
+};
+
+// Surfboard exit per room (sub_803AFCC)
+struct SurfboardExit stru_839FBC4[] = {
+    { 0xD0, 0, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCD, 0, 0, 7, 9, 8, 2, 0, 1, 0, 0 } },
+    { 0xD8, 0, { 0, 0, 0, 0, 1, 4, 0, 0, 0xCE, 0, 0, 39, 8, 8, 4, 0, 1, 0, 0 } },
+};
+
+// D-pad states that turn the surfboard per direction (sub_803AFCC)
+u16 word_839FBE4[8][4] = {
+    { DPAD_LEFT, DPAD_UP | DPAD_LEFT, DPAD_UP | DPAD_RIGHT, DPAD_RIGHT },     // Up
+    { DPAD_UP | DPAD_LEFT, DPAD_UP, DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT },     // Up right
+    { DPAD_UP, DPAD_UP | DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN },     // Right
+    { DPAD_UP | DPAD_RIGHT, DPAD_RIGHT, DPAD_DOWN, DPAD_DOWN | DPAD_LEFT },   // Down right
+    { DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN | DPAD_LEFT, DPAD_LEFT }, // Down
+    { DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN, DPAD_LEFT, DPAD_UP | DPAD_LEFT },    // Down left
+    { DPAD_DOWN, DPAD_DOWN | DPAD_LEFT, DPAD_UP | DPAD_LEFT, DPAD_UP },       // Left
+    { DPAD_DOWN | DPAD_LEFT, DPAD_LEFT, DPAD_UP, DPAD_UP | DPAD_RIGHT },      // Up left
+};
+
+// Angle change per word_839FBE4 column
+s8 byte_839FC24[4] = {
+    -64,
+    -32,
+    32,
+    64,
+};
+
+// D-pad states that brake the surfboard per direction (sub_803AFCC)
+u16 word_839FC28[8][3] = {
+    { DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN, DPAD_DOWN | DPAD_LEFT }, // Up
+    { DPAD_DOWN, DPAD_DOWN | DPAD_LEFT, DPAD_LEFT },              // Up right
+    { DPAD_DOWN | DPAD_LEFT, DPAD_LEFT, DPAD_UP | DPAD_LEFT },    // Right
+    { DPAD_LEFT, DPAD_UP | DPAD_LEFT, DPAD_UP },                  // Down right
+    { DPAD_UP | DPAD_LEFT, DPAD_UP, DPAD_UP | DPAD_RIGHT },       // Down
+    { DPAD_UP, DPAD_UP | DPAD_RIGHT, DPAD_RIGHT },                // Down left
+    { DPAD_UP | DPAD_RIGHT, DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT }, // Left
+    { DPAD_RIGHT, DPAD_DOWN | DPAD_RIGHT, DPAD_DOWN },            // Up left
+};
+
 FieldManager::FieldManager(u8 priority, char* label, int roomId, bool arg4, bool arg5)
     : Process(priority, label) {
     field_F8_1 = (roomId == -1);
@@ -761,12 +1219,7 @@ void FieldManager::update() {
     }
 }
 
-// Unreferenced data that follows update's strings in .rodata. Probably a string (it ends in '%') from
-// an expression the compiler removed.
-asm_unified(".section .rodata\n"
-            ".align 2, 0\n"
-            ".byte 0xFF, 0x0B, 0x01, 0xFF, 0x35, 0xFF, 0x41, 0xFF, 0x25, 0x00, 0x00, 0x00\n"
-            ".text");
+extern const u8 byte_81E2614[] ALIGNED(4) = { 0xFF, 0x0B, 0x01, 0xFF, 0x35, 0xFF, 0x41, 0xFF, 0x25, 0 };
 
 void FieldManager::update_field_8023DD4() {
     FieldPlayerShotBullet** bullet;
@@ -1726,7 +2179,7 @@ asm_unified(".include \"asm/nonmatching/showItemName__12FieldManageriiii.s\"");
 void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
     u8* text = 0;
     u8* dst;
-    u8* src;
+    const u8* src;
 
     if (arg2 >= 4 && arg2 <= 11) {
         text = *stru_83BBDD0[arg3].field_C[gGameState.field_8C0];

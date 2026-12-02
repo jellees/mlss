@@ -680,18 +680,6 @@ extern struct FieldManager* dword_3000D7C;
 extern struct struc_3000D44* dword_3000D44;
 extern u16 word_2000272;
 extern u8 byte_3000C24;
-extern s8** dword_839F900[][2]; // PlayerAction::field_8 per player character
-extern u8 byte_839F910[];       // Angle per D-pad state ((keys & 0xF0) >> 4), 0xFF: none
-                                // (FieldManager::sub_802C068)
-extern u8
-    byte_839F94C[]; // Indexed by direction (angle / 32), masked with FieldPlayerCharacter::field_350_0
-extern u8
-    byte_839F954[]; // FieldManager::sub_802C428: tile offset (x 32 bytes) per PlayerAction::selectedAction
-extern u8
-    byte_839F962[]; // FieldManager::sub_802C428: tile count (x 32 bytes) per PlayerAction::selectedAction
-extern u8 byte_839F970[]; // FieldManager::sub_803C66C: per PlayerAction::field_10 value
-extern u16 word_839F974[]; // FieldManager::sub_802C774: 4 pairs of (frame, animation)
-extern u16 word_839F984[]; // FieldManager::sub_802DDB4: [objectIndex][index]
 extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
 extern u16 word_83BA4B4[]; // sub_80E9D50: height per index
 // Field script command tables, indexed by engine (0 field, 1 battle, 2 menu); EVTS's constructor
@@ -702,51 +690,9 @@ extern u8* off_83B9D00[]; // CommonEvent::argumentSizes
 extern u8* off_83BA13C[]; // CommonEvent::argumentSigns
 extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
 extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
-extern u16
-    word_839F98C[]; // FieldManager::sub_802DDB4: flag per [objectIndex][index][PlayerAction::selectedAction]
-extern u8
-    byte_839F9FC[]; // FieldManager::sub_802DDB4: sound per [objectIndex][index][PlayerAction::selectedAction]
-extern s8 byte_839FA34[]; // FieldManager::sub_802EF18: distance per BrothersForm
-extern s16 word_839FA48[]; // FieldManager::sub_802FD70: 4 (x, y) offsets of the probed collision cells
-extern u8 byte_839F930[]; // FieldManager::sub_802FD70: field_16_0 mask per [field_2 * 2 + follower]
-extern u16 word_839FA3C[][3]; // sub_802F834: color per [gGameState.isGameBoyPlayer][level - 1]
 extern void (*dword_3000D80[2])(void);
-extern u16 word_839F5CC[];
-extern u16 word_839F5E2[];
 extern u32 dword_3000E00;
 extern u32 dword_3000E04;
-extern u16 word_839F5F8[]; // FieldManager::startEncounter sounds
-extern u16 word_839F610[]; // FieldManager::sub_8027D64 follower states
-extern s16 word_839F524[]; // FieldManager::sub_8032A90: (x, y) velocity per D-pad state
-extern u16 word_839FA9C[]; // FieldManager::sub_8033F5C: yScale per sprite frame
-extern u16 word_839FABC[]; // FieldManager::sub_80350B4: 4 pairs of (frame, animation)
-extern u16 word_839FACC[]; // FieldManager::sub_8035DB0: yScale per sprite frame
-extern u16 word_839FAEC[]; // FieldManager::sub_8035DB0: yScale per sprite frame
-extern s8 byte_839F649[];  // FieldManager::sub_8035DB0: xScale / 16 per step
-extern s8 byte_839F65A[];  // FieldManager::sub_8035DB0: yScale / 16 per step
-extern u16 word_839FB0C[];   // FieldManager::sub_8036F84: 4 entries of (frame, animation, speed)
-extern u16 word_839FB24[][3]; // FieldManager::sub_8036F84: D-pad states per direction
-extern u16 word_839FB54[];    // FieldManager::sub_80382CC: 4 pairs of (frame, animation)
-extern u16 word_839FB64[];    // FieldManager::sub_8039C9C: 4 triples of (frame, animation, speed), state 144
-extern u16 word_839FB7C[];    // FieldManager::sub_8039C9C: 4 triples of (frame, animation, speed), state 152
-extern u16 word_839FB94[];    // FieldManager::sub_803A584: 4 triples of (frame, animation, speed), unused
-extern u16 word_839FBAC[];    // FieldManager::sub_803A584: 4 triples of (frame, animation, speed)
-extern struct SurfboardExit stru_839FBC4[]; // FieldManager::sub_803AFCC: surfboard exit per room
-extern u16 word_839FBE4[8][4];  // FieldManager::sub_803AFCC: D-pad states that turn the surfboard, per direction
-extern s8 byte_839FC24[4];      // FieldManager::sub_803AFCC: angle change per word_839FBE4 column
-extern u16 word_839FC28[8][3];  // FieldManager::sub_803AFCC: D-pad states that brake the surfboard, per direction
-extern u16 word_839FC58[];       // FieldManager::sub_803D05C: 4 pairs of (frame, animation), hand power
-extern u8 byte_839FC68[];        // FieldManager::sub_803D05C: word_839FC74 index per 4 frames, 0x80: last
-extern u16 word_839FC74[];       // FieldManager::sub_803D05C: (sprite, yScale) pairs
-extern u8 byte_839FCB0[];        // FieldManager::sub_803D6D8: word_839FCBC index per 4 frames, 0x80: last
-extern u16 word_839FCBC[];       // FieldManager::sub_803D6D8: (sprite, yScale) pairs
-extern u8 byte_839FCF8[];        // FieldManager::sub_803DB0C: word_839FD04 index per 4 frames, 0x80: last
-extern u16 word_839FD04[];       // FieldManager::sub_803DB0C: (sprite, yScale) pairs
-extern u16 word_839FD40[5];      // FieldManager::sub_803DC88: sprites selecting FieldPlayerCharacter::field_358_13
-extern s16 word_839FD4A[60];      // FieldManager::sub_803E070: battle-start star, 20 vertices (x, y, z)
-extern u8 byte_839FDC2[26][5];    // FieldManager::sub_803E070: star faces (0: triangle, 1: quad; vertex indices)
-extern u16 word_839FE44[16];      // FieldManager::sub_803E070: palette copied to 0x02000260
-extern u16 word_839FE64[];        // FieldManager::sub_803E070: battle start sound, 6 per row, row by brother
 extern struct BGBM* dword_3000D88; // FieldManager::sub_803E070: "BGBM"
 extern s16* dword_3000D8C;        // FieldManager::sub_803E070: "PBUF", transformed vertices
 extern u8* dword_3000D90;         // FieldManager::sub_803E070: "SBUF", face draw order
@@ -762,12 +708,6 @@ void sub_801DC38(void*);
 void sub_801DC4C(void*, int x0, int y0, int x1, int y1, int x2, int y2, int x3, int y3, int color, bool arg10);
 void sub_801DD80(void*, int x0, int y0, int x1, int y1, int x2, int y2, int color, bool arg8);
 void sub_801DE8C(void*);
-extern u16 word_839FA58[]; // FieldManager::sub_8031768: yScale per sprite frame
-extern u16 word_839FA78[]; // FieldManager::sub_8031768: (height, xScale) pairs per step
-extern s8 byte_839F630[];  // FieldManager::sub_80306A0: height offset (x 256) per field_250
-extern s8 byte_839F6CE[];  // FieldManager::sub_8039250: (xScale / 16, yScale x 36 / 256) per field_26E, Luigi
-extern s8 byte_839F730[];  // FieldManager::sub_8039250: (xScale / 16, yScale x 32 / 256) per field_26E, Mario
-extern u8 byte_839F620[];  // Direction (0-7) per ArcTan2 result / 0x1000 (FieldManager::sub_802C208)
 extern struct EVTS* dword_3000D78;
 // ARM code in ROM that is copied to RAM: the script bit reader sub_8000F9C ends where sub_8001010
 // starts. sub_8000DB4-sub_8000F9C and sub_8001010-sub_8001AF8 are copied by the message windows
@@ -809,8 +749,6 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
-extern u8 dword_839EF80[];
-extern u8 dword_839F024[];
 extern u8 dword_821F808[];
 extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[]; // Archive: offsets from its start
@@ -845,8 +783,6 @@ extern int dword_84E8B18;
 extern int dword_84E8A28;
 extern u16 word_83A2978[];
 extern u8* off_839EC80;
-extern u16 word_839F5A4[]; // Up, Up, Down, Down, Left, Right, Left, Right, B, A
-extern u8 dItemPopOutSounds[]; // Sound per item type (FieldManager::showItemPopOut): coins, items, beans
 extern u8 byte_83A05EC[];
 extern u8 byte_83A061C[];
 extern u8 byte_83A0636[];
@@ -872,8 +808,6 @@ extern u8 byte_83A0C6C[];
 extern s16 word_83A0C70[];
 extern s16 word_83A0C76[];
 extern s16 word_839F564[];          // Direction vectors
-extern s16 word_839F584[][2];       // Per direction (angle / 32): x and y, scaled by speed / 256
-                                    // (FieldManager::sub_802BFB0)
 extern u8 byte_801349C[][7];        // Packed sprite boxes, indexed by Sprite::id
 extern s16 word_83A0B88[][8][6];    // FieldPlayerCharacter::sub_804DBD0 probe offsets
 extern s16 word_83A0A78[][2][8][4]; // FieldPlayerCharacter::sub_804D734 hammer boxes per mode, half and
@@ -887,7 +821,6 @@ extern s8 byte_83A06C0[8][4];
 extern s16 word_83A06E0[][2];
 extern s16 word_8198504[];
 extern s16 word_8198584[];
-extern u8* off_839F5C8;
 extern struct struc_83BBDD0 stru_83BBDD0[];
 extern struct struc_83BCDC4 stru_83BCDC4[];
 extern int dword_83A0E94[];
