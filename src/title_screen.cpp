@@ -2,7 +2,7 @@
 
 #include "global.h"
 #include "common.h"
-#include "idle_task.h"
+#include "background_task.h"
 #include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
@@ -136,7 +136,7 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     opdr = renderer;
     renderer->parentProcess = this;
 
-    gIdleTask = NULL;
+    gBackgroundTask = NULL;
     sprite_context_init(0, 0, 0, 0x80);
     gSpriteContext.field_0_2 = 1;
 
@@ -174,7 +174,7 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     CpuFastCopy(dAlphaDreamLogoTilemap, (void*)BG_SCREEN_ADDR(29), sizeof(dAlphaDreamLogoTilemap));
     operator delete(cgdw);
 
-    gIdleTask = runDecompressJobs;
+    gBackgroundTask = runDecompressJobs;
 
     v11 = sub_81251DC();
     stru_203FFF8.field_0 = v11->field_0;
@@ -391,7 +391,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
         states[i] = -1;
     }
 
-    gIdleTask = NULL;
+    gBackgroundTask = NULL;
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
     gDecompress(dTitleScreenBackgroundTiles, cgdw);
@@ -426,7 +426,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
         prepareGameSelect(selection);
     }
 
-    gIdleTask = runDecompressJobs;
+    gBackgroundTask = runDecompressJobs;
 
     BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     BUFFER_REG_BLDY = 16;

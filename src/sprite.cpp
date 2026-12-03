@@ -1,6 +1,6 @@
 #include "global.h"
 #include "common.h"
-#include "idle_task.h"
+#include "background_task.h"
 #include "decompress.h"
 #include "heap.h"
 #include "sprite.h"
@@ -195,7 +195,7 @@ void sprite_set_animation(struct Sprite* sprite, int animation, int frame,
         }
 
         if (sprite->field_50 != 0 && sprite->field_48->status == DECOMPRESS_JOB_NEW
-            && (sprite->field_28_13 || gIdleTask != runDecompressJobs)) {
+            && (sprite->field_28_13 || gBackgroundTask != runDecompressJobs)) {
             int size = sprite->field_28_0 << 5;
             int used = getDecompressedSize(sprite->field_50);
 

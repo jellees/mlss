@@ -26,7 +26,7 @@ decompress: @ 0x08000534
 	b skip_size
 
 @ Second entry point for runDecompressJobs: the return address is in r2, because lr is lost when VBlank
-@ suspends the idle task (asm/idle_task.s)
+@ suspends the background task (asm/background_task.s)
 decompress_from_job:
 	push {r4-r11}
 	stmfd sp!, {r2}
@@ -121,8 +121,8 @@ decompressEnd:
 
 @ void runDecompressJobs()
 @
-@ Idle task (gIdleTask) that runs the decompression jobs in the queue (gDecompressJobs) until there are
-@ none left. VBlank can suspend it at any point.
+@ Background task (gBackgroundTask) that runs the decompression jobs in the queue (gDecompressJobs)
+@ until there are none left. VBlank can suspend it at any point.
 	arm_func_start runDecompressJobs
 runDecompressJobs: @ 0x0800063C
 	push {r4-r11, lr}

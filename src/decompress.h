@@ -37,7 +37,7 @@ void decompress(void* src, void* dest);
 extern u8 decompressEnd[];
 
 /**
- * The idle task that runs the jobs in the queue.
+ * The background task that runs the jobs in the queue.
  */
 void runDecompressJobs();
 }

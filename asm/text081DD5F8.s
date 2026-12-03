@@ -194,12 +194,12 @@ _081DD768: .4byte 0x08CDD0B8
 sub_81DD76C:
 	bx pc
 	.byte 0xC0, 0x46, 0x22, 0xCA, 0x35, 0xEA
-	thumb_func_start runIdleTaskFromThumb
-runIdleTaskFromThumb: @ Calls runIdleTask (ARM) from Thumb code
+	thumb_func_start runBackgroundTaskFromThumb
+runBackgroundTaskFromThumb: @ Calls runBackgroundTask (ARM) from Thumb code
 	bx pc
 	nop
 	.arm
-	b runIdleTask
+	b runBackgroundTask
 	thumb_func_start sub_81DD77C
 sub_81DD77C:
 	bx pc

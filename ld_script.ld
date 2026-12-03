@@ -12,7 +12,7 @@ SECTIONS
     .bss (NOLOAD) :
     ALIGN(0)
     {
-        . = 0x00000C28; src/idle_task.o(.bss);
+        . = 0x00000C28; src/background_task.o(.bss);
         . = 0x00000C80; src/decompress.o(.bss);
         . = 0x00000D48; src/sprite.o(.bss);
         . = 0x00000DA0; src/title_screen.o(.bss);
@@ -33,11 +33,11 @@ SECTIONS
         asm/crt0.o(.text);
         asm/text080003A4.o(.text);
         asm/decompress.o(.text);
-        asm/idle_task.o(.text);
+        asm/background_task.o(.text);
         asm/text08000850.o(.text);
         src/heap.o(.text);
         asm/text08018E24.o(.text);
-        src/idle_task.o(.text);
+        src/background_task.o(.text);
         src/decompress.o(.text);
         src/process.o(.text);
         asm/text08019CA4.o(.text);

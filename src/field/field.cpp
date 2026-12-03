@@ -2,7 +2,7 @@
 
 #include "global.h"
 #include "common.h"
-#include "idle_task.h"
+#include "background_task.h"
 #include "decompress.h"
 #include "event/event.h"
 #include "sprite.h"
@@ -823,8 +823,8 @@ void FieldManager::update() {
             field_120_10 = 0;
             field_120_12 = 0;
             field_120_13 = 0;
-            if (gIdleTask == NULL) {
-                gIdleTask = runDecompressJobs;
+            if (gBackgroundTask == NULL) {
+                gBackgroundTask = runDecompressJobs;
             }
             if (field_304 != NULL) {
                 field_304->sub_8057BE4();
@@ -1204,7 +1204,7 @@ void FieldManager::update() {
             field_12C_2 = -2;
             sub_80297B8();
             sub_801A548();
-            gIdleTask = NULL;
+            gBackgroundTask = NULL;
             byte_3000C24 = 0;
             break;
         }
@@ -2674,8 +2674,8 @@ void FieldManager::sub_8027558() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     sub_8122BA0(field_12C_2, 0);
 }
@@ -2693,8 +2693,8 @@ void FieldManager::sub_80275F4() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     sub_8122BA0(-1, 1);
 }
@@ -2717,8 +2717,8 @@ void FieldManager::startViewingSign() {
     state = 2;
     byte_3000C24 = 2;
 
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
 
     new (0, "SIGN", 0) Sign(8, "SIGN", roomId);
@@ -2738,8 +2738,8 @@ void FieldManager::sub_802772C() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     sub_812F5A4(field_12D_1, field_12D_2);
 }
@@ -2856,8 +2856,8 @@ void FieldManager::start_battle_8027AC4() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 1;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     init_btl_process_80FC25C(operator new(0x1C, 0, "BTL ", 0), 8, "BTL ", &field_2AC);
 }
@@ -3416,8 +3416,8 @@ void FieldManager::make_btl_8028F54() {
     disable();
     state = 2;
     byte_3000C24 = 1;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     init_btl_process_80FC25C(operator new(0x1C, 0, "BTL ", 0), 8, "BTL ", &field_2AC);
 }
@@ -3433,8 +3433,8 @@ void FieldManager::sub_8028FBC() {
     }
     runtime_install_interrupt_callback(2, NULL);
     state = 1;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     sub_815085C(field_12B);
     field_12B = -1;
@@ -3462,8 +3462,8 @@ void FieldManager::sub_8029080() {
     disable();
     state = 2;
     byte_3000C24 = 2;
-    if (gIdleTask == NULL) {
-        gIdleTask = runDecompressJobs;
+    if (gBackgroundTask == NULL) {
+        gBackgroundTask = runDecompressJobs;
     }
     sub_8122BA0(field_12C_2, 0);
     field_12C_2 = -2;
@@ -3591,12 +3591,12 @@ void FieldManager::sub_80293F8(u16 id) {
     int i;
 
     field_C8 = sub_80FB7BC(id, &field_10C);
-    gIdleTask = NULL;
+    gBackgroundTask = NULL;
     entry = field_C8;
     for (i = 0; i < field_10C; i++, entry++) {
         field_1C->field_5C[i] = sub_80213A0(0, *entry, -1, 1);
     }
-    gIdleTask = runDecompressJobs;
+    gBackgroundTask = runDecompressJobs;
 }
 
 void FieldManager::sub_8029460() {
@@ -3619,7 +3619,7 @@ void FieldManager::loadCommonSpriteTiles() {
     int i;
 
     // Don't queue, decompress immediately.
-    gIdleTask = NULL;
+    gBackgroundTask = NULL;
 
     entry = dCommonSpriteTiles;
     for (i = 0; i < 11; i++) {
@@ -3627,7 +3627,7 @@ void FieldManager::loadCommonSpriteTiles() {
         entry++;
     }
 
-    gIdleTask = runDecompressJobs;
+    gBackgroundTask = runDecompressJobs;
 }
 
 void FieldManager::updateItemPopOutPositions() {

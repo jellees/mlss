@@ -1,6 +1,6 @@
 #include "global.h"
 #include "heap.h"
-#include "idle_task.h"
+#include "background_task.h"
 #include "decompress.h"
 
 /**
@@ -24,11 +24,11 @@ u8 gDecompressJobIndex;
  * Queues a job for decompression. Returns false if the job is already queued, if another job has the
  * same destination or if the queue is full.
  *
- * When decompression is not the current idle task, it decompresses the data immediately and returns
- * false too.
+ * When decompression is not the current background task, it decompresses the data immediately and
+ * returns false too.
  */
 bool queueDecompressJob(DecompressJob* job) {
-    if (gIdleTask == runDecompressJobs) {
+    if (gBackgroundTask == runDecompressJobs) {
         if (job->status == DECOMPRESS_JOB_DONE || job->status == DECOMPRESS_JOB_NEW) {
             int index = gDecompressJobIndex;
             int i = 0;
@@ -91,7 +91,7 @@ void initDecompressJobs() {
 
     gDecompress = (DecompressRoutine)routine;
     CpuCopy32(decompress, routine, size);
-    gIdleTask = runDecompressJobs;
+    gBackgroundTask = runDecompressJobs;
     gDecompressJobIndex = 0;
     gDecompressJobCount = 0;
 }

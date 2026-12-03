@@ -2,7 +2,7 @@
 
 #include "global.h"
 #include "common.h"
-#include "idle_task.h"
+#include "background_task.h"
 #include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
@@ -96,7 +96,7 @@ void LoadMenu::update() {
             break;
 
         case 1:
-            gIdleTask = NULL;
+            gBackgroundTask = NULL;
             gGameState.field_884 = 0;
             this->field_C8 = sub_8127ECC(6, 0);
             this->field_D0 = getDecompressedSize((int*)this->field_C8);
@@ -439,7 +439,7 @@ void LoadMenu::update() {
             this->input->repeatDelay = this->field_F7;
             this->input->repeatInterval = this->field_F8;
             sub_80E8DC0();
-            gIdleTask = runDecompressJobs;
+            gBackgroundTask = runDecompressJobs;
             if (this->field_F0) {
                 delete this;
                 GameMode::sub_801AFA0();

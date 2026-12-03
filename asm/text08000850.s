@@ -6222,7 +6222,7 @@ _08017C1E:
 	strb r1, [r4, #0x06]
 _08017C70:
 	bl sub_8018E24
-	bl initIdleTask__Fv
+	bl initBackgroundTask__Fv
 	bl initDecompressJobs__Fv
 	ldr r3, _08017D54 @ =0x04000208
 	movs r0, #0x00
@@ -6378,7 +6378,7 @@ _08017E04:
 	bl __17GameBoyPlayerLogoUcPcPFv_v
 _08017E1C:
 	bl executeAll__7Process
-	bl runIdleTaskFromThumb
+	bl runBackgroundTaskFromThumb
 	bl sub_8017E34
 	b _08017E1C
 	.byte 0x00, 0x00
@@ -6484,7 +6484,7 @@ _08017EEA:
 	ands r0, r1
 	cmp r0, #0x00
 	bne _08017F14
-	ldr r0, _08017F10 @ =gIdleTaskSuspended
+	ldr r0, _08017F10 @ =gBackgroundTaskSuspended
 	ldrb r0, [r0, #0x00]
 	cmp r0, #0x00
 	bne _08017F1C
@@ -6492,7 +6492,7 @@ _08017EEA:
 	b _08017F1C
 _08017F08: .4byte 0x0300034C
 _08017F0C: .4byte 0x00000888
-_08017F10: .4byte gIdleTaskSuspended
+_08017F10: .4byte gBackgroundTaskSuspended
 _08017F14:
 	movs r0, #0x01
 	movs r1, #0x80
