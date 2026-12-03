@@ -73735,7 +73735,7 @@ _080825F6:
 	bne _080826D0
 	adds r0, r4, #0x0
 	adds r0, #0x08
-	bl sub_8019808
+	bl queueDecompressJob__FP13DecompressJob
 	b _080826D0
 	.byte 0x00, 0x00
 _08082620: .4byte 0x03000FD8
@@ -73912,7 +73912,7 @@ _08082818:
 	cmp r3, #0x00
 	bge _08082854
 	adds r0, r5, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	lsrs r0, r0, #0x05
 	b _08082856
 	.byte 0x00, 0x00

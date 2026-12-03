@@ -9,7 +9,7 @@ sub_8127E50:
 	adds r6, r0, #0x0
 	adds r7, r1, #0x0
 	adds r4, r2, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r5, r0, #0x0
 	cmp r4, #0x00
 	beq _08127E84

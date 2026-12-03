@@ -67,7 +67,7 @@ _080213C6:
 	orrs r1, r0
 	adds r5, r1, #0x1
 	mov r0, r9
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	lsrs r4, r0, #0x05
 	cmp r4, r5
 	bge _08021424
@@ -116,7 +116,7 @@ _08021454:
 	movs r0, #0x00
 	str r0, [r5, #0x0C]
 	adds r0, r5, #0x0
-	bl sub_8019808
+	bl queueDecompressJob__FP13DecompressJob
 _0802148A:
 	adds r0, r5, #0x0
 	b _08021496

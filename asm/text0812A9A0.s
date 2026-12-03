@@ -8021,7 +8021,7 @@ _0812F740:
 	str r5, [r0, #0x00]
 	ldr r6, _0812FA14 @ =0x083C41B4
 	adds r0, r6, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	movs r1, #0x9A
 	lsls r1, r1, #0x02
 	add r1, r10
@@ -67831,7 +67831,7 @@ _08151260:
 	strh r0, [r1, #0x00]
 	ldr r4, _08151410 @ =0x0800AF20
 	adds r0, r4, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	ldr r2, _08151414 @ =0x082125D8
 	movs r1, #0x01
 	movs r3, #0x00
@@ -87558,7 +87558,7 @@ sub_8161080:
 	push {r4, r5, lr}
 	ldr r4, _08161100 @ =0x0800AF20
 	adds r0, r4, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	ldr r2, _08161104 @ =0x082127C0
 	movs r1, #0x01
 	movs r3, #0x00
@@ -92183,7 +92183,7 @@ sub_8163DB8:
 	add sp, #-0x004
 	adds r5, r0, #0x0
 	mov r8, r1
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r6, r0, #0x0
 	ldr r2, _08163E04 @ =0x0821280C
 	movs r0, #0x01

@@ -133,7 +133,7 @@ _080408E0:
 	cmp r0, #0x00
 	beq _0804091E
 	ldr r0, [r0, #0x04]
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	lsrs r1, r0, #0x05
 	ldr r3, [r5, #0x00]
 	ldrh r2, [r3, #0x28]

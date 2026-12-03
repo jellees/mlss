@@ -12,6 +12,8 @@ SECTIONS
     .bss (NOLOAD) :
     ALIGN(0)
     {
+        . = 0x00000C28; src/idle_task.o(.bss);
+        . = 0x00000C80; src/decompress.o(.bss);
         . = 0x00000D48; src/sprite.o(.bss);
         . = 0x00000DA0; src/title_screen.o(.bss);
         . = 0x00000FB4; src/event/message_window.o(.bss);
@@ -30,8 +32,13 @@ SECTIONS
     {
         asm/crt0.o(.text);
         asm/text080003A4.o(.text);
+        asm/decompress.o(.text);
+        asm/idle_task.o(.text);
+        asm/text08000850.o(.text);
         src/heap.o(.text);
         asm/text08018E24.o(.text);
+        src/idle_task.o(.text);
+        src/decompress.o(.text);
         src/process.o(.text);
         asm/text08019CA4.o(.text);
         src/game_boy_player_logo.o(.text);
@@ -111,7 +118,8 @@ SECTIONS
     {
         asm/rodata081DD790.o(.rodata);
         src/heap.o(.rodata);
-        asm/rodata081DD7D0.o(.rodata);
+        src/decompress.o(.rodata);
+        asm/rodata081DD7D8.o(.rodata);
         src/game_mode.o(.rodata);
         asm/rodata081E23B8.o(.rodata);
         src/sprite.o(.rodata);

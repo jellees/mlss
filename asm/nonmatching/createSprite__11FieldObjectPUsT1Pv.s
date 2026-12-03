@@ -301,7 +301,7 @@ _0804061A:
 	cmp r0, #0x00
 	beq _08040640
 	ldr r0, [r0, #0x04]
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	lsrs r1, r0, #0x05
 	ldrh r2, [r7, #0x28]
 	lsls r0, r2, #0x17

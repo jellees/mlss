@@ -2,6 +2,8 @@
 
 #include "global.h"
 #include "common.h"
+#include "idle_task.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "save_menu.h"
@@ -182,12 +184,12 @@ void SaveMenu::update() {
             break;
         }
         case 1:
-            dword_3000C78 = 0;
+            gIdleTask = NULL;
             gGameState.field_884 = 0;
             this->field_94 = sub_8127ECC(6, 0);
-            this->field_90 = sub_80198B0(this->field_94);
+            this->field_90 = getDecompressedSize(this->field_94);
             this->field_98 = heap_alloc(1, this->field_90, "WORK");
-            dword_3000C84(this->field_94, this->field_98);
+            gDecompress(this->field_94, this->field_98);
             sub_81229F0(this->field_98);
             this->state = 2;
             break;
@@ -217,9 +219,9 @@ void SaveMenu::update() {
         case 6:
             this->field_A0 = 0;
             this->field_94 = sub_8127ECC(0x25, 0);
-            this->field_9C = sub_80198B0(this->field_94);
+            this->field_9C = getDecompressedSize(this->field_94);
             this->field_98 = heap_alloc(1, this->field_9C, "WORK");
-            dword_3000C84(this->field_94, this->field_98);
+            gDecompress(this->field_94, this->field_98);
             this->field_94 = sub_8127ECC(gGameState.field_8C0 + 0x26, 0);
             sub_8127E50(this->field_94, (u8*)this->field_98 + 0x1400, 0);
             this->state = 7;
@@ -290,7 +292,7 @@ void SaveMenu::update() {
             break;
         }
         case 10:
-            if (byte_3000C80 == 0) {
+            if (gDecompressJobCount == 0) {
                 this->field_67 = 1;
                 this->field_68 = 0;
                 this->field_BC = 0;
@@ -445,7 +447,7 @@ void SaveMenu::update() {
             gGameState.enabledKeys = this->field_A6;
             this->input->repeatDelay = this->field_A8;
             this->input->repeatInterval = this->field_A9;
-            dword_3000C78 = sub_800063C;
+            gIdleTask = runDecompressJobs;
             delete this;
             if (option == 1) {
                 reset_game_80189C4();

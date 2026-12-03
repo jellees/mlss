@@ -1,5 +1,7 @@
 #include "global.h"
 #include "common.h"
+#include "idle_task.h"
+#include "decompress.h"
 #include "heap.h"
 #include "sprite.h"
 
@@ -192,18 +194,18 @@ void sprite_set_animation(struct Sprite* sprite, int animation, int frame,
             sub_801E3EC(sprite->field_44, file);
         }
 
-        if (sprite->field_50 != 0 && sprite->field_48->status == 1
-            && (sprite->field_28_13 || dword_3000C78 != sub_800063C)) {
+        if (sprite->field_50 != 0 && sprite->field_48->status == DECOMPRESS_JOB_NEW
+            && (sprite->field_28_13 || gIdleTask != runDecompressJobs)) {
             int size = sprite->field_28_0 << 5;
-            int used = sub_80198B0(sprite->field_50);
+            int used = getDecompressedSize(sprite->field_50);
 
             if (size - used > 0) {
                 dword_3001034(0, sprite->field_4C + used, size - used);
                 sprite->field_28_0 = used / 32;
             }
 
-            dword_3000C84(sprite->field_48->src, sprite->field_48->dest);
-            sprite->field_48->status = 0;
+            gDecompress(sprite->field_48->src, sprite->field_48->dest);
+            sprite->field_48->status = DECOMPRESS_JOB_DONE;
             sprite->field_50 = 0;
             sprite->field_12_6 = gGameState.field_888_5 + 1;
         }
@@ -341,7 +343,7 @@ static inline SpriteCallback getonUpdateCallback(struct Sprite* sprite) {
 void sprite_update(struct Sprite* sprite) {
     SpriteCallback onUpdateCallback;
 
-    if ((sprite->field_48 == 0 || sprite->field_48->status == 0)
+    if ((sprite->field_48 == 0 || sprite->field_48->status == DECOMPRESS_JOB_DONE)
         && (sprite->field_44 == 0 || sprite->field_44[0] == 1) && !sprite->paused && !sprite->hidden) {
         int wrapped = sprite->animationComplete;
         u8* entry;
@@ -423,23 +425,23 @@ void sprite_update(struct Sprite* sprite) {
 
 struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg2) {
     if (sprite->field_50 != 0) {
-        if (sprite->field_48->status == 1) {
+        if (sprite->field_48->status == DECOMPRESS_JOB_NEW) {
             int size = sprite->field_28_0 << 5;
-            int done = sub_80198B0(sprite->field_50);
+            int done = getDecompressedSize(sprite->field_50);
             int remaining = size - done;
 
             if (remaining > 0) {
                 CpuFastFill(0, sprite->field_4C + done, remaining);
                 sprite->field_28_0 = done / 32;
             }
-            sub_8019808(sprite->field_48);
-        } else if (sprite->field_48->status == 0) {
+            queueDecompressJob(sprite->field_48);
+        } else if (sprite->field_48->status == DECOMPRESS_JOB_DONE) {
             sprite->field_50 = 0;
             sprite->field_12_6 = gGameState.field_888_5 + 1;
         }
     }
 
-    if ((sprite->field_48 == 0 || sprite->field_48->status == 0)
+    if ((sprite->field_48 == 0 || sprite->field_48->status == DECOMPRESS_JOB_DONE)
         && (sprite->field_44 == 0 || sprite->field_44[0] == 1)) {
         if (sprite->field_44 == 0 && sprite->field_12_6 != 0) {
             if (sprite->field_12_6 == 1) {
@@ -1616,10 +1618,10 @@ void oam_nodes_init(struct OamNode* node, int count) {
 void sub_80208E0(struct Sprite* sprite) {
     struct DecompressJob* job = sprite->field_48;
 
-    job->status = 1;
+    job->status = DECOMPRESS_JOB_NEW;
     job->src = sprite->field_50;
     job->dest = sprite->field_4C;
-    job->field_C = 0;
+    job->onFinished = NULL;
 }
 
 // Frees the IWRAM routines copied by sprite_routines_copy.
@@ -1740,7 +1742,7 @@ void sprites_draw(void) {
                 if (context->field_0_0) {
                     other = context->field_30;
                     while (other != sprite) {
-                        if (other->field_48->status == 0 && !other->hidden
+                        if (other->field_48->status == DECOMPRESS_JOB_DONE && !other->hidden
                             && other->bank == sprite->bank && other->tilesIndex == sprite->tilesIndex
                             && other->animationIndex == sprite->animationIndex
                             && other->field_22 == sprite->field_22) {
@@ -1885,7 +1887,7 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, in
 
             frames = (animation[4] | ((animation[5] & 1) << 8)) + 1;
             if (!flag) {
-                decompressed = sub_80198B0(tiles) >> 5;
+                decompressed = getDecompressedSize(tiles) >> 5;
             } else {
                 decompressed = 0;
             }
@@ -2039,7 +2041,7 @@ void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap, int 
 
         frames = (animation[4] | ((animation[5] & 1) << 8)) + 1;
         if (!flag) {
-            decompressed = sub_80198B0(tiles) >> 5;
+            decompressed = getDecompressedSize(tiles) >> 5;
         } else {
             decompressed = 0;
         }
@@ -2141,7 +2143,7 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
         if (tileCount == -1) {
             int frames = (animation[4] | ((animation[5] & 1) << 8)) + 1;
 
-            tileCount = sub_80198B0(tiles) >> 5;
+            tileCount = getDecompressedSize(tiles) >> 5;
             if (tileCount < frames) {
                 tileCount = frames;
             }
@@ -2153,11 +2155,11 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
             job = (struct DecompressJob*)sprite_heap_alloc(SPRITE_HEAP_TILES, tileCount, bank,
                                                            tilesIndex);
             dword_3001034(0, job, tileCount);
-            job->status = 1;
+            job->status = DECOMPRESS_JOB_NEW;
             job->src = tiles;
             job->dest = (u8*)(job + 1);
-            job->field_C = 0;
-            sub_8019808(job);
+            job->onFinished = NULL;
+            queueDecompressJob(job);
         } else if (!arg3) {
             return 0;
         }

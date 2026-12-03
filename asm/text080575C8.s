@@ -4515,7 +4515,7 @@ _0805A484:
 	ldr r1, [r5, #0x40]
 	str r1, [r0, #0x08]
 	str r3, [r0, #0x0C]
-	bl sub_8019808
+	bl queueDecompressJob__FP13DecompressJob
 	b _0805A52E
 _0805A4A8: .4byte 0x03000DC0
 _0805A4AC: .4byte 0x083AFE48
@@ -4550,7 +4550,7 @@ _0805A4BA:
 	str r0, [r6, #0x08]
 	str r4, [r6, #0x0C]
 	adds r0, r6, #0x0
-	bl sub_8019808
+	bl queueDecompressJob__FP13DecompressJob
 	b _0805A60E
 	.byte 0x00, 0x00
 _0805A4F4: .4byte 0x03000DC0

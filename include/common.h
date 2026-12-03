@@ -85,16 +85,6 @@ struct GameState {
     void* field_8D0;
 };
 
-// Decompression of src to dest. sub_8019808 queues it (status 2) for sub_800063C, which runs the
-// queue in the CPU's idle time between frames, on its own stack, preempted by VBlank (crt0 IRQ
-// handler). Status 0 when done.
-struct DecompressJob {
-    u32 status;
-    void* src;
-    u8* dest;
-    u32 field_C;
-};
-
 // RoomHeader::flags
 enum RoomFlags {
     // BG1-3 drawing order, front to back (BG priority 1-3)
@@ -424,7 +414,6 @@ struct struc_16 {
 };
 
 // Function prototypes
-void sub_800063C();
 void sub_8017E34(void);
 void sub_8018218(void*, void*, size_t, int, int);
 void runtime_install_interrupt_callback(int, void (*)(void));
@@ -434,7 +423,6 @@ void sub_8019508(u8, u8);
 bool sub_8019588(int);
 void stop_sfx_80195A8(int);
 void play_sfx_80195B4(int, int);
-u32 sub_80198B0(void*);
 u16 sub_81152FC(void*, u16);
 u16 ArcTan2(s16, s16);
 void sub_801B5A0(void*, int, int, int, int, int, int, int, int, int);
@@ -460,7 +448,6 @@ void sub_801AD80(void);
 void sub_801ADC0(void);
 u16* sub_80FB790(u16, u8*);
 void sub_80184F4(void*);
-void sub_8019808(struct DecompressJob*);
 void sub_8116610(struct Process*);
 void sub_80507E0__12FieldMonster(struct FieldMonster*);
 u16* sub_80FB7BC(u16, u8*);
@@ -672,7 +659,6 @@ extern u16 word_203FFC4[];
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct LoadMenuItem* dword_3000FF8;
-extern u8 byte_3000C80;
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;
 extern struct struc_3000D40 stru_3000D40;
@@ -737,8 +723,6 @@ extern struct struc_3000FCC* dword_3000FCC;
 extern struct MapEventInfo* dword_3000FD0;
 extern struct BEVS* dword_3000FD4;
 extern struct GameState gGameState;
-extern void (*dword_3000C78)();
-extern void (*dword_3000C84)(void*, void*);
 extern struct struc_3000D18 stru_3000D18;
 extern void (*dword_3001034)(int, void*, int);
 extern int (*dword_3001038)();

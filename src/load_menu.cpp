@@ -2,6 +2,8 @@
 
 #include "global.h"
 #include "common.h"
+#include "idle_task.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "game_mode.h"
@@ -94,12 +96,12 @@ void LoadMenu::update() {
             break;
 
         case 1:
-            dword_3000C78 = 0;
+            gIdleTask = NULL;
             gGameState.field_884 = 0;
             this->field_C8 = sub_8127ECC(6, 0);
-            this->field_D0 = sub_80198B0((int*)this->field_C8);
+            this->field_D0 = getDecompressedSize((int*)this->field_C8);
             this->field_CC = heap_alloc(1, this->field_D0, "WORK");
-            dword_3000C84((int*)this->field_C8, this->field_CC);
+            gDecompress((int*)this->field_C8, this->field_CC);
             this->state = 2;
             break;
 
@@ -212,7 +214,7 @@ void LoadMenu::update() {
             break;
 
         case 10:
-            if (byte_3000C80 == 0) {
+            if (gDecompressJobCount == 0) {
                 this->state = 11;
                 this->field_EE = 1;
             }
@@ -437,7 +439,7 @@ void LoadMenu::update() {
             this->input->repeatDelay = this->field_F7;
             this->input->repeatInterval = this->field_F8;
             sub_80E8DC0();
-            dword_3000C78 = sub_800063C;
+            gIdleTask = runDecompressJobs;
             if (this->field_F0) {
                 delete this;
                 GameMode::sub_801AFA0();

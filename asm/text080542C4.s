@@ -206,7 +206,7 @@ _0805448C:
 	bl _call_via_r2
 	ldr r4, _080546A4 @ =0x06004000
 	adds r0, r5, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r2, r0, #0x0
 	lsrs r2, r2, #0x02
 	ldr r7, _080546A8 @ =0x001FFFFF
@@ -224,7 +224,7 @@ _0805448C:
 	bl _call_via_r2
 	ldr r4, _080546AC @ =0x0600C800
 	adds r0, r5, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r2, r0, #0x0
 	lsrs r2, r2, #0x02
 	ands r2, r7
@@ -266,7 +266,7 @@ _0805456C:
 	bl _call_via_r2
 	ldr r5, _080546C4 @ =0x06010000
 	adds r0, r4, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r2, r0, #0x0
 	lsrs r2, r2, #0x02
 	ands r2, r7
@@ -286,7 +286,7 @@ _0805456C:
 	bl sub_81229F0
 	ldr r4, _080546C8 @ =0x06010400
 	adds r0, r5, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r2, r0, #0x0
 	lsrs r2, r2, #0x02
 	ands r2, r7

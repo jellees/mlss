@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "process.h"
@@ -131,7 +132,7 @@ void Sign::update() {
             break;
 
         case 1:
-            if (byte_3000C80 != 0) {
+            if (gDecompressJobCount != 0) {
                 break;
             }
 

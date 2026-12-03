@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "event/event.h"
 #include "sprite.h"
 #include "field/field_block.h"
@@ -138,7 +139,7 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
         sprite_set_animation(sprite, animation);
 
         if (sprite->field_48 != 0) {
-            int value = sub_80198B0(sprite->field_48->src) >> 5;
+            int value = getDecompressedSize(sprite->field_48->src) >> 5;
 
             if (value > sprite->field_28_0) {
                 sprite->field_28_0 = value;

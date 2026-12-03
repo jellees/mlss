@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "process.h"
@@ -274,10 +275,10 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
 
     dword_3001034(0, (void*)&this->popup, 8);
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    dword_3000C84(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (sub_80198B0(dword_83A0E94) >> 2) & 0x1FFFFF);
-    dword_3000C84(dword_83A1F60, cgdw);
-    CpuFastSet(cgdw, (void*)0x6010000, (sub_80198B0(dword_83A1F60) >> 2) & 0x1FFFFF);
+    gDecompress(dword_83A0E94, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
+    gDecompress(dword_83A1F60, cgdw);
+    CpuFastSet(cgdw, (void*)0x6010000, (getDecompressedSize(dword_83A1F60) >> 2) & 0x1FFFFF);
 
     // Set background map.
     CpuFastSet(dword_83A13A0, cgdw, 512);
@@ -875,8 +876,8 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
     this->winw = (int*)operator new[](0x800, 1, "WINW", 0);
 
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    dword_3000C84(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (sub_80198B0(dword_83A0E94) >> 2) & 0x1FFFFF);
+    gDecompress(dword_83A0E94, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
     if (cgdw) {
         operator delete[](cgdw);
     }
@@ -1177,8 +1178,8 @@ MarioBrosSaveError::MarioBrosSaveError(u8 priority, char* label) : Process(prior
     this->winw = (int*)operator new[](0x800, 1, "WINW", 0);
 
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    dword_3000C84(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (sub_80198B0(dword_83A0E94) >> 2) & 0x1FFFFF);
+    gDecompress(dword_83A0E94, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
     if (cgdw) {
         operator delete[](cgdw);
     }
@@ -1188,6 +1189,7 @@ MarioBrosSaveError::MarioBrosSaveError(u8 priority, char* label) : Process(prior
     } else {
         CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);
     }
+
     BUFFER_REG_SOUNDCNT_L = 0x7FFF;
     gGameState.field_2 = 0xFFFF;
 

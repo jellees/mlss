@@ -2,6 +2,8 @@
 
 #include "global.h"
 #include "common.h"
+#include "idle_task.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "game_mode.h"
@@ -134,7 +136,7 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     opdr = renderer;
     renderer->parentProcess = this;
 
-    dword_3000C78 = 0;
+    gIdleTask = NULL;
     sprite_context_init(0, 0, 0, 0x80);
     gSpriteContext.field_0_2 = 1;
 
@@ -162,17 +164,18 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     yPosLuigi = -8960;
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
-    dword_3000C84(dNintendoLogoTiles, cgdw);
-    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(2), sub_80198B0(dNintendoLogoTiles));
+    gDecompress(dNintendoLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(2), getDecompressedSize(dNintendoLogoTiles));
     CpuFastCopy(dNintendoLogoTilemap, (void*)BG_SCREEN_ADDR(28), sizeof(dNintendoLogoTilemap));
     CpuFastFill(0, (void*)(BG_SCREEN_ADDR(28) + sizeof(dNintendoLogoTilemap)),
                 BG_SCREEN_SIZE - sizeof(dNintendoLogoTilemap));
-    dword_3000C84(dAlphaDreamLogoTiles, cgdw);
-    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(3), sub_80198B0(dAlphaDreamLogoTiles));
+    gDecompress(dAlphaDreamLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(3), getDecompressedSize(dAlphaDreamLogoTiles));
     CpuFastCopy(dAlphaDreamLogoTilemap, (void*)BG_SCREEN_ADDR(29), sizeof(dAlphaDreamLogoTilemap));
     operator delete(cgdw);
 
-    dword_3000C78 = sub_800063C;
+    gIdleTask = runDecompressJobs;
+
     v11 = sub_81251DC();
     stru_203FFF8.field_0 = v11->field_0;
     stru_203FFF8.field_4 = v11->field_4;
@@ -388,13 +391,13 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
         states[i] = -1;
     }
 
-    dword_3000C78 = 0;
+    gIdleTask = NULL;
 
     cgdw = new (1, "CGDW", 0) u8[0x8000];
-    dword_3000C84(dTitleScreenBackgroundTiles, cgdw);
-    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(0), sub_80198B0(dTitleScreenBackgroundTiles));
-    dword_3000C84(dMarioAndLuigiLogoTiles, cgdw);
-    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(1), sub_80198B0(dMarioAndLuigiLogoTiles));
+    gDecompress(dTitleScreenBackgroundTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(0), getDecompressedSize(dTitleScreenBackgroundTiles));
+    gDecompress(dMarioAndLuigiLogoTiles, cgdw);
+    CpuFastCopy(cgdw, (void*)BG_CHAR_ADDR(1), getDecompressedSize(dMarioAndLuigiLogoTiles));
     CpuFastCopy(dTitleScreenCopyrightTilemap, (void*)BG_SCREEN_ADDR(24),
                 sizeof(dTitleScreenCopyrightTilemap));
     CpuFastCopy(dTitleScreenSkyTilemap, (void*)BG_SCREEN_ADDR(26), sizeof(dTitleScreenSkyTilemap));
@@ -423,7 +426,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
         prepareGameSelect(selection);
     }
 
-    dword_3000C78 = sub_800063C;
+    gIdleTask = runDecompressJobs;
 
     BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     BUFFER_REG_BLDY = 16;

@@ -1126,7 +1126,7 @@ sub_801BC40:
 	cmp r4, r0
 	beq _0801BC6E
 	ldr r0, _0801BC90 @ =0x081E23CD
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r2, r0, #0x0
 	ldr r0, [r6, #0x1C]
 	ldr r1, _0801BC94 @ =0x06010000
@@ -1185,7 +1185,7 @@ time_init:
 	str r0, [r5, #0x18]
 	ldr r4, _0801BD24 @ =0x081E23CD
 	adds r0, r4, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	ldr r2, _0801BD28 @ =0x081E23C8
 	movs r1, #0x01
 	movs r3, #0x00

@@ -1,6 +1,7 @@
 #pragma implementation "field_object.h"
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "field/field_object.h"
 #include "field/field_player_character.h"
@@ -214,7 +215,7 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
         sprite_set_animation(sprite, animation, animation2);
     }
     if (sprite->field_48 != 0) {
-        int value = sub_80198B0(sprite->field_48->src) >> 5;
+        int value = getDecompressedSize(sprite->field_48->src) >> 5;
 
         if (value > sprite->field_28_0) {
             sprite->field_28_0 = value;
@@ -282,7 +283,7 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
     }
     sprite_set_animation(sprite, animation, mode == 1 ? -1 : 0);
     if (mode == 1 && sprite->field_48 != 0) {
-        int size = sub_80198B0(sprite->field_48->src) >> 5;
+        int size = getDecompressedSize(sprite->field_48->src) >> 5;
 
         if (size > sprite->field_28_0) {
             sprite->field_28_0 = size;

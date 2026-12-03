@@ -91,7 +91,8 @@ _080001C8:
 	ldr r1, _08000374 @ =0x03000014
 	add r1, r1, r12
 	ldr r0, [r1]
-	ldr r3, _08000378 @ =0x03000C7C
+@ VBlank: if the idle task is running, suspend it (see asm/idle_task.s)
+	ldr r3, _08000378 @ =gIdleTaskRunning
 	ldrb r12, [r3]
 	cmp r12, #0
 	beq _08000258
@@ -103,9 +104,9 @@ _080001C8:
 	bic r3, r3, #PSR_I_BIT | PSR_F_BIT | PSR_MODE_MASK
 	orr r3, r3, #PSR_SYS_MODE
 	msr cpsr_fc, r3
-	ldr r3, _08000380 @ =0x03000C6C
+	ldr r3, _08000380 @ =gIdleTaskStackPointer
 	str sp, [r3]
-	ldr r3, _08000384 @ =0x03000C70
+	ldr r3, _08000384 @ =gMainStackPointer
 	ldr sp, [r3]
 	mrs r3, apsr
 	bic r3, r3, #PSR_I_BIT | PSR_F_BIT | PSR_MODE_MASK
@@ -116,11 +117,11 @@ _080001C8:
 	strh r2, [r3]
 	ldr r3, [sp, #0x14]
 	sub r3, r3, #4
-	ldr r12, _08000388 @ =0x03000C74
+	ldr r12, _08000388 @ =gIdleTaskResumeAddress
 	str r3, [r12]
-	ldr r3, _0800038C @ =0x08000804
+	ldr r3, _0800038C @ =suspendIdleTask + 4
 	str r3, [sp, #0x14]
-	ldr r3, _08000390 @ =0x03000C28
+	ldr r3, _08000390 @ =gIdleTaskSuspended
 	mov r12, #1
 	strb r12, [r3]
 _08000258:
@@ -200,13 +201,13 @@ _08000344:
 _0800036C: .4byte 0x03000D0C
 _08000370: .4byte 0x03000014
 _08000374: .4byte 0x03000014
-_08000378: .4byte 0x03000C7C
+_08000378: .4byte gIdleTaskRunning
 _0800037C: .4byte REG_IME
-_08000380: .4byte 0x03000C6C
-_08000384: .4byte 0x03000C70
-_08000388: .4byte 0x03000C74
-_0800038C: .4byte 0x08000804
-_08000390: .4byte 0x03000C28
+_08000380: .4byte gIdleTaskStackPointer
+_08000384: .4byte gMainStackPointer
+_08000388: .4byte gIdleTaskResumeAddress
+_0800038C: .4byte suspendIdleTask + 4
+_08000390: .4byte gIdleTaskSuspended
 _08000394: .4byte 0x000020F8
 _08000398: .4byte 0x03000014
 _0800039C:

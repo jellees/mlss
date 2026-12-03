@@ -2,6 +2,8 @@
 
 #include "global.h"
 #include "common.h"
+#include "idle_task.h"
+#include "decompress.h"
 #include "event/event.h"
 #include "sprite.h"
 #include "heap.h"
@@ -821,8 +823,8 @@ void FieldManager::update() {
             field_120_10 = 0;
             field_120_12 = 0;
             field_120_13 = 0;
-            if (dword_3000C78 == NULL) {
-                dword_3000C78 = sub_800063C;
+            if (gIdleTask == NULL) {
+                gIdleTask = runDecompressJobs;
             }
             if (field_304 != NULL) {
                 field_304->sub_8057BE4();
@@ -850,7 +852,7 @@ void FieldManager::update() {
             break;
 
         case 6:
-            if (byte_3000C80 != 0) {
+            if (gDecompressJobCount != 0) {
                 break;
             }
             loadCommonSpriteTileMaps();
@@ -864,7 +866,7 @@ void FieldManager::update() {
             break;
 
         case 8:
-            if (byte_3000C80 != 0) {
+            if (gDecompressJobCount != 0) {
                 break;
             }
             sub_80293B8();
@@ -889,7 +891,7 @@ void FieldManager::update() {
             break;
 
         case 12:
-            if (byte_3000C80 != 0) {
+            if (gDecompressJobCount != 0) {
                 break;
             }
             state = 13;
@@ -902,9 +904,9 @@ void FieldManager::update() {
             int none;
 
             if (roomId == 0x1C1) {
-                u8* graphics = new (1, "CGDW", 0) u8[sub_80198B0(dSpotlightTiles)];
-                dword_3000C84(dSpotlightTiles, graphics);
-                CpuFastCopy(graphics, (void*)(VRAM + 0xC000), sub_80198B0(dSpotlightTiles));
+                u8* graphics = new (1, "CGDW", 0) u8[getDecompressedSize(dSpotlightTiles)];
+                gDecompress(dSpotlightTiles, graphics);
+                CpuFastCopy(graphics, (void*)(VRAM + 0xC000), getDecompressedSize(dSpotlightTiles));
                 delete[] graphics;
                 sub_8018218(dSpotlightTilemap, (void*)(VRAM + 0xF000), 0x500, 0x20, 0);
                 BUFFER_REG_BG0CNT = 0x1E0C;
@@ -1202,7 +1204,7 @@ void FieldManager::update() {
             field_12C_2 = -2;
             sub_80297B8();
             sub_801A548();
-            dword_3000C78 = NULL;
+            gIdleTask = NULL;
             byte_3000C24 = 0;
             break;
         }
@@ -2672,8 +2674,8 @@ void FieldManager::sub_8027558() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     sub_8122BA0(field_12C_2, 0);
 }
@@ -2691,8 +2693,8 @@ void FieldManager::sub_80275F4() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     sub_8122BA0(-1, 1);
 }
@@ -2715,8 +2717,8 @@ void FieldManager::startViewingSign() {
     state = 2;
     byte_3000C24 = 2;
 
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
 
     new (0, "SIGN", 0) Sign(8, "SIGN", roomId);
@@ -2736,8 +2738,8 @@ void FieldManager::sub_802772C() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 2;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     sub_812F5A4(field_12D_1, field_12D_2);
 }
@@ -2854,8 +2856,8 @@ void FieldManager::start_battle_8027AC4() {
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
     byte_3000C24 = 1;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     init_btl_process_80FC25C(operator new(0x1C, 0, "BTL ", 0), 8, "BTL ", &field_2AC);
 }
@@ -3414,8 +3416,8 @@ void FieldManager::make_btl_8028F54() {
     disable();
     state = 2;
     byte_3000C24 = 1;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     init_btl_process_80FC25C(operator new(0x1C, 0, "BTL ", 0), 8, "BTL ", &field_2AC);
 }
@@ -3431,8 +3433,8 @@ void FieldManager::sub_8028FBC() {
     }
     runtime_install_interrupt_callback(2, NULL);
     state = 1;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     sub_815085C(field_12B);
     field_12B = -1;
@@ -3460,8 +3462,8 @@ void FieldManager::sub_8029080() {
     disable();
     state = 2;
     byte_3000C24 = 2;
-    if (dword_3000C78 == NULL) {
-        dword_3000C78 = sub_800063C;
+    if (gIdleTask == NULL) {
+        gIdleTask = runDecompressJobs;
     }
     sub_8122BA0(field_12C_2, 0);
     field_12C_2 = -2;
@@ -3589,12 +3591,12 @@ void FieldManager::sub_80293F8(u16 id) {
     int i;
 
     field_C8 = sub_80FB7BC(id, &field_10C);
-    dword_3000C78 = NULL;
+    gIdleTask = NULL;
     entry = field_C8;
     for (i = 0; i < field_10C; i++, entry++) {
         field_1C->field_5C[i] = sub_80213A0(0, *entry, -1, 1);
     }
-    dword_3000C78 = sub_800063C;
+    gIdleTask = runDecompressJobs;
 }
 
 void FieldManager::sub_8029460() {
@@ -3616,13 +3618,16 @@ void FieldManager::loadCommonSpriteTiles() {
     u16* entry;
     int i;
 
-    dword_3000C78 = NULL;
+    // Don't queue, decompress immediately.
+    gIdleTask = NULL;
+
     entry = dCommonSpriteTiles;
     for (i = 0; i < 11; i++) {
         field_1C->field_0[i] = sub_80213A0(0, *entry, -1, 1);
         entry++;
     }
-    dword_3000C78 = sub_800063C;
+
+    gIdleTask = runDecompressJobs;
 }
 
 void FieldManager::updateItemPopOutPositions() {

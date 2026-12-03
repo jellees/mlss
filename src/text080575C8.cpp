@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "heap.h"
 #include "process.h"
 #include "text080575C8.h"
@@ -294,42 +295,42 @@ void S_MP::update() {
         case -5:
             field_579 = 1;
             sub_8059F80();
-            stru_3000DC0.status = 0;
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
             if (byte_83AAA6C[index * 4] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4]];
                 stru_3000DC0.dest = cmpw;
-                stru_3000DC0.field_C = 0;
-                sub_8019808(&stru_3000DC0);
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
             }
             field_1C++;
             break;
 
         case -4:
-            if (stru_3000DC0.status != 0) {
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
             CpuFastSet(cmpw, (void*)(VRAM + 0x4000), 0x800);
-            stru_3000DC0.status = 0;
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
             if (byte_83AAA6C[index * 4 + 1] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 1]];
                 stru_3000DC0.dest = cmpw;
-                stru_3000DC0.field_C = 0;
-                sub_8019808(&stru_3000DC0);
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
             }
             field_1C++;
             break;
 
         case -3:
-            if (stru_3000DC0.status != 0) {
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
             CpuFastSet(cmpw, (void*)(VRAM + 0x6000), 0x800);
-            stru_3000DC0.status = 0;
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
             if (byte_83AAA6C[index * 4 + 2] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 2]];
                 stru_3000DC0.dest = cmpw;
-                stru_3000DC0.field_C = 0;
-                sub_8019808(&stru_3000DC0);
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
                 field_1C++;
             } else {
                 field_1C = -1;
@@ -337,7 +338,7 @@ void S_MP::update() {
             break;
 
         case -2:
-            if (stru_3000DC0.status != 0) {
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
             CpuFastSet(cmpw, (void*)(VRAM + 0x8000), 0x800);

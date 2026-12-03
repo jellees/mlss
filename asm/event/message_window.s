@@ -350,7 +350,7 @@ sub_80E8DE4:
 	ldr r0, [r4, #0x0C]
 	adds r4, r4, r0
 	adds r0, r4, #0x0
-	bl sub_80198B0
+	bl getDecompressedSize__FPv
 	adds r1, r0, #0x0
 	ldr r2, _080E8E64 @ =0x08200178
 	movs r0, #0x01
