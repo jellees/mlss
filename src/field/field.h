@@ -460,8 +460,8 @@ class FieldManager : public Process {
     void sub_80293B8();
     void sub_80293F8(u16 id);
     void sub_8029460();
-    void sub_80294A0();
-    void sub_802955C();
+    void loadCommonSpriteTileMaps();
+    void loadCommonSpriteTiles();
     void updateItemPopOutPositions();
     void hideItemPopOuts();
     void showItemPopOutAbove(FieldObject* object, int type, bool arg3, int offset, bool playSound);

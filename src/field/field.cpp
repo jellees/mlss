@@ -88,18 +88,34 @@ u8 dItemPopOutSounds[16] = {
 
 const u8* dItemNamePrefix = sItemNamePrefix;
 
-// Sprites loaded by sub_802955C
-u16 word_839F5CC[11] = {
-    SPRITE_ID(7, 5),  SPRITE_ID(7, 0),  SPRITE_ID(7, 8),  SPRITE_ID(7, 1),
-    SPRITE_ID(7, 2),  SPRITE_ID(7, 3),  SPRITE_ID(7, 6),  SPRITE_ID(7, 9),
-    SPRITE_ID(0, 50), SPRITE_ID(0, 75), SPRITE_ID(7, 11),
+// Sprites used in every room, whose tiles are loaded when the field starts (loadCommonSpriteTiles)
+u16 dCommonSpriteTiles[11] = {
+    SPRITE_ID(7, 5),  // Shadows
+    SPRITE_ID(7, 0),  // "?" blocks
+    SPRITE_ID(7, 8),  // Save block
+    SPRITE_ID(7, 1),  // A/B button icons
+    SPRITE_ID(7, 2),  // Action icons
+    SPRITE_ID(7, 3),  // Arrow and speech bubble tails
+    SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
+    SPRITE_ID(7, 9),  // Items that pop out of blocks
+    SPRITE_ID(0, 50), // Mario hit 
+    SPRITE_ID(0, 75), // Luigi hit
+    SPRITE_ID(7, 11), // Sparkle particles
 };
 
-// Sprites loaded by sub_80294A0
-u16 word_839F5E2[11] = {
-    SPRITE_ID(7, 5),  SPRITE_ID(7, 0),  SPRITE_ID(7, 8),  SPRITE_ID(7, 1),
-    SPRITE_ID(7, 2),  SPRITE_ID(7, 3),  SPRITE_ID(7, 6),  SPRITE_ID(7, 9),
-    SPRITE_ID(0, 50), SPRITE_ID(0, 75), SPRITE_ID(7, 11),
+// The same sprites, whose tile maps are loaded after the tiles (loadCommonSpriteTileMaps)
+u16 dCommonSpriteTileMaps[11] = {
+    SPRITE_ID(7, 5),  // Shadows
+    SPRITE_ID(7, 0),  // "?" blocks
+    SPRITE_ID(7, 8),  // Save block
+    SPRITE_ID(7, 1),  // A/B button icons
+    SPRITE_ID(7, 2),  // Action icons
+    SPRITE_ID(7, 3),  // Arrow and speech bubble tails
+    SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
+    SPRITE_ID(7, 9),  // Items that pop out of blocks
+    SPRITE_ID(0, 50), // Mario hit 
+    SPRITE_ID(0, 75), // Luigi hit
+    SPRITE_ID(7, 11), // Sparkle particles
 };
 
 // startEncounter sound per [field_2A9_2][brother]
@@ -829,7 +845,7 @@ void FieldManager::update() {
             break;
 
         case 5:
-            sub_802955C();
+            loadCommonSpriteTiles();
             state = 6;
             break;
 
@@ -837,7 +853,7 @@ void FieldManager::update() {
             if (byte_3000C80 != 0) {
                 break;
             }
-            sub_80294A0();
+            loadCommonSpriteTileMaps();
             sub_8029460();
             state = 7;
             break;
@@ -3586,8 +3602,8 @@ void FieldManager::sub_8029460() {
     sub_8018218(field_1C->field_0[3]->field_8, (void*)0x60108C0, 0x500, 0x20, 0);
 }
 
-void FieldManager::sub_80294A0() {
-    u16* entry = word_839F5E2;
+void FieldManager::loadCommonSpriteTileMaps() {
+    u16* entry = dCommonSpriteTileMaps;
     int i;
 
     for (i = 0; i < 11; i++) {
@@ -3596,12 +3612,12 @@ void FieldManager::sub_80294A0() {
     }
 }
 
-void FieldManager::sub_802955C() {
+void FieldManager::loadCommonSpriteTiles() {
     u16* entry;
     int i;
 
     dword_3000C78 = NULL;
-    entry = word_839F5CC;
+    entry = dCommonSpriteTiles;
     for (i = 0; i < 11; i++) {
         field_1C->field_0[i] = (FieldStruct5*)sub_80213A0(0, *entry, -1, 1);
         entry++;
