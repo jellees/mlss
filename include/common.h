@@ -91,7 +91,7 @@ struct GameState {
 struct DecompressJob {
     u32 status;
     void* src;
-    void* dest;
+    u8* dest;
     u32 field_C;
 };
 

@@ -98,7 +98,7 @@ u16 dCommonSpriteTiles[11] = {
     SPRITE_ID(7, 3),  // Arrow and speech bubble tails
     SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
     SPRITE_ID(7, 9),  // Items that pop out of blocks
-    SPRITE_ID(0, 50), // Mario hit 
+    SPRITE_ID(0, 50), // Mario hit
     SPRITE_ID(0, 75), // Luigi hit
     SPRITE_ID(7, 11), // Sparkle particles
 };
@@ -113,7 +113,7 @@ u16 dCommonSpriteTileMaps[11] = {
     SPRITE_ID(7, 3),  // Arrow and speech bubble tails
     SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
     SPRITE_ID(7, 9),  // Items that pop out of blocks
-    SPRITE_ID(0, 50), // Mario hit 
+    SPRITE_ID(0, 50), // Mario hit
     SPRITE_ID(0, 75), // Luigi hit
     SPRITE_ID(7, 11), // Sparkle particles
 };
@@ -1160,7 +1160,7 @@ void FieldManager::update() {
             field_20C[0].switchButton = leadingBrother == BROTHER_MARIO ? R_BUTTON : L_BUTTON;
             sub_803C788(leader);
             if (leader->field_368->field_17_7) {
-                sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
+                sub_8018218(field_1C->field_0[4]->dest + 0x1100,
                             (void*)(leader->objectIndex * 0x400 + 0x6010FC0), 0x80, 0x20, 0);
             }
 
@@ -1168,7 +1168,7 @@ void FieldManager::update() {
             field_20C[1].switchButton = leadingBrother == BROTHER_MARIO ? L_BUTTON : R_BUTTON;
             sub_803C788(follower);
             if (follower->field_368->field_17_7) {
-                sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
+                sub_8018218(field_1C->field_0[4]->dest + 0x1100,
                             (void*)(follower->objectIndex * 0x400 + 0x6010FC0), 0x80, 0x20, 0);
             }
 
@@ -3598,8 +3598,8 @@ void FieldManager::sub_80293F8(u16 id) {
 }
 
 void FieldManager::sub_8029460() {
-    sub_8018218(field_1C->field_0[0]->field_8, (void*)0x6010400, 0x4C0, 0x20, 0);
-    sub_8018218(field_1C->field_0[3]->field_8, (void*)0x60108C0, 0x500, 0x20, 0);
+    sub_8018218(field_1C->field_0[0]->dest, (void*)0x6010400, 0x4C0, 0x20, 0);
+    sub_8018218(field_1C->field_0[3]->dest, (void*)0x60108C0, 0x500, 0x20, 0);
 }
 
 void FieldManager::loadCommonSpriteTileMaps() {
@@ -3619,7 +3619,7 @@ void FieldManager::loadCommonSpriteTiles() {
     dword_3000C78 = NULL;
     entry = dCommonSpriteTiles;
     for (i = 0; i < 11; i++) {
-        field_1C->field_0[i] = (FieldStruct5*)sub_80213A0(0, *entry, -1, 1);
+        field_1C->field_0[i] = sub_80213A0(0, *entry, -1, 1);
         entry++;
     }
     dword_3000C78 = sub_800063C;
@@ -4469,7 +4469,7 @@ inline void FieldManager::sub_803C7D8(FieldPlayerCharacter* player) {
 }
 
 inline void FieldManager::sub_803C788(FieldPlayerCharacter* player) {
-    sub_8018218(field_1C->field_0[4]->field_8
+    sub_8018218(field_1C->field_0[4]->dest
                     + dActionIconTileOffsets[player->field_368->selectedAction] * 32,
                 (void*)(0x6010DC0 + player->objectIndex * 0x400),
                 dActionIconTileCounts[player->field_368->selectedAction] * 32, 0x20, 0);
@@ -6627,7 +6627,7 @@ void FieldManager::sub_802FD70() {
     leader->field_368->field_16_7 = 0;
     if (mask & leader->field_368->field_16_0) {
         if (!leader->field_368->field_17_7) {
-            sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
+            sub_8018218(field_1C->field_0[4]->dest + 0x1100,
                         (void*)(leader->objectIndex * 0x400 + 0x6010FC0), 0x80, 0x20, 0);
         }
         leader->field_368->field_16_7 = 1;
@@ -6637,7 +6637,7 @@ void FieldManager::sub_802FD70() {
     follower->field_368->field_16_7 = 0;
     if (mask & follower->field_368->field_16_0) {
         if (!follower->field_368->field_17_7) {
-            sub_8018218(field_1C->field_0[4]->field_8 + 0x1100,
+            sub_8018218(field_1C->field_0[4]->dest + 0x1100,
                         (void*)(follower->objectIndex * 0x400 + 0x6010FC0), 0x80, 0x20, 0);
         }
         follower->field_368->field_16_7 = 1;

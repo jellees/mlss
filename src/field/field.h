@@ -80,17 +80,12 @@ struct ItemPopOut {
     s16 y;
 };
 
-struct FieldStruct5 {
-    u8 pad_0[0x8];
-    u8* field_8;
-};
-
 // "FMEX" buffer (FieldManager::field_1C).
 struct FieldStruct2 {
-    struct FieldStruct5* field_0[11];
-    void* field_2C[11];
+    struct DecompressJob* field_0[11]; // Tiles of dCommonSpriteTiles, NULL if uncompressed
+    void* field_2C[11];                // Tile maps of dCommonSpriteTileMaps
     u8 pad_58[0x4];
-    void* field_5C[64];
+    struct DecompressJob* field_5C[64]; // Tiles of the room's sprites, NULL if uncompressed
     void* field_15C[64];
     struct ItemPopOut itemPopOuts[ITEM_POP_OUT_COUNT];
     u8 field_27C[0x44];

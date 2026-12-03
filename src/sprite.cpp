@@ -2119,7 +2119,7 @@ asm_unified(".include \"asm/nonmatching/sub_80213A0__FiiiUc.s\"");
 #else
 // Loads a sprite's tiles into a shared buffer (or finds the buffer loaded before) with a background
 // job. Returns 0 for sprites without such tiles, and for an existing buffer unless arg3 is set.
-void* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
+struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
     struct SpriteInfo* info;
     int animationIndex;
     int tilesIndex;
@@ -2155,7 +2155,7 @@ void* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
             dword_3001034(0, job, tileCount);
             job->status = 1;
             job->src = tiles;
-            job->dest = job + 1;
+            job->dest = (u8*)(job + 1);
             job->field_C = 0;
             sub_8019808(job);
         } else if (!arg3) {

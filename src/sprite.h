@@ -203,7 +203,7 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap = 1, int tileCount
 void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap = 1, int tileCount = -1,
                    int vramTileCount = -1, int bufferSize = -1, int palette = -1);
 void sprite_destroy(struct Sprite* sprite);
-void* sub_80213A0(int bank, int id, int tileCount, u8 arg3);
+struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3);
 void* sub_80214A4(int bank, int id, int size, u8 arg3);
 int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask, int slot);
 u16 sub_802191C(int index);
