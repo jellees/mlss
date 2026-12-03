@@ -1,4 +1,5 @@
 	.include "asm/macros.inc"
+	.include "constants/constants.inc"
 
 	.syntax unified
 	.text
@@ -20,15 +21,17 @@
 @ r0 = src, r1 = dest, r2 = command, r4 = 2, r5 = bytes left, r8 = -0x400, r9 = 0, r10 = 1
 	arm_func_start decompress
 decompress: @ 0x08000534
-	push {r4, r5, r6, r7, r8, r9, r10, r11}
+	push {r4-r11}
 	stmfd sp!, {lr}
-	b _08000548
-@ Second entry point, 12 bytes after the first, for runDecompressJobs: the return address is in r2, because
-@ lr is lost when VBlank suspends the idle task (asm/idle_task.s)
-_08000540:
-	push {r4, r5, r6, r7, r8, r9, r10, r11}
+	b skip_size
+
+@ Second entry point for runDecompressJobs: the return address is in r2, because lr is lost when VBlank
+@ suspends the idle task (asm/idle_task.s)
+decompress_from_job:
+	push {r4-r11}
 	stmfd sp!, {r2}
-_08000548:
+
+skip_size:
 	mov r9, #0
 	mov r10, #1
 	mov r4, #2
@@ -37,67 +40,79 @@ _08000548:
 	add r0, r0, r2
 	mvn r8, r9
 	lsl r8, r8, #10
-_08000568: @ Next command
+
+next_command:
 	ldrb r2, [r0], r10
 	lsrs r12, r2, #7
-	beq _080005FC
+	beq copy_output
+
 	and r5, r2, #0x1F
 	add r5, r5, r10
 	and r12, r2, #0x60
-	teq r12, #0
-	beq _080005B8
+	teq r12, #0x00
+	beq copy_bytes
 	teq r12, #0x20
-	beq _080005CC
+	beq copy_bytes_with_zeros
 	teq r12, #0x40
-	beq _080005E4
+	beq repeat_byte
+
+	@ Zeros
 	teq r2, #0xFF
-	bne _080005A8
+	bne write_zeros
 	ldrb r3, [r0], r10
 	add r5, r3, #32
-_080005A8: @ Zeros
+write_zeros:
 	strb r9, [r1], r10
 	subs r5, r5, r10
-	bne _080005A8
-	b _08000568
-_080005B8: @ Uncompressed bytes
+	bne write_zeros
+	b next_command
+
+copy_bytes:
 	ldrb r12, [r0], r10
 	strb r12, [r1], r10
 	subs r5, r5, r10
-	bne _080005B8
-	b _08000568
-_080005CC: @ Uncompressed bytes with a 0 before each of them
+	bne copy_bytes
+	b next_command
+
+copy_bytes_with_zeros:
 	strb r9, [r1], r10
 	ldrb r12, [r0], r10
 	strb r12, [r1], r10
 	subs r5, r5, r10
-	bne _080005CC
-	b _08000568
-_080005E4: @ Repeated byte
+	bne copy_bytes_with_zeros
+	b next_command
+
+repeat_byte:
 	ldrb r3, [r0], r10
 	add r5, r5, r10
-_080005EC:
+repeat_byte_loop:
 	strb r3, [r1], r10
 	subs r5, r5, r10
-	bne _080005EC
-	b _08000568
-_080005FC: @ Copy of earlier output
+	bne repeat_byte_loop
+	b next_command
+
+@ Copies bytes that were decompressed before
+copy_output:
 	ldrb r3, [r0], r10
 	teq r2, #0x7F
 	teqeq r3, #0xFF
-	beq _08000630
+	beq end_of_data
+
+	@ r3 = offset from dest (negative)
 	and r12, r2, #3
 	orr r3, r3, r12, lsl #8
 	orr r3, r3, r8
 	add r5, r4, r2, lsr #2
-_0800061C:
+copy_output_loop:
 	ldrb r12, [r1, r3]
 	strb r12, [r1], r10
 	subs r5, r5, r10
-	bne _0800061C
-	b _08000568
-_08000630: @ End of the data
+	bne copy_output_loop
+	b next_command
+
+end_of_data:
 	ldmfd sp!, {r0}
-	pop {r4, r5, r6, r7, r8, r9, r10, r11}
+	pop {r4-r11}
 	bx r0
 	arm_func_end decompress
 
@@ -110,63 +125,72 @@ decompressEnd:
 @ none left. VBlank can suspend it at any point.
 	arm_func_start runDecompressJobs
 runDecompressJobs: @ 0x0800063C
-	push {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	ldr r7, _080006F0 @ =gDecompressJobs
-	ldr r6, _080006F4 @ =gDecompressJobIndex
-	ldr r5, _080006F8 @ =gDecompressJobCount
+	push {r4-r11, lr}
+	ldr r7, =gDecompressJobs
+	ldr r6, =gDecompressJobIndex
+	ldr r5, =gDecompressJobCount
 	ldrb r0, [r5]
-_08000650:
+
+next_job:
 	cmp r0, #0
-	beq _080006E4
+	beq no_jobs_left
+
+	@ r4 = queue entry, r3 = job
 	ldrb r0, [r6]
 	lsl r0, r0, #2
 	add r4, r0, r7
 	ldr r3, [r4]
+
+	@ Call decompress_from_job in the copy in RAM, with the return address in r2
 	ldr r0, [r3, #4] @ src
 	ldr r1, [r3, #8] @ dest
 	mov r2, pc
-	add r2, r2, #16 @ Return address: _08000688
-	ldr r3, _080006FC @ =gDecompress
+	add r2, r2, #job_decompressed - . - 4
+	ldr r3, =gDecompress
 	ldr r3, [r3]
-	add r3, r3, #12 @ _08000540 in the copy in RAM
+	add r3, r3, #decompress_from_job - decompress
 	bx r3
-_08000688:
+
+job_decompressed:
 	ldr r3, [r4]
 	ldr r12, [r3, #12] @ onFinished
 	cmp r12, #0
-	beq _080006B4
-@ //! \bug r4 pointed to the queue entry and now points to REG_IME, so the code below doesn't remove the
-@ job from the queue, but disables the interrupts. The function may also have changed r3 (the job).
-	ldr r4, _08000700 @ =REG_IME
+	beq remove_job
+
+	@ Call onFinished with the interrupts disabled.
+	@ Bug: r4 pointed to the queue entry and now points to REG_IME, so the code below doesn't remove the
+	@ job from the queue, but disables the interrupts. onFinished may also have changed r3 (the job).
+	ldr r4, =REG_IME
 	mov r0, #0
 	strh r0, [r4]
 	mov lr, pc
 	bx r12
 	mov r0, #1
 	strh r0, [r4]
-_080006B4:
+
+remove_job:
 	mov r0, #0
 	str r0, [r3] @ status = DECOMPRESS_JOB_DONE
 	str r0, [r4]
+
+	@ gDecompressJobIndex = (gDecompressJobIndex + 1) % DECOMPRESS_QUEUE_SIZE
 	ldrb r0, [r6]
 	add r0, r0, #1
 	mov r1, #31
 	and r0, r0, r1
 	strb r0, [r6]
+
 	ldrb r0, [r5]
 	sub r0, r0, #1
 	strb r0, [r5]
-	b _08000650
-_080006E4:
-	pop {r4, r5, r6, r7, r8, r9, r10, r11}
+	b next_job
+
+no_jobs_left:
+	pop {r4-r11}
 	ldmfd sp!, {r0}
 	bx r0
-	.align 2, 0
-_080006F0: .4byte gDecompressJobs
-_080006F4: .4byte gDecompressJobIndex
-_080006F8: .4byte gDecompressJobCount
-_080006FC: .4byte gDecompress
-_08000700: .4byte 0x04000208 @ REG_IME
+
+	.pool
 	arm_func_end runDecompressJobs
 
 	@ Meaningless, differs per build (end of the original object file)
