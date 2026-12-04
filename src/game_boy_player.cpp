@@ -6,36 +6,57 @@
 #include "process.h"
 #include "game_boy_player.h"
 
-struct struc_3000D18 {
-    u8 field_0_0 : 1;
-    u8 field_0_1 : 3; // State of the serial communication, see sub_801A74C
-    u8 field_0_4 : 2; // Rumble command sent in state 4
-    u8 field_0_6 : 2;
-    u32 field_4; // Last data sent
-    u32 field_8; // Last data received
-    u32 field_C;
+enum GameBoyPlayerSerialState {
+    SERIAL_STATE_OFF,
+    SERIAL_STATE_HANDSHAKE,
+    SERIAL_STATE_CONNECT,
+    SERIAL_STATE_CONFIRM,
+    SERIAL_STATE_RUMBLE,
+    SERIAL_STATE_STOPPING,
+    SERIAL_STATE_TIMED_OUT
 };
 
-struct struc_3000D28 {
-    u8 field_0_0 : 2;
-    u8 field_0_2 : 1;
-    u16 field_2;
-    u16 field_4;
+enum RumbleCommand { RUMBLE_COMMAND_STOP, RUMBLE_COMMAND_HARD_STOP, RUMBLE_COMMAND_START };
+
+enum RumbleTimerState { RUMBLE_TIMER_IDLE, RUMBLE_TIMER_DELAY, RUMBLE_TIMER_ACTIVE };
+
+/**
+ * ID the Game Boy Player sends after the handshake.
+ */
+#define GAME_BOY_PLAYER_ID 0x8002
+
+struct GameBoyPlayerSerial {
+    u8 enabled : 1;
+    u8 state : 3;              // GameBoyPlayerSerialState
+    u8 rumbleCommand : 2;      // RumbleCommand
+    u8 rumbleCommandShift : 2; // In steps of 2 bits, always 0
+    u32 sentPacket;
+    u32 receivedPacket;
+    u32 receivedPayload; // Bit 0 of the payload received in SERIAL_STATE_CONNECT, sent back afterwards
 };
 
-// State of the "NINTENDO" handshake
-struct struc_3000D30 {
-    u8 field_0;
-    u16 field_2; // Index in sHandshakeKey
-    u16 field_4; // Last key sent
-    u16 field_6; // Last inverted key sent
-    u16 field_8;
-    u16 field_A;
+struct RumbleTimer {
+    u8 state : 2; // RumbleTimerState
+    u8 hardStop : 1;
+    u16 duration;
+    u16 framesLeft; // Of the delay or the rumble, 0 = rumble until stopped
 };
 
-struct struc_3000D18 stru_3000D18;
-struct struc_3000D28 stru_3000D28;
-struct struc_3000D30 stru_3000D30;
+/**
+ * State of the "NINTENDO" handshake, the same as struct RfuSIO32Id in Nintendo's librfu.
+ */
+struct GameBoyPlayerHandshake {
+    u8 masterMode; // 0 = slave, 1 = master. Always 0.
+    u16 count;     // Number of correct replies, index in sHandshakeKey
+    u16 sendId;
+    u16 receiveId;
+    u16 reserved;
+    u16 lastId;
+};
+
+struct GameBoyPlayerSerial gGameBoyPlayerSerial;
+struct RumbleTimer gRumbleTimer;
+struct GameBoyPlayerHandshake gGameBoyPlayerHandshake;
 
 // "NINTENDO"
 static const u16 sHandshakeKey[] = { 0x494E, 0x544E, 0x4E45, 0x4F44 };
@@ -52,13 +73,13 @@ static const u8 sLogoTilemap[] ALIGNED(4) = {
 #include "assets/game_boy_player/logo_tilemap.bin.inc"
 };
 
-static void sub_801A74C();
-static int sub_801AA0C(u8 state);
-static u32 sub_801AA70(u8 state);
-static void sub_801AE1C();
-static void sub_801AE3C();
-static u32 sub_801AEA0(u32 arg0);
-static u8 sub_801AEDC();
+static void sio32Interrupt();
+static int sio32ValidateResponse(u8 state);
+static u32 sio32BuildCommand(u8 state);
+static void resetRumbleTimer();
+static void sio32TimeoutInterrupt();
+static u32 encodeRumbleCommand(u32 command);
+static u8 sio32VerifyChecksum();
 
 GameBoyPlayerLogo::GameBoyPlayerLogo(u8 priority, char* label, void (*finishCallback)(void))
     : Process(priority, label) {
@@ -131,17 +152,17 @@ void GameBoyPlayerLogo::update() {
         frames = Process::frames;
         if (previousFrames != 0 && frames - previousFrames < 4) {
             gGameState.isGameBoyPlayer = true;
-            stru_3000D18.field_0_1 = 0;
+            gGameBoyPlayerSerial.state = SERIAL_STATE_OFF;
         }
     }
 }
 
-void sub_801A548() {
+void startGameBoyPlayerSerial() {
     if (gGameState.isGameBoyPlayer == 1) {
-        sub_801AE1C();
-        stru_3000D18.field_0_4 = 0;
-        stru_3000D18.field_0_6 = 0;
-        stru_3000D18.field_0_0 = 1;
+        resetRumbleTimer();
+        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_STOP;
+        gGameBoyPlayerSerial.rumbleCommandShift = 0;
+        gGameBoyPlayerSerial.enabled = 1;
 
         REG_IME = 0;
         REG_IE &= ~INTR_FLAG_TIMER3;
@@ -157,8 +178,8 @@ void sub_801A548() {
         REG_SIOCNT = SIO_32BIT_MODE | SIO_MULTI_SD;
         REG_SIOCNT |= SIO_INTR_ENABLE;
 
-        runtime_install_interrupt_callback(1, sub_801A74C);
-        runtime_install_interrupt_callback(0, sub_801AE3C);
+        runtime_install_interrupt_callback(1, sio32Interrupt);
+        runtime_install_interrupt_callback(0, sio32TimeoutInterrupt);
 
         REG_IME = 0;
         REG_IE |= INTR_FLAG_SERIAL;
@@ -171,8 +192,8 @@ void sub_801A548() {
         REG_IME = 1;
 
         ((struct SioNormalCnt*)REG_ADDR_SIOCNT)->internalClock = 0;
-        stru_3000D18.field_0_1 = 1;
-        CpuFill32(0, &stru_3000D30, sizeof(stru_3000D30));
+        gGameBoyPlayerSerial.state = SERIAL_STATE_HANDSHAKE;
+        CpuFill32(0, &gGameBoyPlayerHandshake, sizeof(gGameBoyPlayerHandshake));
 
         REG_IME = 0;
         REG_SIOCNT |= SIO_START;
@@ -183,11 +204,11 @@ void sub_801A548() {
     }
 }
 
-void sub_801A6B0() {
+void stopGameBoyPlayerSerial() {
     if (gGameState.isGameBoyPlayer == 1) {
-        stru_3000D18.field_0_0 = 0;
-        stru_3000D18.field_0_1 = 0;
-        stru_3000D18.field_0_4 = 0;
+        gGameBoyPlayerSerial.enabled = 0;
+        gGameBoyPlayerSerial.state = SERIAL_STATE_OFF;
+        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_STOP;
 
         REG_IME = 0;
         REG_IE &= ~INTR_FLAG_TIMER3;
@@ -206,104 +227,105 @@ void sub_801A6B0() {
     }
 }
 
-// Serial interrupt. State 1 is the "NINTENDO" handshake (like Sio32IDIntr in Nintendo's librfu), states
-// 2-4 exchange commands, states 5 and 6 stop the communication.
-static void sub_801A74C() {
-    stru_3000D18.field_8 = REG_SIODATA32;
+/**
+ * Serial interrupt. The handshake is the same as Sio32IDIntr in Nintendo's librfu. Pokemon Pinball:
+ * Ruby & Sapphire has almost the same Game Boy Player code (gbplayer.c in its decompilation).
+ */
+static void sio32Interrupt() {
+    gGameBoyPlayerSerial.receivedPacket = REG_SIODATA32;
     REG_TM3CNT_H = 0;
     REG_TM3CNT_L = 0x8000;
 
-    switch (stru_3000D18.field_0_1) {
-        case 1: {
+    switch (gGameBoyPlayerSerial.state) {
+        case SERIAL_STATE_HANDSHAKE: {
             u32 data = REG_SIODATA32;
-            u16 received;
+            u32 receivedHalfword = (data << (16 * gGameBoyPlayerHandshake.masterMode)) >> 16;
+            data = (data << (16 * (1 - gGameBoyPlayerHandshake.masterMode))) >> 16;
 
-            //! Possible fake match: the do-while gives received a higher register priority (a macro?)
-            do {
-                received = (data << (16 * stru_3000D30.field_0)) >> 16;
-            } while (0);
-            data = (data << (16 * (1 - stru_3000D30.field_0))) >> 16;
+            if (gGameBoyPlayerHandshake.lastId == 0) {
+                u16 received = receivedHalfword;
 
-            if (stru_3000D30.field_A == 0) {
-                if (received == stru_3000D30.field_6) {
-                    if (stru_3000D30.field_2 <= 3) {
-                        if (received == (u16)~stru_3000D30.field_4
-                            && data == (u16)~stru_3000D30.field_6) {
-                            stru_3000D30.field_2++;
+                if (received == gGameBoyPlayerHandshake.receiveId) {
+                    if (gGameBoyPlayerHandshake.count <= 3) {
+                        if (received == (u16)~gGameBoyPlayerHandshake.sendId
+                            && data == (u16)~gGameBoyPlayerHandshake.receiveId) {
+                            gGameBoyPlayerHandshake.count++;
                         }
                     } else {
-                        stru_3000D30.field_A = data;
-                        if (data == 0x8002) {
-                            stru_3000D18.field_0_1 = 2;
-                            stru_3000D18.field_4 = sub_801AA70(stru_3000D18.field_0_1);
-                            REG_SIODATA32 = stru_3000D18.field_4;
-                            stru_3000D30.field_2 = 0;
+                        gGameBoyPlayerHandshake.lastId = data;
+                        if (data == GAME_BOY_PLAYER_ID) {
+                            gGameBoyPlayerSerial.state = SERIAL_STATE_CONNECT;
+                            gGameBoyPlayerSerial.sentPacket =
+                                sio32BuildCommand(gGameBoyPlayerSerial.state);
+                            REG_SIODATA32 = gGameBoyPlayerSerial.sentPacket;
+                            gGameBoyPlayerHandshake.count = 0;
                             break;
                         }
-                        stru_3000D30.field_A = 0;
-                        stru_3000D30.field_2 = 0;
+                        gGameBoyPlayerHandshake.lastId = 0;
+                        gGameBoyPlayerHandshake.count = 0;
                     }
                 } else {
-                    stru_3000D30.field_2 = 0;
+                    gGameBoyPlayerHandshake.count = 0;
                 }
             }
 
-            if (stru_3000D30.field_2 < 4) {
-                stru_3000D30.field_4 = *(stru_3000D30.field_2 + sHandshakeKey);
+            if (gGameBoyPlayerHandshake.count < 4) {
+                gGameBoyPlayerHandshake.sendId = *(gGameBoyPlayerHandshake.count + sHandshakeKey);
             } else {
-                stru_3000D30.field_4 = 0x8000;
+                gGameBoyPlayerHandshake.sendId = 0x8000;
             }
-            stru_3000D30.field_6 = ~data;
-            REG_SIODATA32 = (stru_3000D30.field_4 << (16 * (1 - stru_3000D30.field_0)))
-                            + (stru_3000D30.field_6 << (16 * stru_3000D30.field_0));
+            gGameBoyPlayerHandshake.receiveId = ~data;
+            REG_SIODATA32 =
+                (gGameBoyPlayerHandshake.sendId << (16 * (1 - gGameBoyPlayerHandshake.masterMode)))
+                + (gGameBoyPlayerHandshake.receiveId << (16 * gGameBoyPlayerHandshake.masterMode));
             break;
         }
 
-        case 2:
-            if (sub_801AA0C(stru_3000D18.field_0_1)) {
-                stru_3000D30.field_2 = 0;
-                CpuFill32(0, &stru_3000D30, sizeof(stru_3000D30));
-                stru_3000D18.field_0_1 = 1;
+        case SERIAL_STATE_CONNECT:
+            if (sio32ValidateResponse(gGameBoyPlayerSerial.state)) {
+                gGameBoyPlayerHandshake.count = 0;
+                CpuFill32(0, &gGameBoyPlayerHandshake, sizeof(gGameBoyPlayerHandshake));
+                gGameBoyPlayerSerial.state = SERIAL_STATE_HANDSHAKE;
             } else {
-                stru_3000D18.field_0_1 = 3;
+                gGameBoyPlayerSerial.state = SERIAL_STATE_CONFIRM;
             }
-            if (!stru_3000D18.field_0_0) {
-                stru_3000D18.field_0_1 = 5;
+            if (!gGameBoyPlayerSerial.enabled) {
+                gGameBoyPlayerSerial.state = SERIAL_STATE_STOPPING;
             }
-            stru_3000D18.field_4 = sub_801AA70(stru_3000D18.field_0_1);
-            REG_SIODATA32 = stru_3000D18.field_4;
+            gGameBoyPlayerSerial.sentPacket = sio32BuildCommand(gGameBoyPlayerSerial.state);
+            REG_SIODATA32 = gGameBoyPlayerSerial.sentPacket;
             break;
 
-        case 3:
-            if (sub_801AA0C(stru_3000D18.field_0_1)) {
-                stru_3000D30.field_2 = 0;
-                CpuFill32(0, &stru_3000D30, sizeof(stru_3000D30));
-                stru_3000D18.field_0_1 = 1;
+        case SERIAL_STATE_CONFIRM:
+            if (sio32ValidateResponse(gGameBoyPlayerSerial.state)) {
+                gGameBoyPlayerHandshake.count = 0;
+                CpuFill32(0, &gGameBoyPlayerHandshake, sizeof(gGameBoyPlayerHandshake));
+                gGameBoyPlayerSerial.state = SERIAL_STATE_HANDSHAKE;
             } else {
-                stru_3000D18.field_0_1 = 4;
+                gGameBoyPlayerSerial.state = SERIAL_STATE_RUMBLE;
             }
-            if (!stru_3000D18.field_0_0) {
-                stru_3000D18.field_0_1 = 5;
+            if (!gGameBoyPlayerSerial.enabled) {
+                gGameBoyPlayerSerial.state = SERIAL_STATE_STOPPING;
             }
-            stru_3000D18.field_4 = sub_801AA70(stru_3000D18.field_0_1);
-            REG_SIODATA32 = stru_3000D18.field_4;
+            gGameBoyPlayerSerial.sentPacket = sio32BuildCommand(gGameBoyPlayerSerial.state);
+            REG_SIODATA32 = gGameBoyPlayerSerial.sentPacket;
             break;
 
-        case 4:
-            if (sub_801AA0C(stru_3000D18.field_0_1)) {
-                stru_3000D30.field_2 = 0;
-                CpuFill32(0, &stru_3000D30, sizeof(stru_3000D30));
-                stru_3000D18.field_0_1 = 1;
+        case SERIAL_STATE_RUMBLE:
+            if (sio32ValidateResponse(gGameBoyPlayerSerial.state)) {
+                gGameBoyPlayerHandshake.count = 0;
+                CpuFill32(0, &gGameBoyPlayerHandshake, sizeof(gGameBoyPlayerHandshake));
+                gGameBoyPlayerSerial.state = SERIAL_STATE_HANDSHAKE;
             }
-            if (!stru_3000D18.field_0_0) {
-                stru_3000D18.field_0_1 = 5;
+            if (!gGameBoyPlayerSerial.enabled) {
+                gGameBoyPlayerSerial.state = SERIAL_STATE_STOPPING;
             }
-            stru_3000D18.field_4 = sub_801AA70(stru_3000D18.field_0_1);
-            REG_SIODATA32 = stru_3000D18.field_4;
+            gGameBoyPlayerSerial.sentPacket = sio32BuildCommand(gGameBoyPlayerSerial.state);
+            REG_SIODATA32 = gGameBoyPlayerSerial.sentPacket;
             break;
 
-        case 5:
-        case 6:
+        case SERIAL_STATE_STOPPING:
+        case SERIAL_STATE_TIMED_OUT:
         default:
             REG_IME = 0;
             REG_IE &= ~INTR_FLAG_SERIAL;
@@ -315,29 +337,34 @@ static void sub_801A74C() {
     REG_TM3CNT_H = TIMER_ENABLE | TIMER_INTR_ENABLE | TIMER_64CLK;
 }
 
-// Checks the received data, returns 1 if it is wrong.
-static int sub_801AA0C(u8 state) {
-    u32 command = stru_3000D18.field_8 >> 28;
+/**
+ * Returns 1 if the received packet is wrong.
+ */
+static int sio32ValidateResponse(u8 state) {
+    u32 command = gGameBoyPlayerSerial.receivedPacket >> 28;
 
-    if (sub_801AEDC()) {
+    if (sio32VerifyChecksum()) {
         return 1;
     }
 
     switch (state) {
-        case 2:
-            stru_3000D18.field_C = ((stru_3000D18.field_8 << 4) >> 8) & 1;
+        case SERIAL_STATE_CONNECT:
+            gGameBoyPlayerSerial.receivedPayload =
+                ((gGameBoyPlayerSerial.receivedPacket << 4) >> 8) & 1;
             if (command != 1) {
                 return 1;
             }
             break;
 
-        case 3:
-            if (command != 2 || stru_3000D18.field_C != (stru_3000D18.field_8 << 4) >> 8) {
+        case SERIAL_STATE_CONFIRM:
+            if (command != 2
+                || gGameBoyPlayerSerial.receivedPayload
+                       != (gGameBoyPlayerSerial.receivedPacket << 4) >> 8) {
                 return 1;
             }
             break;
 
-        case 4:
+        case SERIAL_STATE_RUMBLE:
             if (command != 3) {
                 return 1;
             }
@@ -350,8 +377,10 @@ static int sub_801AA0C(u8 state) {
     return 0;
 }
 
-// Combines the command (bits 28-31), the payload (bits 4-27) and their checksum (bits 0-3).
-static inline u32 sub_801AAA0(u32 command, u32 payload) {
+/**
+ * Creates a packet: the command (bits 28-31), the payload (bits 4-27) and their checksum (bits 0-3).
+ */
+static inline u32 sio32EncodePacket(u32 command, u32 payload) {
     u32 data = ((payload & 0xFFFFFF) << 4) | (command << 28);
     u8 checksum = data >> 28;
     u8 i;
@@ -363,79 +392,88 @@ static inline u32 sub_801AAA0(u32 command, u32 payload) {
     return (checksum & 0xF) | data;
 }
 
-// Returns the data to send.
-static u32 sub_801AA70(u8 state) {
+/**
+ * Returns the packet to send.
+ */
+static u32 sio32BuildCommand(u8 state) {
     u32 data;
 
     switch (state) {
-        case 2:
-            data = sub_801AAA0(1, 1);
+        case SERIAL_STATE_CONNECT:
+            data = sio32EncodePacket(1, 1);
             break;
 
-        case 3:
-            data = sub_801AAA0(2, stru_3000D18.field_C);
+        case SERIAL_STATE_CONFIRM:
+            data = sio32EncodePacket(2, gGameBoyPlayerSerial.receivedPayload);
             break;
 
-        case 4:
-            if (stru_3000D18.field_0_4 == 0) {
-                data = sub_801AAA0(4, sub_801AEA0(0));
+        case SERIAL_STATE_RUMBLE:
+            if (gGameBoyPlayerSerial.rumbleCommand == RUMBLE_COMMAND_STOP) {
+                data = sio32EncodePacket(4, encodeRumbleCommand(RUMBLE_COMMAND_STOP));
             }
-            if (stru_3000D18.field_0_4 == 1) {
-                data = sub_801AAA0(4, sub_801AEA0(1));
+            if (gGameBoyPlayerSerial.rumbleCommand == RUMBLE_COMMAND_HARD_STOP) {
+                data = sio32EncodePacket(4, encodeRumbleCommand(RUMBLE_COMMAND_HARD_STOP));
             }
-            if (stru_3000D18.field_0_4 == 2) {
-                data = sub_801AAA0(4, sub_801AEA0(2));
+            if (gGameBoyPlayerSerial.rumbleCommand == RUMBLE_COMMAND_START) {
+                data = sio32EncodePacket(4, encodeRumbleCommand(RUMBLE_COMMAND_START));
             }
             break;
 
-        case 5:
-        case 6:
-            data = sub_801AAA0(1, 1);
+        case SERIAL_STATE_STOPPING:
+        case SERIAL_STATE_TIMED_OUT:
+            data = sio32EncodePacket(1, 1);
             break;
     }
 
     return data;
 }
 
-void sub_801ABE8(u16 arg0, u16 arg1, int arg2) {
+/**
+ * Rumbles for a number of frames after a delay. A duration of 0 rumbles until it is stopped.
+ */
+void startTimedRumble(u16 delay, u16 duration, int hardStop) {
     if (gGameState.isGameBoyPlayer == 1) {
-        if (arg0 != 0) {
-            stru_3000D28.field_0_0 = 1;
-            stru_3000D28.field_0_2 = arg2;
-            stru_3000D28.field_2 = arg1;
-            stru_3000D28.field_4 = arg0;
+        if (delay != 0) {
+            gRumbleTimer.state = RUMBLE_TIMER_DELAY;
+            gRumbleTimer.hardStop = hardStop;
+            gRumbleTimer.duration = duration;
+            gRumbleTimer.framesLeft = delay;
         }
-        if (arg0 == 0) {
-            if (gGameState.field_88B_0) {
-                stru_3000D18.field_0_4 = 2;
+        if (delay == 0) {
+            //! \bug hardStop isn't stored here, so the value of an earlier call with a delay is used.
+            if (gGameState.rumbleEnabled) {
+                gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_START;
             }
-            stru_3000D28.field_0_0 = 2;
-            stru_3000D28.field_4 = arg1;
+            gRumbleTimer.state = RUMBLE_TIMER_ACTIVE;
+            gRumbleTimer.framesLeft = duration;
         }
     }
 }
 
-void sub_801AC7C() {
+/**
+ * Called every frame.
+ */
+void updateRumble() {
     if (gGameState.isGameBoyPlayer == 1) {
-        switch (stru_3000D28.field_0_0) {
-            case 1:
-                if (--stru_3000D28.field_4 == 0) {
-                    if (gGameState.field_88B_0) {
-                        stru_3000D18.field_0_4 = 2;
+        switch (gRumbleTimer.state) {
+            case RUMBLE_TIMER_DELAY:
+                if (--gRumbleTimer.framesLeft == 0) {
+                    if (gGameState.rumbleEnabled) {
+                        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_START;
                     }
-                    stru_3000D28.field_0_0 = 2;
-                    stru_3000D28.field_4 = stru_3000D28.field_2;
+                    gRumbleTimer.state = RUMBLE_TIMER_ACTIVE;
+                    gRumbleTimer.framesLeft = gRumbleTimer.duration;
                 }
                 break;
 
-            case 2:
-                if (stru_3000D28.field_4 != 0 && --stru_3000D28.field_4 == 0) {
-                    if (!stru_3000D28.field_0_2) {
-                        stru_3000D18.field_0_4 = 0;
-                        stru_3000D28.field_0_0 = 0;
+            case RUMBLE_TIMER_ACTIVE:
+                if (gRumbleTimer.framesLeft != 0 && --gRumbleTimer.framesLeft == 0) {
+                    if (!gRumbleTimer.hardStop) {
+                        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_STOP;
+                        gRumbleTimer.state = RUMBLE_TIMER_IDLE;
                     } else {
-                        stru_3000D18.field_0_4 = 1;
-                        stru_3000D28.field_0_0 = 0;
+                        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_HARD_STOP;
+                        gRumbleTimer.state = RUMBLE_TIMER_IDLE;
                     }
                 }
                 break;
@@ -443,36 +481,38 @@ void sub_801AC7C() {
     }
 }
 
-void sub_801AD3C() {
+void hardStopRumble() {
     if (gGameState.isGameBoyPlayer == 1) {
-        stru_3000D18.field_0_4 = 1;
-        stru_3000D28.field_0_0 = 0;
+        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_HARD_STOP;
+        gRumbleTimer.state = RUMBLE_TIMER_IDLE;
     }
 }
 
-void sub_801AD80() {
+void stopRumble() {
     if (gGameState.isGameBoyPlayer == 1) {
-        stru_3000D18.field_0_4 = 0;
-        stru_3000D28.field_0_0 = 0;
+        gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_STOP;
+        gRumbleTimer.state = RUMBLE_TIMER_IDLE;
     }
 }
 
-void sub_801ADC0() {
+void startRumble() {
     if (gGameState.isGameBoyPlayer == 1) {
-        if (gGameState.field_88B_0) {
-            stru_3000D18.field_0_4 = 2;
+        if (gGameState.rumbleEnabled) {
+            gGameBoyPlayerSerial.rumbleCommand = RUMBLE_COMMAND_START;
         }
-        stru_3000D28.field_4 = 0;
-        stru_3000D28.field_0_0 = 2;
+        gRumbleTimer.framesLeft = 0;
+        gRumbleTimer.state = RUMBLE_TIMER_ACTIVE;
     }
 }
 
-static void sub_801AE1C() {
-    CpuFill32(0, &stru_3000D28, sizeof(stru_3000D28));
+static void resetRumbleTimer() {
+    CpuFill32(0, &gRumbleTimer, sizeof(gRumbleTimer));
 }
 
-// Timer 3 interrupt: the serial communication timed out
-static void sub_801AE3C() {
+/**
+ * Timer 3 interrupt: the serial communication timed out.
+ */
+static void sio32TimeoutInterrupt() {
     REG_IME = 0;
     REG_IE &= ~INTR_FLAG_TIMER3;
     REG_IME = 1;
@@ -483,34 +523,36 @@ static void sub_801AE3C() {
 
     REG_TM3CNT_H = 0;
     REG_TM3CNT_L = 0x8000;
-    stru_3000D18.field_0_1 = 6;
+    gGameBoyPlayerSerial.state = SERIAL_STATE_TIMED_OUT;
 }
 
-static u32 sub_801AEA0(u32 arg0) {
+static u32 encodeRumbleCommand(u32 command) {
     u32 result;
 
-    switch (stru_3000D18.field_0_6) {
+    switch (gGameBoyPlayerSerial.rumbleCommandShift) {
         case 0:
-            result = arg0;
+            result = command;
             break;
         case 1:
-            result = arg0 << 2;
+            result = command << 2;
             break;
         case 2:
-            result = arg0 << 4;
+            result = command << 4;
             break;
         case 3:
-            result = arg0 << 6;
+            result = command << 6;
             break;
     }
 
     return result;
 }
 
-// Returns whether the checksum of the received data is wrong.
-static u8 sub_801AEDC() {
-    u32 data = (stru_3000D18.field_8 >> 4) & 0xFFFFFFF;
-    u8 expected = stru_3000D18.field_8 & 0xF;
+/**
+ * Returns 1 if the checksum of the received packet is wrong.
+ */
+static u8 sio32VerifyChecksum() {
+    u32 data = (gGameBoyPlayerSerial.receivedPacket >> 4) & 0xFFFFFFF;
+    u8 expected = gGameBoyPlayerSerial.receivedPacket & 0xF;
     u8 checksum = data >> 24;
     u8 i;
 

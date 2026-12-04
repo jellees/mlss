@@ -72,7 +72,7 @@ struct GameState {
     u32 field_88A_4 : 1;
     u32 field_88A_5 : 1;
     s32 field_88A_6 : 2;
-    u32 field_88B_0 : 1;
+    u32 rumbleEnabled : 1;
     u32 field_88B_1 : 7;
     u8 field_88C_0 : 1;
     u8 field_88C_1 : 7;

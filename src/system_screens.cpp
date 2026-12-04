@@ -75,7 +75,7 @@ inline OptionsMenu::~OptionsMenu() {
 
     operator delete((void*)this->bbwi);
 
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     gGameState.rawInput.repeatInterval = 2;
     BUFFER_REG_DISPCNT = 0;
     BUFFER_REG_BLDCNT = BLDCNT_TGT1_OBJ | BLDCNT_EFFECT_NONE;
@@ -261,7 +261,7 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
     gGameState.rawInput.repeatInterval = 8;
     this->options_0 = a4;
 
-    sub_801A548();
+    startGameBoyPlayerSerial();
 
     odtr = new (0, "OTDR", 0) OptionsRenderer(8, "OTDR");
     this->odtr = odtr;
@@ -271,7 +271,7 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
     this->brightness = 16;
     this->winw = (int*)operator new[](2048, 1, "WINW", 0);
     this->options_4 =
-        gGameState.field_88A_4 | gGameState.field_88B_0 << 1 | dword_3000FFC->field_8_5 << 2;
+        gGameState.field_88A_4 | gGameState.rumbleEnabled << 1 | dword_3000FFC->field_8_5 << 2;
     this->field_1D = 0;
 
     dword_3001034(0, (void*)&this->popup, 8);
@@ -370,7 +370,7 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
         drawInfoMessages(i);
         sub_8017E34();
     }
-    sub_801A548();
+    startGameBoyPlayerSerial();
 
     BUFFER_REG_BG0CNT = 0x1805;
     BUFFER_REG_BG1CNT = 0x1901;
@@ -464,7 +464,7 @@ void OptionsMenu::update() {
                         } else {
                             if (gGameState.rawInput.pressed & DPAD_RIGHT) {
                                 this->options_4 &= ~OPTION_FLAGS_RUMBLE_FEATURE;
-                                gGameState.field_88B_0 = 0;
+                                gGameState.rumbleEnabled = 0;
                                 play_sfx_80195B4(95, -1);
                             }
                         }
@@ -525,9 +525,9 @@ void OptionsMenu::update() {
                     this->popup.isClosing = 1;
                     this->popup.zoomFrame = 7;
                     BUFFER_REG_DISPCNT &= ~DISPCNT_BG0_ON;
-                    gGameState.field_88B_0 = 1;
+                    gGameState.rumbleEnabled = 1;
                     this->field_1D = 16;
-                    sub_801ABE8(0, 16, 0);
+                    startTimedRumble(0, 16, 0);
                     play_sfx_80195B4(96, -1);
                     this->state = OPTS_STATE_SELECT_OPTION;
                 }
@@ -616,7 +616,7 @@ void OptionsMenu::update() {
 
 int OptionsMenu::save() {
     gGameState.field_88A_4 = ((this->options_4 >> OPTION_FLAGS_SHIFT_EASY_SLEEP) & 1) != 0;
-    gGameState.field_88B_0 = ((this->options_4 >> OPTION_FLAGS_SHIFT_RUMBLE_FEATURE) & 1) != 0;
+    gGameState.rumbleEnabled = ((this->options_4 >> OPTION_FLAGS_SHIFT_RUMBLE_FEATURE) & 1) != 0;
     dword_3000FFC->field_8_3 = ((this->options_4 >> OPTION_FLAGS_SHIFT_EASY_SLEEP) & 1) != 0;
     dword_3000FFC->field_8_4 = ((this->options_4 >> OPTION_FLAGS_SHIFT_RUMBLE_FEATURE) & 1) != 0;
     dword_3000FFC->field_8_5 = ((this->options_4 >> OPTION_FLAGS_SHIFT_AUTO_FEATURE) & 1) != 0;
@@ -1101,7 +1101,7 @@ void SaveClearScreen::update() {
                     gGameState.field_88C_0 = 1;
                     gGameState.field_8C0 = 0;
                     gGameState.field_88A_4 = 0;
-                    gGameState.field_88B_0 = 0;
+                    gGameState.rumbleEnabled = 0;
                     gGameState.field_88A_3 = 1;
                     sub_8018218(this->field_24 + 0xF000, (void*)0x6004020, 0x3C00, 0, 32);
                     sub_8018218(this->bwsw + 0x1000, (void*)0x6002000, 0x800, 0, 32);
@@ -1121,7 +1121,7 @@ void SaveClearScreen::update() {
                         gGameState.field_88C_0 = 1;
                         gGameState.field_8C0 = 0;
                         gGameState.field_88A_4 = 0;
-                        gGameState.field_88B_0 = 0;
+                        gGameState.rumbleEnabled = 0;
                         gGameState.field_88A_3 = 1;
                         ((s8*)off_839EC80)[REG_OFFSET_DISPCNT + 1] &= ~0x40;
                         sub_8018218(this->field_24 + 0xB400, (void*)0x6004020, 0x3C00, 0, 32);

@@ -1204,7 +1204,7 @@ void FieldManager::update() {
             field_12D_4 = 0;
             field_12C_2 = -2;
             sub_80297B8();
-            sub_801A548();
+            startGameBoyPlayerSerial();
             gBackgroundTask = NULL;
             byte_3000C24 = 0;
             break;
@@ -2665,7 +2665,7 @@ void FieldManager::sub_80273E4() {
 
 void FieldManager::sub_8027558() {
     ((Process*)dword_3000D44)->disable();
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     field_1FA = gGameState.field_89C;
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
@@ -2684,7 +2684,7 @@ void FieldManager::sub_8027558() {
 // Like sub_8027558, but with different arguments for sub_8122BA0.
 void FieldManager::sub_80275F4() {
     ((Process*)dword_3000D44)->disable();
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     field_1FA = gGameState.field_89C;
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
@@ -2702,7 +2702,7 @@ void FieldManager::sub_80275F4() {
 
 // Like sub_8027558, but deletes field_304 and starts a "SIGN" process for the current room.
 void FieldManager::startViewingSign() {
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     field_1FA = gGameState.field_89C;
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
@@ -2727,7 +2727,7 @@ void FieldManager::startViewingSign() {
 
 // Like startViewingSign, but ends with sub_812F5A4 instead of the "SIGN" process.
 void FieldManager::sub_802772C() {
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     field_1FA = gGameState.field_89C;
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
@@ -2813,7 +2813,7 @@ void FieldManager::setBattleParameters(int arg1, u8 monsterIndex, u8 arg3, int f
 void FieldManager::start_battle_8027AC4() {
     int i;
 
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     field_2B0 = field_2A9_2;
     if (brothersTogether) {
         field_2B1_2 = leadingBrother;
@@ -2912,7 +2912,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
     int i;
 
     sub_803C610();
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
 
     if (arg10 == true && !brothersTogether && !field_208_6 && field_2D8_0 == 0x1F) {
         field_2D8_0 = leadingBrother ^ 1;
@@ -2984,7 +2984,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
 void FieldManager::sub_802814C() {
     u8 result;
 
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     if (field_12D_4) {
         sub_80273E4();
         if (field_304 != NULL) {
@@ -3398,7 +3398,7 @@ void FieldManager::sub_8028EE8() {
 }
 
 void FieldManager::sub_8028EF4() {
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     delete this;
     sub_812F5D8(operator new(0x4AC, 0, "ENDD", 0), 8, "ENDD");
 }
@@ -3424,7 +3424,7 @@ void FieldManager::make_btl_8028F54() {
 }
 
 void FieldManager::sub_8028FBC() {
-    sub_801A6B0();
+    stopGameBoyPlayerSerial();
     sub_8019628(0);
     sub_80273E4();
     sub_80E8DC0();
@@ -4263,7 +4263,7 @@ void FieldManager::sub_802A740() {
             if (result != -1) {
                 if (leader->field_36C->hidden || leader->field_36C->id != 0x54) {
                     leader->sub_80497A8();
-                    sub_801ABE8(0, 0x1E, 0);
+                    startTimedRumble(0, 30, 0);
                 }
                 if (result & 0x80) {
                     leader->field_36C->xScale = 0xB3;
@@ -4274,7 +4274,7 @@ void FieldManager::sub_802A740() {
                 }
             } else if (!leader->field_36C->hidden && leader->field_36C->id == 0x54) {
                 sprite_remove(leader->field_36C);
-                sub_801AD3C();
+                hardStopRumble();
             }
         }
 
@@ -5030,7 +5030,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                                 && sub_803C544() > (*(u32*)((u8*)other + 0x22C) & 3))) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
-                                sub_801ABE8(0, 15, 0);
+                                startTimedRumble(0, 15, 0);
                                 play_sfx_80195B4(0x46, -1);
                             }
                         } else {
@@ -5052,7 +5052,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                                 && sub_803C544() > (*(u32*)((u8*)other + 0x22C) & 3))) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
-                                sub_801ABE8(0, 15, 0);
+                                startTimedRumble(0, 15, 0);
                                 play_sfx_80195B4(0x46, -1);
                             }
                         } else {
@@ -9241,7 +9241,7 @@ void FieldManager::sub_8036F84() {
             follower->state = leader->state = 115;
             field_26E = 20;
             leader->method7(1);
-            sub_801ABE8(0, 20, 0);
+            startTimedRumble(0, 20, 0);
             break;
 
         case 115:

@@ -646,15 +646,15 @@ s8 EventBase::sub_80EA854(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Calls sub_801ABE8(arguments[1], arguments[2], arguments[3]) if arguments[0] is 0.
+// Calls startTimedRumble(arguments[1], arguments[2], arguments[3]) if arguments[0] is 0.
 s8 EventBase::sub_80EA88C(EventThread* thread, s32* arguments) {
     if (*arguments++ == 0) {
-        sub_801ABE8(arguments[0], arguments[1], arguments[2]);
+        startTimedRumble(arguments[0], arguments[1], arguments[2]);
     }
     return true;
 }
 
-// Resets the game (arguments[0] = 0) or calls sub_801ADC0, sub_801AD80 or sub_801AD3C (1-3).
+// Resets the game (arguments[0] = 0) or calls startRumble, stopRumble or hardStopRumble (1-3).
 s8 EventBase::sub_80EA8A4(EventThread* thread, s32* arguments) {
     switch (arguments[0]) {
         case 0:
@@ -662,15 +662,15 @@ s8 EventBase::sub_80EA8A4(EventThread* thread, s32* arguments) {
             break;
 
         case 1:
-            sub_801ADC0();
+            startRumble();
             break;
 
         case 2:
-            sub_801AD80();
+            stopRumble();
             break;
 
         case 3:
-            sub_801AD3C();
+            hardStopRumble();
             break;
     }
     return true;

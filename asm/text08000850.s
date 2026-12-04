@@ -6387,7 +6387,7 @@ _08017E30: .4byte sub_801B034__8GameMode
 	thumb_func_start sub_8017E34
 sub_8017E34:
 	push {r4, r5, r6, r7, lr}
-	bl sub_801AC7C__Fv
+	bl updateRumble__Fv
 	bl sub_8018FC4
 	ldr r2, _08017E90 @ =0x0300034C
 	ldr r1, _08017E94 @ =0x0000088A

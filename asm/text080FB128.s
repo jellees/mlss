@@ -3111,7 +3111,7 @@ sub_80FC9A4:
 	mov r7, r8
 	push {r7}
 	mov r8, r0
-	bl sub_801A548__Fv
+	bl startGameBoyPlayerSerial__Fv
 	movs r2, #0x00
 	ldr r6, _080FCA80 @ =0x03000FD8
 _080FC9B4:
@@ -20205,7 +20205,7 @@ _08105732:
 	movs r0, #0x01
 	strh r0, [r4, #0x0E]
 _08105774:
-	bl sub_801A6B0__Fv
+	bl stopGameBoyPlayerSerial__Fv
 	movs r0, #0x00
 	str r0, [r6, #0x04]
 _0810577C:
