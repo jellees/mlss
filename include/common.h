@@ -444,8 +444,6 @@ void sub_8018818(void);
 void sub_812418C(void);
 u16 sub_8124270(u16, int);
 void sub_805A1A8(struct Process*);
-void sub_8122BA0(int, int);
-void sub_812F5A4(int, int);
 void stop_all_sfx_801959C(void);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);

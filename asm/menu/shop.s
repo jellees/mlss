@@ -3,8 +3,8 @@
 	.syntax unified
 	.text
 
-	thumb_func_start sub_812A9A0
-sub_812A9A0:
+	thumb_func_start __4ShopUcPciii
+__4ShopUcPciii:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0x0
 	adds r4, r3, #0x0
@@ -99,8 +99,8 @@ _0812AA68: .4byte 0x08211A90
 _0812AA6C: .4byte 0x08CDC408
 _0812AA70: .4byte 0x08211A98
 _0812AA74: .4byte 0x08211AA0
-	thumb_func_start sub_812AA78
-sub_812AA78:
+	thumb_func_start _._4Shop
+_._4Shop:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0x0
 	adds r6, r1, #0x0

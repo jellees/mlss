@@ -48811,7 +48811,7 @@ _08114A6A:
 	movs r0, #0x01
 	negs r0, r0
 	movs r1, #0x00
-	bl sub_8122BA0
+	bl createMenu
 _08114A74:
 	add sp, #0x010
 	pop {r4}

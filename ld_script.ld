@@ -77,13 +77,14 @@ SECTIONS
         asm/menu/text08116A2C.o(.text);
         asm/menu/menu.o(.text);
         asm/menu/text08121B5C.o(.text);
-        asm/menu/text08122BA0.o(.text);
+        src/menu/text08122BA0.o(.text);
+        asm/menu/text08122BFC.o(.text);
         asm/menu/text081233B4.o(.text);
         src/menu/load_menu.o(.text);
         src/menu/text08127BC8.o(.text);
         src/menu/save_menu.o(.text);
         asm/menu/shop.o(.text);
-        asm/menu/text0812F5A4.o(.text);
+        src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);
 
         asm/libagbsyscall.o(.text);
@@ -152,13 +153,14 @@ SECTIONS
         asm/menu/text08116A2C.o(.rodata);
         asm/menu/menu.o(.rodata);
         asm/menu/text08121B5C.o(.rodata);
-        asm/menu/text08122BA0.o(.rodata);
+        src/menu/text08122BA0.o(.rodata);
+        asm/menu/text08122BFC.o(.rodata);
         asm/menu/text081233B4.o(.rodata);
         src/menu/load_menu.o(.rodata);
         src/menu/text08127BC8.o(.rodata);
         src/menu/save_menu.o(.rodata);
         asm/menu/shop.o(.rodata);
-        asm/menu/text0812F5A4.o(.rodata);
+        src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
         src/eeprom.o(.rodata);
         *libc.a:syscalls.o(.rodata);
@@ -183,7 +185,7 @@ SECTIONS
         asm/event/field_event_script.o(.data);
         asm/data083BA4FC.o(.data);
         asm/menu/menu.o(.data);
-        asm/menu/text08122BA0.o(.data);
+        asm/menu/text08122BFC.o(.data);
         asm/menu/text081233B4.o(.data);
         asm/menu/shop.o(.data);
         asm/data083C0D98.o(.data);

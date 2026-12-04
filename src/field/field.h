@@ -29,7 +29,7 @@ enum FieldMode {
     FIELD_MODE_SURFBOARD_WARP = 8, // Take a surfboard exit
     FIELD_MODE_9 = 9,              // sub_8029024(0) + sub_8028FBC
     FIELD_MODE_BATTLE_TRANSITION = 10,
-    FIELD_MODE_MENU = 11, // Select pressed: opens a menu (sub_8122BA0)
+    FIELD_MODE_MENU = 11, // Select pressed: opens a menu (createMenu)
     FIELD_MODE_12 = 12,   // sub_8029070 + sub_80275F4
     FIELD_MODE_SIGN = 13,
     FIELD_MODE_SHOP = 14,

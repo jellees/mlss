@@ -21,6 +21,8 @@
 #include "sign.h"
 #include "game_mode.h"
 #include "menu/load_menu.h"
+#include "menu/text08122BA0.h"
+#include "menu/text0812F5A4.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -2678,10 +2680,10 @@ void FieldManager::sub_8027558() {
     if (gBackgroundTask == NULL) {
         gBackgroundTask = runDecompressJobs;
     }
-    sub_8122BA0(field_12C_2, 0);
+    createMenu(field_12C_2, 0);
 }
 
-// Like sub_8027558, but with different arguments for sub_8122BA0.
+// Like sub_8027558, but with different arguments for createMenu.
 void FieldManager::sub_80275F4() {
     ((Process*)dword_3000D44)->disable();
     stopGameBoyPlayerSerial();
@@ -2697,7 +2699,7 @@ void FieldManager::sub_80275F4() {
     if (gBackgroundTask == NULL) {
         gBackgroundTask = runDecompressJobs;
     }
-    sub_8122BA0(-1, 1);
+    createMenu(-1, 1);
 }
 
 // Like sub_8027558, but deletes field_304 and starts a "SIGN" process for the current room.
@@ -2725,7 +2727,7 @@ void FieldManager::startViewingSign() {
     new (0, "SIGN", 0) Sign(8, "SIGN", roomId);
 }
 
-// Like startViewingSign, but ends with sub_812F5A4 instead of the "SIGN" process.
+// Like startViewingSign, but ends with createShop instead of the "SIGN" process.
 void FieldManager::sub_802772C() {
     stopGameBoyPlayerSerial();
     field_1FA = gGameState.field_89C;
@@ -2742,7 +2744,7 @@ void FieldManager::sub_802772C() {
     if (gBackgroundTask == NULL) {
         gBackgroundTask = runDecompressJobs;
     }
-    sub_812F5A4(field_12D_1, field_12D_2);
+    createShop(field_12D_1, field_12D_2);
 }
 
 // https://decomp.me/scratch/TODO
@@ -3466,7 +3468,7 @@ void FieldManager::sub_8029080() {
     if (gBackgroundTask == NULL) {
         gBackgroundTask = runDecompressJobs;
     }
-    sub_8122BA0(field_12C_2, 0);
+    createMenu(field_12C_2, 0);
     field_12C_2 = -2;
 }
 
