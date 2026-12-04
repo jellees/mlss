@@ -194,6 +194,10 @@ SECTIONS
         asm/menu/text081233B4.o(.data);
         asm/menu/shop.o(.data);
         asm/data083C0D98.o(.data);
+        asm/sound_samples.o(.data);
+        /* Edited samples can be smaller, but the rest of the ROM can't move yet */
+        . = 0x00ABDA20;
+
         asm/libgcc2_data.o(.data);
         *libc.a:mallocr.o(.data);
         *libc.a:impure.o(.data);

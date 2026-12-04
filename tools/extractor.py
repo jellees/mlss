@@ -6,6 +6,7 @@
 #   foo.bin             raw bytes
 #   foo.gbapal          raw GBA palette
 #   foo.pal             GBA palette as an editable JASC palette, converted with gbagfx
+#   foo.wav             sound sample, converted with wav2sample
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
@@ -28,6 +29,7 @@
 import argparse
 import json
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -42,6 +44,8 @@ ROM_BASE = 0x08000000
 
 GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
 PALETTE_SUFFIX = ".pal"
+SAMPLE_SUFFIX = ".wav"
+SAMPLE_FLAG_LOOP = 0x40000000
 
 
 def read_entry(rom: bytes, entry: dict, region: str) -> bytes | None:
@@ -133,6 +137,30 @@ def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict, tem
     gbagfx(*args)
 
 
+def extract_sample(entry: dict, data: bytes, output: Path) -> None:
+    """The sample format is described in tools/wav2sample/wav2sample.c."""
+    flags, rate, loop_start, length = struct.unpack_from("<4I", data)
+    samples = data[16:]
+    if length != len(samples):
+        sys.exit(f"{entry['path']}: size is {len(data)}, but the sample has {length} bytes of data")
+    # The build couldn't recreate these.
+    if flags not in (0, SAMPLE_FLAG_LOOP) or rate % 1024 != 0 or (flags == 0 and loop_start != 0):
+        sys.exit(f"{entry['path']}: unexpected sample header")
+    rate //= 1024
+
+    def chunk(name: bytes, content: bytes) -> bytes:
+        return name + struct.pack("<I", len(content)) + content + b"\0" * (len(content) % 2)
+
+    wav = b"WAVE" + chunk(b"fmt ", struct.pack("<HHIIHH", 1, 1, rate, rate, 1, 8))
+    wav += chunk(b"data", samples)
+    if flags & SAMPLE_FLAG_LOOP:
+        # Sampler chunk: the sample period in nanoseconds, the key that plays the sample at its own
+        # pitch (60) and one forward loop. The end of the loop is the last sample that is played.
+        sampler = struct.pack("<9I", 0, 0, round(1_000_000_000 / rate), 60, 0, 0, 0, 1, 0)
+        wav += chunk(b"smpl", sampler + struct.pack("<6I", 0, 0, loop_start, length - 1, 0, 0))
+    output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
+
+
 def make_rules(entry: dict, out_dir: Path) -> str | None:
     """Returns the gbagfx flags the Makefile needs to turn the png back into binary data."""
     flags = []
@@ -191,6 +219,8 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                 extract_graphics(entry, data, output, palettes, Path(temp))
             elif path.endswith(PALETTE_SUFFIX):
                 extract_palette(entry, data, output, Path(temp))
+            elif path.endswith(SAMPLE_SUFFIX):
+                extract_sample(entry, data, output)
             else:
                 output.write_bytes(data)
             extracted += 1

@@ -183464,7 +183464,7 @@ sub_819A398:
 	mov r3, r8
 	push {r3, r5, r7}
 	ldrh r2, [r6, #0x02]
-	ldr r1, _0819A644 @ =0x08A806B8
+	ldr r1, _0819A644 @ =dSamples
 	lsls r0, r2, #0x11
 	lsrs r0, r0, #0x0F
 	ldr r7, [r1, r0]
@@ -183686,7 +183686,7 @@ _0819A63A:
 	bx lr
 _0819A63C: .4byte 0x03001B50
 _0819A640: .4byte 0x0300117C
-_0819A644: .4byte 0x08A806B8
+_0819A644: .4byte dSamples
 _0819A648: .4byte 0x03001080
 _0819A64C: .4byte 0x0300111C
 _0819A650: .4byte 0x03001080

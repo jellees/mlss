@@ -151,5 +151,1060 @@
         "path": "game_boy_player/logo_tilemap.bin",
         "addr": {"us": "0x081E19F4"},
         "size": 1280
+    },
+    {
+        "path": "sound/sample_000.wav",
+        "addr": {"us": "0x08A80A68"},
+        "size": 10687
+    },
+    {
+        "path": "sound/sample_001.wav",
+        "addr": {"us": "0x08A83428"},
+        "size": 21568
+    },
+    {
+        "path": "sound/sample_002.wav",
+        "addr": {"us": "0x08A88868"},
+        "size": 22222
+    },
+    {
+        "path": "sound/sample_003.wav",
+        "addr": {"us": "0x08A8DF38"},
+        "size": 6877
+    },
+    {
+        "path": "sound/sample_004.wav",
+        "addr": {"us": "0x08A8FA18"},
+        "size": 10727
+    },
+    {
+        "path": "sound/sample_005.wav",
+        "addr": {"us": "0x08A92400"},
+        "size": 3481
+    },
+    {
+        "path": "sound/sample_006.wav",
+        "addr": {"us": "0x08A9319C"},
+        "size": 6450
+    },
+    {
+        "path": "sound/sample_007.wav",
+        "addr": {"us": "0x08A94AD0"},
+        "size": 12528
+    },
+    {
+        "path": "sound/sample_008.wav",
+        "addr": {"us": "0x08A97BC0"},
+        "size": 7840
+    },
+    {
+        "path": "sound/sample_009.wav",
+        "addr": {"us": "0x08A99A60"},
+        "size": 10176
+    },
+    {
+        "path": "sound/sample_010.wav",
+        "addr": {"us": "0x08A9C220"},
+        "size": 15510
+    },
+    {
+        "path": "sound/sample_011.wav",
+        "addr": {"us": "0x08A9FEB8"},
+        "size": 10727
+    },
+    {
+        "path": "sound/sample_012.wav",
+        "addr": {"us": "0x08AA28A0"},
+        "size": 8139
+    },
+    {
+        "path": "sound/sample_013.wav",
+        "addr": {"us": "0x08AA486C"},
+        "size": 9585
+    },
+    {
+        "path": "sound/sample_014.wav",
+        "addr": {"us": "0x08AA6DE0"},
+        "size": 10704
+    },
+    {
+        "path": "sound/sample_015.wav",
+        "addr": {"us": "0x08AA97B0"},
+        "size": 15984
+    },
+    {
+        "path": "sound/sample_016.wav",
+        "addr": {"us": "0x08AAD620"},
+        "size": 12052
+    },
+    {
+        "path": "sound/sample_017.wav",
+        "addr": {"us": "0x08AB0534"},
+        "size": 11034
+    },
+    {
+        "path": "sound/sample_018.wav",
+        "addr": {"us": "0x08AB3050"},
+        "size": 11892
+    },
+    {
+        "path": "sound/sample_019.wav",
+        "addr": {"us": "0x08AB5EC4"},
+        "size": 4973
+    },
+    {
+        "path": "sound/sample_020.wav",
+        "addr": {"us": "0x08AB7234"},
+        "size": 5448
+    },
+    {
+        "path": "sound/sample_021.wav",
+        "addr": {"us": "0x08AB877C"},
+        "size": 11602
+    },
+    {
+        "path": "sound/sample_022.wav",
+        "addr": {"us": "0x08ABB4D0"},
+        "size": 5868
+    },
+    {
+        "path": "sound/sample_023.wav",
+        "addr": {"us": "0x08ABCBBC"},
+        "size": 7919
+    },
+    {
+        "path": "sound/sample_024.wav",
+        "addr": {"us": "0x08ABEAAC"},
+        "size": 6944
+    },
+    {
+        "path": "sound/sample_025.wav",
+        "addr": {"us": "0x08AC05CC"},
+        "size": 26896
+    },
+    {
+        "path": "sound/sample_026.wav",
+        "addr": {"us": "0x08AC6EDC"},
+        "size": 13314
+    },
+    {
+        "path": "sound/sample_027.wav",
+        "addr": {"us": "0x08ACA2E0"},
+        "size": 9550
+    },
+    {
+        "path": "sound/sample_028.wav",
+        "addr": {"us": "0x08ACC830"},
+        "size": 7980
+    },
+    {
+        "path": "sound/sample_029.wav",
+        "addr": {"us": "0x08ACE75C"},
+        "size": 5664
+    },
+    {
+        "path": "sound/sample_030.wav",
+        "addr": {"us": "0x08ACFD7C"},
+        "size": 9648
+    },
+    {
+        "path": "sound/sample_031.wav",
+        "addr": {"us": "0x08AD232C"},
+        "size": 10712
+    },
+    {
+        "path": "sound/sample_032.wav",
+        "addr": {"us": "0x08AD4D04"},
+        "size": 9772
+    },
+    {
+        "path": "sound/sample_033.wav",
+        "addr": {"us": "0x08AD7330"},
+        "size": 35191
+    },
+    {
+        "path": "sound/sample_034.wav",
+        "addr": {"us": "0x08ADFCA8"},
+        "size": 3399
+    },
+    {
+        "path": "sound/sample_035.wav",
+        "addr": {"us": "0x08AE09F0"},
+        "size": 8449
+    },
+    {
+        "path": "sound/sample_036.wav",
+        "addr": {"us": "0x08AE2AF4"},
+        "size": 9370
+    },
+    {
+        "path": "sound/sample_037.wav",
+        "addr": {"us": "0x08AE4F90"},
+        "size": 7800
+    },
+    {
+        "path": "sound/sample_038.wav",
+        "addr": {"us": "0x08AE6E08"},
+        "size": 16544
+    },
+    {
+        "path": "sound/sample_039.wav",
+        "addr": {"us": "0x08AEAEA8"},
+        "size": 8655
+    },
+    {
+        "path": "sound/sample_040.wav",
+        "addr": {"us": "0x08AED078"},
+        "size": 2799
+    },
+    {
+        "path": "sound/sample_041.wav",
+        "addr": {"us": "0x08AEDB68"},
+        "size": 13223
+    },
+    {
+        "path": "sound/sample_042.wav",
+        "addr": {"us": "0x08AF0F10"},
+        "size": 3040
+    },
+    {
+        "path": "sound/sample_043.wav",
+        "addr": {"us": "0x08AF1AF0"},
+        "size": 2176
+    },
+    {
+        "path": "sound/sample_044.wav",
+        "addr": {"us": "0x08AF2370"},
+        "size": 5113
+    },
+    {
+        "path": "sound/sample_045.wav",
+        "addr": {"us": "0x08AF376C"},
+        "size": 15812
+    },
+    {
+        "path": "sound/sample_046.wav",
+        "addr": {"us": "0x08AF7530"},
+        "size": 6356
+    },
+    {
+        "path": "sound/sample_047.wav",
+        "addr": {"us": "0x08AF8E04"},
+        "size": 4631
+    },
+    {
+        "path": "sound/sample_048.wav",
+        "addr": {"us": "0x08AFA01C"},
+        "size": 18002
+    },
+    {
+        "path": "sound/sample_049.wav",
+        "addr": {"us": "0x08AFE670"},
+        "size": 14182
+    },
+    {
+        "path": "sound/sample_050.wav",
+        "addr": {"us": "0x08B01DD8"},
+        "size": 20784
+    },
+    {
+        "path": "sound/sample_051.wav",
+        "addr": {"us": "0x08B06F08"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_052.wav",
+        "addr": {"us": "0x08B10558"},
+        "size": 9982
+    },
+    {
+        "path": "sound/sample_053.wav",
+        "addr": {"us": "0x08B12C58"},
+        "size": 12000
+    },
+    {
+        "path": "sound/sample_054.wav",
+        "addr": {"us": "0x08B15B38"},
+        "size": 14455
+    },
+    {
+        "path": "sound/sample_055.wav",
+        "addr": {"us": "0x08B193B0"},
+        "size": 12465
+    },
+    {
+        "path": "sound/sample_056.wav",
+        "addr": {"us": "0x08B1C464"},
+        "size": 4612
+    },
+    {
+        "path": "sound/sample_057.wav",
+        "addr": {"us": "0x08B1D668"},
+        "size": 16996
+    },
+    {
+        "path": "sound/sample_058.wav",
+        "addr": {"us": "0x08B218CC"},
+        "size": 15806
+    },
+    {
+        "path": "sound/sample_059.wav",
+        "addr": {"us": "0x08B2568C"},
+        "size": 13196
+    },
+    {
+        "path": "sound/sample_060.wav",
+        "addr": {"us": "0x08B28A18"},
+        "size": 14615
+    },
+    {
+        "path": "sound/sample_061.wav",
+        "addr": {"us": "0x08B2C330"},
+        "size": 3545
+    },
+    {
+        "path": "sound/sample_062.wav",
+        "addr": {"us": "0x08B2D10C"},
+        "size": 4221
+    },
+    {
+        "path": "sound/sample_063.wav",
+        "addr": {"us": "0x08B2E18C"},
+        "size": 11088
+    },
+    {
+        "path": "sound/sample_064.wav",
+        "addr": {"us": "0x08B30CDC"},
+        "size": 8258
+    },
+    {
+        "path": "sound/sample_065.wav",
+        "addr": {"us": "0x08B32D20"},
+        "size": 8042
+    },
+    {
+        "path": "sound/sample_066.wav",
+        "addr": {"us": "0x08B34C8C"},
+        "size": 6586
+    },
+    {
+        "path": "sound/sample_067.wav",
+        "addr": {"us": "0x08B36648"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_068.wav",
+        "addr": {"us": "0x08B3FC98"},
+        "size": 7164
+    },
+    {
+        "path": "sound/sample_069.wav",
+        "addr": {"us": "0x08B41894"},
+        "size": 6654
+    },
+    {
+        "path": "sound/sample_070.wav",
+        "addr": {"us": "0x08B43294"},
+        "size": 33122
+    },
+    {
+        "path": "sound/sample_071.wav",
+        "addr": {"us": "0x08B4B3F8"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_072.wav",
+        "addr": {"us": "0x08B54A48"},
+        "size": 10232
+    },
+    {
+        "path": "sound/sample_073.wav",
+        "addr": {"us": "0x08B57240"},
+        "size": 14144
+    },
+    {
+        "path": "sound/sample_074.wav",
+        "addr": {"us": "0x08B5A980"},
+        "size": 22072
+    },
+    {
+        "path": "sound/sample_075.wav",
+        "addr": {"us": "0x08B5FFB8"},
+        "size": 7490
+    },
+    {
+        "path": "sound/sample_076.wav",
+        "addr": {"us": "0x08B61CFC"},
+        "size": 11180
+    },
+    {
+        "path": "sound/sample_077.wav",
+        "addr": {"us": "0x08B648A8"},
+        "size": 12430
+    },
+    {
+        "path": "sound/sample_078.wav",
+        "addr": {"us": "0x08B67938"},
+        "size": 11698
+    },
+    {
+        "path": "sound/sample_079.wav",
+        "addr": {"us": "0x08B6A6EC"},
+        "size": 12504
+    },
+    {
+        "path": "sound/sample_080.wav",
+        "addr": {"us": "0x08B6D7C4"},
+        "size": 11004
+    },
+    {
+        "path": "sound/sample_081.wav",
+        "addr": {"us": "0x08B702C0"},
+        "size": 12264
+    },
+    {
+        "path": "sound/sample_082.wav",
+        "addr": {"us": "0x08B732A8"},
+        "size": 7143
+    },
+    {
+        "path": "sound/sample_083.wav",
+        "addr": {"us": "0x08B74E90"},
+        "size": 7536
+    },
+    {
+        "path": "sound/sample_084.wav",
+        "addr": {"us": "0x08B76C00"},
+        "size": 10660
+    },
+    {
+        "path": "sound/sample_085.wav",
+        "addr": {"us": "0x08B795A4"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_086.wav",
+        "addr": {"us": "0x08B82BF4"},
+        "size": 5819
+    },
+    {
+        "path": "sound/sample_087.wav",
+        "addr": {"us": "0x08B842B0"},
+        "size": 6231
+    },
+    {
+        "path": "sound/sample_088.wav",
+        "addr": {"us": "0x08B85B08"},
+        "size": 8340
+    },
+    {
+        "path": "sound/sample_089.wav",
+        "addr": {"us": "0x08B87B9C"},
+        "size": 8944
+    },
+    {
+        "path": "sound/sample_090.wav",
+        "addr": {"us": "0x08B89E8C"},
+        "size": 14400
+    },
+    {
+        "path": "sound/sample_091.wav",
+        "addr": {"us": "0x08B8D6CC"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_092.wav",
+        "addr": {"us": "0x08B96D1C"},
+        "size": 38480
+    },
+    {
+        "path": "sound/sample_093.wav",
+        "addr": {"us": "0x08BA036C"},
+        "size": 6944
+    },
+    {
+        "path": "sound/sample_094.wav",
+        "addr": {"us": "0x08BA1E8C"},
+        "size": 20490
+    },
+    {
+        "path": "sound/sample_095.wav",
+        "addr": {"us": "0x08BA6E98"},
+        "size": 6778
+    },
+    {
+        "path": "sound/sample_096.wav",
+        "addr": {"us": "0x08BA8914"},
+        "size": 9344
+    },
+    {
+        "path": "sound/sample_097.wav",
+        "addr": {"us": "0x08BAAD94"},
+        "size": 6654
+    },
+    {
+        "path": "sound/sample_098.wav",
+        "addr": {"us": "0x08BAC794"},
+        "size": 32465
+    },
+    {
+        "path": "sound/sample_099.wav",
+        "addr": {"us": "0x08BB4668"},
+        "size": 16864
+    },
+    {
+        "path": "sound/sample_100.wav",
+        "addr": {"us": "0x08BB8848"},
+        "size": 1881
+    },
+    {
+        "path": "sound/sample_101.wav",
+        "addr": {"us": "0x08BB8FA4"},
+        "size": 4899
+    },
+    {
+        "path": "sound/sample_102.wav",
+        "addr": {"us": "0x08BBA2C8"},
+        "size": 5114
+    },
+    {
+        "path": "sound/sample_103.wav",
+        "addr": {"us": "0x08BBB6C4"},
+        "size": 11344
+    },
+    {
+        "path": "sound/sample_104.wav",
+        "addr": {"us": "0x08BBE314"},
+        "size": 5114
+    },
+    {
+        "path": "sound/sample_105.wav",
+        "addr": {"us": "0x08BBF710"},
+        "size": 1844
+    },
+    {
+        "path": "sound/sample_106.wav",
+        "addr": {"us": "0x08BBFE44"},
+        "size": 1228
+    },
+    {
+        "path": "sound/sample_108.wav",
+        "addr": {"us": "0x08BC0310"},
+        "size": 1184
+    },
+    {
+        "path": "sound/sample_110.wav",
+        "addr": {"us": "0x08BC07B0"},
+        "size": 5288
+    },
+    {
+        "path": "sound/sample_111.wav",
+        "addr": {"us": "0x08BC1C58"},
+        "size": 2531
+    },
+    {
+        "path": "sound/sample_112.wav",
+        "addr": {"us": "0x08BC263C"},
+        "size": 12792
+    },
+    {
+        "path": "sound/sample_114.wav",
+        "addr": {"us": "0x08BC5834"},
+        "size": 15621
+    },
+    {
+        "path": "sound/sample_120.wav",
+        "addr": {"us": "0x08BC953C"},
+        "size": 953
+    },
+    {
+        "path": "sound/sample_121.wav",
+        "addr": {"us": "0x08BC98F8"},
+        "size": 1743
+    },
+    {
+        "path": "sound/sample_122.wav",
+        "addr": {"us": "0x08BC9FC8"},
+        "size": 2296
+    },
+    {
+        "path": "sound/sample_123.wav",
+        "addr": {"us": "0x08BCA8C0"},
+        "size": 5348
+    },
+    {
+        "path": "sound/sample_124.wav",
+        "addr": {"us": "0x08BCBDA4"},
+        "size": 1649
+    },
+    {
+        "path": "sound/sample_125.wav",
+        "addr": {"us": "0x08BCC418"},
+        "size": 6629
+    },
+    {
+        "path": "sound/sample_143.wav",
+        "addr": {"us": "0x08BCDE00"},
+        "size": 1875
+    },
+    {
+        "path": "sound/sample_144.wav",
+        "addr": {"us": "0x08BCE554"},
+        "size": 2376
+    },
+    {
+        "path": "sound/sample_145.wav",
+        "addr": {"us": "0x08BCEE9C"},
+        "size": 3604
+    },
+    {
+        "path": "sound/sample_146.wav",
+        "addr": {"us": "0x08BCFCB0"},
+        "size": 724
+    },
+    {
+        "path": "sound/sample_147.wav",
+        "addr": {"us": "0x08BCFF84"},
+        "size": 4409
+    },
+    {
+        "path": "sound/sample_148.wav",
+        "addr": {"us": "0x08BD10C0"},
+        "size": 15695
+    },
+    {
+        "path": "sound/sample_149.wav",
+        "addr": {"us": "0x08BD4E10"},
+        "size": 2859
+    },
+    {
+        "path": "sound/sample_150.wav",
+        "addr": {"us": "0x08BD593C"},
+        "size": 8592
+    },
+    {
+        "path": "sound/sample_151.wav",
+        "addr": {"us": "0x08BD7ACC"},
+        "size": 18916
+    },
+    {
+        "path": "sound/sample_152.wav",
+        "addr": {"us": "0x08BDC4B0"},
+        "size": 14816
+    },
+    {
+        "path": "sound/sample_153.wav",
+        "addr": {"us": "0x08BDFE90"},
+        "size": 16368
+    },
+    {
+        "path": "sound/sample_154.wav",
+        "addr": {"us": "0x08BE3E80"},
+        "size": 9016
+    },
+    {
+        "path": "sound/sample_155.wav",
+        "addr": {"us": "0x08BE61B8"},
+        "size": 7735
+    },
+    {
+        "path": "sound/sample_156.wav",
+        "addr": {"us": "0x08BE7FF0"},
+        "size": 8640
+    },
+    {
+        "path": "sound/sample_157.wav",
+        "addr": {"us": "0x08BEA1B0"},
+        "size": 10970
+    },
+    {
+        "path": "sound/sample_158.wav",
+        "addr": {"us": "0x08BECC8C"},
+        "size": 7751
+    },
+    {
+        "path": "sound/sample_159.wav",
+        "addr": {"us": "0x08BEEAD4"},
+        "size": 9256
+    },
+    {
+        "path": "sound/sample_160.wav",
+        "addr": {"us": "0x08BF0EFC"},
+        "size": 8659
+    },
+    {
+        "path": "sound/sample_161.wav",
+        "addr": {"us": "0x08BF30D0"},
+        "size": 9014
+    },
+    {
+        "path": "sound/sample_162.wav",
+        "addr": {"us": "0x08BF5408"},
+        "size": 11107
+    },
+    {
+        "path": "sound/sample_163.wav",
+        "addr": {"us": "0x08BF7F6C"},
+        "size": 8585
+    },
+    {
+        "path": "sound/sample_164.wav",
+        "addr": {"us": "0x08BFA0F8"},
+        "size": 18236
+    },
+    {
+        "path": "sound/sample_165.wav",
+        "addr": {"us": "0x08BFE834"},
+        "size": 7600
+    },
+    {
+        "path": "sound/sample_166.wav",
+        "addr": {"us": "0x08C005E4"},
+        "size": 12624
+    },
+    {
+        "path": "sound/sample_167.wav",
+        "addr": {"us": "0x08C03734"},
+        "size": 11988
+    },
+    {
+        "path": "sound/sample_168.wav",
+        "addr": {"us": "0x08C06608"},
+        "size": 14988
+    },
+    {
+        "path": "sound/sample_169.wav",
+        "addr": {"us": "0x08C0A094"},
+        "size": 12576
+    },
+    {
+        "path": "sound/sample_170.wav",
+        "addr": {"us": "0x08C0D1B4"},
+        "size": 13380
+    },
+    {
+        "path": "sound/sample_171.wav",
+        "addr": {"us": "0x08C105F8"},
+        "size": 7409
+    },
+    {
+        "path": "sound/sample_172.wav",
+        "addr": {"us": "0x08C122EC"},
+        "size": 7690
+    },
+    {
+        "path": "sound/sample_173.wav",
+        "addr": {"us": "0x08C140F8"},
+        "size": 7699
+    },
+    {
+        "path": "sound/sample_174.wav",
+        "addr": {"us": "0x08C15F0C"},
+        "size": 3496
+    },
+    {
+        "path": "sound/sample_175.wav",
+        "addr": {"us": "0x08C16CB4"},
+        "size": 6517
+    },
+    {
+        "path": "sound/sample_176.wav",
+        "addr": {"us": "0x08C1862C"},
+        "size": 9708
+    },
+    {
+        "path": "sound/sample_177.wav",
+        "addr": {"us": "0x08C1AC18"},
+        "size": 9753
+    },
+    {
+        "path": "sound/sample_178.wav",
+        "addr": {"us": "0x08C1D234"},
+        "size": 6812
+    },
+    {
+        "path": "sound/sample_179.wav",
+        "addr": {"us": "0x08C1ECD0"},
+        "size": 9344
+    },
+    {
+        "path": "sound/sample_180.wav",
+        "addr": {"us": "0x08C21150"},
+        "size": 25784
+    },
+    {
+        "path": "sound/sample_181.wav",
+        "addr": {"us": "0x08C27608"},
+        "size": 9370
+    },
+    {
+        "path": "sound/sample_182.wav",
+        "addr": {"us": "0x08C29AA4"},
+        "size": 76456
+    },
+    {
+        "path": "sound/sample_183.wav",
+        "addr": {"us": "0x08C3C54C"},
+        "size": 53120
+    },
+    {
+        "path": "sound/sample_184.wav",
+        "addr": {"us": "0x08C494CC"},
+        "size": 12442
+    },
+    {
+        "path": "sound/sample_185.wav",
+        "addr": {"us": "0x08C4C568"},
+        "size": 11998
+    },
+    {
+        "path": "sound/sample_186.wav",
+        "addr": {"us": "0x08C4F448"},
+        "size": 6304
+    },
+    {
+        "path": "sound/sample_187.wav",
+        "addr": {"us": "0x08C50CE8"},
+        "size": 17767
+    },
+    {
+        "path": "sound/sample_188.wav",
+        "addr": {"us": "0x08C55250"},
+        "size": 5856
+    },
+    {
+        "path": "sound/sample_189.wav",
+        "addr": {"us": "0x08C56930"},
+        "size": 11327
+    },
+    {
+        "path": "sound/sample_190.wav",
+        "addr": {"us": "0x08C59570"},
+        "size": 8680
+    },
+    {
+        "path": "sound/sample_191.wav",
+        "addr": {"us": "0x08C5B758"},
+        "size": 9900
+    },
+    {
+        "path": "sound/sample_192.wav",
+        "addr": {"us": "0x08C5DE04"},
+        "size": 14760
+    },
+    {
+        "path": "sound/sample_193.wav",
+        "addr": {"us": "0x08C617AC"},
+        "size": 14052
+    },
+    {
+        "path": "sound/sample_194.wav",
+        "addr": {"us": "0x08C64E90"},
+        "size": 7496
+    },
+    {
+        "path": "sound/sample_195.wav",
+        "addr": {"us": "0x08C66BD8"},
+        "size": 18864
+    },
+    {
+        "path": "sound/sample_196.wav",
+        "addr": {"us": "0x08C6B588"},
+        "size": 9568
+    },
+    {
+        "path": "sound/sample_197.wav",
+        "addr": {"us": "0x08C6DAE8"},
+        "size": 26792
+    },
+    {
+        "path": "sound/sample_198.wav",
+        "addr": {"us": "0x08C74390"},
+        "size": 15876
+    },
+    {
+        "path": "sound/sample_199.wav",
+        "addr": {"us": "0x08C78194"},
+        "size": 5512
+    },
+    {
+        "path": "sound/sample_200.wav",
+        "addr": {"us": "0x08C7971C"},
+        "size": 25232
+    },
+    {
+        "path": "sound/sample_201.wav",
+        "addr": {"us": "0x08C7F9AC"},
+        "size": 7184
+    },
+    {
+        "path": "sound/sample_202.wav",
+        "addr": {"us": "0x08C815BC"},
+        "size": 10654
+    },
+    {
+        "path": "sound/sample_203.wav",
+        "addr": {"us": "0x08C83F5C"},
+        "size": 10272
+    },
+    {
+        "path": "sound/sample_204.wav",
+        "addr": {"us": "0x08C8677C"},
+        "size": 12220
+    },
+    {
+        "path": "sound/sample_205.wav",
+        "addr": {"us": "0x08C89738"},
+        "size": 16898
+    },
+    {
+        "path": "sound/sample_206.wav",
+        "addr": {"us": "0x08C8D93C"},
+        "size": 15544
+    },
+    {
+        "path": "sound/sample_207.wav",
+        "addr": {"us": "0x08C915F4"},
+        "size": 13160
+    },
+    {
+        "path": "sound/sample_208.wav",
+        "addr": {"us": "0x08C9495C"},
+        "size": 4784
+    },
+    {
+        "path": "sound/sample_209.wav",
+        "addr": {"us": "0x08C95C0C"},
+        "size": 13432
+    },
+    {
+        "path": "sound/sample_210.wav",
+        "addr": {"us": "0x08C99084"},
+        "size": 6336
+    },
+    {
+        "path": "sound/sample_211.wav",
+        "addr": {"us": "0x08C9A944"},
+        "size": 11740
+    },
+    {
+        "path": "sound/sample_212.wav",
+        "addr": {"us": "0x08C9D720"},
+        "size": 5926
+    },
+    {
+        "path": "sound/sample_213.wav",
+        "addr": {"us": "0x08C9EE48"},
+        "size": 14084
+    },
+    {
+        "path": "sound/sample_214.wav",
+        "addr": {"us": "0x08CA254C"},
+        "size": 10544
+    },
+    {
+        "path": "sound/sample_215.wav",
+        "addr": {"us": "0x08CA4E7C"},
+        "size": 21520
+    },
+    {
+        "path": "sound/sample_216.wav",
+        "addr": {"us": "0x08CAA28C"},
+        "size": 10248
+    },
+    {
+        "path": "sound/sample_217.wav",
+        "addr": {"us": "0x08CACA94"},
+        "size": 7376
+    },
+    {
+        "path": "sound/sample_218.wav",
+        "addr": {"us": "0x08CAE764"},
+        "size": 8993
+    },
+    {
+        "path": "sound/sample_219.wav",
+        "addr": {"us": "0x08CB0A88"},
+        "size": 13652
+    },
+    {
+        "path": "sound/sample_220.wav",
+        "addr": {"us": "0x08CB3FDC"},
+        "size": 7856
+    },
+    {
+        "path": "sound/sample_221.wav",
+        "addr": {"us": "0x08CB5E8C"},
+        "size": 12433
+    },
+    {
+        "path": "sound/sample_222.wav",
+        "addr": {"us": "0x08CB8F20"},
+        "size": 6621
+    },
+    {
+        "path": "sound/sample_223.wav",
+        "addr": {"us": "0x08CBA900"},
+        "size": 4856
+    },
+    {
+        "path": "sound/sample_224.wav",
+        "addr": {"us": "0x08CBBBF8"},
+        "size": 4207
+    },
+    {
+        "path": "sound/sample_225.wav",
+        "addr": {"us": "0x08CBCC68"},
+        "size": 15503
+    },
+    {
+        "path": "sound/sample_226.wav",
+        "addr": {"us": "0x08CC08F8"},
+        "size": 7208
+    },
+    {
+        "path": "sound/sample_227.wav",
+        "addr": {"us": "0x08CC2520"},
+        "size": 16312
+    },
+    {
+        "path": "sound/sample_228.wav",
+        "addr": {"us": "0x08CC64D8"},
+        "size": 12752
+    },
+    {
+        "path": "sound/sample_229.wav",
+        "addr": {"us": "0x08CC96A8"},
+        "size": 11502
+    },
+    {
+        "path": "sound/sample_230.wav",
+        "addr": {"us": "0x08CCC398"},
+        "size": 8264
+    },
+    {
+        "path": "sound/sample_231.wav",
+        "addr": {"us": "0x08CCE3E0"},
+        "size": 17032
+    },
+    {
+        "path": "sound/sample_232.wav",
+        "addr": {"us": "0x08CD2668"},
+        "size": 4635
+    },
+    {
+        "path": "sound/sample_233.wav",
+        "addr": {"us": "0x08CD3884"},
+        "size": 14786
+    },
+    {
+        "path": "sound/sample_234.wav",
+        "addr": {"us": "0x08CD7248"},
+        "size": 10974
+    },
+    {
+        "path": "sound/sample_235.wav",
+        "addr": {"us": "0x08CD9D28"},
+        "size": 6403
     }
 ]

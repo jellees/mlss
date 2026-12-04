@@ -20,6 +20,7 @@ CC1				:= tools/agbcc/bin/agbcc
 CC1PLUS			:= tools/agbcc/bin/agbcp
 GFX				:= tools/gbagfx/gbagfx
 BIN2INC			:= tools/bin2inc/bin2inc
+WAV2SAMPLE		:= tools/wav2sample/wav2sample
 
 # Libaries
 LIBC   := tools/agbcc/lib/libc.a
@@ -59,6 +60,9 @@ CXX_DEPS := $(patsubst $(C_SUBDIR)/%.cpp,$(C_BUILDDIR)/%.d,$(CXX_SRCS))
 ASSET_DIR  := assets
 ASSET_INCS := $(shell grep -rhoE '^\s*\#include "$(ASSET_DIR)/[^"]+"' $(C_SUBDIR) include | cut -d'"' -f2)
 
+# Sound samples, included by asm/sound_samples.s
+SAMPLES := $(shell sed -nE 's|^\s+sample (sample_\w+).*|$(ASSET_DIR)/sound/\1.sample|p' $(ASM_SUBDIR)/sound_samples.s)
+
 ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s $(ASM_SUBDIR)/menu/*.s)
 ASM_OBJS := $(patsubst $(ASM_SUBDIR)/%.s,$(ASM_BUILDDIR)/%.o,$(ASM_SRCS))
 
@@ -81,13 +85,14 @@ compare: $(ROM)
 clean:
 	rm -f $(ROM) $(ELF) $(MAP)
 	rm -r build/*
-	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' \) -delete; fi
+	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' -o -name '*.sample' \) -delete; fi
 	rm -f $(patsubst %.pal,%.gbapal,$(shell find $(ASSET_DIR) -name '*.pal' 2>/dev/null))
 
 tools:
 	@$(MAKE) -C tools/gbafix
 	@$(MAKE) -C tools/gbagfx
 	@$(MAKE) -C tools/bin2inc
+	@$(MAKE) -C tools/wav2sample
 
 # Assets
 -include $(ASSET_DIR)/assets.mk
@@ -113,6 +118,9 @@ tools:
 %.inc: %
 	$(BIN2INC) $< $@
 
+%.sample: %.wav
+	$(WAV2SAMPLE) $< $@
+
 # The first build has no dependency files yet, so every object waits for the asset .inc files.
 $(C_OBJS) $(CXX_OBJS): | $(ASSET_INCS)
 
@@ -129,6 +137,7 @@ $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.cpp
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 
 $(ASM_BUILDDIR)/sound_data.o: $(ASM_SUBDIR)/macros/sound.inc $(wildcard $(ASM_SUBDIR)/sound/song_*.inc)
+$(ASM_BUILDDIR)/sound_samples.o: $(SAMPLES)
 $(ASM_BUILDDIR)/rodata08211B28.o: $(ASM_SUBDIR)/macros/sound.inc $(ASM_SUBDIR)/sound/instruments.inc
 
 $(ASM_BUILDDIR)/%.o: $(ASM_SUBDIR)/%.s
