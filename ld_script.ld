@@ -87,6 +87,9 @@ SECTIONS
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);
+        asm/sound_data.o(.text);
+        /* Edited songs can be smaller, but the rest of the ROM can't move yet */
+        . = 0x001DA690;
 
         asm/libagbsyscall.o(.text);
         src/eeprom.o(.text);
