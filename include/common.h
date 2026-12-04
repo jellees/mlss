@@ -212,8 +212,7 @@ struct SaveSlotPlayer {
     s16 field_A;
 };
 
-// One entry per brother, indexed by FieldObject::objectIndex
-struct struc_3000FF4 {
+struct struc_3000FF4_0 {
     u8 pad0[0x7];
     u8 field_7_0 : 2;
     u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
@@ -221,14 +220,56 @@ struct struc_3000FF4 {
     u16 field_8_6 : 6; // Bits 6-8
     u8 padA[0x4];
     u16 field_E; // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
-    u16 field_10;
-    u16 field_12; // Maximum of field_E
+    u16 baseMaxHp; // The base stats are without equipment
+    u16 maxHp;
     u16 field_14; // BP? (kept at 0 or more)
-    u8 pad16[0x2];
-    u16 field_18; // Maximum of field_14
-    u8 pad1A[0x16];
-    u8 field_30;
-    u8 pad31[0xB];
+    u16 baseMaxBp;
+    u16 maxBp;
+    u16 basePow;
+    u16 pow;
+    u8 pad1E[4];
+    u16 baseDef;
+    u16 def;
+    u8 pad26[0xA];
+    u8 level;
+    u8 badge; // Index in gBadges
+    u8 pants; // Index in gPants
+    u8 pad33[9];
+};
+
+struct struc_3000FF4 {
+    struct struc_3000FF4_0 field_0[2]; // One entry per brother, indexed by FieldObject::objectIndex
+    struct LoadMenuItem field_78[2];
+    u16 field_88; // Coins
+    // Inventory (changed by EventBase::sub_80EA144)
+    u8 field_8A[0x20];
+    u8 field_AA[8];
+    u8 field_B2[8];
+    u8 field_BA[0x38]; // Number of each item of gBadges
+    u8 field_F2[0x38]; // Number of each item of gPants
+    u8 field_12A[0x10];
+    u8 field_13A[0x38];
+};
+
+// Equipment (0x083BD844 and 0x083BE67C, one entry per item)
+struct struc_83BD844 {
+    u8* field_0; // Name
+    u16 field_4;
+    u8 field_6; // Stat changed by field_8 (100-103, drawStat), or another effect (struc_83BF370)
+    u8 pad7;
+    u16 field_8;
+    u8 field_A; // Stat changed by field_C, or another effect
+    u8 padB;
+    u16 field_C;
+    u8 padE[3];
+    u8 field_11; // Bit n: brother n can wear it
+    u8 pad12[2];
+};
+
+struct struc_83BF370 {
+    u8* field_0;
+    u8 field_4; // Sprite (drawEffectPreview, 0: none)
+    u8 pad5[3];
 };
 
 struct SaveSlotData {
@@ -247,7 +288,7 @@ struct SaveSlotData {
     u32 field_0_20 : 10;
     u32 field_0_30 : 2;
     struct SaveSlotPlayer field_4[2];
-    struct struc_3000FF4 field_1C[2];
+    struct struc_3000FF4_0 field_1C[2];
     struct LoadMenuEntry entry;
     u8 padB0[0x63C];
     u32 field_6EC;
@@ -454,7 +495,6 @@ void title_screen_scroll_sky_vblank(void);
 int sub_812454C(void);
 struct struc_203FFF8* sub_81251DC();
 struct Process* init_ybpa_process_8114B4C(void*, u8, char*, u8);
-void sub_81229F0(void*);
 void sub_80E8DE4(void);
 void sub_80E8DC0(void);
 void* sub_80FB080(void*, u8, char*);
@@ -462,15 +502,11 @@ void* sub_80F92DC(void*, int, int, void*, int, void*, int, int, int, int);
 void sub_80E9384(void*, int);
 void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
-u16* sub_8121F1C(u16*, u8, u8, u16);
-u16* sub_8122098(u16*, u8, u8);
-u16* sub_8122A20(u16*, s16, s16, u8, u8, u8, u16, u8, u8, u8, u8);
 void sub_8083860(void*, u8, u16, u16, u8*, u8);
 u8* sub_8123308(u16);
 void* sub_80E9414(void*, int);
 void sub_81151E4(void*, u8, u16, u16, u16, u16, int, int);
 u8 sub_8116620(void*);
-u16* sub_8122198(u16*, u8, u8, u8);
 u16 sub_8123DC4(u16, int);
 void sub_8123BA8(int);
 void sub_819A43C(void);
@@ -478,6 +514,7 @@ u32** sub_81980C8(int);
 void sub_8199E48(void*, int, int, int, u32*, u8, int, u8);
 void reset_game_80189C4(void);
 void sub_80196E0(void);
+int sub_80197C4(int);
 void sub_80FC198(void);
 void sub_812335C(void);
 void sub_8018A4C(u32);
@@ -640,6 +677,9 @@ extern u16 word_203FFC4[];
 // IWRAM
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
+extern struct struc_83BD844 gBadges[];
+extern struct struc_83BD844 gPants[];
+extern struct struc_83BF370 gEquipmentEffects[];
 extern struct LoadMenuItem* dword_3000FF8;
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;

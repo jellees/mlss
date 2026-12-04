@@ -7127,7 +7127,7 @@ _0811C7A8:
 	movs r0, #0x10
 	adds r2, r7, #0x0
 	movs r3, #0x6C
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r0, _0811C818 @ =0x0300034C
 	ldr r1, [r0, #0x24]
@@ -7145,7 +7145,7 @@ _0811C7A8:
 	movs r1, #0x63
 	adds r2, r7, #0x0
 	movs r3, #0x9E
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	mov r1, r8
 	str r1, [sp, #0x000]
@@ -7156,7 +7156,7 @@ _0811C7A8:
 	movs r1, #0x3B
 	adds r2, r7, #0x0
 	movs r3, #0xAC
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	b _0811C8D0
 _0811C810: .4byte 0x03000FF8
@@ -7223,7 +7223,7 @@ _0811C866:
 	movs r0, #0x02
 	movs r1, #0x00
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r4, #0xB2
 _0811C8A2:
@@ -7241,7 +7241,7 @@ _0811C8A2:
 	movs r0, #0x02
 	adds r1, r6, #0x0
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	adds r5, #0x0E
 	movs r2, #0x01
@@ -7266,7 +7266,7 @@ _0811C8D0:
 	movs r1, #0xA9
 	movs r2, #0x08
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r1, r9
 	str r1, [sp, #0x000]
@@ -7284,7 +7284,7 @@ _0811C8D0:
 	movs r1, #0x60
 	movs r2, #0x00
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r4, [sp, #0x000]
 	str r5, [sp, #0x004]
@@ -7300,7 +7300,7 @@ _0811C8D0:
 	movs r1, #0xA0
 	movs r2, #0x00
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r0, r9
 	str r0, [sp, #0x000]
@@ -7319,7 +7319,7 @@ _0811C8D0:
 	movs r1, #0x20
 	movs r2, #0x00
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r4, [sp, #0x000]
 	str r5, [sp, #0x004]
@@ -7335,7 +7335,7 @@ _0811C8D0:
 	movs r1, #0xC0
 	movs r2, #0x00
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r4, [sp, #0x000]
 	mov r0, r9
@@ -7352,7 +7352,7 @@ _0811C8D0:
 	movs r1, #0xB0
 	movs r2, #0x10
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r4, [sp, #0x000]
 	str r5, [sp, #0x004]
@@ -7368,7 +7368,7 @@ _0811C8D0:
 	movs r1, #0x72
 	movs r2, #0x67
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r3, r9
 	str r3, [sp, #0x000]
@@ -7385,7 +7385,7 @@ _0811C8D0:
 	movs r1, #0x72
 	movs r2, #0x87
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r1, #0x00
 	mov r10, r1
@@ -7456,7 +7456,7 @@ _0811CA26:
 	adds r0, r7, #0x0
 	movs r1, #0x08
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811CA80:
 	ldrb r2, [r5, #0x00]
@@ -7482,7 +7482,7 @@ _0811CA80:
 	adds r0, r7, #0x0
 	movs r1, #0x10
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r4, r9
 	movs r1, #0x01
@@ -7525,7 +7525,7 @@ _0811CAD6:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	mov r3, r8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r1, _0811CC04 @ =0x03000FF4
 	ldr r0, [r1, #0x00]
@@ -7547,7 +7547,7 @@ _0811CAD6:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	adds r3, r5, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r4, #0xB9
 	ldr r3, [sp, #0x03C]
@@ -7567,7 +7567,7 @@ _0811CAD6:
 	adds r1, r4, #0x0
 	movs r2, #0x58
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, _0811CC04 @ =0x03000FF4
 	ldr r0, [r2, #0x00]
@@ -7584,7 +7584,7 @@ _0811CAD6:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	mov r3, r8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r3, _0811CC04 @ =0x03000FF4
 	ldr r0, [r3, #0x00]
@@ -7601,7 +7601,7 @@ _0811CAD6:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	adds r3, r5, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	str r6, [sp, #0x004]
@@ -7616,7 +7616,7 @@ _0811CAD6:
 	adds r1, r4, #0x0
 	movs r2, #0x70
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r4, #0xBC
 	ldr r2, [sp, #0x03C]
@@ -7655,7 +7655,7 @@ _0811CC08:
 	adds r1, r4, #0x0
 	movs r2, #0x2C
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r3, #0x01
 	str r3, [sp, #0x000]
@@ -7676,7 +7676,7 @@ _0811CC08:
 	adds r1, r4, #0x0
 	movs r2, #0x4C
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r4, #0x80
 	ldr r3, [sp, #0x03C]
@@ -7697,7 +7697,7 @@ _0811CC08:
 	adds r1, r4, #0x0
 	movs r2, #0x50
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r2, #0x01
 	str r2, [sp, #0x000]
@@ -7713,7 +7713,7 @@ _0811CC08:
 	adds r1, r4, #0x0
 	movs r2, #0x68
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x02
 	add r10, r0
@@ -7852,7 +7852,7 @@ _0811CD36:
 	movs r1, #0x7C
 	movs r2, #0x00
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x01
 	str r4, [sp, #0x000]
@@ -7866,7 +7866,7 @@ _0811CD36:
 	movs r1, #0x7C
 	movs r2, #0x49
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811CDCC:
 	mov r1, r8
@@ -7958,7 +7958,7 @@ _0811CE4E:
 	adds r0, r7, #0x0
 	movs r1, #0x46
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	adds r4, #0x01
 	ldr r1, [sp, #0x040]
@@ -8016,7 +8016,7 @@ _0811CEBC:
 	movs r1, #0x20
 	movs r2, #0x04
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x00
 	mov r8, r0
@@ -8062,7 +8062,7 @@ _0811CF1A:
 	adds r1, r4, #0x0
 	movs r2, #0x30
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r5, [sp, #0x000]
 	str r6, [sp, #0x004]
@@ -8083,7 +8083,7 @@ _0811CF1A:
 	adds r1, r4, #0x0
 	movs r2, #0x40
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r1, #0x18
 	mov r3, r9
@@ -8102,7 +8102,7 @@ _0811CF1A:
 	adds r0, r7, #0x0
 	movs r2, #0x28
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x18
 	add r9, r0
@@ -8221,7 +8221,7 @@ _0811D038:
 	str r6, [sp, #0x00C]
 	movs r0, #0x11
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r3, [sp, #0x054]
 	adds r2, r3, r4
@@ -8272,7 +8272,7 @@ _0811D0D8:
 	adds r1, r4, #0x0
 _0811D0F2:
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r1, #0xC2
 	ldr r3, [sp, #0x07C]
@@ -8340,7 +8340,7 @@ _0811D11E:
 	str r6, [sp, #0x00C]
 	movs r0, #0x11
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldrb r0, [r4, #0x00]
 	lsls r0, r0, #0x01
@@ -8370,7 +8370,7 @@ _0811D198:
 	str r6, [sp, #0x00C]
 	movs r0, #0x00
 	adds r2, r7, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r1, #0xC2
 	subs r1, r1, r4
@@ -8415,7 +8415,7 @@ _0811D1E8:
 	movs r0, #0x10
 	adds r2, r7, #0x0
 	adds r3, r6, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r1, _0811D378 @ =0x03000FF4
 	ldr r0, [r1, #0x00]
@@ -8436,7 +8436,7 @@ _0811D1E8:
 	movs r0, #0x01
 	adds r2, r7, #0x0
 	adds r3, r5, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r4, #0xC2
 	ldr r1, [sp, #0x07C]
@@ -8457,7 +8457,7 @@ _0811D1E8:
 	adds r1, r4, #0x0
 	movs r2, #0x6C
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r1, _0811D378 @ =0x03000FF4
 	ldr r0, [r1, #0x00]
@@ -8475,7 +8475,7 @@ _0811D1E8:
 	movs r0, #0x10
 	adds r2, r7, #0x0
 	adds r3, r6, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r3, _0811D378 @ =0x03000FF4
 	ldr r0, [r3, #0x00]
@@ -8492,7 +8492,7 @@ _0811D1E8:
 	movs r0, #0x01
 	adds r2, r7, #0x0
 	adds r3, r5, #0x0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r1, #0x00
 	str r1, [sp, #0x000]
@@ -8508,7 +8508,7 @@ _0811D1E8:
 	movs r2, #0x7C
 _0811D2D6:
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811D2DE:
 	movs r4, #0x78
@@ -8539,7 +8539,7 @@ _0811D2DE:
 	adds r1, r4, #0x0
 	movs r2, #0x58
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x01
 	str r0, [sp, #0x000]
@@ -8560,7 +8560,7 @@ _0811D2DE:
 	adds r1, r4, #0x0
 	movs r2, #0x78
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r1, [sp, #0x078]
 	adds r1, #0x02
@@ -8741,7 +8741,7 @@ _0811D488:
 	adds r1, r4, #0x0
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r5, r0, #0x0
 	mov r3, r10
 	str r3, [sp, #0x000]
@@ -8758,7 +8758,7 @@ _0811D488:
 	movs r2, #0x74
 _0811D4CE:
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r5, r0, #0x0
 	movs r1, #0x70
 	add r8, r1
@@ -8906,7 +8906,7 @@ _0811D5CA:
 	str r3, [sp, #0x014]
 	str r3, [sp, #0x018]
 	adds r0, r7, #0x0
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811D5FC:
 	movs r0, #0xCF
@@ -9094,7 +9094,7 @@ _0811D71C:
 	adds r0, r7, #0x0
 	movs r1, #0x60
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r3, r8
 	ldr r0, [r3, #0x00]
@@ -9129,7 +9129,7 @@ _0811D71C:
 	adds r0, r7, #0x0
 	movs r1, #0x60
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811D7C0:
 	mov r3, r8
@@ -9155,7 +9155,7 @@ _0811D7C0:
 	movs r2, #0x38
 _0811D7EC:
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811D7F4:
 	movs r0, #0xCF
@@ -9226,7 +9226,7 @@ _0811D846:
 	movs r1, #0x98
 	movs r2, #0x0F
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r0, #0x01
 	str r4, [sp, #0x000]
@@ -9240,7 +9240,7 @@ _0811D846:
 	movs r1, #0x98
 	movs r2, #0x59
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811D8A2:
 	movs r2, #0x00
@@ -9398,7 +9398,7 @@ _0811D9A2:
 	movs r1, #0x64
 	adds r2, r6, #0x0
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r3, r8
 	cmp r3, #0x03
@@ -9421,7 +9421,7 @@ _0811D9A2:
 	movs r1, #0x56
 	adds r2, r6, #0x0
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r4, [sp, #0x000]
 	str r4, [sp, #0x004]
@@ -9450,7 +9450,7 @@ _0811DA20:
 	movs r1, #0x5C
 	adds r2, r6, #0x0
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811DA38:
 	mov r1, r9
@@ -9517,7 +9517,7 @@ _0811DA7C:
 	movs r1, #0x08
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r5, [sp, #0x000]
 	str r4, [sp, #0x004]
@@ -9532,7 +9532,7 @@ _0811DA7C:
 	movs r1, #0x70
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r0, _0811DB68 @ =0x03000FF4
 	mov r8, r0
@@ -9556,7 +9556,7 @@ _0811DA7C:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x28
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	mov r3, r8
 	ldr r2, [r3, #0x00]
@@ -9574,7 +9574,7 @@ _0811DA7C:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x90
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r2, [sp, #0x044]
 	ldrb r1, [r2, #0x00]
@@ -9599,7 +9599,7 @@ _0811DA7C:
 	mov r0, r9
 	str r0, [sp, #0x000]
 	adds r0, r7, #0x0
-	bl sub_8122330
+	bl drawPantsPreview__12MenuGraphicsPUsUcUcUcUc
 	b _0811DDF2
 	.byte 0x00, 0x00
 _0811DB64: .4byte 0x000001A1
@@ -9623,7 +9623,7 @@ _0811DB70:
 	movs r1, #0x08
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	mov r2, r9
 	str r2, [sp, #0x000]
@@ -9638,7 +9638,7 @@ _0811DB70:
 	movs r1, #0x70
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r3, _0811DC48 @ =0x03000FF4
 	mov r9, r3
@@ -9663,7 +9663,7 @@ _0811DB70:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x28
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	mov r3, r9
 	ldr r2, [r3, #0x00]
@@ -9682,7 +9682,7 @@ _0811DB70:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x90
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r3, [sp, #0x048]
 	ldrb r1, [r3, #0x00]
@@ -9706,7 +9706,7 @@ _0811DB70:
 	ldrb r3, [r0, #0x00]
 	str r5, [sp, #0x000]
 	adds r0, r7, #0x0
-	bl sub_8122618
+	bl drawBadgePreview__12MenuGraphicsPUsUcUcUcUc
 	b _0811DDF2
 	.byte 0x00, 0x00
 _0811DC48: .4byte 0x03000FF4
@@ -9739,7 +9739,7 @@ _0811DC5E:
 	adds r0, r0, r3
 	ldrb r2, [r0, #0x04]
 	adds r0, r7, #0x0
-	bl sub_812290C
+	bl drawEffectPreview__12MenuGraphicsPUsUcUc
 	b _0811DDF2
 	.byte 0x00, 0x00
 _0811DC8C: .4byte 0x083BEBB8
@@ -9762,7 +9762,7 @@ _0811DC90:
 	movs r1, #0x08
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r5, [sp, #0x000]
 	str r4, [sp, #0x004]
@@ -9776,7 +9776,7 @@ _0811DC90:
 	movs r1, #0x70
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r3, _0811DD20 @ =0x03000FF4
 	mov r8, r3
@@ -9800,7 +9800,7 @@ _0811DC90:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x28
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	mov r1, r8
 	ldr r2, [r1, #0x00]
@@ -9831,7 +9831,7 @@ _0811DD28:
 	movs r1, #0x08
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r5, [sp, #0x000]
 	str r4, [sp, #0x004]
@@ -9845,7 +9845,7 @@ _0811DD28:
 	movs r1, #0x70
 	movs r2, #0x64
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r0, _0811DE08 @ =0x03000FF4
 	mov r8, r0
@@ -9869,7 +9869,7 @@ _0811DD28:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x28
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	mov r3, r8
 	ldr r2, [r3, #0x00]
@@ -9888,7 +9888,7 @@ _0811DDAE:
 	movs r0, #0x09
 	adds r2, r7, #0x0
 	movs r3, #0x90
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 _0811DDC2:
 	ldr r1, [sp, #0x030]
@@ -9901,7 +9901,7 @@ _0811DDC2:
 	ldrb r1, [r0, #0x00]
 	adds r0, r7, #0x0
 	ldr r2, [sp, #0x030]
-	bl sub_8122248
+	bl drawStat__12MenuGraphicsPUsUcUc
 	adds r7, r0, #0x0
 _0811DDDC:
 	ldr r2, [sp, #0x034]
@@ -9913,7 +9913,7 @@ _0811DDDC:
 	add r0, r10
 	ldrb r1, [r0, #0x00]
 	adds r0, r7, #0x0
-	bl sub_8122248
+	bl drawStat__12MenuGraphicsPUsUcUc
 _0811DDF2:
 	adds r7, r0, #0x0
 _0811DDF4:
@@ -9958,7 +9958,7 @@ sub_811DE10:
 	movs r1, #0x10
 	movs r2, #0x80
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	movs r3, #0x01
@@ -9975,7 +9975,7 @@ sub_811DE10:
 	movs r1, #0x18
 	movs r2, #0x8D
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r5, _0811E250 @ =0x03000FC0
 	ldr r0, [r5, #0x00]
@@ -10023,7 +10023,7 @@ sub_811DE10:
 	movs r1, #0x30
 	movs r2, #0x80
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	movs r0, #0x01
@@ -10040,7 +10040,7 @@ sub_811DE10:
 	movs r1, #0x38
 	movs r2, #0x8D
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811DEFC:
 	ldr r0, [r5, #0x00]
@@ -10080,7 +10080,7 @@ _0811DEFC:
 	movs r1, #0x50
 	movs r2, #0x80
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	movs r3, #0x01
@@ -10097,7 +10097,7 @@ _0811DEFC:
 	movs r1, #0x58
 	movs r2, #0x8D
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811DF72:
 	ldr r4, _0811E25C @ =0x03000FF4
@@ -10122,7 +10122,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0x90
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10141,7 +10141,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0x68
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10160,7 +10160,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0x88
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	str r6, [sp, #0x004]
@@ -10174,7 +10174,7 @@ _0811DF72:
 	movs r1, #0x80
 	movs r2, #0x32
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r3, #0x01
 	str r3, [sp, #0x000]
@@ -10191,7 +10191,7 @@ _0811DF72:
 	movs r1, #0x48
 	movs r2, #0x28
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10210,7 +10210,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0x68
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10229,7 +10229,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0x88
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	str r6, [sp, #0x000]
 	str r6, [sp, #0x004]
@@ -10243,7 +10243,7 @@ _0811DF72:
 	movs r1, #0x80
 	movs r2, #0x4A
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	movs r3, #0x01
 	str r3, [sp, #0x000]
@@ -10260,7 +10260,7 @@ _0811DF72:
 	movs r1, #0x48
 	movs r2, #0x40
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10279,7 +10279,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0xC8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r3, #0x01
 	str r3, [sp, #0x000]
@@ -10296,7 +10296,7 @@ _0811DF72:
 	movs r1, #0xA8
 	movs r2, #0x18
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10315,7 +10315,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0xC8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r3, #0x01
 	str r3, [sp, #0x000]
@@ -10332,7 +10332,7 @@ _0811DF72:
 	movs r1, #0xA8
 	movs r2, #0x28
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10351,7 +10351,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0xC8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r1, #0x01
 	str r1, [sp, #0x000]
@@ -10367,7 +10367,7 @@ _0811DF72:
 	movs r1, #0xA8
 	movs r2, #0x38
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10386,7 +10386,7 @@ _0811DF72:
 	movs r0, #0x08
 	adds r2, r7, #0x0
 	movs r3, #0xC8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	movs r1, #0x01
 	str r1, [sp, #0x000]
@@ -10402,7 +10402,7 @@ _0811DF72:
 	movs r1, #0xA8
 	movs r2, #0x48
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 	ldr r2, [r4, #0x00]
 	mov r3, r9
@@ -10423,7 +10423,7 @@ _0811DF72:
 	movs r0, #0x10
 	adds r2, r7, #0x0
 	movs r3, #0xB0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r7, r0, #0x0
 	ldr r1, [r4, #0x00]
 	mov r3, r9
@@ -10457,7 +10457,7 @@ _0811E260:
 	movs r1, #0xD8
 	movs r2, #0x8A
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	b _0811E2AC
 _0811E26C:
 	ldr r3, _0811E400 @ =0x083BAEAC
@@ -10490,7 +10490,7 @@ _0811E26C:
 	movs r0, #0x10
 	adds r2, r7, #0x0
 	movs r3, #0xB0
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 _0811E2AC:
 	adds r7, r0, #0x0
 	ldr r0, _0811E404 @ =0x03000FF4
@@ -10573,7 +10573,7 @@ _0811E2AC:
 	adds r0, r7, #0x0
 	movs r1, #0x0D
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811E358:
 	mov r0, r10
@@ -10617,7 +10617,7 @@ _0811E358:
 	adds r0, r7, #0x0
 	movs r1, #0x0D
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811E3B2:
 	mov r2, r10
@@ -10647,7 +10647,7 @@ _0811E3B2:
 	movs r1, #0x0D
 	movs r2, #0x77
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r7, r0, #0x0
 _0811E3EE:
 	adds r0, r7, #0x0
@@ -10805,7 +10805,7 @@ _0811E4E0:
 	str r4, [sp, #0x018]
 	adds r0, r3, #0x0
 	movs r3, #0x00
-	bl sub_8122A20
+	bl drawSprite__12MenuGraphicsPUsssUcUcUcUsUcUcUcUc
 	adds r3, r0, #0x0
 	adds r5, #0x01
 	ldr r1, [sp, #0x034]
@@ -12814,7 +12814,7 @@ _0812161A:
 	movs r0, #0x08
 	mov r2, r10
 	movs r3, #0xA8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r2, r0, #0x0
 	mov r1, r8
 	ldr r0, [r1, #0x00]
@@ -12826,7 +12826,7 @@ _0812161A:
 	str r4, [sp, #0x00C]
 	movs r0, #0x08
 	movs r3, #0x48
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r2, r0, #0x0
 	mov r10, r2
 _08121680:
@@ -13258,7 +13258,7 @@ sub_8121ABC:
 	str r4, [sp, #0x00C]
 	movs r0, #0x08
 	movs r3, #0xA8
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r2, r0, #0x0
 	mov r1, r8
 	ldr r0, [r1, #0x00]
@@ -13270,7 +13270,7 @@ sub_8121ABC:
 	str r4, [sp, #0x00C]
 	movs r0, #0x08
 	movs r3, #0x48
-	bl sub_8121B5C
+	bl drawNumber__12MenuGraphicsUciPUsUsUsUsii
 	adds r2, r0, #0x0
 	add sp, #0x010
 	pop {r3}

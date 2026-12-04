@@ -14,8 +14,8 @@ void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot) {
     struct EeprStruct1* save = dword_3000FFC;
     u32 value;
 
-    entry->field_14 = save->slots[slot].data.field_1C[0].field_30;
-    entry->field_15 = save->slots[slot].data.field_1C[1].field_30;
+    entry->field_14 = save->slots[slot].data.field_1C[0].level;
+    entry->field_15 = save->slots[slot].data.field_1C[1].level;
     entry->items[0] = save->slots[slot].data.entry.items[0];
     entry->items[1] = save->slots[slot].data.entry.items[1];
     entry->field_10 = save->slots[slot].data.entry.field_10;

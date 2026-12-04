@@ -4114,7 +4114,7 @@ void FieldManager::sub_802A4E8() {
 }
 
 static inline u16 get_3000FF4_Field_E(FieldPlayerCharacter* player) {
-    struct struc_3000FF4* entry = dword_3000FF4;
+    struct struc_3000FF4_0* entry = dword_3000FF4->field_0;
 
     entry += player->objectIndex;
     return entry->field_E;
@@ -8591,11 +8591,11 @@ void FieldManager::sub_8035DB0() {
                     follower->sub_8049000(SPRITE_ID(0, 74));
                     follower->jumpToHeight(height, isUnderwater ? 48 : 97, (s16)walkSpeed);
                     leader->velocityZ = 0;
-                    if (dword_3000FF4[1].field_E > 1) {
-                        if (dword_3000FF4[2].field_10 < 9999) {
-                            dword_3000FF4[2].field_10++;
+                    if (dword_3000FF4->field_0[1].field_E > 1) {
+                        if (dword_3000FF4->field_88 < 9999) {
+                            dword_3000FF4->field_88++;
                         }
-                        dword_3000FF4[1].field_E--;
+                        dword_3000FF4->field_0[1].field_E--;
                         showItemPopOutAbove(leader, 1, true, 0, false);
                         play_sfx_80195B4(0x2C, -1);
                     } else {

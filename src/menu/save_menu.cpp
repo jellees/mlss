@@ -9,14 +9,16 @@
 #include "menu/save_menu.h"
 #include "asm_processes.h"
 #include "field/field.h"
+#include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {
-        oam =
-            sub_8122198(oam, dword_3000FF4[0].field_30, dword_3000FF4[1].field_30, this->field_AF & 2);
+        oam = MenuGraphics::drawLevels(oam, dword_3000FF4->field_0[0].level,
+                                       dword_3000FF4->field_0[1].level, this->field_AF & 2);
     } else {
-        oam = sub_8122198(oam, this->entry.field_14, this->entry.field_15, this->field_AF & 1);
+        oam = MenuGraphics::drawLevels(oam, this->entry.field_14, this->entry.field_15,
+                                       this->field_AF & 1);
     }
     return oam;
 }
@@ -191,7 +193,7 @@ void SaveMenu::update() {
             this->field_90 = getDecompressedSize(this->field_94);
             this->field_98 = heap_alloc(1, this->field_90, "WORK");
             gDecompress(this->field_94, this->field_98);
-            sub_81229F0(this->field_98);
+            MenuGraphics::loadLanguageTiles(this->field_98);
             this->state = 2;
             break;
         case 2:
@@ -914,13 +916,16 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
             minutes = ((int (*)(int, int))((u8*)dword_3001038
                                            + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(time, 60);
         }
-        oam =
-            sub_8121F1C(oam, hours, minutes, this->save->slots[stru_3000D40.slot].data.entry.field_10);
-        oam = sub_8122098(oam, this->save->slots[stru_3000D40.slot].data.entry.items[0].field_4,
-                          this->save->slots[stru_3000D40.slot].data.entry.items[1].field_4);
+        oam = MenuGraphics::drawCoinsAndPlayTime(
+            oam, hours, minutes, this->save->slots[stru_3000D40.slot].data.entry.field_10);
+        oam = MenuGraphics::drawPortraitBackgrounds(
+            oam, this->save->slots[stru_3000D40.slot].data.entry.items[0].field_4,
+            this->save->slots[stru_3000D40.slot].data.entry.items[1].field_4);
     } else {
-        oam = sub_8121F1C(oam, this->entry.field_16, this->entry.field_17, this->entry.field_10);
-        oam = sub_8122098(oam, this->entry.items[0].field_4, this->entry.items[1].field_4);
+        oam = MenuGraphics::drawCoinsAndPlayTime(oam, this->entry.field_16, this->entry.field_17,
+                                                 this->entry.field_10);
+        oam = MenuGraphics::drawPortraitBackgrounds(oam, this->entry.items[0].field_4,
+                                                    this->entry.items[1].field_4);
     }
     return oam;
 }

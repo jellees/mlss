@@ -283,7 +283,7 @@ _0805456C:
 	adds r1, r6, #0x0
 	bl _call_via_r2
 	adds r0, r6, #0x0
-	bl sub_81229F0
+	bl loadLanguageTiles__12MenuGraphicsPv
 	ldr r4, _080546C8 @ =0x06010400
 	adds r0, r5, #0x0
 	bl getDecompressedSize__FPv
@@ -1391,7 +1391,7 @@ _0805520A:
 	ldrb r2, [r0, #0x00]
 	adds r0, r7, #0x0
 	movs r3, #0x00
-	bl sub_8122198
+	bl drawLevels__12MenuGraphicsPUsUcUcUc
 	adds r7, r0, #0x0
 	ldr r5, _080552B8 @ =0x03001038
 	ldr r4, _080552BC @ =0x0819832C
@@ -1428,7 +1428,7 @@ _0805520A:
 	ldrh r3, [r0, #0x00]
 	adds r0, r7, #0x0
 	adds r1, r4, #0x0
-	bl sub_8121F1C
+	bl drawCoinsAndPlayTime__12MenuGraphicsPUsUcUcUs
 	adds r7, r0, #0x0
 	bl sprites_draw__Fv
 	ldr r2, _080552C8 @ =0x03000D48
@@ -1447,7 +1447,7 @@ _0805520A:
 	mov r4, r10
 	ldrb r1, [r4, #0x00]
 	ldrb r2, [r4, #0x01]
-	bl sub_8122098
+	bl drawPortraitBackgrounds__12MenuGraphicsPUsUcUc
 	adds r7, r0, #0x0
 	ldr r0, _080552D8 @ =0x0300034C
 	movs r1, #0x88

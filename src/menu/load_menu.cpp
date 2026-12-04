@@ -10,6 +10,7 @@
 #include "menu/load_menu.h"
 #include "asm_processes.h"
 #include "title_screen.h"
+#include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
@@ -107,7 +108,7 @@ void LoadMenu::update() {
             break;
 
         case 2:
-            sub_81229F0(this->field_CC);
+            MenuGraphics::loadLanguageTiles(this->field_CC);
             CpuCopy32(this->field_CC, (void*)0x6010400, this->field_D0);
             heap_free(this->field_CC);
             this->state = 3;
@@ -826,10 +827,11 @@ u16* LoadMenu::sub_81270E4(u16* oam) {
     int c;
     int d;
 
-    oam = sub_8121F1C(oam, this->entries[this->field_FA].field_16,
-                      this->entries[this->field_FA].field_17, this->entries[this->field_FA].field_10);
-    oam = sub_8122098(oam, this->entries[this->field_FA].items[0].field_4,
-                      this->entries[this->field_FA].items[1].field_4);
+    oam = MenuGraphics::drawCoinsAndPlayTime(oam, this->entries[this->field_FA].field_16,
+                                             this->entries[this->field_FA].field_17,
+                                             this->entries[this->field_FA].field_10);
+    oam = MenuGraphics::drawPortraitBackgrounds(oam, this->entries[this->field_FA].items[0].field_4,
+                                                this->entries[this->field_FA].items[1].field_4);
 
     for (slot = 0; slot < 3; slot++) {
         a = 8;
@@ -844,10 +846,11 @@ u16* LoadMenu::sub_81270E4(u16* oam) {
         }
         //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
         if (((this->field_F1 >> slot) & 1) == 0) {
-            oam = sub_8122A20(oam, slot * 32 + 0x18, a, 0, d, 2, c + 0x20, 2, 3, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, slot * 32 + 0x18, a, 0, d, 2, c + 0x20, 2, 3, 0, 0);
         } else {
-            oam = sub_8122A20(oam, slot * 32 + 0x20, b, 0, 1, 0, slot * 2 + 0x92, 2, 3, 0, 0);
-            oam = sub_8122A20(oam, slot * 32 + 0x18, a, 0, d, 2, c + 0x38, 2, 3, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, slot * 32 + 0x20, b, 0, 1, 0, slot * 2 + 0x92, 2, 3, 0,
+                                           0);
+            oam = MenuGraphics::drawSprite(oam, slot * 32 + 0x18, a, 0, d, 2, c + 0x38, 2, 3, 0, 0);
         }
     }
     return oam;
@@ -995,8 +998,9 @@ void LoadMenu::sub_812791C() {
 }
 
 inline u16* LoadMenu::sub_8127B90(u16* oam) {
-    return sub_8122198(oam, this->entries[this->field_FA].field_14,
-                       this->entries[this->field_FA].field_15, this->field_F3 & (1 << this->field_FA));
+    return MenuGraphics::drawLevels(oam, this->entries[this->field_FA].field_14,
+                                    this->entries[this->field_FA].field_15,
+                                    this->field_F3 & (1 << this->field_FA));
 }
 
 void LoadMenuRenderer::update() {

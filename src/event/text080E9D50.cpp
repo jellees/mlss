@@ -71,15 +71,15 @@ s8 EventBase::sub_80E9E10(EventThread* thread, s32* arguments) {
 }
 
 // Raises (arguments[2] = 0) or lowers (1) field_E (arguments[1] = 0) or field_14 (1) of a brother's
-// struc_3000FF4 (arguments[0] = 0 or 1, or both if bit 1 is set) by arguments[3], up to its maximum
+// struc_3000FF4_0 (arguments[0] = 0 or 1, or both if bit 1 is set) by arguments[3], up to its maximum
 // and down to 1 for field_E or 0 for field_14.
 s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
     s16 i;
-    struc_3000FF4* entry;
+    struc_3000FF4_0* entry;
     s16 value;
 
     if (!(arguments[0] & 2)) {
-        entry = &dword_3000FF4[arguments[0]];
+        entry = &dword_3000FF4->field_0[arguments[0]];
 
         arguments++;
         switch (*arguments++) {
@@ -89,8 +89,8 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
                 switch (*arguments++) {
                     case 0:
                         value += *arguments;
-                        if (value > entry->field_12) {
-                            value = entry->field_12;
+                        if (value > entry->maxHp) {
+                            value = entry->maxHp;
                         }
                         break;
 
@@ -111,8 +111,8 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
                 switch (*arguments++) {
                     case 0:
                         value += *arguments;
-                        if (value > entry->field_18) {
-                            value = entry->field_18;
+                        if (value > entry->maxBp) {
+                            value = entry->maxBp;
                         }
                         break;
 
@@ -128,7 +128,7 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
             }
         }
     } else {
-        entry = dword_3000FF4;
+        entry = dword_3000FF4->field_0;
 
         arguments++;
         switch (*arguments++) {
@@ -138,8 +138,8 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
                         for (i = 2; i > 0; i--, entry++) {
                             value = entry->field_E + *arguments;
 
-                            if (value > entry->field_12) {
-                                value = entry->field_12;
+                            if (value > entry->maxHp) {
+                                value = entry->maxHp;
                             }
                             entry->field_E = value;
                         }
@@ -164,8 +164,8 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
                         for (i = 2; i > 0; i--, entry++) {
                             value = entry->field_14 + *arguments;
 
-                            if (value > entry->field_18) {
-                                value = entry->field_18;
+                            if (value > entry->maxBp) {
+                                value = entry->maxBp;
                             }
                             entry->field_14 = value;
                         }
@@ -189,11 +189,11 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
 }
 
 // Sets (arguments[1] = 0) or clears one of the 9 flags (arguments[2]; 9-17 for the second brother) in
-// a brother's struc_3000FF4. Does nothing unless arguments[0] is 0. Only the first group matches as
+// a brother's struc_3000FF4_0. Does nothing unless arguments[0] is 0. Only the first group matches as
 // a ternary (both branches share one store); the other two only match as if/else.
 s8 EventBase::sub_80EA064(EventThread* thread, s32* arguments) {
     if (*arguments++ == 0) {
-        struc_3000FF4* entry = dword_3000FF4;
+        struc_3000FF4_0* entry = dword_3000FF4->field_0;
         u16 clear = *arguments++;
         s16 index = *arguments;
 
@@ -248,23 +248,23 @@ s8 EventBase::sub_80EA144(EventThread* thread, s32* arguments, u32* engineRegist
 
             switch (id >> 7) {
                 case 1:
-                    pointer = (u8*)dword_3000FF4 + ((id & 0x7F) + 0xBA);
+                    pointer = &dword_3000FF4->field_BA[id & 0x7F];
                     break;
 
                 case 2:
-                    pointer = (u8*)dword_3000FF4 + ((id & 0x7F) + 0xF2);
+                    pointer = &dword_3000FF4->field_F2[id & 0x7F];
                     break;
 
                 case 4:
-                    pointer = (u8*)dword_3000FF4 + ((id & 0x7F) + 0x8A);
+                    pointer = &dword_3000FF4->field_8A[id & 0x7F];
                     break;
 
                 case 3:
-                    pointer = (u8*)dword_3000FF4 + ((id & 0x7F) + 0xAA);
+                    pointer = &dword_3000FF4->field_AA[id & 0x7F];
                     break;
 
                 case 6:
-                    pointer = (u8*)dword_3000FF4 + ((id & 0x7F) + 0x12A);
+                    pointer = &dword_3000FF4->field_12A[id & 0x7F];
                     break;
 
                 case 5:
@@ -297,7 +297,7 @@ s8 EventBase::sub_80EA144(EventThread* thread, s32* arguments, u32* engineRegist
             arguments++;
             switch (*arguments++) {
                 case 0:
-                    value = *(u16*)((u8*)dword_3000FF4 + 0x88) + *arguments;
+                    value = dword_3000FF4->field_88 + *arguments;
                     if (value > 9999) {
                         value = 9999;
                         result = false;
@@ -307,7 +307,7 @@ s8 EventBase::sub_80EA144(EventThread* thread, s32* arguments, u32* engineRegist
                     break;
 
                 case 1:
-                    value = *(u16*)((u8*)dword_3000FF4 + 0x88) - *arguments;
+                    value = dword_3000FF4->field_88 - *arguments;
                     if (value < 0) {
                         value = 0;
                         result = false;
@@ -316,12 +316,12 @@ s8 EventBase::sub_80EA144(EventThread* thread, s32* arguments, u32* engineRegist
                     }
                     break;
             }
-            *(u16*)((u8*)dword_3000FF4 + 0x88) = value;
+            dword_3000FF4->field_88 = value;
             break;
 
         case 2:
         bits:
-            pointer = (u8*)dword_3000FF4 + (((arguments[0] & 0x7F) / 8) + 0xB2);
+            pointer = &dword_3000FF4->field_B2[(arguments[0] & 0x7F) / 8];
             value = 1 << (arguments[0] % 8);
 
             switch (arguments[1]) {
@@ -360,7 +360,7 @@ s8 EventBase::sub_80EA358(EventThread* thread, s32* arguments, u32* engineRegist
     u32 value;
 
     if (*arguments == 0xFF) {
-        value = *(u16*)((u8*)dword_3000FF4 + 0x88);
+        value = dword_3000FF4->field_88;
     } else {
         switch (*arguments >> 7) {
             case 1:
@@ -943,12 +943,12 @@ s8 EventBase::commandCalculate(EventThread* thread, s32* arguments, u32* engineR
     return true;
 }
 
-// Stores field_E (arguments[2] = 0), field_12 (1), field_14 (2) or field_18 (3) of brother
-// arguments[1]'s struc_3000FF4 in the script value arguments[0].
+// Stores field_E (arguments[2] = 0), maxHp (1), field_14 (2) or maxBp (3) of brother
+// arguments[1]'s struc_3000FF4_0 in the script value arguments[0].
 //! \bug Any other arguments[2] stores an unset value.
 s8 EventBase::sub_80EAC78(EventThread* thread, s32* arguments, u32* engineRegisters) {
     s32 destination = *arguments++;
-    struc_3000FF4* entry = &dword_3000FF4[*arguments++];
+    struc_3000FF4_0* entry = &dword_3000FF4->field_0[*arguments++];
     u16 value;
 
     switch (*arguments) {
@@ -957,7 +957,7 @@ s8 EventBase::sub_80EAC78(EventThread* thread, s32* arguments, u32* engineRegist
             break;
 
         case 1:
-            value = entry->field_12;
+            value = entry->maxHp;
             break;
 
         case 2:
@@ -965,7 +965,7 @@ s8 EventBase::sub_80EAC78(EventThread* thread, s32* arguments, u32* engineRegist
             break;
 
         case 3:
-            value = entry->field_18;
+            value = entry->maxBp;
             break;
     }
     CommonEvent::setVariable(engineRegisters, thread->registers, 0, 0, destination, value);
