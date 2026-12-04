@@ -20,7 +20,7 @@
 #include "event/field_event_script.h"
 #include "sign.h"
 #include "game_mode.h"
-#include "load_menu.h"
+#include "menu/load_menu.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];

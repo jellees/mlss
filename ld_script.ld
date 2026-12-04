@@ -74,10 +74,17 @@ SECTIONS
         asm/event/battle_ai.o(.text);
         asm/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
-        src/load_menu.o(.text);
-        src/text08127BC8.o(.text);
-        src/save_menu.o(.text);
-        asm/text0812A9A0.o(.text);
+        asm/menu/text08116A2C.o(.text);
+        asm/menu/menu.o(.text);
+        asm/menu/text08121B5C.o(.text);
+        asm/menu/text08122BA0.o(.text);
+        asm/menu/text081233B4.o(.text);
+        src/menu/load_menu.o(.text);
+        src/menu/text08127BC8.o(.text);
+        src/menu/save_menu.o(.text);
+        asm/menu/shop.o(.text);
+        asm/menu/text0812F5A4.o(.text);
+        asm/text0812F5D8.o(.text);
 
         asm/libagbsyscall.o(.text);
         src/eeprom.o(.text);
@@ -142,10 +149,17 @@ SECTIONS
         asm/event/battle_ai.o(.rodata);
         asm/event/menu_event_script.o(.rodata);
         asm/rodata082001F8.o(.rodata);
-        src/load_menu.o(.rodata);
-        src/text08127BC8.o(.rodata);
-        src/save_menu.o(.rodata);
-        asm/rodata08210FBC.o(.rodata);
+        asm/menu/text08116A2C.o(.rodata);
+        asm/menu/menu.o(.rodata);
+        asm/menu/text08121B5C.o(.rodata);
+        asm/menu/text08122BA0.o(.rodata);
+        asm/menu/text081233B4.o(.rodata);
+        src/menu/load_menu.o(.rodata);
+        src/menu/text08127BC8.o(.rodata);
+        src/menu/save_menu.o(.rodata);
+        asm/menu/shop.o(.rodata);
+        asm/menu/text0812F5A4.o(.rodata);
+        asm/rodata08211B28.o(.rodata);
         src/eeprom.o(.rodata);
         *libc.a:syscalls.o(.rodata);
         *libc.a:impure.o(.rodata);
@@ -168,6 +182,11 @@ SECTIONS
         src/event/message_window.o(.data);
         asm/event/field_event_script.o(.data);
         asm/data083BA4FC.o(.data);
+        asm/menu/menu.o(.data);
+        asm/menu/text08122BA0.o(.data);
+        asm/menu/text081233B4.o(.data);
+        asm/menu/shop.o(.data);
+        asm/data083C0D98.o(.data);
         asm/libgcc2_data.o(.data);
         *libc.a:mallocr.o(.data);
         *libc.a:impure.o(.data);
@@ -197,9 +216,11 @@ SECTIONS
         asm/event/battle_ai.o(.gnu.linkonce.d.*);
         asm/event/menu_event_script.o(.gnu.linkonce.d.*);
         asm/vtables08CDC338.o(.gnu.linkonce.d.*);
-        src/load_menu.o(.gnu.linkonce.d.*);
-        src/save_menu.o(.gnu.linkonce.d.*);
-        asm/vtables08CDC3F8.o(.gnu.linkonce.d.*);
+        asm/menu/menu.o(.gnu.linkonce.d.*);
+        src/menu/load_menu.o(.gnu.linkonce.d.*);
+        src/menu/save_menu.o(.gnu.linkonce.d.*);
+        asm/menu/shop.o(.gnu.linkonce.d.*);
+        asm/vtables08CDC418.o(.gnu.linkonce.d.*);
     }
 
     /* The embedded Mario Bros. ROM; the gap before it is zero-filled */

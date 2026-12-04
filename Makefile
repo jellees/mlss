@@ -59,7 +59,7 @@ CXX_DEPS := $(patsubst $(C_SUBDIR)/%.cpp,$(C_BUILDDIR)/%.d,$(CXX_SRCS))
 ASSET_DIR  := assets
 ASSET_INCS := $(shell grep -rhoE '^\s*\#include "$(ASSET_DIR)/[^"]+"' $(C_SUBDIR) include | cut -d'"' -f2)
 
-ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s)
+ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s $(ASM_SUBDIR)/menu/*.s)
 ASM_OBJS := $(patsubst $(ASM_SUBDIR)/%.s,$(ASM_BUILDDIR)/%.o,$(ASM_SRCS))
 
 OBJS     := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)

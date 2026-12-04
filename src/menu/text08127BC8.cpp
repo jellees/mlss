@@ -2,7 +2,7 @@
 #include "common.h"
 #include "decompress.h"
 #include "heap.h"
-#include "text08127BC8.h"
+#include "menu/text08127BC8.h"
 
 #define IWRAM_DIV(a, b)                                                                                \
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
