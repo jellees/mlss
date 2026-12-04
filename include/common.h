@@ -445,6 +445,8 @@ void sub_812418C(void);
 u16 sub_8124270(u16, int);
 void sub_805A1A8(struct Process*);
 void stop_all_sfx_801959C(void);
+void* sub_801B75C(void*);
+void sub_8059E5C(struct Process*, int);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);
 void popup_animate(struct Popup*);

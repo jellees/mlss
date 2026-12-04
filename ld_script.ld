@@ -75,6 +75,7 @@ SECTIONS
         asm/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
         asm/menu/text08116A2C.o(.text);
+        src/menu/menu.o(.text);
         asm/menu/menu.o(.text);
         asm/menu/text08121B5C.o(.text);
         src/menu/text08122BA0.o(.text);
@@ -151,6 +152,8 @@ SECTIONS
         asm/event/menu_event_script.o(.rodata);
         asm/rodata082001F8.o(.rodata);
         asm/menu/text08116A2C.o(.rodata);
+        asm/menu/menu_data.o(.rodata);
+        src/menu/menu.o(.rodata);
         asm/menu/menu.o(.rodata);
         asm/menu/text08121B5C.o(.rodata);
         src/menu/text08122BA0.o(.rodata);
@@ -184,7 +187,7 @@ SECTIONS
         src/event/message_window.o(.data);
         asm/event/field_event_script.o(.data);
         asm/data083BA4FC.o(.data);
-        asm/menu/menu.o(.data);
+        asm/menu/menu_data.o(.data);
         asm/menu/text08122BFC.o(.data);
         asm/menu/text081233B4.o(.data);
         asm/menu/shop.o(.data);
