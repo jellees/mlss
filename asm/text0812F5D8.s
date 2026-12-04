@@ -183984,7 +183984,7 @@ _0819A8BC: .4byte 0x03001B50
 sub_819A8EC:
 	push {lr}
 	adds r3, r1, #0x0
-	ldr r2, _0819A918 @ =0x0821D1CC
+	ldr r2, _0819A918 @ =dInstruments
 	lsls r1, r0, #0x01
 	adds r1, r1, r2
 	ldrh r1, [r1, #0x00]
@@ -184005,7 +184005,7 @@ _0819A908:
 	blt _0819A91C
 	adds r0, r1, #0x0
 	b _0819A924
-_0819A918: .4byte 0x0821D1CC
+_0819A918: .4byte dInstruments
 _0819A91C:
 	adds r1, #0x08
 	cmp r1, r2
@@ -184112,7 +184112,7 @@ _0819A9D6:
 	thumb_func_start sub_819A9DC
 sub_819A9DC:
 	lsls r0, r0, #0x04
-	ldr r1, _0819AA2C @ =0x0821DB5E
+	ldr r1, _0819AA2C @ =dWavePatterns
 	adds r0, r0, r1
 	ldr r3, _0819AA30 @ =0x04000070
 	movs r1, #0xC0
@@ -184151,7 +184151,7 @@ sub_819A9DC:
 	strb r0, [r3, #0x00]
 	bx lr
 	.byte 0x00, 0x00
-_0819AA2C: .4byte 0x0821DB5E
+_0819AA2C: .4byte dWavePatterns
 _0819AA30: .4byte 0x04000070
 _0819AA34: .4byte 0x04000090
 	thumb_func_start sub_819AA38

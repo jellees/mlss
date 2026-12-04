@@ -128,7 +128,8 @@ $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.cpp
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 
-$(ASM_BUILDDIR)/sound_data.o: $(ASM_SUBDIR)/macros/sound.inc $(wildcard $(ASM_SUBDIR)/sound/*.inc)
+$(ASM_BUILDDIR)/sound_data.o: $(ASM_SUBDIR)/macros/sound.inc $(wildcard $(ASM_SUBDIR)/sound/song_*.inc)
+$(ASM_BUILDDIR)/rodata08211B28.o: $(ASM_SUBDIR)/macros/sound.inc $(ASM_SUBDIR)/sound/instruments.inc
 
 $(ASM_BUILDDIR)/%.o: $(ASM_SUBDIR)/%.s
 	$(AS) $(ASFLAGS) -o $@ $<

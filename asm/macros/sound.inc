@@ -121,3 +121,35 @@
 	.macro end_track
 	.byte 0xFF
 	.endm
+
+@ Instruments are lists of key zones. The zone with the played key has the sound and its envelope:
+@   sound    index of the sample, duty cycle of the square channels (0-3) or index of the pattern of the
+@            wave channel; not used by the noise channel
+@   attack   speed from silence to the full volume, 255 is immediate
+@   decay    speed from the full volume to the sustain level. The sample channels don't use it: the
+@            mixer always goes to the sustain level at once.
+@   sustain  volume while the note is held, 255 is the full volume
+@   release  speed from the sustain level to silence when the note ends, 255 is immediate
+@ The square and noise channels only use the upper 3 bits of the speeds, and never leave the full volume
+@ if the decay is 224 or higher. The wave channel has no envelope, it always plays at the full volume.
+@ Keys without a zone are silent.
+
+	@ Entry of the offset table at the start of dInstruments
+	.macro instrument_offset label:req
+	.2byte \label - dInstruments
+	.endm
+
+	.macro key_zone low:req, high:req, sound:req, attack:req, decay:req, sustain:req, release:req
+	.byte \low, \high
+	.2byte \sound
+	.byte \attack, \decay, \sustain, \release
+	.endm
+
+	.macro all_keys sound:req, attack:req, decay:req, sustain:req, release:req
+	key_zone CnM1, Gn9, \sound, \attack, \decay, \sustain, \release
+	.endm
+
+	@ Plays a sample at its own pitch instead of the pitch of the key.
+	.macro drum key:req, sample:req, attack:req, decay:req, sustain:req, release:req
+	key_zone \key, \key, (\sample) | 0x8000, \attack, \decay, \sustain, \release
+	.endm
