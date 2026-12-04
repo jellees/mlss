@@ -16,6 +16,17 @@ class Tmev : public Process {
     Tmev(u8 priority, char* label);
 };
 
+// "TMAP": process of the suitcase map, implemented in asm (created by sub_8059704).
+class Tmap : public Process {
+  public:
+    s16 field_1C;
+    u8 pad1E[0x5A];
+    void* field_78;
+    u16 field_7C;
+
+    Tmap(u8 priority, char* label, u16 arg3, u16 arg4);
+};
+
 // Process at FieldManager::field_310, implemented in asm (update at 0x0803EA00; its vtable
 // 0x08CDBDC8 belongs to that file).
 class FieldProcess803EA00 : public Process {
@@ -38,7 +49,11 @@ class FMDR : public Process {
 // "PANM"/"FADE": screen fade process, implemented in asm (constructor 0x08114B4C).
 class PANM : public Process {
   public:
-    u8 pad1C[0x40];
+    u8 pad1C[0x18];
+    u16 field_34; // Length of the running fade (0: none)
+    u8 pad36[0x14];
+    u16 field_4A; // Position in the fade
+    u8 pad4C[0x10];
 
     PANM(u8 priority, char* label, u8 arg3);
     virtual void update();

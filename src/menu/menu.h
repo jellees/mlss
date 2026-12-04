@@ -3,7 +3,9 @@
 
 #include "process.h"
 
+class PANM;
 class Tmev;
+class Tmap;
 
 #pragma interface
 
@@ -21,33 +23,117 @@ class MenuRenderer : public Process {
 class Menu : public Process {
   public:
     Process* tmdr; // Renderer
-    Process* fade;
+    PANM* fade;
     Tmev* tmev;
-    Process* field_28; // Made by sub_8059704, only if flag 0x225 is set
-    void* field_2C;    // "BSPL", made by sub_801B75C
-    u8 pad30[0x58];
-    void* field_88;
-    u8 pad8C[0xB8];
-    void* field_144;
-    u8 pad148[9];
-    u8 field_151; // arg3 of the constructor
-    u8 pad152[6];
-    void* field_158;
-    u8 pad15C[0x24];
+    Tmap* field_28; // Made by sub_8059704, only if flag 0x225 is set
+    void* field_2C; // "BSPL", made by sub_801B75C
+    u8 pad30[8];
+    struct Sprite* field_38;
+    u8 pad3C[4];
+    struct Sprite* field_40;
+    u8 pad44[8];
+    void* field_4C[2];
+    void* field_54;
+    void* field_58[4];
+    void* field_68[7];
+    struct Sprite* field_84;
+    u16* field_88; // "MBGW", BG3 scroll at 0, BG2 at 8 and BG1 at 16
+    u8 field_8C[0x1A];
+    u8 field_A6[0x34];
+    u8 field_DA[4];
+    u8 field_DE[0x2E];
+    u8 field_10C[0x2C];
+    u8 field_138[0xC];
+    u16* field_144; // "MRST", WIN0H of each line
+    u8 pad148[2];
+    u8 field_14A;
+    u8 pad14B[2];
+    u8 field_14D; // EVA of BLDALPHA
+    u8 field_14E; // EVB of BLDALPHA
+    u8 field_14F;
+    u8 pad150;
+    u8 field_151; // arg3 of the constructor, index in stru_83BA9F0 (0xFF: none)
+    u8 field_152;
+    u8 field_153;
+    u8 field_154;
+    u8 field_155;
+    u8 field_156; // 1: fading, 2: fade paused near its end, 3: fading back (0: no fade)
+    u8 pad157;
+    void* field_158; // "MEVD"
+    void* field_15C;
+    u8 pad160[4];
+    u16 field_164;
+    u8 pad166;
+    u8 field_167;
+    u8 field_168;
+    u8 pad169[3];
+    int field_16C;
+    void* field_170;
+    void* field_174;
+    int field_178;
+    u16 field_17C;
+    u16 field_17E;
     struct KeyInput* input;
     u16 enabledKeys;   // Saved gGameState.enabledKeys
     u8 repeatDelay;    // Saved input->repeatDelay
     u8 repeatInterval; // Saved input->repeatInterval
-    u8 pad188[0x58];
-    void* field_1E0[11];
+    u8 field_188;
+    u8 field_189;
+    u8 field_18A;
+    u8 field_18B[3];
+    u8 field_18E[3];
+    u8 field_191[3];
+    u8 field_194;
+    u8 pad195[2];
+    u8 field_197;
+    u8 field_198;
+    u8 field_199;
+    u8 field_19A;
+    u8 field_19B;
+    u8 pad19C[2];
+    u8 field_19E;
+    u8 field_19F;
+    u8 field_1A0;
+    u8 field_1A1[3];
+    u8 field_1A4;
+    u8 field_1A5;
+    u8 field_1A6;
+    u8 pad1A7;
+    int field_1A8; // Position on the spline field_2C
+    int field_1AC;
+    u8 pad1B0[0xC];
+    u8 field_1BC;
+    u8 field_1BD;
+    u8 field_1BE;
+    u8 field_1BF[2]; // RoomHeader::mapIconIndex of each brother's room
+    // Text labels on the map (0: current room, 1: global variable 0x1BC8)
+    u8 field_1C1[2]; // Width
+    u8 field_1C3[2]; // x
+    u8 field_1C5[2]; // y
+    u8 pad1C7;
+    u16 field_1C8[3]; // Tilemaps of BG3, BG2 and BG0 (offsets in VRAM)
+    u8 pad1CE[0x12];
+    void* field_1E0[11]; // "MSCR", tilemaps
     u8 pad20C[0x14];
-    void* field_220;
+    void* field_220; // "MMSB"
     u8 pad224[0x34];
-    void* field_258[2];
+    void* field_258[2]; // "MMPP", label tiles
 
     Menu(u8 priority, char* label, int arg3, int arg4, int arg5);
     ~Menu();
     virtual void update();
+    u8 sub_8118FEC();
+    u8 sub_81191F4();
+    void sub_8119C38();
+    void sub_811AB8C();
+    void sub_811B478();
+    void sub_811B798();
+    void sub_811B9E4();
+    void sub_811E7E4();
+    void sub_811EE20();
+    u8 sub_81219C4();
+    void sub_81219EC();
+    void sub_8121A20();
 };
 
 #endif

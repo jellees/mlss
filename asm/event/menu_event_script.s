@@ -1857,7 +1857,7 @@ sub_80FA6BC:
 	push {r4, lr}
 	adds r4, r1, #0x0
 	ldr r0, [r0, #0x14]
-	bl sub_81219C4
+	bl sub_81219C4__4Menu
 	lsls r0, r0, #0x18
 	cmp r0, #0x00
 	bne _080FA6D0
@@ -1881,11 +1881,11 @@ sub_80FA6DC:
 	cmp r0, #0x00
 	beq _080FA6F2
 	ldr r0, [r3, #0x14]
-	bl sub_81219EC
+	bl sub_81219EC__4Menu
 	b _080FA6F8
 _080FA6F2:
 	ldr r0, [r3, #0x14]
-	bl sub_8121A20
+	bl sub_8121A20__4Menu
 _080FA6F8:
 	movs r0, #0x01
 	pop {r1}

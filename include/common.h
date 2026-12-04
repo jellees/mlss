@@ -272,6 +272,22 @@ struct struc_83BF370 {
     u8 pad5[3];
 };
 
+struct struc_83BA9F0 {
+    u8* field_0; // Script
+    u8* field_4; // Script
+    u8 pad8[4];
+    u8 field_C;
+    u8 padD[3];
+};
+
+// Places on the suitcase map (RoomHeader::mapIconIndex)
+struct struc_83BADD4 {
+    u8 x;
+    u8 y;
+    u8 nameIndex; // Argument of sub_81232E0
+    u8 field_3;
+};
+
 struct SaveSlotData {
     u32 field_0_0 : 1;
     u32 field_0_1 : 1;
@@ -503,7 +519,16 @@ void sub_80E9384(void*, int);
 void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
 void sub_8083860(void*, u8, u16, u16, u8*, u8);
+u8* sub_81232E0(u8);
 u8* sub_8123308(u16);
+u8 sub_8116B48(u8*, u8, u8);
+u8 sub_811795C(u8, u8*, u8);
+void* sub_8059704(void*, u8, char*, u16, u16);
+u8 sub_80FAEEC(void*);
+void sub_80FAF28(void*);
+void sub_80FAF8C(void*, u8*);
+u8 sub_801B1C8(void*, int*, int*);
+u8 sub_8117778(u8, u8, u8, u8);
 void* sub_80E9414(void*, int);
 void sub_81151E4(void*, u8, u16, u16, u16, u16, int, int);
 u8 sub_8116620(void*);
@@ -679,12 +704,16 @@ extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct struc_83BD844 gBadges[];
 extern struct struc_83BD844 gPants[];
+extern struct struc_83BA9F0 stru_83BA9F0[];
+extern struct struc_83BADD4 stru_83BADD4[];
 extern struct struc_83BF370 gEquipmentEffects[];
 extern struct LoadMenuItem* dword_3000FF8;
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;
 extern struct struc_3000D40 stru_3000D40;
 extern struct FieldManager* dword_3000D7C;
+extern u16* dword_3000FE4; // The two pointers to the WIN0H table of the suitcase menu
+extern u16* dword_3000FE8;
 extern struct struc_3000D44* dword_3000D44;
 extern u16 word_2000272;
 extern u8 byte_3000C24;
