@@ -20,7 +20,11 @@ class Tmev : public Process {
 class Tmap : public Process {
   public:
     s16 field_1C;
-    u8 pad1E[0x5A];
+    u8 pad1E[0x4A];
+    void* field_68;
+    u8 pad6C[4];
+    void* field_70;
+    u8 pad74[4];
     void* field_78;
     u16 field_7C;
 

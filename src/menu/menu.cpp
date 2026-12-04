@@ -10,6 +10,8 @@
 #include "field/field.h"
 #include "menu/text08127BC8.h"
 
+#define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
+
 #define NEWLINE "\xFF\0" // Control code in the texts
 
 struct struc_83BA9F0 {
@@ -479,7 +481,7 @@ void Menu::update() {
                 dword_3000FE4[i] = window;
             }
             dword_3000FE4 = dword_3000FE8;
-            this->field_88 = new (1, "MBGW", 1) u16[32];
+            this->field_88 = new (1, "MBGW", 1) MenuBackground[4];
             this->field_158 = new (1, "MEVD", 1) u8[0x300];
             if (this->field_151 == 0xFF) {
                 this->field_14F = 0;
@@ -791,12 +793,12 @@ void Menu::update() {
             CpuCopy32(this->field_170, (void*)BUFFER_PLTT, size);
             gGameState.field_2 = 0xFFFF;
             BUFFER_REG_BG0VOFS = 224;
-            BUFFER_REG_BG1HOFS = this->field_88[16] = 0;
-            BUFFER_REG_BG1VOFS = this->field_88[17] = 0;
-            BUFFER_REG_BG2HOFS = this->field_88[8] = 0;
-            BUFFER_REG_BG2VOFS = this->field_88[9] = 0;
-            BUFFER_REG_BG3HOFS = this->field_88[0] = 0;
-            BUFFER_REG_BG3VOFS = this->field_88[1] = 96;
+            BUFFER_REG_BG1HOFS = this->field_88[2].hofs = 0;
+            BUFFER_REG_BG1VOFS = this->field_88[2].vofs = 0;
+            BUFFER_REG_BG2HOFS = this->field_88[1].hofs = 0;
+            BUFFER_REG_BG2VOFS = this->field_88[1].vofs = 0;
+            BUFFER_REG_BG3HOFS = this->field_88[0].hofs = 0;
+            BUFFER_REG_BG3VOFS = this->field_88[0].vofs = 96;
             BUFFER_REG_BG0CNT = BGCNT_SCREENBASE(this->field_1C8[2] >> 11);
             BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(this->field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
             BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_1C8[1] >> 11) | BGCNT_PRIORITY(2);
@@ -968,6 +970,225 @@ u8 Menu::sub_8118FEC() {
                 sub_811B798();
                 break;
         }
+    }
+    return 0;
+}
+
+/**
+ * Main screen of the menu: choosing a page with up and down and opening it with A.
+ *
+ * Returns 2 if the menu should close (B or SELECT).
+ */
+u8 Menu::sub_81191F4() {
+    if (this->input->repeated & DPAD_UP) {
+        if (this->field_189 == 0) {
+            this->field_189 = this->field_18A - 1;
+        } else {
+            this->field_189--;
+        }
+        play_sfx_80195B4(95, -1);
+        this->field_152 = 1;
+        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        // Never true, because field_189 is always less than field_18A.
+        if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
+            && this->field_189 == this->field_18A) {
+            sprite_set_animation(this->field_34, this->field_189 + 2, 0);
+        } else {
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+        }
+    } else if (this->input->repeated & DPAD_DOWN) {
+        if (this->field_189 == this->field_18A - 1) {
+            this->field_189 = 0;
+        } else {
+            this->field_189++;
+        }
+        play_sfx_80195B4(95, -1);
+        this->field_152 = 1;
+        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        // Never true, because field_189 is always less than field_18A.
+        if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
+            && this->field_189 == this->field_18A) {
+            sprite_set_animation(this->field_34, this->field_189 + 2, 0);
+        } else {
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+        }
+    } else if (this->input->pressed & A_BUTTON) {
+        if (this->field_189 == 0 && (this->field_191[0] || this->field_191[1] || this->field_191[2])) {
+            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            this->field_156 = 1;
+            this->field_14F = 6;
+            IWRAM_COPY(this->field_1E0[0], (void*)(VRAM + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[1], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[2], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
+            this->field_17E = 0x3C40;
+            BUFFER_REG_WININ = 0x1B;
+            this->field_154 = 1;
+            this->field_88[0].field_C = 1;
+            this->field_88[1].field_4 = this->field_17C;
+            this->field_88[1].field_C = 1;
+            this->field_88[1].field_6 = -136;
+            this->field_88[1].field_A = 240;
+            this->field_88[1].field_8 = -80;
+            this->field_88[1].field_B = 9;
+            this->field_88[1].field_D = 1;
+            this->field_88[2].field_4 = this->field_17C + 0x1000;
+            this->field_88[2].field_C = 1;
+            this->field_88[2].field_6 = 0;
+            this->field_88[2].field_A = 2;
+            this->field_88[2].field_8 = 80;
+            this->field_88[2].field_B = 250;
+            this->field_88[2].field_D = 0;
+            this->field_152 = 3;
+            this->field_164 = 1;
+            this->field_167 = 0;
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            this->field_34->paused = true;
+            play_sfx_80195B4(96, -1);
+            this->field_14A = this->field_34->yPosition;
+            this->field_14B = (this->field_34->yPosition + 16) / 16;
+            this->field_14C = 240;
+        } else if (this->field_189 == 1) {
+            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            this->field_156 = 1;
+            this->field_14F = 8;
+            IWRAM_COPY(this->field_1E0[7], (void*)(VRAM + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[8], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[9], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[10], (void*)(VRAM + 0x1800 + this->field_17C), 0x800);
+            this->field_1C8[3] = this->field_17C;
+            this->field_1C8[4] = this->field_17C + 0x800;
+            this->field_1C8[5] = this->field_17C + 0x1000;
+            this->field_1C8[6] = this->field_17C + 0x1800;
+            this->field_17E = 0x3C40;
+            BUFFER_REG_WININ = 0x1B;
+            this->field_154 = 1;
+            this->field_88[0].field_C = 1;
+            this->field_88[1].field_4 = this->field_1C8[this->field_19F + 3];
+            this->field_88[1].field_C = 1;
+            this->field_88[1].field_6 = -136;
+            this->field_88[1].field_A = 240;
+            this->field_88[1].field_8 = -160;
+            this->field_88[1].field_B = 20;
+            this->field_88[1].field_D = 1;
+            this->field_88[2].field_4 = this->field_1C8[6];
+            this->field_88[2].field_C = 1;
+            this->field_88[2].field_6 = 0;
+            this->field_88[2].field_A = 2;
+            this->field_88[2].field_8 = 80;
+            this->field_88[2].field_B = 248;
+            this->field_88[2].field_D = 0;
+            this->field_152 = 3;
+            this->field_164 = 1;
+            this->field_167 = 0;
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            this->field_34->paused = true;
+            play_sfx_80195B4(96, -1);
+            this->field_14A = this->field_34->yPosition;
+            this->field_14B = (this->field_34->yPosition + 16) / 16;
+            this->field_14C = 240;
+        } else if (this->field_189 == 2) {
+            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            this->field_156 = 1;
+            this->field_14F = 10;
+            IWRAM_COPY(this->field_1E0[3], (void*)(VRAM + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[4], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[5], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
+            IWRAM_COPY(this->field_1E0[6], (void*)(VRAM + 0x1800 + this->field_17C), 0x800);
+            this->field_1C8[3] = this->field_17C;
+            this->field_1C8[4] = this->field_17C + 0x800;
+            this->field_1C8[5] = this->field_17C + 0x1000;
+            this->field_1C8[6] = this->field_17C + 0x1800;
+            this->field_17E = 0x3C40;
+            BUFFER_REG_WININ = 0x19;
+            this->field_154 = 1;
+            this->field_88[0].field_C = 1;
+            this->field_88[1].field_4 = this->field_1C8[this->field_1BC * 2 + 4];
+            this->field_88[1].field_C = 1;
+            this->field_88[1].field_6 = -120;
+            this->field_88[1].field_A = 241;
+            this->field_88[1].field_8 = -160;
+            this->field_88[1].field_B = 20;
+            this->field_88[1].field_D = 1;
+            this->field_88[2].field_4 = this->field_1C8[this->field_1BC * 2 + 3];
+            this->field_88[2].field_C = 1;
+            this->field_88[2].field_6 = 0;
+            this->field_88[2].field_A = 8;
+            this->field_88[2].field_8 = -160;
+            this->field_88[2].field_B = 20;
+            this->field_88[2].field_D = 0;
+            this->field_152 = 3;
+            this->field_164 = 1;
+            this->field_167 = 0;
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            this->field_34->paused = true;
+            play_sfx_80195B4(96, -1);
+            this->field_14A = this->field_34->yPosition;
+            this->field_14B = (this->field_34->yPosition + 16) / 16;
+            this->field_14C = 240;
+        } else if (this->field_189 == this->field_18A - 1
+                   && CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)) {
+            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            this->field_156 = 1;
+            this->field_14F = 12;
+            sub_8018218(this->field_28->field_70, (void*)(VRAM + 0x8000), 0x6000, 32, 0);
+            sub_8018218(this->field_28->field_68, (void*)(VRAM + 0xE000), 0x1800, 32, 0);
+            if (this->field_258[0]) {
+                CpuFastCopy((void*)(((u32)this->field_258[0] + 31) & ~31),
+                            (void*)(OBJ_VRAM0 + 0x8000 - this->field_1C1[0] * 8),
+                            this->field_1C1[0] * 8);
+            }
+            if (this->field_258[1]) {
+                CpuFastCopy(
+                    (void*)(((u32)this->field_258[1] + 31) & ~31),
+                    (void*)(OBJ_VRAM0 + 0x8000 - this->field_1C1[0] * 8 - this->field_1C1[1] * 8),
+                    this->field_1C1[1] * 8);
+            }
+            this->field_17E = 0x3C40;
+            this->field_154 = 1;
+            this->field_88[0].field_C = 1;
+            this->field_88[1].field_4 = 0xF600;
+            this->field_88[1].field_C = 1;
+            this->field_88[1].field_6 = -120;
+            this->field_88[1].field_A = 241;
+            this->field_88[1].field_8 = 160;
+            this->field_88[1].field_B = 236;
+            this->field_88[1].field_D = 1;
+            this->field_88[2].field_4 = 0xE800;
+            this->field_88[2].field_C = 1;
+            this->field_88[2].field_6 = 0;
+            this->field_88[2].field_A = 8;
+            this->field_88[2].field_8 = 160;
+            this->field_88[2].field_B = 236;
+            this->field_88[2].field_D = 0;
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+                this->field_88[3].field_4 = 0xE000;
+                this->field_88[3].field_C = 1;
+                this->field_88[3].field_6 = 0;
+                this->field_88[3].field_A = 8;
+                this->field_88[3].field_8 = 160;
+                this->field_88[3].field_B = 236;
+                this->field_88[3].field_D = 0;
+            }
+            BUFFER_REG_WININ = 0x18;
+            this->field_164 = 1;
+            this->field_167 = 0;
+            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            this->field_34->paused = true;
+            play_sfx_80195B4(96, -1);
+            this->field_14A = this->field_34->yPosition;
+            this->field_14B = (this->field_34->yPosition + 16) / 16;
+            this->field_14C = 240;
+        } else {
+            play_sfx_80195B4(80, -1);
+        }
+    } else if (this->input->pressed & B_BUTTON) {
+        play_sfx_80195B4(97, -1);
+        return 2;
+    } else if (this->input->held == SELECT_BUTTON && this->input->pressed == SELECT_BUTTON) {
+        play_sfx_80195B4(97, -1);
+        return 2;
     }
     return 0;
 }

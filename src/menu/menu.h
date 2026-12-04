@@ -17,6 +17,19 @@ class MenuRenderer : public Process {
     virtual void update();
 };
 
+// Scrolling of one background in the menu ("MBGW").
+struct MenuBackground {
+    u16 hofs;
+    u16 vofs;
+    u16 field_4; // Tilemap (offset in VRAM)
+    s16 field_6;
+    s16 field_8;
+    u8 field_A;
+    u8 field_B;
+    u8 field_C;
+    u8 field_D;
+};
+
 /**
  * The menu in the suitcase, opened with SELECT: items, equipment, bros. info and map ("MENU").
  */
@@ -27,7 +40,8 @@ class Menu : public Process {
     Tmev* tmev;
     Tmap* field_28; // Made by sub_8059704, only if flag 0x225 is set
     void* field_2C; // "BSPL", made by sub_801B75C
-    u8 pad30[8];
+    struct Sprite* field_30;
+    struct Sprite* field_34;
     struct Sprite* field_38;
     u8 pad3C[4];
     struct Sprite* field_40;
@@ -37,7 +51,7 @@ class Menu : public Process {
     void* field_58[4];
     void* field_68[7];
     struct Sprite* field_84;
-    u16* field_88; // "MBGW", BG3 scroll at 0, BG2 at 8 and BG1 at 16
+    MenuBackground* field_88; // "MBGW": BG3, BG2, BG1 and the fourth one only with flag 0x226
     u8 field_8C[0x1A];
     u8 field_A6[0x34];
     u8 field_DA[4];
@@ -47,7 +61,8 @@ class Menu : public Process {
     u16* field_144; // "MRST", WIN0H of each line
     u8 pad148[2];
     u8 field_14A;
-    u8 pad14B[2];
+    u8 field_14B;
+    u8 field_14C;
     u8 field_14D; // EVA of BLDALPHA
     u8 field_14E; // EVB of BLDALPHA
     u8 field_14F;
@@ -78,8 +93,8 @@ class Menu : public Process {
     u8 repeatDelay;    // Saved input->repeatDelay
     u8 repeatInterval; // Saved input->repeatInterval
     u8 field_188;
-    u8 field_189;
-    u8 field_18A;
+    u8 field_189; // Selected page
+    u8 field_18A; // Number of pages
     u8 field_18B[3];
     u8 field_18E[3];
     u8 field_191[3];
@@ -111,8 +126,8 @@ class Menu : public Process {
     u8 field_1C3[2]; // x
     u8 field_1C5[2]; // y
     u8 pad1C7;
-    u16 field_1C8[3]; // Tilemaps of BG3, BG2 and BG0 (offsets in VRAM)
-    u8 pad1CE[0x12];
+    u16 field_1C8[7]; // Tilemaps (offsets in VRAM)
+    u8 pad1D6[0xA];
     void* field_1E0[11]; // "MSCR", tilemaps
     u8 pad20C[0x14];
     void* field_220; // "MMSB"
