@@ -7,6 +7,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "game_mode.h"
+#include "menu/menu.h"
 #include "menu/load_menu.h"
 #include "asm_processes.h"
 #include "title_screen.h"

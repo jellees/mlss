@@ -272,22 +272,6 @@ struct struc_83BF370 {
     u8 pad5[3];
 };
 
-struct struc_83BA9F0 {
-    u8* field_0; // Script
-    u8* field_4; // Script
-    u8 pad8[4];
-    u8 field_C;
-    u8 padD[3];
-};
-
-// Places on the suitcase map (RoomHeader::mapIconIndex)
-struct struc_83BADD4 {
-    u8 x;
-    u8 y;
-    u8 nameIndex; // Argument of sub_81232E0
-    u8 field_3;
-};
-
 struct SaveSlotData {
     u32 field_0_0 : 1;
     u32 field_0_1 : 1;
@@ -704,8 +688,6 @@ extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct struc_83BD844 gBadges[];
 extern struct struc_83BD844 gPants[];
-extern struct struc_83BA9F0 stru_83BA9F0[];
-extern struct struc_83BADD4 stru_83BADD4[];
 extern struct struc_83BF370 gEquipmentEffects[];
 extern struct LoadMenuItem* dword_3000FF8;
 extern struct RoomHeader stru_3000DD0;
@@ -800,8 +782,11 @@ extern int loc_819832C(int, int);
 extern int loc_8198350(int, int);
 extern u8 loc_81980D8[];
 extern u8 loc_8198154[];
-extern u8** off_83BADAC[];
-extern u8** off_83BADC0[];
+// Scripts of the menu (Menu::update)
+extern u8 byte_82994A4[];
+extern u8 byte_82994C2[];
+extern u8 byte_829956B[];
+extern u8 byte_829958B[];
 extern u16 word_83A2900[];
 extern u16 word_83A290C[];
 extern u16 word_83A2918[];

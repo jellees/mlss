@@ -10,6 +10,364 @@
 #include "field/field.h"
 #include "menu/text08127BC8.h"
 
+#define NEWLINE "\xFF\0" // Control code in the texts
+
+struct struc_83BA9F0 {
+    u8* field_0; // Script
+    u8* field_4; // Script
+    u8 pad8[4];
+    u8 field_C;
+    u8 padD[3];
+};
+
+// Places on the suitcase map (RoomHeader::mapIconIndex)
+struct struc_83BADD4 {
+    u8 x;
+    u8 y;
+    u8 nameIndex; // Argument of sub_81232E0
+    u8 field_3;
+};
+
+// Scripts that the menu can be opened with (Menu::field_151).
+struct struc_83BA9F0 stru_83BA9F0[6] = {
+    { byte_82994A4, byte_82994C2 },
+    { byte_829956B, byte_829958B },
+};
+
+// Texts per language and menu, in Latin-1.
+char* off_83BAA50[5][3][14] = {
+    // English
+    {
+        // Suitcase menu
+        {
+            "Items",
+            "Equipment",
+            "Bros. Info",
+            "Beanbean Map",
+            "Sleep",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        },
+        // Load menu
+        {
+            "Start Game",
+            "Copy File",
+            "Delete",
+            "Cancel",
+            "Loading..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE "or remove" NEWLINE
+            "the Game Pak.",
+            "Game data" NEWLINE " loaded!",
+            "Where do you " NEWLINE "want to copy to?",
+            "Copying..." NEWLINE "DO NOT turn " NEWLINE "the power OFF" NEWLINE "or remove the" NEWLINE
+            "Game Pak.",
+            "No empty " NEWLINE "file(s) .",
+            "Do you REALLY " NEWLINE "want to delete " NEWLINE "the file?",
+            "Are you sure?",
+            "Deleting..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE
+            "or remove the" NEWLINE "Game Pak.",
+            "Yes",
+            "No",
+        },
+        // Save menu
+        {
+            "Save and" NEWLINE "Continue",
+            "Save and" NEWLINE "Quit",
+            "Continue",
+            "Want to save " NEWLINE "and continue " NEWLINE "current game?",
+            "Want to save " NEWLINE "and end current" NEWLINE "game?",
+            "Saving..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE "or remove the" NEWLINE
+            "Game Pak.",
+            "Save " NEWLINE "completed!",
+            "Save failed." NEWLINE NEWLINE "Save data may" NEWLINE "be corrupted." NEWLINE
+            "Please try" NEWLINE "again." NEWLINE,
+            "Yes",
+            "No",
+            "This save data " NEWLINE "cannot be used.",
+            "",
+            "",
+            "",
+        },
+    },
+    // French
+    {
+        // Suitcase menu
+        {
+            "Objets",
+            "Equipement",
+            " Info Fr\350res",
+            "Carte de V\351g\351sia",
+            "Veille",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        },
+        // Load menu
+        {
+            "Commencer",
+            "Copier le fichier",
+            "Effacer",
+            "Annuler",
+            "Chargement..." NEWLINE "Ne pas \351teindre " NEWLINE "la console, " NEWLINE
+            "ni retirer " NEWLINE "la cartouche.",
+            "Donn\351es de jeu" NEWLINE "charg\351es!",
+            "O\371 effectuer" NEWLINE "la sauvegarde?",
+            "Copie..." NEWLINE "Ne pas \351teindre" NEWLINE "la console," NEWLINE "ni retirer" NEWLINE
+            "la cartouche.",
+            "Aucun fichier" NEWLINE "libre",
+            "Confirmer" NEWLINE "l'effacement" NEWLINE "du fichier?",
+            "Etes-vous s\373r?",
+            "Effacement..." NEWLINE "Ne pas \351teindre" NEWLINE "la console, " NEWLINE
+            "ni retirer" NEWLINE "la cartouche.",
+            "Oui",
+            "Non",
+        },
+        // Save menu
+        {
+            "Sauvegarder et " NEWLINE "continuer",
+            "Sauvegarder et" NEWLINE "arr\352ter",
+            "Reprendre la " NEWLINE "partie",
+            "Sauvegarder" NEWLINE "et continuer" NEWLINE "la partie?",
+            "Sauvegarder" NEWLINE "et arr\352ter" NEWLINE "la partie?",
+            "Sauvegarde..." NEWLINE "Ne pas \351teindre" NEWLINE "la console, " NEWLINE
+            "ni retirer" NEWLINE "la cartouche.",
+            "Sauvegarde" NEWLINE "termin\351e!",
+            "La sauvegarde a" NEWLINE "\351chou\351!" NEWLINE "Les donn\351es sont" NEWLINE
+            "corrompues" NEWLINE "R\351essayez svp.",
+            "Oui",
+            "Non",
+            "",
+            "",
+            "",
+            "",
+        },
+    },
+    // German
+    {
+        // Suitcase menu
+        {
+            "Items",
+            "Kleidung",
+            "Br\374der-Info",
+            "Landkarte",
+            "Pause",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        },
+        // Load menu
+        {
+            "Spiel beginnen",
+            "Kopieren",
+            "L\366schen",
+            "Abbruch",
+            "Ladevorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
+            "Game Pak nicht" NEWLINE "entfernen!",
+            "Spieldaten geladen.",
+            "Wohin soll" NEWLINE "kopiert werden?",
+            "Kopiervorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
+            "Game Pak nicht" NEWLINE "entfernen!",
+            "Kein freier" NEWLINE "Speicherplatz" NEWLINE "vorhanden.",
+            "Diese Datei" NEWLINE "wirklich l\366schen?",
+            "Sicher?",
+            "L\366schvorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
+            "Game Pak nicht" NEWLINE "entfernen!",
+            "Ja",
+            "Nein",
+        },
+        // Save menu
+        {
+            "Speichern" NEWLINE "und weiter",
+            "Speichern" NEWLINE "und Ende",
+            "Zur\374ck" NEWLINE "zum Spiel",
+            ">Speichern und" NEWLINE "weiterspielen?",
+            "Speichern und" NEWLINE "Spiel beenden?",
+            "Speichervorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
+            "Game Pak nicht" NEWLINE "entfernen!",
+            "Speichervorgang" NEWLINE "beendet.",
+            "Speichern" NEWLINE "fehlgeschlagen." NEWLINE "Daten" NEWLINE "eventuell" NEWLINE
+            "besch\344digt." NEWLINE "Neu speichern!" NEWLINE,
+            "Ja",
+            "Nein",
+            "Unbrauchbare Speicherdaten",
+            "",
+            "",
+            "",
+        },
+    },
+    // Italian
+    {
+        // Suitcase menu
+        {
+            "Strumenti",
+            "Dotazione",
+            "Info Fratelli",
+            "Mappa Fagiolandia",
+            "Riposo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        },
+        // Load menu
+        {
+            "Inizio gioco",
+            "Copia dati",
+            "Cancella",
+            "Annulla",
+            "Caricamento..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
+            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
+            "Dati di gioco" NEWLINE "caricati!",
+            "Dove vuoi" NEWLINE "copiare?",
+            "Copia in corso..." NEWLINE "Non spegnere" NEWLINE "la console (OFF) o" NEWLINE
+            " estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
+            "Nessun file" NEWLINE "vuoto.",
+            "Vuoi davvero" NEWLINE "cancellare i" NEWLINE "dati di gioco?",
+            "Sei sicuro?",
+            "Cancellazione..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
+            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
+            "S\354",
+            "No",
+        },
+        // Save menu
+        {
+            "Salva e" NEWLINE "prosegui",
+            "Salva ed" NEWLINE "esci",
+            "Prosegui",
+            "Vuoi salvare" NEWLINE "e proseguire" NEWLINE "nel gioco?",
+            "Vuoi salvare" NEWLINE "e uscire" NEWLINE "dal gioco?",
+            "Salvataggio..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
+            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
+            "Salvataggio" NEWLINE "completato!",
+            "Impossibile" NEWLINE "salvare! I dati" NEWLINE "potrebbero" NEWLINE
+            "essere corrotti." NEWLINE "Riprovare.",
+            "S\354",
+            "No",
+            "Impossibile usare " NEWLINE "i dati di gioco.",
+            "",
+            "",
+            "",
+        },
+    },
+    // Spanish
+    {
+        // Suitcase menu
+        {
+            "Objetos",
+            "Inventario",
+            "Estado",
+            "Mapa del " NEWLINE "Reino Jud\355a",
+            "Salvapantallas",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        },
+        // Load menu
+        {
+            "Empezar",
+            "Copiar",
+            "Borrar",
+            "Cancelar",
+            "Cargando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
+            "cartucho.",
+            "\241Cargado!",
+            "\277D\363nde" NEWLINE "quieres" NEWLINE "copiarlo?",
+            "Copiando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
+            "cartucho.",
+            "No hay ning\372n" NEWLINE " archivo vac\355o.",
+            "\277Borrar el" NEWLINE "diario anterior?",
+            "\277Seguro?",
+            "Borrando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
+            "cartucho.",
+            "S\355",
+            "No",
+        },
+        // Save menu
+        {
+            "Guardar" NEWLINE "y seguir.",
+            "Guardar" NEWLINE "y salir.",
+            "Volver" NEWLINE "al juego.",
+            "\277Guardar y" NEWLINE "seguir jugando?",
+            "\277Guardar y" NEWLINE "salir del juego?",
+            "Guardando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE
+            "ni saques el" NEWLINE "cartucho.",
+            "\241Guardado!",
+            "No se ha" NEWLINE "podido guardar." NEWLINE "Se han podido" NEWLINE
+            "da\361ar los datos." NEWLINE "Vuelve a" NEWLINE "intentarlo.",
+            "S\355",
+            "No",
+            "No pueden  usarse estos datos." NEWLINE,
+            "",
+            "",
+            "",
+        },
+    },
+};
+
+// Texts of the suitcase menu per language.
+u8** off_83BAD98[5] = {
+    (u8**)off_83BAA50[0][0], (u8**)off_83BAA50[1][0], (u8**)off_83BAA50[2][0],
+    (u8**)off_83BAA50[3][0], (u8**)off_83BAA50[4][0],
+};
+
+// Texts of the load menu per language.
+u8** off_83BADAC[5] = {
+    (u8**)off_83BAA50[0][1], (u8**)off_83BAA50[1][1], (u8**)off_83BAA50[2][1],
+    (u8**)off_83BAA50[3][1], (u8**)off_83BAA50[4][1],
+};
+
+// Texts of the save menu per language. The load menu uses them too.
+u8** off_83BADC0[5] = {
+    (u8**)off_83BAA50[0][2], (u8**)off_83BAA50[1][2], (u8**)off_83BAA50[2][2],
+    (u8**)off_83BAA50[3][2], (u8**)off_83BAA50[4][2],
+};
+
+struct struc_83BADD4 stru_83BADD4[54] = {
+    { 0, 0, 0, 0 },      { 112, 16, 58, 0 },  { 56, 40, 59, 0 },   { 48, 26, 4, 0 },
+    { 96, 57, 60, 0 },   { 88, 92, 61, 0 },   { 81, 119, 62, 0 },  { 124, 53, 63, 0 },
+    { 133, 124, 64, 0 }, { 156, 60, 65, 0 },  { 160, 96, 66, 0 },  { 160, 132, 67, 0 },
+    { 124, 108, 68, 0 }, { 124, 83, 69, 0 },  { 64, 116, 70, 0 },  { 34, 124, 71, 0 },
+    { 184, 140, 72, 0 }, { 218, 80, 73, 0 },  { 200, 106, 75, 0 }, { 96, 148, 76, 0 },
+    { 150, 38, 77, 0 },  { 168, 22, 78, 0 },  { 76, 56, 79, 0 },   { 213, 44, 80, 0 },
+    { 20, 32, 81, 0 },   { 168, 22, 78, 0 },  { 167, 44, 77, 0 },  { 137, 140, 64, 0 },
+    { 108, 48, 63, 0 },  { 22, 142, 71, 0 },  { 216, 152, 82, 0 }, { 96, 74, 0, 0 },
+    { 92, 128, 0, 0 },   { 116, 130, 0, 0 },  { 160, 127, 0, 0 },  { 88, 98, 0, 0 },
+    { 171, 64, 0, 0 },   { 144, 51, 0, 0 },   { 204, 60, 74, 0 },  { 227, 78, 74, 0 },
+    { 224, 120, 74, 0 }, { 210, 118, 74, 0 }, { 194, 98, 74, 0 },  { 188, 80, 74, 0 },
+    { 95, 68, 60, 0 },   { 106, 53, 63, 0 },  { 142, 56, 65, 0 },  { 169, 68, 65, 0 },
+    { 171, 51, 65, 0 },  { 116, 124, 64, 0 }, { 136, 132, 64, 0 }, { 91, 121, 62, 0 },
+    { 22, 136, 71, 0 },  { 161, 145, 67, 0 },
+};
+
 Menu::Menu(u8 priority, char* label, int arg3, int arg4, int arg5) : Process(priority, label) {
     this->field_151 = arg3;
     this->input = &gGameState.input;

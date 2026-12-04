@@ -6,6 +6,7 @@
 #include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
+#include "menu/menu.h"
 #include "menu/save_menu.h"
 #include "asm_processes.h"
 #include "field/field.h"

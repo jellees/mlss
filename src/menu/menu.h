@@ -136,4 +136,9 @@ class Menu : public Process {
     void sub_8121A20();
 };
 
+// Texts per language (menu.cpp)
+extern u8** off_83BAD98[]; // Suitcase menu
+extern u8** off_83BADAC[]; // Load menu
+extern u8** off_83BADC0[]; // Save menu, also used by the load menu
+
 #endif
