@@ -10,6 +10,7 @@
 #include "load_menu.h"
 #include "asm_processes.h"
 #include "title_screen.h"
+#include "text08127BC8.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;

@@ -9,6 +9,7 @@
 #include "save_menu.h"
 #include "asm_processes.h"
 #include "field/field.h"
+#include "text08127BC8.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {

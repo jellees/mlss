@@ -212,6 +212,25 @@ struct SaveSlotPlayer {
     s16 field_A;
 };
 
+// One entry per brother, indexed by FieldObject::objectIndex
+struct struc_3000FF4 {
+    u8 pad0[0x7];
+    u8 field_7_0 : 2;
+    u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
+    u16 field_8_0 : 6; // Bits 3-5
+    u16 field_8_6 : 6; // Bits 6-8
+    u8 padA[0x4];
+    u16 field_E; // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
+    u16 field_10;
+    u16 field_12; // Maximum of field_E
+    u16 field_14; // BP? (kept at 0 or more)
+    u8 pad16[0x2];
+    u16 field_18; // Maximum of field_14
+    u8 pad1A[0x16];
+    u8 field_30;
+    u8 pad31[0xB];
+};
+
 struct SaveSlotData {
     u32 field_0_0 : 1;
     u32 field_0_1 : 1;
@@ -228,7 +247,7 @@ struct SaveSlotData {
     u32 field_0_20 : 10;
     u32 field_0_30 : 2;
     struct SaveSlotPlayer field_4[2];
-    u8 pad1C[0x78];
+    struct struc_3000FF4 field_1C[2];
     struct LoadMenuEntry entry;
     u8 padB0[0x63C];
     u32 field_6EC;
@@ -251,25 +270,6 @@ struct EeprStruct1 {
     u8 field_8_6 : 1;
     u8 pad9[7];
     struct SaveSlot slots[3];
-};
-
-// One entry per brother, indexed by FieldObject::objectIndex
-struct struc_3000FF4 {
-    u8 pad0[0x7];
-    u8 field_7_0 : 2;
-    u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
-    u16 field_8_0 : 6; // Bits 3-5
-    u16 field_8_6 : 6; // Bits 6-8
-    u8 padA[0x4];
-    u16 field_E; // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
-    u16 field_10;
-    u16 field_12; // Maximum of field_E
-    u16 field_14; // BP? (kept at 0 or more)
-    u8 pad16[0x2];
-    u16 field_18; // Maximum of field_14
-    u8 pad1A[0x16];
-    u8 field_30;
-    u8 pad31[0xB];
 };
 
 // A running script (0xA8 bytes): position, end, return position, registers, counter stack, flags and
@@ -454,10 +454,7 @@ void title_screen_scroll_sky_vblank(void);
 int sub_812454C(void);
 struct struc_203FFF8* sub_81251DC();
 struct Process* init_ybpa_process_8114B4C(void*, u8, char*, u8);
-void* sub_8127ECC(int, int*);
-int sub_8127E50(void*, void*, int);
 void sub_81229F0(void*);
-void sub_8127DB4(void*, int, int, int, int, u16, u8);
 void sub_80E8DE4(void);
 void sub_80E8DC0(void);
 void* sub_80FB080(void*, u8, char*);
@@ -471,7 +468,6 @@ u16* sub_8122A20(u16*, s16, s16, u8, u8, u8, u16, u8, u8, u8, u8);
 void sub_8083860(void*, u8, u16, u16, u8*, u8);
 u8* sub_8123308(u16);
 void* sub_80E9414(void*, int);
-u16 sub_8127E38(u32);
 void sub_81151E4(void*, u8, u16, u16, u16, u16, int, int);
 u8 sub_8116620(void*);
 u16* sub_8122198(u16*, u8, u8, u8);
@@ -479,7 +475,7 @@ u16 sub_8123DC4(u16, int);
 void sub_8123BA8(int);
 void sub_819A43C(void);
 u32** sub_81980C8(int);
-void sub_8127BC8(struct LoadMenuEntry*, u8);
+void sub_8199E48(void*, int, int, int, u32*, u8, int, u8);
 void reset_game_80189C4(void);
 void sub_80196E0(void);
 void sub_80FC198(void);
@@ -721,6 +717,7 @@ extern struct RoomHeader stru_83A78D4[]; // Header of each room
 extern u8 dword_821F808[];
 extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[]; // Archive: offsets from its start
+extern u32 dword_8A57994[]; // Archive of menu graphics: offsets from its start
 extern int loc_8198220();
 // ARM routines in ROM that sprite_routines_copy copies to IWRAM (gOamNodesSort, gOamNodesCopy,
 // gOamNodesReset)

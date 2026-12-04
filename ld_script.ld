@@ -75,8 +75,7 @@ SECTIONS
         asm/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
         src/load_menu.o(.text);
-        asm/text08127BC8.o(.text);
-        asm/text08127E50.o(.text);
+        src/text08127BC8.o(.text);
         src/save_menu.o(.text);
         asm/text0812A9A0.o(.text);
 
@@ -144,7 +143,7 @@ SECTIONS
         asm/event/menu_event_script.o(.rodata);
         asm/rodata082001F8.o(.rodata);
         src/load_menu.o(.rodata);
-        asm/rodata08210F64.o(.rodata);
+        src/text08127BC8.o(.rodata);
         src/save_menu.o(.rodata);
         asm/rodata08210FBC.o(.rodata);
         src/eeprom.o(.rodata);
