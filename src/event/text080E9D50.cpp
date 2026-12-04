@@ -1,6 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "process.h"
+#include "game_boy_player.h"
 #include "sprite.h"
 #include "game_mode.h"
 #include "event/event.h"

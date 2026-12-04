@@ -119,14 +119,6 @@ struct RoomHeader {
     u16 itemBlocksIndex;
 };
 
-struct struc_3000D18 {
-    u8 field_0_0 : 1;
-    u8 field_0_1 : 3;
-    u32 field_4;
-    u32 field_8;
-    u32 field_C;
-};
-
 // Sprite id of a dSpriteInfo entry: bits 12-15 hold the bank + 1, bits 0-11 the index in the bank
 #define SPRITE_ID(bank, index) ((((bank) + 1) << 12) | (index))
 // Palette id of a dSpritePalettes entry, encoded the same way
@@ -439,13 +431,7 @@ void sub_803FDBC(int bank, int id, int angle, u8* animation, u8* flip);
 u8 sub_8114C1C(void*, u8, u16, u8, u16, u16);
 void sub_8115048(void*, u8, u8);
 void sub_8019308(int, int, int);
-void sub_801A548(void);
 void sub_81994EC(int*, void*);
-void sub_801A6B0(void);
-void sub_801ABE8(u16, u16, int);
-void sub_801AD3C(void);
-void sub_801AD80(void);
-void sub_801ADC0(void);
 u16* sub_80FB790(u16, u8*);
 void sub_80184F4(void*);
 void sub_8116610(struct Process*);
@@ -723,7 +709,6 @@ extern struct struc_3000FCC* dword_3000FCC;
 extern struct MapEventInfo* dword_3000FD0;
 extern struct BEVS* dword_3000FD4;
 extern struct GameState gGameState;
-extern struct struc_3000D18 stru_3000D18;
 extern void (*dword_3001034)(int, void*, int);
 extern int (*dword_3001038)();
 // IWRAM routine that fills the pixel rectangle (left, top)-(right, bottom) of 4bpp tiles (columns
@@ -751,9 +736,6 @@ extern u8 loc_81980D8[];
 extern u8 loc_8198154[];
 extern u8** off_83BADAC[];
 extern u8** off_83BADC0[];
-extern u8 dword_81DD7F4[];
-extern u8 dword_81DD9F4[16384];
-extern u8 dword_81E19F4[1280];
 extern u16 word_83A2900[];
 extern u16 word_83A290C[];
 extern u16 word_83A2918[];

@@ -134,5 +134,22 @@
         "path": "field/emblem_checkerboard.pal",
         "addr": {"us": "0x083A04E8"},
         "size": 32
+    },
+    {
+        "path": "game_boy_player/logo.gbapal",
+        "addr": {"us": "0x081DD7F4"},
+        "size": 512
+    },
+    {
+        "path": "game_boy_player/logo.8bpp.png",
+        "addr": {"us": "0x081DD9F4"},
+        "size": 16384,
+        "width": 16,
+        "palette": "game_boy_player/logo.gbapal"
+    },
+    {
+        "path": "game_boy_player/logo_tilemap.bin",
+        "addr": {"us": "0x081E19F4"},
+        "size": 1280
     }
 ]

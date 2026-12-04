@@ -14,6 +14,7 @@ SECTIONS
     {
         . = 0x00000C28; src/background_task.o(.bss);
         . = 0x00000C80; src/decompress.o(.bss);
+        . = 0x00000D18; src/game_boy_player.o(.bss);
         . = 0x00000D48; src/sprite.o(.bss);
         . = 0x00000DA0; src/title_screen.o(.bss);
         . = 0x00000FB4; src/event/message_window.o(.bss);
@@ -41,8 +42,7 @@ SECTIONS
         src/decompress.o(.text);
         src/process.o(.text);
         asm/text08019CA4.o(.text);
-        src/game_boy_player_logo.o(.text);
-        asm/text0801A548.o(.text);
+        src/game_boy_player.o(.text);
         src/game_mode.o(.text);
         asm/text0801B0B8.o(.text);
         src/sprite.o(.text);
@@ -120,6 +120,8 @@ SECTIONS
         src/heap.o(.rodata);
         src/decompress.o(.rodata);
         asm/rodata081DD7D8.o(.rodata);
+        src/game_boy_player.o(.rodata);
+        asm/rodata081E1EF4.o(.rodata);
         src/game_mode.o(.rodata);
         asm/rodata081E23B8.o(.rodata);
         src/sprite.o(.rodata);
@@ -176,6 +178,8 @@ SECTIONS
     .vtables :
     {
         asm/vtables08CDBD68.o(.gnu.linkonce.d.*);
+        src/game_boy_player.o(.gnu.linkonce.d.*);
+        asm/vtables08CDBD88.o(.gnu.linkonce.d.*);
         src/field/field.o(.gnu.linkonce.d.*);
         asm/vtables08CDBDC8.o(.gnu.linkonce.d.*);
         src/field/field_object.o(.gnu.linkonce.d.*);

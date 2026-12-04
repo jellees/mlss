@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "process.h"
+#include "game_boy_player.h"
 #include "title_screen.h"
 #include "system_screens.h"
 #include "system_screen_popups.h"

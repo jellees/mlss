@@ -138,6 +138,21 @@ struct ObjAffineSrcData
     u16 rotation;
 };
 
+// Normal SIO Control Structure
+struct SioNormalCnt
+{
+    u16 internalClock:1; // shift clock: 0 = external, 1 = internal
+    u16 clock2MHz:1;     // internal clock: 0 = 256 KHz, 1 = 2 MHz
+    u16 si:1;            // SI terminal
+    u16 so:1;            // SO terminal while inactive
+    u16 unused_6_4:3;
+    u16 enable:1;        // SIO enable
+    u16 unused_11_8:4;
+    u16 mode:2;          // communication mode (0 = 8 bit, 1 = 32 bit)
+    u16 intrEnable:1;    // IRQ enable
+    u16 unused_15:1;
+};
+
 // Multi-player SIO Control Structure
 struct SioMultiCnt
 {

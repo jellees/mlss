@@ -4,6 +4,7 @@
 #include "common.h"
 #include "background_task.h"
 #include "decompress.h"
+#include "game_boy_player.h"
 #include "event/event.h"
 #include "sprite.h"
 #include "heap.h"
