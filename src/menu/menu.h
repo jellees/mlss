@@ -142,7 +142,7 @@ class Menu : public Process {
     u8 sub_81191F4();
     u8 sub_8119C38();
     u8 sub_811AB8C();
-    void sub_811B478();
+    u8 sub_811B478();
     void sub_811B798();
     void sub_811B9E4();
     void sub_811E7E4();
