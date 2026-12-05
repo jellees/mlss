@@ -1312,6 +1312,7 @@ u8 Menu::sub_8119C38() {
                         field_199 = 0xFF;
                     }
                 }
+
                 if (field_199 != 0xFF) {
                     play_sfx_80195B4(103, -1);
                     sprite_hide(arrowSprite);
@@ -1523,10 +1524,12 @@ u8 Menu::sub_8119C38() {
                 arrowSprite->yPosition = 53;
                 sprite_set_animation(arrowSprite, 5, 0);
             }
+
             itemCursors[selectedItemList] |= ITEM_CURSOR_PICKED;
             play_sfx_80195B4(96, -1);
             field_152 = 1;
             field_153 = 1;
+
             return 0;
         }
 
@@ -1540,9 +1543,11 @@ u8 Menu::sub_8119C38() {
     } else if (input->pressed & B_BUTTON) {
         sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
         field_156 = 1;
+
         if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
             sprite_hide(keyItemSprite);
         }
+
         field_14F = 6;
         field_17E = 0x3E40;
         field_154 = 1;
@@ -1566,6 +1571,7 @@ u8 Menu::sub_8119C38() {
         field_164 = 1;
         field_167 = 0;
         field_198 = 0;
+
         return 2;
     } else if (input->pressed & L_BUTTON) {
         if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
@@ -1693,6 +1699,7 @@ u8 Menu::sub_811AB8C() {
             field_152 = 1;
             field_153 = 1;
         }
+
         return 0;
     }
 
@@ -1736,11 +1743,13 @@ u8 Menu::sub_811AB8C() {
             } else {
                 field_1A4++;
             }
+
             if (field_1A1[field_19E & 0x7F] <= 6 && field_1A4 == 0) {
                 field_1A5 = field_1A1[field_19E & 0x7F] - 1;
             } else if (field_1A5 != 0) {
                 field_1A5--;
             }
+
             play_sfx_80195B4(95, -1);
             arrowSprite->yPosition = field_1A5 * 11 + 28;
             field_152 = 1;
@@ -1751,11 +1760,13 @@ u8 Menu::sub_811AB8C() {
             } else {
                 field_1A4--;
             }
+
             if (field_1A1[field_19E & 0x7F] <= 6 && field_1A4 == field_1A1[field_19E & 0x7F] - 1) {
                 field_1A5 = 0;
             } else if (field_1A5 != 5) {
                 field_1A5++;
             }
+
             play_sfx_80195B4(95, -1);
             arrowSprite->yPosition = field_1A5 * 11 + 28;
             field_152 = 1;
@@ -1787,6 +1798,7 @@ u8 Menu::sub_811AB8C() {
                     field_19E--;
                 }
             }
+
             if (old != field_19E) {
                 play_sfx_80195B4(95, -1);
                 field_152 = 1;
@@ -1819,6 +1831,7 @@ u8 Menu::sub_811AB8C() {
                     field_153 = 1;
                 }
             }
+
             if (old != field_19E) {
                 play_sfx_80195B4(95, -1);
                 field_152 = 1;
@@ -1844,12 +1857,14 @@ u8 Menu::sub_811AB8C() {
         } else {
             play_sfx_80195B4(6, -1);
         }
+
         field_1A0 = 1;
         sprite_set_animation(field_3C, 0, 5);
         sprite_show(field_3C);
         field_3C->speed = -16;
         field_3C->animationEndAction = 1;
     }
+
     if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_19F == 0) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
@@ -1866,6 +1881,7 @@ u8 Menu::sub_811AB8C() {
         field_3C->speed = 16;
         field_3C->animationEndAction = 1;
     }
+
     return 0;
 }
 
