@@ -1934,3 +1934,72 @@ u8 Menu::sub_811B478() {
     }
     return 0;
 }
+
+/**
+ * Page 4, the map
+ */
+u8 Menu::sub_811B798() {
+    if (this->input->pressed & B_BUTTON) {
+        for (int i = 0; i < 2; i++) {
+            if (this->field_4C[i]) {
+                sprite_hide((Sprite*)this->field_4C[i]);
+            }
+        }
+        if (this->field_54) {
+            sprite_hide((Sprite*)this->field_54);
+        }
+        for (int i = 0; i < 4; i++) {
+            if (this->field_58[i]) {
+                sprite_hide((Sprite*)this->field_58[i]);
+            }
+        }
+        for (int i = 0; i < 7; i++) {
+            if (this->field_68[i]) {
+                sprite_hide((Sprite*)this->field_68[i]);
+            }
+        }
+        sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+        this->field_156 = 1;
+        this->field_14F = 12;
+        if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+            this->field_17E = 0x3F40;
+        } else {
+            this->field_17E = 0x3E40;
+        }
+        this->field_154 = 1;
+        play_sfx_80195B4(97, -1);
+        this->field_88[0].field_C = 3;
+        this->field_88[1].field_4 = this->field_1C8[1];
+        this->field_88[1].field_C = 1;
+        this->field_88[1].field_8 = -120;
+        this->field_88[1].field_B = 15;
+        this->field_88[1].field_6 = 160;
+        this->field_88[1].field_A = 20;
+        this->field_88[1].field_D = 1;
+        this->field_88[2].field_4 = 0;
+        this->field_88[2].field_C = 1;
+        this->field_88[2].field_6 = 160;
+        this->field_88[2].field_A = 20;
+        this->field_88[2].field_8 = 0;
+        this->field_88[2].field_B = 0;
+        this->field_88[2].field_D = 1;
+        if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+            this->field_88[3].field_4 = 0;
+            this->field_88[3].field_C = 1;
+            this->field_88[3].field_6 = 160;
+            this->field_88[3].field_A = 20;
+            this->field_88[3].field_8 = 0;
+            this->field_88[3].field_B = 0;
+            this->field_88[3].field_D = 1;
+        }
+        this->field_164 = 1;
+        this->field_167 = 0;
+    } else if (this->input->pressed & A_BUTTON) {
+        if (this->field_1BE != 0xFF) {
+            play_sfx_80195B4(95, -1);
+            this->field_1BE ^= 1;
+            sprite_set_animation(this->field_30, this->field_1BE);
+            sprite_show(this->field_30);
+        }
+    }
+}
