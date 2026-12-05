@@ -2846,3 +2846,35 @@ u16* Menu::sub_811DE10(u16* oam) {
     }
     return oam;
 }
+
+/**
+ * Draws the OAM of the map's text labels (field_1C1-field_1C5, 0: the current room, 1: global
+ * variable 0x1BC8), unless field_1BE is 0 or 0xFF. Each label is 2 rows of 8x8 sprites, field_1C1
+ * / 8 wide, at (field_1C3, field_1C5), with tiles counted down from tile 1024 (label 0 first). A
+ * label is skipped when its width is 0 and it has no tiles (field_258).
+ *
+ * Returns the next free OAM entry.
+ */
+u16* Menu::sub_811E414(u16* oam) {
+    int i;
+    int y;
+    int x;
+    u16 tile;
+
+    if (field_1BE != 0 && field_1BE != 0xFF) {
+        for (i = 0; i < 2; i++) {
+            if (field_1C1[i] != 0 || field_258[i] != NULL) {
+                tile = i != 0 ? 1024 - (field_1C1[0] / 8) * 2 - (field_1C1[1] / 8) * 2
+                              : 1024 - (field_1C1[0] / 8) * 2;
+                for (y = 0; y < 2; y++) {
+                    for (x = 0; x < field_1C1[i] / 8; x++) {
+                        oam = MenuGraphics::drawSprite(oam, x * 8 + field_1C3[i], field_1C5[i] + y * 8,
+                                                       0, 0, 0, tile + (field_1C1[i] / 8) * y + x, 0, 0,
+                                                       0, 0);
+                    }
+                }
+            }
+        }
+    }
+    return oam;
+}
