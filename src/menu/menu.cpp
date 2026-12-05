@@ -2539,3 +2539,36 @@ u16* Menu::sub_811CCD0(u16* oam) {
     }
     return oam;
 }
+
+/**
+ * Draws the stat labels of the items page next to the numbers of sub_811CCD0, per brother: the
+ * label of the stat raised by the item at the cursor (types 4-9 and 10, see sub_811CCD0), or the
+ * HP and BP labels.
+ *
+ * Returns the next free OAM entry.
+ */
+u16* Menu::sub_811D37C(u16* oam) {
+    for (int i = 0; i < 2; i++) {
+        u16 tiles[6] = { 160, 192, 200, 168, 176, 184 };
+
+        if (selectedItemList == ITEM_LIST_ITEMS
+            && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 >= 4
+            && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 <= 9) {
+            oam = MenuGraphics::drawSprite(
+                oam, 136 - i * 112, 108, 0, 1, 2,
+                tiles[stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
+                      - 4]
+                    + 32,
+                2, 2, 0, 0);
+        } else if (selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
+                          == 10) {
+            oam = MenuGraphics::drawSprite(oam, 136 - i * 112, 108, 0, 1, 2, tiles[field_199] + 32, 2,
+                                           2, 0, 0);
+        } else {
+            oam = MenuGraphics::drawSprite(oam, 136 - i * 112, 100, 0, 1, 2, 192, 2, 2, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, 136 - i * 112, 116, 0, 1, 2, 200, 2, 2, 0, 0);
+        }
+    }
+    return oam;
+}
