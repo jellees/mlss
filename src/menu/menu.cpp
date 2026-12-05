@@ -1942,20 +1942,20 @@ u8 Menu::sub_811B798() {
     if (this->input->pressed & B_BUTTON) {
         for (int i = 0; i < 2; i++) {
             if (this->field_4C[i]) {
-                sprite_hide((Sprite*)this->field_4C[i]);
+                sprite_hide(this->field_4C[i]);
             }
         }
         if (this->field_54) {
-            sprite_hide((Sprite*)this->field_54);
+            sprite_hide(this->field_54);
         }
         for (int i = 0; i < 4; i++) {
             if (this->field_58[i]) {
-                sprite_hide((Sprite*)this->field_58[i]);
+                sprite_hide(this->field_58[i]);
             }
         }
         for (int i = 0; i < 7; i++) {
             if (this->field_68[i]) {
-                sprite_hide((Sprite*)this->field_68[i]);
+                sprite_hide(this->field_68[i]);
             }
         }
         sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
@@ -2002,4 +2002,293 @@ u8 Menu::sub_811B798() {
             sprite_show(this->field_30);
         }
     }
+}
+
+/**
+ * Creates the sprites of the menu (state 4 of the update):
+ * - field_30 and field_34: positioned from the selected page (field_189) and the page count
+ *   (field_18A), unless the menu was opened from a script (field_151)
+ * - field_84
+ * - with flag 0x225 (and not opened from a script, field_1BE != 0xFF), the map markers:
+ *   field_4C (one per brother, at stru_83BADD4[field_1BF[i]]), field_58 (bits 0-3 of global
+ *   variable 0x1B9A, only when bit 7 is set), otherwise field_54 (at global variable 0x1BC8), and
+ *   field_68 (bits 0-6 of global variable 0x1B9E, only when bit 7 is set); a set bit hides the
+ *   marker
+ * - field_3C: Mario and Luigi, or only the brother who is alone
+ * - field_40: the sprite of an item (stru_83BCA64), only when list 1 of the items page is not
+ *   empty (field_191[1])
+ * - field_44: one sprite per brother from dword_3000FF8, or a placeholder when it is empty or the
+ *   brother is away
+ * - field_38
+ *
+ * Then updates, draws and sorts the sprites once.
+ */
+void Menu::sub_811B9E4() {
+    FieldManager* parent = (FieldManager*)this->parentProcess;
+
+    sub_8021574(5, PALETTE_ID(5, 0), 0, 0, 0, this->field_148, -1);
+    this->field_30 = sprite_create(5, SPRITE_ID(5, 0));
+    sprite_set_animation(this->field_30, 0);
+    sprite_show(this->field_30);
+    if (this->field_151 != 0xFF) {
+        if (this->field_14F == 0) {
+            this->field_30->xPosition = 24;
+            this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+            this->field_30->priority0 = 1;
+            this->field_30->priority1 = 1;
+            this->field_30->priority2 = 1;
+            this->field_30->priority3 = 1;
+        }
+    } else {
+        this->field_30->xPosition = 24;
+        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        this->field_30->priority0 = 1;
+        this->field_30->priority1 = 1;
+        this->field_30->priority2 = 1;
+        this->field_30->priority3 = 1;
+    }
+    this->field_30->field_E = 0xEFFF;
+    this->field_30->field_10_1 = 0;
+    this->field_30->callbackEveryFrame = false;
+    this->field_30->field_28_13 = 0;
+
+    this->field_34 = sprite_create(5, SPRITE_ID(5, 0));
+    if (this->field_151 != 0xFF && this->field_14F != 0) {
+        sprite_set_animation(this->field_34, this->field_14F + 1);
+    } else {
+        sprite_set_animation(this->field_34, 1);
+    }
+    sprite_show(this->field_34);
+    this->field_34->xPosition = 24;
+    if (this->field_151 != 0xFF && this->field_14F != 0) {
+        this->field_34->yPosition = 16;
+        this->field_34->paused = true;
+    } else {
+        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+    }
+    this->field_34->field_E = 0xEFFF;
+    this->field_34->priority0 = 1;
+    this->field_34->priority1 = 1;
+    this->field_34->priority2 = 1;
+    this->field_34->priority3 = 1;
+    this->field_34->field_10_1 = 0;
+    this->field_34->callbackEveryFrame = false;
+    this->field_34->field_28_13 = 0;
+
+    this->field_84 = sprite_create(5, SPRITE_ID(5, 0));
+    sprite_set_animation(this->field_84, 6);
+    this->field_84->xPosition = 108;
+    this->field_84->yPosition = 16;
+    this->field_84->field_E = 0xEFFF;
+    this->field_84->priority0 = 0;
+    this->field_84->priority1 = 0;
+    this->field_84->priority2 = 0;
+    this->field_84->priority3 = 0;
+    this->field_84->field_10_1 = 0;
+    this->field_84->callbackEveryFrame = false;
+    this->field_84->field_28_13 = 0;
+    this->field_84->animationEndAction = 2;
+
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
+        && this->field_151 == 0xFF && this->field_1BE != 0xFF) {
+        sub_8021574(7, PALETTE_ID(7, 178), 0, 0, 0, this->field_148, -1);
+        for (int i = 0; i < 2; i++) {
+            this->field_4C[i] = sprite_create(7, SPRITE_ID(7, 216));
+            if ((CommonEvent::getGlobalVariable(0x1BC8) == 22
+                 || CommonEvent::getGlobalVariable(0x1BC8) == 25)
+                && i == 0) {
+                sprite_set_animation(this->field_4C[0], 2);
+            } else {
+                sprite_set_animation(this->field_4C[i], i);
+            }
+            if (CommonEvent::getGlobalVariable(0x1BC8) == 22 && i == 0) {
+                this->field_4C[0]->xPosition = stru_83BADD4[21].x;
+                this->field_4C[0]->yPosition = stru_83BADD4[21].y;
+            } else if (CommonEvent::getGlobalVariable(0x1BC8) == 25 && i == 0) {
+                this->field_4C[0]->xPosition = stru_83BADD4[25].x;
+                this->field_4C[0]->yPosition = stru_83BADD4[25].y;
+            } else {
+                if (this->field_1BF[0] == this->field_1BF[1]) {
+                    this->field_4C[i]->xPosition =
+                        stru_83BADD4[this->field_1BF[i]].x + (i != 0 ? -5 : 6);
+                } else {
+                    this->field_4C[i]->xPosition = stru_83BADD4[this->field_1BF[i]].x;
+                }
+                this->field_4C[i]->yPosition = stru_83BADD4[this->field_1BF[i]].y;
+            }
+            if (i == parent->leadingBrother) {
+                this->field_4C[i]->field_E = 0xDFFF;
+            } else {
+                this->field_4C[i]->field_E = 0xEFFF;
+            }
+            this->field_4C[i]->priority0 = 0;
+            this->field_4C[i]->priority1 = 0;
+            this->field_4C[i]->priority2 = 0;
+            this->field_4C[i]->priority3 = 0;
+            this->field_4C[i]->field_10_1 = 0;
+            this->field_4C[i]->callbackEveryFrame = false;
+            this->field_4C[i]->field_28_13 = 0;
+        }
+
+        sub_8021574(7, PALETTE_ID(7, 180), 0, 0, 0, this->field_148, -1);
+        if (CommonEvent::getGlobalVariable(0x1B9A) & 0x80) {
+            u8 mask = 1;
+            for (int i = 0; i < 4; i++, mask <<= 1) {
+                int index = i + 26;
+                if ((CommonEvent::getGlobalVariable(0x1B9A) & mask) == 0) {
+                    this->field_58[i] = sprite_create(7, SPRITE_ID(7, 218));
+                    sprite_set_animation(this->field_58[i], i);
+                    if (i == 0 && (CommonEvent::getGlobalVariable(0x1B9A) & 0x40)) {
+                        this->field_58[0]->xPosition = stru_83BADD4[index + 4].x;
+                        this->field_58[0]->yPosition = stru_83BADD4[index + 4].y;
+                    } else {
+                        this->field_58[i]->xPosition = stru_83BADD4[index].x;
+                        this->field_58[i]->yPosition = stru_83BADD4[index].y;
+                    }
+                    this->field_58[i]->priority0 = 1;
+                    this->field_58[i]->priority1 = 1;
+                    this->field_58[i]->priority2 = 1;
+                    this->field_58[i]->priority3 = 1;
+                    this->field_58[i]->field_E = 0xEFFF;
+                    this->field_58[i]->field_10_1 = 0;
+                    this->field_58[i]->callbackEveryFrame = false;
+                    this->field_58[i]->field_28_13 = 0;
+                }
+            }
+        } else if (CommonEvent::getGlobalVariable(0x1BC8) != 0
+                   && CommonEvent::getGlobalVariable(0x1BC8) != 25) {
+            this->field_54 = sprite_create(7, SPRITE_ID(7, 219));
+            sprite_set_animation(this->field_54, 0);
+            this->field_54->xPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
+            this->field_54->yPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y;
+            this->field_54->priority0 = 1;
+            this->field_54->priority1 = 1;
+            this->field_54->priority2 = 1;
+            this->field_54->priority3 = 1;
+            this->field_54->field_E = 0xEFFF;
+            this->field_54->field_10_1 = 0;
+            this->field_54->callbackEveryFrame = false;
+            this->field_54->field_28_13 = 0;
+        }
+
+        if (CommonEvent::getGlobalVariable(0x1B9E) & 0x80) {
+            u8 mask = 1;
+            sub_8021574(7, PALETTE_ID(7, 179), 0, 0, 0, this->field_148, -1);
+            for (int i = 0; i < 7; i++, mask <<= 1) {
+                int index = i + 31;
+                if ((CommonEvent::getGlobalVariable(0x1B9E) & mask) == 0) {
+                    this->field_68[i] = sprite_create(7, SPRITE_ID(7, 217));
+                    sprite_set_animation(this->field_68[i], i);
+                    this->field_68[i]->xPosition = stru_83BADD4[index].x;
+                    this->field_68[i]->yPosition = stru_83BADD4[index].y;
+                    this->field_68[i]->priority0 = 1;
+                    this->field_68[i]->priority1 = 1;
+                    this->field_68[i]->priority2 = 1;
+                    this->field_68[i]->priority3 = 1;
+                    this->field_68[i]->field_E = 0xEFFF;
+                    this->field_68[i]->field_10_1 = 0;
+                    this->field_68[i]->callbackEveryFrame = false;
+                    this->field_68[i]->field_28_13 = 0;
+                }
+            }
+        }
+    }
+
+    sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_148, -1);
+    if (!parent->brothersTogether && !parent->field_208_6) {
+        if (!parent->leadingBrother) {
+            this->field_3C = sprite_create(5, SPRITE_ID(5, 3));
+        } else {
+            this->field_3C = sprite_create(5, SPRITE_ID(5, 4));
+        }
+    } else {
+        this->field_3C = sprite_create(5, SPRITE_ID(5, 2));
+    }
+    sprite_set_animation(this->field_3C, 1);
+    this->field_3C->xPosition = 40;
+    this->field_3C->yPosition = 46;
+    this->field_3C->field_E = 0xEFFF;
+    this->field_3C->priority0 = 1;
+    this->field_3C->priority1 = 1;
+    this->field_3C->priority2 = 1;
+    this->field_3C->priority3 = 1;
+    this->field_3C->field_10_1 = 0;
+    this->field_3C->callbackEveryFrame = false;
+    this->field_3C->field_28_13 = 0;
+
+    if (this->field_191[1] != 0) {
+        this->field_40 =
+            sprite_create(7, stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4);
+        sprite_set_animation(this->field_40,
+                             stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
+        this->field_40->xPosition = 200;
+        this->field_40->yPosition = 52;
+        this->field_40->field_E = 0xEFFF;
+        this->field_40->priority0 = 1;
+        this->field_40->priority1 = 1;
+        this->field_40->priority2 = 1;
+        this->field_40->priority3 = 1;
+        this->field_40->field_10_1 = 0;
+        this->field_40->callbackEveryFrame = false;
+        this->field_40->field_28_13 = 0;
+    }
+
+    for (int i = 0; i < 2; i++) {
+        if (dword_3000FF8[i].id == 0
+            || (!parent->brothersTogether && !parent->field_208_6 && parent->leadingBrother != i)) {
+            sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_148, -1);
+            this->field_44[i] = sprite_create(5, SPRITE_ID(5, 6));
+            sprite_set_animation(this->field_44[i], i);
+            sprite_show(this->field_44[i]);
+            this->field_44[i]->xPosition = 204 - i * 96;
+            this->field_44[i]->yPosition = 80;
+            this->field_44[i]->field_E = 0xEFFF;
+            this->field_44[i]->priority0 = 3;
+            this->field_44[i]->priority1 = 3;
+            this->field_44[i]->priority2 = 3;
+            this->field_44[i]->priority3 = 3;
+            this->field_44[i]->field_10_1 = 0;
+            this->field_44[i]->callbackEveryFrame = false;
+            this->field_44[i]->field_28_13 = 0;
+        } else {
+            sub_8021574(0, sprite_get_info(0, dword_3000FF8[i].id)->palette, 0, 0, 0, this->field_148,
+                        -1);
+            this->field_44[i] = sprite_create(0, dword_3000FF8[i].id);
+            sprite_set_animation(this->field_44[i], dword_3000FF8[i].field_2);
+            sprite_set_animation(this->field_44[i], dword_3000FF8[i].field_2, dword_3000FF8[i].field_3);
+            sprite_show(this->field_44[i]);
+            this->field_44[i]->xPosition = 204 - i * 96;
+            this->field_44[i]->yPosition = 80;
+            this->field_44[i]->field_E = 0xEFFF;
+            this->field_44[i]->priority0 = 3;
+            this->field_44[i]->priority1 = 3;
+            this->field_44[i]->priority2 = 3;
+            this->field_44[i]->priority3 = 3;
+            this->field_44[i]->field_10_1 = 0;
+            this->field_44[i]->callbackEveryFrame = false;
+            this->field_44[i]->field_28_13 = 0;
+            this->field_44[i]->paused = true;
+            this->field_44[i]->animationEndAction = 1;
+        }
+    }
+
+    this->field_38 = sprite_create(5, SPRITE_ID(5, 1));
+    sprite_set_animation(this->field_38, 0);
+    sprite_show(this->field_38);
+    this->field_38->xPosition = 120;
+    this->field_38->yPosition = 32;
+    this->field_38->field_E = 0xEFFF;
+    this->field_38->priority0 = 0;
+    this->field_38->priority1 = 0;
+    this->field_38->priority2 = 0;
+    this->field_38->priority3 = 0;
+    this->field_38->field_10_1 = 0;
+    this->field_38->callbackEveryFrame = false;
+    this->field_38->field_28_13 = 0;
+    this->field_38->animationEndAction = 1;
+    this->field_38->paused = true;
+
+    sprites_update();
+    sprites_draw();
+    gOamNodesSort(gSpriteContext.oamNodes, gSpriteContext.oamNodes + OAM_NODE_COUNT - 1);
 }

@@ -45,11 +45,11 @@ class Menu : public Process {
     struct Sprite* field_38;
     struct Sprite* field_3C;
     struct Sprite* field_40;
-    u8 pad44[8];
-    void* field_4C[2];
-    void* field_54;
-    void* field_58[4];
-    void* field_68[7];
+    struct Sprite* field_44[2];
+    struct Sprite* field_4C[2];
+    struct Sprite* field_54;
+    struct Sprite* field_58[4];
+    struct Sprite* field_68[7];
     struct Sprite* field_84;
     MenuBackground* field_88; // "MBGW": BG3, BG2, BG1 and the fourth one only with flag 0x226
     u8 field_8C[0x1A];
@@ -58,8 +58,8 @@ class Menu : public Process {
     u8 field_DE[0x2E];
     u8 field_10C[0x2C];
     u8 field_138[0xC];
-    u16* field_144; // "MRST", WIN0H of each line
-    u8 pad148[2];
+    u16* field_144;  // "MRST", WIN0H of each line
+    u8 field_148[2]; // Palette mask (sub_8021574)
     u8 field_14A;
     u8 field_14B;
     u8 field_14C;
