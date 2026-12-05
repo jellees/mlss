@@ -3235,6 +3235,11 @@ void Menu::sub_811E7E4() {
 
 #define TMEV_BASE (*(u32*)(tmev->field_28->field_4 + 0x194))
 
+// Inlined in sub_811EE20 (badge name y on the equipment page).
+static inline int sub_81208CC(u8 b) {
+    return b * 6 - 6;
+}
+
 /**
  * Updates the text windows of the current suitcase page.
  *
@@ -3247,15 +3252,6 @@ void Menu::sub_811E7E4() {
  *
  * Then copies the tilemap field_220 to VRAM (0x600D000).
  */
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_811EE20__4Menu.s\"");
-#else
-// Inlined in sub_811EE20 (badge name y on the equipment page).
-static inline int sub_81208CC(u8 b) {
-    return b * 6 - 6;
-}
-
 void Menu::sub_811EE20() {
     FieldManager* parent = (FieldManager*)parentProcess;
 
@@ -3264,22 +3260,22 @@ void Menu::sub_811EE20() {
             if (field_152 == 1) {
                 struct struc_83BAA50* texts = off_83BAD98[gGameState.field_8C0];
 
-                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
                     && selectedPage == pageCount) {
                     sub_8083860(field_24C, 27, 0, 6, texts->texts[selectedPage + 1], 1);
                 } else {
                     sub_8083860(field_24C, 27, 0, 6, texts->texts[selectedPage], 1);
                 }
-                sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
             } else if (field_152 == 2) {
-                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
-                dword_3001034(0, field_24C, 0xA20);
-                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3287,13 +3283,13 @@ void Menu::sub_811EE20() {
             break;
         case 6:
             if (field_152 == 2) {
-                dword_3001034(0, field_250, 0x1440);
+                dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 48, 8, 18, 9, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 0x1440) + TMEV_BASE;
-                dword_3001034(0, field_250, 0x1440);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1440);
+                field_250 = (u8*)sub_80E9414(field_15C, 18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 18 * 9 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3314,7 +3310,7 @@ void Menu::sub_811EE20() {
                 }
                 y = 6;
                 if (field_153 == 1) {
-                    dword_3001034(0, field_24C, 0xA20);
+                    dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                     if (selectedItemList == ITEM_LIST_ITEMS && itemCounts[ITEM_LIST_ITEMS] != 0) {
                         sub_8083860(
                             field_24C, 27, 0, y,
@@ -3339,10 +3335,10 @@ void Menu::sub_811EE20() {
                                 ->description,
                             1);
                     }
-                    sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                    sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
                 }
                 if (field_153 == 1) {
-                    dword_3001034(0, field_250, 0x1440);
+                    dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
                 }
                 for (i = 0; i < (itemCounts[selectedItemList] > 5 ? 6 : itemCounts[selectedItemList]);
                      i++) {
@@ -3405,23 +3401,23 @@ void Menu::sub_811EE20() {
                     }
                 }
                 if (field_153 == 2) {
-                    sub_8018218(field_250, field_250 - TMEV_BASE, 0x1440, 32, 0);
+                    sub_8018218(field_250, field_250 - TMEV_BASE, 18 * 9 * TILE_SIZE_4BPP, 32, 0);
                 }
             } else if (field_152 == 2) {
-                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
-                dword_3001034(0, field_250, 0x1440);
+                dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
-                dword_3001034(0, field_24C, 0xA20);
-                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 0x1440) + TMEV_BASE;
-                dword_3001034(0, field_250, 0x1440);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1440);
+                field_250 = (u8*)sub_80E9414(field_15C, 18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 18 * 9 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3434,21 +3430,21 @@ void Menu::sub_811EE20() {
             break;
         case 8:
             if (field_152 == 2) {
-                dword_3001034(0, field_250, 0x1980);
+                dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 88, 0, 17, 12, 0, 0);
-                dword_3001034(0, field_254, 0x680);
+                dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
                 sub_8127DB4(field_220, 16, 120, 26, 2, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 0x1980) + TMEV_BASE;
-                dword_3001034(0, field_250, 0x1980);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1980);
+                field_250 = (u8*)sub_80E9414(field_15C, 17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 17 * 12 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
-                field_254 = (u8*)sub_80E9414(field_15C, 0x680) + TMEV_BASE;
-                dword_3001034(0, field_254, 0x680);
-                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 0x680);
+                field_254 = (u8*)sub_80E9414(field_15C, 26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 26 * 2 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3495,25 +3491,27 @@ void Menu::sub_811EE20() {
                 u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
 
                 if (field_153 == 2) {
-                    dword_3001034(0, field_24C, 0xA20);
+                    dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                     if (field_19E & 0x80) {
                         if ((field_19E & 0x7F) == 0) {
-                            if ((gPants[equipmentLists[0][field_1A4]].field_11 >> field_19F) & 1) {
+                            if ((gPants[equipmentLists[field_19E & 0x7F][field_1A4]].field_11
+                                 >> field_19F)
+                                & 1) {
                                 sub_8083860(field_24C, 27, 0, 6,
-                                            gPants[equipmentLists[0][field_1A4]]
+                                            gPants[equipmentLists[field_19E & 0x7F][field_1A4]]
                                                 .texts[gGameState.field_8C0]
                                                 ->description,
                                             1);
                             }
                         } else if ((field_19E & 0x7F) == 1) {
                             sub_8083860(field_24C, 27, 0, 6,
-                                        gBadges[equipmentLists[1][field_1A4]]
+                                        gBadges[equipmentLists[field_19E & 0x7F][field_1A4]]
                                             .texts[gGameState.field_8C0]
                                             ->description,
                                         1);
                         } else if ((field_19E & 0x7F) == 2) {
                             sub_8083860(field_24C, 27, 0, 6,
-                                        stru_83BEBB8[equipmentLists[2][field_1A4]]
+                                        stru_83BEBB8[equipmentLists[field_19E & 0x7F][field_1A4]]
                                             .texts[gGameState.field_8C0]
                                             ->description,
                                         1);
@@ -3521,10 +3519,10 @@ void Menu::sub_811EE20() {
                     } else if (!(equipped[field_19E] & 0x80)) {
                         sub_8083860(field_24C, 27, 0, 6, descriptions[field_19E], 1);
                     }
-                    sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                    sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
                 }
                 if (field_153 == 1) {
-                    dword_3001034(0, field_250, 0x1980);
+                    dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
                     if (field_19E & 0x80) {
                         int index;
                         int i;
@@ -3616,21 +3614,23 @@ void Menu::sub_811EE20() {
                                         5);
                         }
                     }
-                    sub_8018218(field_250, field_250 - TMEV_BASE, 0x1980, 32, 0);
+                    sub_8018218(field_250, field_250 - TMEV_BASE, 17 * 12 * TILE_SIZE_4BPP, 32, 0);
                 }
                 if (field_153 == 2) {
-                    dword_3001034(0, field_254, 0x680);
+                    dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
                     if (field_19E & 0x80) {
                         u8 effect = 0xFF;
 
                         if ((field_19E & 0x7F) == 0) {
-                            if ((gPants[equipmentLists[0][field_1A4]].field_11 >> field_19F) & 1) {
-                                effect = gPants[equipmentLists[0][field_1A4]].field_A;
+                            if ((gPants[equipmentLists[field_19E & 0x7F][field_1A4]].field_11
+                                 >> field_19F)
+                                & 1) {
+                                effect = gPants[equipmentLists[field_19E & 0x7F][field_1A4]].field_A;
                             }
                         } else if ((field_19E & 0x7F) == 1) {
-                            effect = gBadges[equipmentLists[1][field_1A4]].field_A;
+                            effect = gBadges[equipmentLists[field_19E & 0x7F][field_1A4]].field_A;
                         } else if ((field_19E & 0x7F) == 2) {
-                            effect = stru_83BEBB8[equipmentLists[2][field_1A4]].field_4;
+                            effect = stru_83BEBB8[equipmentLists[field_19E & 0x7F][field_1A4]].field_4;
                         }
                         if (effect <= 99) {
                             u16 x = gEquipmentEffects[effect].field_4 != 0 ? 128 : 107;
@@ -3651,30 +3651,30 @@ void Menu::sub_811EE20() {
                                         ->name,
                                     5);
                     }
-                    sub_8018218(field_254, field_254 - TMEV_BASE, 0x680, 32, 0);
+                    sub_8018218(field_254, field_254 - TMEV_BASE, 26 * 2 * TILE_SIZE_4BPP, 32, 0);
                 }
             } else if (field_152 == 2) {
-                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
-                dword_3001034(0, field_250, 0x1980);
+                dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
-                dword_3001034(0, field_254, 0x680);
+                dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
-                dword_3001034(0, field_24C, 0xA20);
-                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 0x1980) + TMEV_BASE;
-                dword_3001034(0, field_250, 0x1980);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1980);
+                field_250 = (u8*)sub_80E9414(field_15C, 17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 17 * 12 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
-                field_254 = (u8*)sub_80E9414(field_15C, 0x680) + TMEV_BASE;
-                dword_3001034(0, field_254, 0x680);
-                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 0x680);
+                field_254 = (u8*)sub_80E9414(field_15C, 26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 26 * 2 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3687,13 +3687,13 @@ void Menu::sub_811EE20() {
             break;
         case 10:
             if (field_152 == 2) {
-                dword_3001034(0, field_250, 0xB40);
+                dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 8, 88, 15, 6, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 0xB40) + TMEV_BASE;
-                dword_3001034(0, field_250, 0xB40);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0xB40);
+                field_250 = (u8*)sub_80E9414(field_15C, 15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 15 * 6 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3701,9 +3701,9 @@ void Menu::sub_811EE20() {
             break;
         case 3:
             if (field_152 == 1) {
-                dword_3001034(0, field_24C, 0xA20);
-                sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
-                dword_3001034(0, field_250, 0xB40);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
+                sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
+                dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
                 if (dword_3000FF4->field_0[field_1BC].pants != 0xFF) {
                     sub_8083860(
                         field_250, 15, 16,
@@ -3732,22 +3732,22 @@ void Menu::sub_811EE20() {
                                     ->name,
                                 5);
                 }
-                sub_8018218(field_250, field_250 - TMEV_BASE, 0xB40, 32, 0);
+                sub_8018218(field_250, field_250 - TMEV_BASE, 15 * 6 * TILE_SIZE_4BPP, 32, 0);
             } else if (field_152 == 2) {
-                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
-                dword_3001034(0, field_250, 0xB40);
+                dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
                 sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
-                dword_3001034(0, field_24C, 0xA20);
-                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 0xB40) + TMEV_BASE;
-                dword_3001034(0, field_250, 0xB40);
-                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0xB40);
+                field_250 = (u8*)sub_80E9414(field_15C, 15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
+                dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 15 * 6 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
             }
@@ -3756,4 +3756,3 @@ void Menu::sub_811EE20() {
     }
     sub_8018218(field_220, (void*)0x600D000, 0x800, 32, 2);
 }
-#endif
