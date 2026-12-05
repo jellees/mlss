@@ -43,7 +43,7 @@ class Menu : public Process {
     struct Sprite* field_30;
     struct Sprite* field_34;
     struct Sprite* field_38;
-    u8 pad3C[4];
+    struct Sprite* field_3C;
     struct Sprite* field_40;
     u8 pad44[8];
     void* field_4C[2];
@@ -117,7 +117,7 @@ class Menu : public Process {
     u8 pad1A7;
     int field_1A8; // Position on the spline field_2C
     int field_1AC;
-    u8 pad1B0[0xC];
+    s16 field_1B0[6]; // Points of the spline field_2C
     u8 field_1BC;
     u8 field_1BD;
     u8 field_1BE;
@@ -141,7 +141,7 @@ class Menu : public Process {
     u8 sub_8118FEC();
     u8 sub_81191F4();
     u8 sub_8119C38();
-    void sub_811AB8C();
+    u8 sub_811AB8C();
     void sub_811B478();
     void sub_811B798();
     void sub_811B9E4();

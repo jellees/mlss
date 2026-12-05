@@ -11,6 +11,8 @@
 #include "menu/text08127BC8.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
+#define IWRAM_DIV(a, b)                                                                                \
+    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
 
 #define NEWLINE "\xFF\0" // Control code in the texts
 
@@ -1608,6 +1610,233 @@ u8 Menu::sub_8119C38() {
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
+    }
+    return 0;
+}
+
+/**
+ * Equipment page.
+ */
+u8 Menu::sub_811AB8C() {
+    FieldManager* parent = (FieldManager*)this->parentProcess;
+
+    if (this->field_1A0 != 0) {
+        if (this->field_1A0 == 2) {
+            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            this->field_156 = 1;
+            this->field_14F = 8;
+            this->field_17E = 0x3E40;
+            BUFFER_REG_WIN0H = 240;
+            BUFFER_REG_WININ = 0x19;
+            BUFFER_REG_WINOUT = 0x1F;
+            this->field_154 = 1;
+            play_sfx_80195B4(97, -1);
+            this->field_88[0].field_C = 3;
+            this->field_88[1].field_4 = this->field_1C8[1];
+            this->field_88[1].field_C = 1;
+            this->field_88[1].field_8 = -136;
+            this->field_88[1].field_B = 16;
+            this->field_88[1].field_6 = -160;
+            this->field_88[1].field_A = 236;
+            this->field_88[1].field_D = 1;
+            this->field_88[2].field_4 = 0;
+            this->field_88[2].field_C = 1;
+            this->field_88[2].field_6 = 80;
+            this->field_88[2].field_A = 8;
+            this->field_88[2].field_8 = 0;
+            this->field_88[2].field_B = 0;
+            this->field_88[2].field_D = 1;
+            this->field_152 = 2;
+            runtime_install_interrupt_callback(2, NULL);
+            DmaStop(0);
+            this->field_164 = 1;
+            this->field_167 = 0;
+            this->field_1A0 = 0;
+        } else if (this->field_3C->animationComplete
+                   || (this->field_3C->frame == 0 && this->field_3C->speed < 0)) {
+            this->field_1A0 = 0;
+            this->field_19F ^= 1;
+            sprite_set_animation(this->field_3C, this->field_19F + 1);
+            sprite_show(this->field_3C);
+            BUFFER_REG_BG2CNT =
+                BGCNT_SCREENBASE(this->field_1C8[this->field_19F + 3] >> 11) | BGCNT_PRIORITY(2);
+            this->field_152 = 1;
+            this->field_153 = 1;
+        }
+        return 0;
+    }
+
+    if (this->field_19E & 0x80) {
+        if (this->input->pressed & A_BUTTON) {
+            u8* items[3] = { this->field_DE, this->field_10C, this->field_138 };
+
+            if (!parent->brothersTogether && parent->leadingBrother != this->field_19F) {
+                play_sfx_80195B4(80, -1);
+            } else if (sub_8117778(this->field_19E & 0x7F,
+                                   items[this->field_19E & 0x7F][this->field_1A4], this->field_19F,
+                                   1)) {
+                this->field_1A6 = 1;
+                this->field_1B0[0] = 100;
+                this->field_1B0[1] = this->field_1A5 * 11 + 24;
+                this->field_1B0[4] = 100;
+                this->field_1B0[5] = 8;
+                this->field_1B0[2] = 80;
+                this->field_1B0[3] = IWRAM_DIV(this->field_1B0[1] + this->field_1B0[5], 2);
+                sub_801B748(this->field_2C, this->field_1B0, 3, 0x1000);
+                this->field_1A8 = 100 << 8;
+                this->field_1AC = (this->field_1A5 * 11 + 24) << 8;
+                play_sfx_80195B4(96, -1);
+            } else {
+                play_sfx_80195B4(80, -1);
+            }
+        } else if (this->input->pressed & B_BUTTON) {
+            this->field_19E &= 0x7F;
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[6] >> 11) | BGCNT_PRIORITY(2);
+            this->field_30->yPosition =
+                44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
+                - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
+                + this->field_19E
+                      * (32
+                         - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8);
+            this->field_152 = 1;
+            this->field_153 = 1;
+            play_sfx_80195B4(97, -1);
+        } else if (this->input->repeated & DPAD_UP) {
+            if (this->field_1A4 == this->field_1A1[this->field_19E & 0x7F] - 1) {
+                this->field_1A4 = 0;
+            } else {
+                this->field_1A4++;
+            }
+            if (this->field_1A1[this->field_19E & 0x7F] <= 6 && this->field_1A4 == 0) {
+                this->field_1A5 = this->field_1A1[this->field_19E & 0x7F] - 1;
+            } else if (this->field_1A5 != 0) {
+                this->field_1A5--;
+            }
+            play_sfx_80195B4(95, -1);
+            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            this->field_152 = 1;
+            this->field_153 = 1;
+        } else if (this->input->repeated & DPAD_DOWN) {
+            if (this->field_1A4 == 0) {
+                this->field_1A4 = this->field_1A1[this->field_19E & 0x7F] - 1;
+            } else {
+                this->field_1A4--;
+            }
+            if (this->field_1A1[this->field_19E & 0x7F] <= 6
+                && this->field_1A4 == this->field_1A1[this->field_19E & 0x7F] - 1) {
+                this->field_1A5 = 0;
+            } else if (this->field_1A5 != 5) {
+                this->field_1A5++;
+            }
+            play_sfx_80195B4(95, -1);
+            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            this->field_152 = 1;
+            this->field_153 = 1;
+        }
+    } else {
+        if (this->input->pressed & A_BUTTON) {
+            this->field_1A4 = this->field_1A1[this->field_19E] - 1;
+            this->field_1A5 = 0;
+            this->field_19E |= 0x80;
+            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[5] >> 11) | BGCNT_PRIORITY(2);
+            this->field_152 = 1;
+            this->field_153 = 1;
+            play_sfx_80195B4(95, -1);
+        } else if (this->input->pressed & B_BUTTON) {
+            this->field_1A0 = 2;
+            sprite_hide(this->field_3C);
+        } else if (this->input->repeated & DPAD_UP) {
+            u8 old = this->field_19E;
+
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)) {
+                if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                    && this->field_19E == 0) {
+                    this->field_19E = 2;
+                } else if (this->field_19E == 0) {
+                    this->field_19E = 1;
+                } else {
+                    this->field_19E--;
+                }
+            }
+            if (old != this->field_19E) {
+                play_sfx_80195B4(95, -1);
+                this->field_152 = 1;
+                this->field_153 = 1;
+                this->field_30->yPosition =
+                    44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
+                    - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
+                    + this->field_19E
+                          * (32
+                             - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                                   * 8);
+            }
+        } else if (this->input->repeated & DPAD_DOWN) {
+            u8 old = this->field_19E;
+
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)) {
+                if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                    && this->field_19E == 2) {
+                    this->field_19E = 0;
+                    this->field_152 = 1;
+                    this->field_153 = 1;
+                } else if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                           && this->field_19E == 1) {
+                    this->field_19E = 0;
+                    this->field_152 = 1;
+                    this->field_153 = 1;
+                } else {
+                    this->field_19E++;
+                    this->field_152 = 1;
+                    this->field_153 = 1;
+                }
+            }
+            if (old != this->field_19E) {
+                play_sfx_80195B4(95, -1);
+                this->field_152 = 1;
+                this->field_153 = 1;
+                this->field_30->yPosition =
+                    44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
+                    - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
+                    + this->field_19E
+                          * (32
+                             - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                                   * 8);
+            }
+        }
+    }
+
+    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_19F == 1) {
+        if (!parent->brothersTogether && !parent->field_208_6) {
+            if (!parent->leadingBrother) {
+                play_sfx_80195B4(6, -1);
+            } else {
+                play_sfx_80195B4(21, -1);
+            }
+        } else {
+            play_sfx_80195B4(6, -1);
+        }
+        this->field_1A0 = 1;
+        sprite_set_animation(this->field_3C, 0, 5);
+        sprite_show(this->field_3C);
+        this->field_3C->speed = -16;
+        this->field_3C->animationEndAction = 1;
+    }
+    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_19F == 0) {
+        if (!parent->brothersTogether && !parent->field_208_6) {
+            if (!parent->leadingBrother) {
+                play_sfx_80195B4(3, -1);
+            } else {
+                play_sfx_80195B4(25, -1);
+            }
+        } else {
+            play_sfx_80195B4(25, -1);
+        }
+        this->field_1A0 = 1;
+        sprite_set_animation(this->field_3C, 0, 0);
+        sprite_show(this->field_3C);
+        this->field_3C->speed = 16;
+        this->field_3C->animationEndAction = 1;
     }
     return 0;
 }

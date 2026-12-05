@@ -521,6 +521,7 @@ u8* sub_8123308(u16);
 u8 sub_8116B48(u8*, u8, u8);
 u8 sub_811795C(u8, u8*, u8);
 int sub_8116E84(u8);
+void sub_801B748(void*, s16*, int, int);
 u8 sub_8117270(u8, u8, u8);
 void* sub_8059704(void*, u8, char*, u16, u16);
 u8 sub_80FAEEC(void*);
