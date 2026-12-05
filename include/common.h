@@ -265,7 +265,7 @@ struct struc_83BAEAC {
 
 // Equipment (0x083BD844 and 0x083BE67C, one entry per item)
 struct struc_83BD844 {
-    u8* field_0; // Name
+    struct ItemText** texts; // One per language
     u16 field_4;
     u8 field_6; // Stat changed by field_8 (100-103, drawStat), or another effect (struc_83BF370)
     u8 pad7;
@@ -279,7 +279,7 @@ struct struc_83BD844 {
 };
 
 struct struc_83BF370 {
-    u8* field_0;
+    struct ItemText** texts; // One per language
     u8 field_4; // Sprite (drawEffectPreview, 0: none)
     u8 pad5[3];
 };
@@ -445,7 +445,7 @@ struct struc_83BBDD0 {
     u8 pad_5[3];
     u16 field_8; // Amount added to a stat (types 4-10)
     u8 padA[2];
-    u8*** field_C;
+    struct ItemText** texts; // One per language
 };
 
 // Name and description of an item in one language.
@@ -463,7 +463,7 @@ struct KeyItem {
 };
 
 struct struc_83BCDC4 {
-    u8*** field_0;
+    struct ItemText** texts; // One per language
     u8 pad_4[0x8];
 };
 
@@ -537,6 +537,7 @@ void sub_80E9384(void*, int);
 void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
 void sub_8083860(void*, u8, u16, u16, u8*, u8);
+void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
 u8* sub_81232E0(u8);
 u8* sub_8123308(u16);
 u8 sub_8116B48(u8*, u8, u8);

@@ -161,7 +161,10 @@ class Menu : public Process {
     void* field_1E0[11]; // "MSCR", tilemaps
     u8 pad20C[0x14];
     void* field_220; // "MMSB"
-    u8 pad224[0x34];
+    u8 pad224[0x28];
+    u8* field_24C;
+    u8* field_250;
+    u8* field_254;
     void* field_258[2]; // "MMPP", label tiles
 
     Menu(u8 priority, char* label, int arg3, int arg4, int arg5);
@@ -191,8 +194,11 @@ class Menu : public Process {
 };
 
 // Texts per language (menu.cpp)
-extern u8** off_83BAD98[]; // Suitcase menu
-extern u8** off_83BADAC[]; // Load menu
-extern u8** off_83BADC0[]; // Save menu, also used by the load menu
+struct struc_83BAA50 {
+    u8* texts[14];
+};
+extern struct struc_83BAA50* off_83BAD98[]; // Suitcase menu
+extern u8** off_83BADAC[];                  // Load menu
+extern u8** off_83BADC0[];                  // Save menu, also used by the load menu
 
 #endif

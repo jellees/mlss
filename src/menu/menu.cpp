@@ -341,9 +341,10 @@ char* off_83BAA50[5][3][14] = {
 };
 
 // Texts of the suitcase menu per language.
-u8** off_83BAD98[5] = {
-    (u8**)off_83BAA50[0][0], (u8**)off_83BAA50[1][0], (u8**)off_83BAA50[2][0],
-    (u8**)off_83BAA50[3][0], (u8**)off_83BAA50[4][0],
+struct struc_83BAA50* off_83BAD98[5] = {
+    (struct struc_83BAA50*)off_83BAA50[0][0], (struct struc_83BAA50*)off_83BAA50[1][0],
+    (struct struc_83BAA50*)off_83BAA50[2][0], (struct struc_83BAA50*)off_83BAA50[3][0],
+    (struct struc_83BAA50*)off_83BAA50[4][0],
 };
 
 // Texts of the load menu per language.
@@ -3231,3 +3232,528 @@ void Menu::sub_811E7E4() {
     BUFFER_REG_BG3VOFS = (u8)field_88[0].vofs;
     BUFFER_REG_DISPCNT = field_17E;
 }
+
+#define TMEV_BASE (*(u32*)(tmev->field_28->field_4 + 0x194))
+
+/**
+ * Updates the text windows of the current suitcase page.
+ *
+ * The page is field_14F. field_152 is the request:
+ *  - 1: draws the texts (description, list, equipment...) into the window buffers field_24C,
+ *       field_250 and field_254, and copies them to their tiles. Pages with a list draw it in two
+ *       steps, counted by field_153.
+ *  - 2: clears the buffers, frees their tiles (sub_80E9384) and clears or resets the tilemap.
+ *  - 3: allocates the tiles of each window (sub_80E9414), clears it and fills its tilemap rectangle.
+ *
+ * Then copies the tilemap field_220 to VRAM (0x600D000).
+ */
+// https://decomp.me/scratch/TODO
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_811EE20__4Menu.s\"");
+#else
+// Inlined in sub_811EE20 (badge name y on the equipment page).
+static inline int sub_81208CC(u8 b) {
+    return b * 6 - 6;
+}
+
+void Menu::sub_811EE20() {
+    FieldManager* parent = (FieldManager*)parentProcess;
+
+    switch (field_14F) {
+        case 0:
+            if (field_152 == 1) {
+                struct struc_83BAA50* texts = off_83BAD98[gGameState.field_8C0];
+
+                dword_3001034(0, field_24C, 0xA20);
+                if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
+                    && selectedPage == pageCount) {
+                    sub_8083860(field_24C, 27, 0, 6, texts->texts[selectedPage + 1], 1);
+                } else {
+                    sub_8083860(field_24C, 27, 0, 6, texts->texts[selectedPage], 1);
+                }
+                sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+            } else if (field_152 == 2) {
+                dword_3001034(0, field_24C, 0xA20);
+                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                dword_3001034(0, field_220, 0x800);
+            } else if (field_152 == 3) {
+                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
+                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            field_152 = 0;
+            break;
+        case 6:
+            if (field_152 == 2) {
+                dword_3001034(0, field_250, 0x1440);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                sub_8127DB4(field_220, 48, 8, 18, 9, 0, 0);
+            } else if (field_152 == 3) {
+                field_250 = (u8*)sub_80E9414(field_15C, 0x1440) + TMEV_BASE;
+                dword_3001034(0, field_250, 0x1440);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1440);
+                sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            field_152 = 1;
+            field_153 = 1;
+            break;
+        case 1:
+            if (field_152 == 1) {
+                int index = (itemCursors[selectedItemList] & ITEM_CURSOR_INDEX)
+                            - itemCursorRows[selectedItemList];
+                int i;
+                u16 y;
+
+                if (index < 0) {
+                    index = itemCounts[selectedItemList]
+                            + (itemCursors[selectedItemList] & ITEM_CURSOR_INDEX)
+                            - itemCursorRows[selectedItemList];
+                }
+                y = 6;
+                if (field_153 == 1) {
+                    dword_3001034(0, field_24C, 0xA20);
+                    if (selectedItemList == ITEM_LIST_ITEMS && itemCounts[ITEM_LIST_ITEMS] != 0) {
+                        sub_8083860(
+                            field_24C, 27, 0, y,
+                            stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
+                                .texts[gGameState.field_8C0]
+                                ->description,
+                            1);
+                    } else if (selectedItemList == ITEM_LIST_KEY_ITEMS
+                               && itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
+                        sub_8083860(
+                            field_24C, 27, 0, y,
+                            dKeyItems[keyItems[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
+                                .texts[gGameState.field_8C0]
+                                ->description,
+                            1);
+                    } else if (selectedItemList == ITEM_LIST_BEANS
+                               && itemCounts[ITEM_LIST_BEANS] != 0) {
+                        sub_8083860(
+                            field_24C, 27, 0, y,
+                            stru_83BCDC4[beans[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
+                                .texts[gGameState.field_8C0]
+                                ->description,
+                            1);
+                    }
+                    sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                }
+                if (field_153 == 1) {
+                    dword_3001034(0, field_250, 0x1440);
+                }
+                for (i = 0; i < (itemCounts[selectedItemList] > 5 ? 6 : itemCounts[selectedItemList]);
+                     i++) {
+                    u16 hp = 0;
+                    int color = 1;
+                    u8 ids[3] = { items[index], keyItems[index], beans[index] };
+
+                    if (selectedItemList == ITEM_LIST_ITEMS) {
+                        if ((itemCursors[selectedItemList] & ITEM_CURSOR_PICKED)
+                            && itemCursorRows[selectedItemList] != i) {
+                            color = 3;
+                        }
+                        if (!parent->brothersTogether) {
+                            hp = dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E;
+                            dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = 0;
+                        }
+                        if (sub_8116E84(ids[selectedItemList]) == 0xFF) {
+                            color = 3;
+                        }
+                        if (dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E == 0) {
+                            dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = hp;
+                        }
+                        if ((stru_83BBDD0[ids[selectedItemList]].field_4 & 1) == 0) {
+                            color = 3;
+                        }
+                    }
+                    if (selectedItemList == ITEM_LIST_ITEMS) {
+                        if (field_153 == 1) {
+                            sub_8083934(field_250, 18, 144, i * 11,
+                                        dword_3000FF4->field_8A[ids[selectedItemList]], color, 1, 0);
+                        }
+                        if (field_153 == 2) {
+                            sub_8083860(
+                                field_250, 18, 32, i * 11,
+                                stru_83BBDD0[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
+                                color);
+                        }
+                    } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+                        if (field_153 == 2) {
+                            sub_8083860(
+                                field_250, 18, 32, i * 11,
+                                dKeyItems[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
+                                color);
+                        }
+                    } else if (selectedItemList == ITEM_LIST_BEANS) {
+                        if (field_153 == 1) {
+                            sub_8083934(field_250, 18, 144, i * 11,
+                                        dword_3000FF4->field_AA[ids[selectedItemList]], color, 1, 0);
+                        }
+                        if (field_153 == 2) {
+                            sub_8083860(
+                                field_250, 18, 32, i * 11,
+                                stru_83BCDC4[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
+                                color);
+                        }
+                    }
+                    index++;
+                    if (index >= itemCounts[selectedItemList]) {
+                        index = 0;
+                    }
+                }
+                if (field_153 == 2) {
+                    sub_8018218(field_250, field_250 - TMEV_BASE, 0x1440, 32, 0);
+                }
+            } else if (field_152 == 2) {
+                dword_3001034(0, field_24C, 0xA20);
+                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                dword_3001034(0, field_250, 0x1440);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                dword_3001034(0, field_220, 0x800);
+            } else if (field_152 == 3) {
+                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
+                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
+                            1);
+                field_250 = (u8*)sub_80E9414(field_15C, 0x1440) + TMEV_BASE;
+                dword_3001034(0, field_250, 0x1440);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1440);
+                sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            if (field_153 == 0 || field_153 == 2) {
+                field_152 = 0;
+                field_153 = 0;
+            } else {
+                field_153++;
+            }
+            break;
+        case 8:
+            if (field_152 == 2) {
+                dword_3001034(0, field_250, 0x1980);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                sub_8127DB4(field_220, 88, 0, 17, 12, 0, 0);
+                dword_3001034(0, field_254, 0x680);
+                sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
+                sub_8127DB4(field_220, 16, 120, 26, 2, 0, 0);
+            } else if (field_152 == 3) {
+                field_250 = (u8*)sub_80E9414(field_15C, 0x1980) + TMEV_BASE;
+                dword_3001034(0, field_250, 0x1980);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1980);
+                sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+                field_254 = (u8*)sub_80E9414(field_15C, 0x680) + TMEV_BASE;
+                dword_3001034(0, field_254, 0x680);
+                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 0x680);
+                sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            field_152 = 1;
+            field_153 = 1;
+            break;
+        case 2:
+            if (field_152 == 1) {
+                u8 equipped[3] = {
+                    dword_3000FF4->field_0[field_19F].pants,
+                    dword_3000FF4->field_0[field_19F].badge,
+                    dword_3000FF4->field_0[field_19F].pad33[0],
+                };
+                u8 otherEquipped[3] = {
+                    dword_3000FF4->field_0[field_19F ^ 1].pants,
+                    dword_3000FF4->field_0[field_19F ^ 1].badge,
+                    dword_3000FF4->field_0[field_19F ^ 1].pad33[0],
+                };
+                u8* counts[3] = { dword_3000FF4->field_F2, dword_3000FF4->field_BA,
+                                  dword_3000FF4->field_12A };
+                u8 effects[3] = {
+                    gPants[dword_3000FF4->field_0[field_19F].pants].field_A,
+                    gBadges[dword_3000FF4->field_0[field_19F].badge].field_A,
+                    stru_83BEBB8[dword_3000FF4->field_0[field_19F].pad33[0]].field_4,
+                };
+                u8* names[3] = {
+                    gPants[dword_3000FF4->field_0[field_19F].pants].texts[gGameState.field_8C0]->name,
+                    gBadges[dword_3000FF4->field_0[field_19F].badge].texts[gGameState.field_8C0]->name,
+                    stru_83BEBB8[dword_3000FF4->field_0[field_19F].pad33[0]]
+                        .texts[gGameState.field_8C0]
+                        ->name,
+                };
+                u8* descriptions[3] = {
+                    gPants[dword_3000FF4->field_0[field_19F].pants]
+                        .texts[gGameState.field_8C0]
+                        ->description,
+                    gBadges[dword_3000FF4->field_0[field_19F].badge]
+                        .texts[gGameState.field_8C0]
+                        ->description,
+                    stru_83BEBB8[dword_3000FF4->field_0[field_19F].pad33[0]]
+                        .texts[gGameState.field_8C0]
+                        ->description,
+                };
+                u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
+
+                if (field_153 == 2) {
+                    dword_3001034(0, field_24C, 0xA20);
+                    if (field_19E & 0x80) {
+                        if ((field_19E & 0x7F) == 0) {
+                            if ((gPants[equipmentLists[0][field_1A4]].field_11 >> field_19F) & 1) {
+                                sub_8083860(field_24C, 27, 0, 6,
+                                            gPants[equipmentLists[0][field_1A4]]
+                                                .texts[gGameState.field_8C0]
+                                                ->description,
+                                            1);
+                            }
+                        } else if ((field_19E & 0x7F) == 1) {
+                            sub_8083860(field_24C, 27, 0, 6,
+                                        gBadges[equipmentLists[1][field_1A4]]
+                                            .texts[gGameState.field_8C0]
+                                            ->description,
+                                        1);
+                        } else if ((field_19E & 0x7F) == 2) {
+                            sub_8083860(field_24C, 27, 0, 6,
+                                        stru_83BEBB8[equipmentLists[2][field_1A4]]
+                                            .texts[gGameState.field_8C0]
+                                            ->description,
+                                        1);
+                        }
+                    } else if (!(equipped[field_19E] & 0x80)) {
+                        sub_8083860(field_24C, 27, 0, 6, descriptions[field_19E], 1);
+                    }
+                    sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                }
+                if (field_153 == 1) {
+                    dword_3001034(0, field_250, 0x1980);
+                    if (field_19E & 0x80) {
+                        int index;
+                        int i;
+
+                        if (field_1A4 + field_1A5 < field_1A1[field_19E & 0x7F]) {
+                            index = field_1A4 + field_1A5;
+                        } else {
+                            index = field_1A5 - (field_1A1[field_19E & 0x7F] - field_1A4);
+                        }
+                        if (!(equipped[field_19E & 0x7F] & 0x80)) {
+                            sub_8083860(field_250, 17, 32, 7, names[field_19E & 0x7F], 5);
+                        }
+                        for (i = 0;
+                             i < (field_1A1[field_19E & 0x7F] > 5 ? 6 : field_1A1[field_19E & 0x7F]);
+                             i++) {
+                            int color = 1;
+                            u8 item;
+
+                            if ((field_19E & 0x7F) == 0) {
+                                item = field_DE[index];
+                            } else if ((field_19E & 0x7F) == 1) {
+                                item = field_10C[index];
+                            } else if ((field_19E & 0x7F) == 2) {
+                                item = field_138[index];
+                            }
+                            if (!parent->brothersTogether && parent->leadingBrother != field_19F) {
+                                color = 3;
+                            }
+                            if (counts[field_19E & 0x7F][item] == 1
+                                && otherEquipped[field_19E & 0x7F] == item) {
+                                color = 3;
+                            }
+                            if ((field_19E & 0x7F) == 0) {
+                                if (((gPants[item].field_11 >> field_19F) & 1) == 0) {
+                                    color = 3;
+                                }
+                                sub_8083934(field_250, 17, 128, i * 11 + 24,
+                                            dword_3000FF4->field_F2[item], color, 1, 0);
+                                sub_8083860(field_250, 17, 24, i * 11 + 24,
+                                            gPants[item].texts[gGameState.field_8C0]->name, color);
+                            } else if ((field_19E & 0x7F) == 1) {
+                                sub_8083934(field_250, 17, 128, i * 11 + 24,
+                                            dword_3000FF4->field_BA[item], color, 1, 0);
+                                sub_8083860(field_250, 17, 24, i * 11 + 24,
+                                            gBadges[item].texts[gGameState.field_8C0]->name, color);
+                            } else if ((field_19E & 0x7F) == 2) {
+                                sub_8083860(field_250, 17, 24, i * 11 + 24,
+                                            stru_83BEBB8[item].texts[gGameState.field_8C0]->name,
+                                            color);
+                            }
+                            index--;
+                            if (index < 0) {
+                                index = field_1A1[field_19E & 0x7F] - 1;
+                            }
+                        }
+                    } else {
+                        if (!(dword_3000FF4->field_0[field_19F].pants & 0x80)) {
+                            sub_8083860(field_250, 17, 32,
+                                        39
+                                            - CommonEvent::getFlag(
+                                                  CommonEvent::instance->fieldEngineFlags, 0, 0x220)
+                                                  * 16
+                                            - CommonEvent::getFlag(
+                                                  CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                                                  * 8,
+                                        gPants[dword_3000FF4->field_0[field_19F].pants]
+                                            .texts[gGameState.field_8C0]
+                                            ->name,
+                                        5);
+                        }
+                        if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)
+                            && !(dword_3000FF4->field_0[field_19F].badge & 0x80)) {
+                            sub_8083860(field_250, 17, 32,
+                                        55
+                                            - CommonEvent::getFlag(
+                                                  CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                                                  * 16,
+                                        gBadges[dword_3000FF4->field_0[field_19F].badge]
+                                            .texts[gGameState.field_8C0]
+                                            ->name,
+                                        5);
+                        }
+                        if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                            && !(dword_3000FF4->field_0[field_19F].pad33[0] & 0x80)) {
+                            sub_8083860(field_250, 17, 32, 63,
+                                        stru_83BEBB8[dword_3000FF4->field_0[field_19F].pad33[0]]
+                                            .texts[gGameState.field_8C0]
+                                            ->name,
+                                        5);
+                        }
+                    }
+                    sub_8018218(field_250, field_250 - TMEV_BASE, 0x1980, 32, 0);
+                }
+                if (field_153 == 2) {
+                    dword_3001034(0, field_254, 0x680);
+                    if (field_19E & 0x80) {
+                        u8 effect = 0xFF;
+
+                        if ((field_19E & 0x7F) == 0) {
+                            if ((gPants[equipmentLists[0][field_1A4]].field_11 >> field_19F) & 1) {
+                                effect = gPants[equipmentLists[0][field_1A4]].field_A;
+                            }
+                        } else if ((field_19E & 0x7F) == 1) {
+                            effect = gBadges[equipmentLists[1][field_1A4]].field_A;
+                        } else if ((field_19E & 0x7F) == 2) {
+                            effect = stru_83BEBB8[equipmentLists[2][field_1A4]].field_4;
+                        }
+                        if (effect <= 99) {
+                            u16 x = gEquipmentEffects[effect].field_4 != 0 ? 128 : 107;
+
+                            if (effect != effects[field_19E & 0x7F]) {
+                                sub_8083860(field_254, 26, x, 2,
+                                            gEquipmentEffects[effect].texts[gGameState.field_8C0]->name,
+                                            5);
+                            }
+                        }
+                    }
+                    if (equipped[field_19E & 0x7F] != 0xFF && effects[field_19E & 0x7F] <= 99) {
+                        u16 x = gEquipmentEffects[effects[field_19E & 0x7F]].field_4 != 0 ? 24 : 3;
+
+                        sub_8083860(field_254, 26, x, 2,
+                                    gEquipmentEffects[effects[field_19E & 0x7F]]
+                                        .texts[gGameState.field_8C0]
+                                        ->name,
+                                    5);
+                    }
+                    sub_8018218(field_254, field_254 - TMEV_BASE, 0x680, 32, 0);
+                }
+            } else if (field_152 == 2) {
+                dword_3001034(0, field_24C, 0xA20);
+                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                dword_3001034(0, field_250, 0x1980);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                dword_3001034(0, field_254, 0x680);
+                sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
+                dword_3001034(0, field_220, 0x800);
+            } else if (field_152 == 3) {
+                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
+                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
+                            1);
+                field_250 = (u8*)sub_80E9414(field_15C, 0x1980) + TMEV_BASE;
+                dword_3001034(0, field_250, 0x1980);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0x1980);
+                sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+                field_254 = (u8*)sub_80E9414(field_15C, 0x680) + TMEV_BASE;
+                dword_3001034(0, field_254, 0x680);
+                dword_3001034(0, (void*)(field_254 - TMEV_BASE), 0x680);
+                sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            if (field_153 == 0 || field_153 == 2) {
+                field_152 = 0;
+                field_153 = 0;
+            } else {
+                field_153++;
+            }
+            break;
+        case 10:
+            if (field_152 == 2) {
+                dword_3001034(0, field_250, 0xB40);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                sub_8127DB4(field_220, 8, 88, 15, 6, 0, 0);
+            } else if (field_152 == 3) {
+                field_250 = (u8*)sub_80E9414(field_15C, 0xB40) + TMEV_BASE;
+                dword_3001034(0, field_250, 0xB40);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0xB40);
+                sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            field_152 = 1;
+            break;
+        case 3:
+            if (field_152 == 1) {
+                dword_3001034(0, field_24C, 0xA20);
+                sub_8018218(field_24C, field_24C - TMEV_BASE, 0xA20, 32, 0);
+                dword_3001034(0, field_250, 0xB40);
+                if (dword_3000FF4->field_0[field_1BC].pants != 0xFF) {
+                    sub_8083860(
+                        field_250, 15, 16,
+                        18 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 5
+                            - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
+                                  * 6,
+                        gPants[dword_3000FF4->field_0[field_1BC].pants]
+                            .texts[gGameState.field_8C0]
+                            ->name,
+                        5);
+                }
+                if (dword_3000FF4->field_0[field_1BC].badge != 0xFF) {
+                    sub_8083860(field_250, 15, 16,
+                                18
+                                    - sub_81208CC(CommonEvent::getFlag(
+                                        CommonEvent::instance->fieldEngineFlags, 0, 0x222)),
+                                gBadges[dword_3000FF4->field_0[field_1BC].badge]
+                                    .texts[gGameState.field_8C0]
+                                    ->name,
+                                5);
+                }
+                if (dword_3000FF4->field_0[field_1BC].pad33[0] != 0xFF) {
+                    sub_8083860(field_250, 15, 16, 29,
+                                stru_83BEBB8[dword_3000FF4->field_0[field_1BC].pad33[0]]
+                                    .texts[gGameState.field_8C0]
+                                    ->name,
+                                5);
+                }
+                sub_8018218(field_250, field_250 - TMEV_BASE, 0xB40, 32, 0);
+            } else if (field_152 == 2) {
+                dword_3001034(0, field_24C, 0xA20);
+                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                dword_3001034(0, field_250, 0xB40);
+                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                dword_3001034(0, field_220, 0x800);
+            } else if (field_152 == 3) {
+                field_24C = (u8*)sub_80E9414(field_15C, 0xA20) + TMEV_BASE;
+                dword_3001034(0, field_24C, 0xA20);
+                dword_3001034(0, (void*)(field_24C - TMEV_BASE), 0xA20);
+                sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
+                            1);
+                field_250 = (u8*)sub_80E9414(field_15C, 0xB40) + TMEV_BASE;
+                dword_3001034(0, field_250, 0xB40);
+                dword_3001034(0, (void*)(field_250 - TMEV_BASE), 0xB40);
+                sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
+                            1);
+            }
+            field_152 = 0;
+            break;
+    }
+    sub_8018218(field_220, (void*)0x600D000, 0x800, 32, 2);
+}
+#endif
