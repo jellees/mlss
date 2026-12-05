@@ -435,8 +435,15 @@ struct struc_83BBDD0 {
     u8*** field_C;
 };
 
-struct struc_83BCA64 {
-    u8* field_0;
+// Name and description of an item in one language.
+struct ItemText {
+    u8* name;
+    u8* description;
+};
+
+// Entries of dKeyItems
+struct KeyItem {
+    struct ItemText** texts; // One per language
     u16 spriteId;
     u16 field_6;
     u32 animation;
@@ -855,7 +862,7 @@ extern s16 word_83A06E0[][2];
 extern s16 word_8198504[];
 extern s16 word_8198584[];
 extern struct struc_83BBDD0 stru_83BBDD0[];
-extern struct struc_83BCA64 stru_83BCA64[];
+extern struct KeyItem dKeyItems[]; // ITEM_LIST_KEY_ITEMS_SIZE entries
 extern struct struc_83BCDC4 stru_83BCDC4[];
 extern int dword_83A0E94[];
 extern int dword_83A1F60[];

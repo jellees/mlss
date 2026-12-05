@@ -1251,9 +1251,9 @@ u8 Menu::sub_8119C38() {
     }
 
     if (keyItemSpriteChanged && field_152 == 0) {
-        sprite_change(keyItemSprite, 7, stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId);
+        sprite_change(keyItemSprite, 7, dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId);
         sprite_set_animation(keyItemSprite,
-                             stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                             dKeyItems[keyItems[itemCursors[selectedItemList]]].animation);
         sprite_show(keyItemSprite);
         keyItemSpriteChanged = false;
         return 0;
@@ -1395,7 +1395,7 @@ u8 Menu::sub_8119C38() {
         u16 keyItemSpriteId;
 
         if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            keyItemSpriteId = stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId;
+            keyItemSpriteId = dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId;
         }
 
         if (itemCursors[selectedItemList] == 0) {
@@ -1429,11 +1429,11 @@ u8 Menu::sub_8119C38() {
                 BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
         } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            if (keyItemSpriteId != stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId) {
+            if (keyItemSpriteId != dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId) {
                 keyItemSpriteChanged = true;
             } else {
                 sprite_set_animation(keyItemSprite,
-                                     stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                                     dKeyItems[keyItems[itemCursors[selectedItemList]]].animation);
                 sprite_show(keyItemSprite);
             }
         }
@@ -1445,7 +1445,7 @@ u8 Menu::sub_8119C38() {
         u16 keyItemSpriteId;
 
         if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            keyItemSpriteId = stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId;
+            keyItemSpriteId = dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId;
         }
 
         if (itemCursors[selectedItemList] == itemCounts[selectedItemList] - 1) {
@@ -1478,11 +1478,11 @@ u8 Menu::sub_8119C38() {
                 BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
         } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            if (keyItemSpriteId != stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId) {
+            if (keyItemSpriteId != dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId) {
                 keyItemSpriteChanged = true;
             } else {
                 sprite_set_animation(keyItemSprite,
-                                     stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                                     dKeyItems[keyItems[itemCursors[selectedItemList]]].animation);
                 sprite_show(keyItemSprite);
             }
         }
@@ -2040,7 +2040,7 @@ u8 Menu::sub_811B798() {
  *   field_68 (bits 0-6 of global variable 0x1B9E, only when bit 7 is set); a set bit hides the
  *   marker
  * - field_3C: Mario and Luigi, or only the brother who is alone
- * - keyItemSprite: the sprite of the key item at the cursor (stru_83BCA64), only when there are key
+ * - keyItemSprite: the sprite of the key item at the cursor (dKeyItems), only when there are key
  *   items
  * - field_44: one sprite per brother from dword_3000FF8, or a placeholder when it is empty or the
  *   brother is away
@@ -2241,10 +2241,9 @@ void Menu::sub_811B9E4() {
     field_3C->field_28_13 = 0;
 
     if (itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
-        keyItemSprite =
-            sprite_create(7, stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId);
+        keyItemSprite = sprite_create(7, dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId);
         sprite_set_animation(keyItemSprite,
-                             stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                             dKeyItems[keyItems[itemCursors[selectedItemList]]].animation);
         keyItemSprite->xPosition = 200;
         keyItemSprite->yPosition = 52;
         keyItemSprite->field_E = 0xEFFF;
