@@ -437,9 +437,9 @@ struct struc_83BBDD0 {
 
 struct struc_83BCA64 {
     u8* field_0;
-    u16 field_4; // Sprite
+    u16 spriteId;
     u16 field_6;
-    u32 field_8; // Animation
+    u32 animation;
 };
 
 struct struc_83BCDC4 {

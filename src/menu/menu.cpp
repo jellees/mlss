@@ -487,20 +487,20 @@ void Menu::update() {
             this->field_158 = new (1, "MEVD", 1) u8[0x300];
             if (this->field_151 == 0xFF) {
                 this->field_14F = 0;
-                this->field_189 = 0;
-                this->field_18A =
+                this->selectedPage = 0;
+                this->pageCount =
                     CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) ? 4 : 3;
             } else {
                 this->field_14F = stru_83BA9F0[this->field_151].field_C;
                 switch (this->field_14F) {
                     case 0:
-                        this->field_189 = 0;
+                        this->selectedPage = 0;
                         break;
                     case 1:
-                        this->field_189 = 0;
+                        this->selectedPage = 0;
                         break;
                 }
-                this->field_18A =
+                this->pageCount =
                     CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) ? 4 : 3;
             }
             this->field_164 = 1;
@@ -509,21 +509,21 @@ void Menu::update() {
             this->field_153 = 0;
             this->field_154 = 0;
             this->field_155 = 0;
-            this->field_191[0] = sub_8116B48(this->field_8C, 3, 0);
-            this->field_191[1] = sub_8116B48(this->field_A6, 1, 1);
-            this->field_191[2] = sub_8116B48(this->field_DA, 1, 2);
-            this->field_194 = 0;
-            for (int i = 0; i < 3; i++) {
-                this->field_18B[i] = 0;
-                this->field_18E[i] = 0;
+            this->itemCounts[ITEM_LIST_ITEMS] = sub_8116B48(this->items, 3, 0);
+            this->itemCounts[ITEM_LIST_KEY_ITEMS] = sub_8116B48(this->keyItems, 1, 1);
+            this->itemCounts[ITEM_LIST_BEANS] = sub_8116B48(this->beans, 1, 2);
+            this->selectedItemList = ITEM_LIST_ITEMS;
+            for (int i = 0; i < ITEM_LIST_COUNT; i++) {
+                this->itemCursors[i] = 0;
+                this->itemCursorRows[i] = 0;
             }
-            for (int i = 0; i < 3; i++) {
-                if (this->field_191[i]) {
-                    this->field_194 = i;
+            for (int i = 0; i < ITEM_LIST_COUNT; i++) {
+                if (this->itemCounts[i]) {
+                    this->selectedItemList = i;
                     break;
                 }
             }
-            this->field_197 = 0;
+            this->keyItemSpriteChanged = false;
             this->field_198 = 0;
             this->field_199 = 0;
             this->field_19A = 0;
@@ -923,8 +923,8 @@ u8 Menu::sub_8118FEC() {
         } else if (this->field_156 == 3) {
             if (sub_8116620(this->fade) == 0) {
                 this->field_156 = 0;
-                if (this->field_14F == 1 && this->field_194 == 1) {
-                    sprite_show(this->field_40);
+                if (this->field_14F == 1 && this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+                    sprite_show(this->keyItemSprite);
                 }
             }
         }
@@ -983,41 +983,43 @@ u8 Menu::sub_8118FEC() {
  */
 u8 Menu::sub_81191F4() {
     if (this->input->repeated & DPAD_UP) {
-        if (this->field_189 == 0) {
-            this->field_189 = this->field_18A - 1;
+        if (this->selectedPage == 0) {
+            this->selectedPage = this->pageCount - 1;
         } else {
-            this->field_189--;
+            this->selectedPage--;
         }
         play_sfx_80195B4(95, -1);
         this->field_152 = 1;
-        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-        // Never true, because field_189 is always less than field_18A.
+        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        // Never true, because selectedPage is always less than pageCount.
         if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-            && this->field_189 == this->field_18A) {
-            sprite_set_animation(this->field_34, this->field_189 + 2, 0);
+            && this->selectedPage == this->pageCount) {
+            sprite_set_animation(this->field_34, this->selectedPage + 2, 0);
         } else {
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
         }
     } else if (this->input->repeated & DPAD_DOWN) {
-        if (this->field_189 == this->field_18A - 1) {
-            this->field_189 = 0;
+        if (this->selectedPage == this->pageCount - 1) {
+            this->selectedPage = 0;
         } else {
-            this->field_189++;
+            this->selectedPage++;
         }
         play_sfx_80195B4(95, -1);
         this->field_152 = 1;
-        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-        // Never true, because field_189 is always less than field_18A.
+        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        // Never true, because selectedPage is always less than pageCount.
         if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-            && this->field_189 == this->field_18A) {
-            sprite_set_animation(this->field_34, this->field_189 + 2, 0);
+            && this->selectedPage == this->pageCount) {
+            sprite_set_animation(this->field_34, this->selectedPage + 2, 0);
         } else {
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
         }
     } else if (this->input->pressed & A_BUTTON) {
-        if (this->field_189 == 0 && (this->field_191[0] || this->field_191[1] || this->field_191[2])) {
+        if (this->selectedPage == 0
+            && (this->itemCounts[ITEM_LIST_ITEMS] || this->itemCounts[ITEM_LIST_KEY_ITEMS]
+                || this->itemCounts[ITEM_LIST_BEANS])) {
             sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
             this->field_156 = 1;
             this->field_14F = 6;
@@ -1045,13 +1047,13 @@ u8 Menu::sub_81191F4() {
             this->field_152 = 3;
             this->field_164 = 1;
             this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
             this->field_34->paused = true;
             play_sfx_80195B4(96, -1);
             this->field_14A = this->field_34->yPosition;
             this->field_14B = (this->field_34->yPosition + 16) / 16;
             this->field_14C = 240;
-        } else if (this->field_189 == 1) {
+        } else if (this->selectedPage == 1) {
             sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
             this->field_156 = 1;
             this->field_14F = 8;
@@ -1084,13 +1086,13 @@ u8 Menu::sub_81191F4() {
             this->field_152 = 3;
             this->field_164 = 1;
             this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
             this->field_34->paused = true;
             play_sfx_80195B4(96, -1);
             this->field_14A = this->field_34->yPosition;
             this->field_14B = (this->field_34->yPosition + 16) / 16;
             this->field_14C = 240;
-        } else if (this->field_189 == 2) {
+        } else if (this->selectedPage == 2) {
             sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
             this->field_156 = 1;
             this->field_14F = 10;
@@ -1123,13 +1125,13 @@ u8 Menu::sub_81191F4() {
             this->field_152 = 3;
             this->field_164 = 1;
             this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
             this->field_34->paused = true;
             play_sfx_80195B4(96, -1);
             this->field_14A = this->field_34->yPosition;
             this->field_14B = (this->field_34->yPosition + 16) / 16;
             this->field_14C = 240;
-        } else if (this->field_189 == this->field_18A - 1
+        } else if (this->selectedPage == this->pageCount - 1
                    && CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)) {
             sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
             this->field_156 = 1;
@@ -1176,7 +1178,7 @@ u8 Menu::sub_81191F4() {
             BUFFER_REG_WININ = 0x18;
             this->field_164 = 1;
             this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->field_189 + 1, 0);
+            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
             this->field_34->paused = true;
             play_sfx_80195B4(96, -1);
             this->field_14A = this->field_34->yPosition;
@@ -1196,11 +1198,12 @@ u8 Menu::sub_81191F4() {
 }
 
 /**
- * Items page: three lists, switched with L and R, with a cursor per list.
+ * Items page: items, key items and beans (selectedItemList), switched with L and R, with a cursor per
+ * list.
  *
- * Only the items of list 0 can be used: A picks the item, then left and right choose the brother
- * (field_196) and A uses it. Items of type 10 raise one of six stats, picked by a roulette that
- * changes every 6 frames (field_199); stats that are already 999 are skipped.
+ * Only items can be used, not key items or beans: A picks the item, then left and right choose
+ * the brother (itemTarget) and A uses it. Items of type 10 raise one of six stats, picked by a
+ * roulette that changes every 6 frames (field_199); stats that are already 999 are skipped.
  *
  * Returns 2 when B closes the page.
  */
@@ -1218,34 +1221,39 @@ u8 Menu::sub_8119C38() {
         }
     } else if (this->field_198 == 2) {
         if (++this->field_19B > 60) {
-            u8 count = this->field_191[this->field_194];
+            u8 count = this->itemCounts[this->selectedItemList];
 
-            sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F], this->field_196,
-                        this->field_199);
-            this->field_196 = 0;
-            this->field_191[this->field_194] = sub_8116B48(this->field_8C, 3, 0);
-            if (this->field_191[this->field_194] == 0) {
-                this->field_18B[this->field_194] &= 0x7F;
-                sprite_hide(this->field_30);
-            } else if (count == 7 && this->field_191[this->field_194] == 6) {
-                this->field_18B[this->field_194] = 0;
-                this->field_18E[this->field_194] = 0;
+            sub_8117270(this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
+                        this->itemTarget, this->field_199);
+            this->itemTarget = 0;
+            this->itemCounts[this->selectedItemList] = sub_8116B48(this->items, 3, 0);
+            if (this->itemCounts[this->selectedItemList] == 0) {
+                this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
+                sprite_hide(this->arrowSprite);
+            } else if (count == 7 && this->itemCounts[this->selectedItemList] == 6) {
+                this->itemCursors[this->selectedItemList] = 0;
+                this->itemCursorRows[this->selectedItemList] = 0;
             } else {
-                this->field_18B[this->field_194] &= 0x7F;
-                if (this->field_191[this->field_194] - 1 < this->field_18B[this->field_194]) {
-                    this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
-                    if (this->field_191[this->field_194] - 1 <= 5
-                        && this->field_18B[this->field_194] < this->field_18E[this->field_194]) {
-                        this->field_18E[this->field_194] = this->field_18B[this->field_194];
+                this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
+                if (this->itemCounts[this->selectedItemList] - 1
+                    < this->itemCursors[this->selectedItemList]) {
+                    this->itemCursors[this->selectedItemList] =
+                        this->itemCounts[this->selectedItemList] - 1;
+                    if (this->itemCounts[this->selectedItemList] - 1 <= 5
+                        && this->itemCursors[this->selectedItemList]
+                               < this->itemCursorRows[this->selectedItemList]) {
+                        this->itemCursorRows[this->selectedItemList] =
+                            this->itemCursors[this->selectedItemList];
                     }
                 }
             }
-            sprite_set_animation(this->field_30, 0, 0);
-            if (this->field_191[this->field_194]) {
-                sprite_show(this->field_30);
+            sprite_set_animation(this->arrowSprite, 0, 0);
+            if (this->itemCounts[this->selectedItemList]) {
+                sprite_show(this->arrowSprite);
             }
-            this->field_30->xPosition = 78;
-            this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+            this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+            this->arrowSprite->yPosition =
+                this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
             play_sfx_80195B4(103, -1);
             this->field_152 = 1;
             this->field_153 = 1;
@@ -1255,50 +1263,55 @@ u8 Menu::sub_8119C38() {
         return 0;
     }
 
-    if (this->field_197 && this->field_152 == 0) {
-        sprite_change(this->field_40, 7,
-                      stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4);
-        sprite_set_animation(this->field_40,
-                             stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
-        sprite_show(this->field_40);
-        this->field_197 = 0;
+    if (this->keyItemSpriteChanged && this->field_152 == 0) {
+        sprite_change(this->keyItemSprite, 7,
+                      stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId);
+        sprite_set_animation(
+            this->keyItemSprite,
+            stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
+        sprite_show(this->keyItemSprite);
+        this->keyItemSpriteChanged = false;
         return 0;
     }
 
-    if (this->field_18B[this->field_194] & 0x80) {
-        if ((this->input->pressed & DPAD_LEFT) && this->field_196 != 253) {
-            if (this->field_196 == 1) {
+    if (this->itemCursors[this->selectedItemList] & ITEM_CURSOR_PICKED) {
+        if ((this->input->pressed & DPAD_LEFT) && this->itemTarget != ITEM_TARGET_BOTH) {
+            if (this->itemTarget == 1) {
                 return 0;
             }
-            this->field_196 = 1;
+            this->itemTarget = 1;
             play_sfx_80195B4(95, -1);
-            this->field_30->xPosition = xs[this->field_196];
-            this->field_30->yPosition = 93;
+            this->arrowSprite->xPosition = xs[this->itemTarget];
+            this->arrowSprite->yPosition = 93;
             return 0;
         }
-        if ((this->input->pressed & DPAD_RIGHT) && this->field_196 != 253) {
-            if (this->field_196 == 0) {
+
+        if ((this->input->pressed & DPAD_RIGHT) && this->itemTarget != ITEM_TARGET_BOTH) {
+            if (this->itemTarget == 0) {
                 return 0;
             }
-            this->field_196 = 0;
+            this->itemTarget = 0;
             play_sfx_80195B4(95, -1);
-            this->field_30->xPosition = xs[this->field_196];
-            this->field_30->yPosition = 93;
+            this->arrowSprite->xPosition = xs[this->itemTarget];
+            this->arrowSprite->yPosition = 93;
             return 0;
         }
+
         if (this->input->pressed & A_BUTTON) {
             u16 stats[6] = {
-                dword_3000FF4->field_0[this->field_196].baseMaxHp,
-                dword_3000FF4->field_0[this->field_196].field_1E,
-                dword_3000FF4->field_0[this->field_196].field_26,
-                dword_3000FF4->field_0[this->field_196].baseMaxBp,
-                dword_3000FF4->field_0[this->field_196].basePow,
-                dword_3000FF4->field_0[this->field_196].baseDef,
+                dword_3000FF4->field_0[this->itemTarget].baseMaxHp,
+                dword_3000FF4->field_0[this->itemTarget].field_1E,
+                dword_3000FF4->field_0[this->itemTarget].field_26,
+                dword_3000FF4->field_0[this->itemTarget].baseMaxBp,
+                dword_3000FF4->field_0[this->itemTarget].basePow,
+                dword_3000FF4->field_0[this->itemTarget].baseDef,
             };
             bool found = false;
 
-            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 == 10) {
-                if (!parent->brothersTogether && parent->leadingBrother == this->field_196) {
+            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
+                    .field_0
+                == 10) {
+                if (!parent->brothersTogether && parent->leadingBrother == this->itemTarget) {
                     this->field_199 = 0xFF;
                 } else {
                     int i;
@@ -1318,7 +1331,7 @@ u8 Menu::sub_8119C38() {
                 }
                 if (this->field_199 != 0xFF) {
                     play_sfx_80195B4(103, -1);
-                    sprite_hide(this->field_30);
+                    sprite_hide(this->arrowSprite);
                     this->field_198 = 2;
                     this->field_19B = 0;
                 } else {
@@ -1327,51 +1340,61 @@ u8 Menu::sub_8119C38() {
             } else {
                 this->field_199 = 0xFF;
                 if (!parent->brothersTogether) {
-                    if (parent->leadingBrother == this->field_196
-                        && sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
-                                       this->field_196, this->field_199)
+                    if (parent->leadingBrother == this->itemTarget
+                        && sub_8117270(this->items[this->itemCursors[this->selectedItemList]
+                                                   & ITEM_CURSOR_INDEX],
+                                       this->itemTarget, this->field_199)
                                == 1) {
                         found = true;
                     }
-                } else if (this->field_8C[this->field_18B[this->field_194] & 0x7F] >= 4
-                           && this->field_8C[this->field_18B[this->field_194] & 0x7F] <= 7) {
-                    if (sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
-                                    this->field_196, this->field_199)
+                } else if (this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]
+                               >= 4
+                           && this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]
+                                  <= 7) {
+                    if (sub_8117270(
+                            this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
+                            this->itemTarget, this->field_199)
                         == 1) {
                         found = true;
                     }
                 } else {
-                    if (sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
-                                    this->field_196, this->field_199)
+                    if (sub_8117270(
+                            this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
+                            this->itemTarget, this->field_199)
                         == 1) {
                         found = true;
                     }
                 }
                 if (found) {
-                    u8 count = this->field_191[this->field_194];
+                    u8 count = this->itemCounts[this->selectedItemList];
 
-                    this->field_196 = 0;
-                    this->field_191[this->field_194] = sub_8116B48(this->field_8C, 3, 0);
-                    if (this->field_191[this->field_194] == 0) {
-                        this->field_18B[this->field_194] &= 0x7F;
-                        sprite_hide(this->field_30);
-                    } else if (count == 7 && this->field_191[this->field_194] == 6) {
-                        this->field_18B[this->field_194] = 0;
-                        this->field_18E[this->field_194] = 0;
+                    this->itemTarget = 0;
+                    this->itemCounts[this->selectedItemList] = sub_8116B48(this->items, 3, 0);
+                    if (this->itemCounts[this->selectedItemList] == 0) {
+                        this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
+                        sprite_hide(this->arrowSprite);
+                    } else if (count == 7 && this->itemCounts[this->selectedItemList] == 6) {
+                        this->itemCursors[this->selectedItemList] = 0;
+                        this->itemCursorRows[this->selectedItemList] = 0;
                     } else {
-                        this->field_18B[this->field_194] &= 0x7F;
-                        if (this->field_191[this->field_194] - 1 < this->field_18B[this->field_194]) {
-                            this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
-                            if (this->field_191[this->field_194] - 1 <= 5
-                                && this->field_18B[this->field_194]
-                                       < this->field_18E[this->field_194]) {
-                                this->field_18E[this->field_194] = this->field_18B[this->field_194];
+                        this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
+                        if (this->itemCounts[this->selectedItemList] - 1
+                            < this->itemCursors[this->selectedItemList]) {
+                            this->itemCursors[this->selectedItemList] =
+                                this->itemCounts[this->selectedItemList] - 1;
+                            if (this->itemCounts[this->selectedItemList] - 1 <= 5
+                                && this->itemCursors[this->selectedItemList]
+                                       < this->itemCursorRows[this->selectedItemList]) {
+                                this->itemCursorRows[this->selectedItemList] =
+                                    this->itemCursors[this->selectedItemList];
                             }
                         }
                     }
-                    sprite_set_animation(this->field_30, 0, 0);
-                    this->field_30->xPosition = 78;
-                    this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+                    sprite_set_animation(this->arrowSprite, 0, 0);
+                    this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+                    this->arrowSprite->yPosition =
+                        this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT
+                        + ITEM_LIST_ARROW_Y;
                     play_sfx_80195B4(103, -1);
                     this->field_152 = 1;
                     this->field_153 = 1;
@@ -1380,149 +1403,189 @@ u8 Menu::sub_8119C38() {
                 }
             }
         } else if (this->input->pressed & B_BUTTON) {
-            this->field_18B[this->field_194] &= 0x7F;
-            this->field_196 = 0;
+            this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
+            this->itemTarget = 0;
             play_sfx_80195B4(97, -1);
-            sprite_set_animation(this->field_30, 0, 0);
-            this->field_30->xPosition = 78;
-            this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+            sprite_set_animation(this->arrowSprite, 0, 0);
+            this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+            this->arrowSprite->yPosition =
+                this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
             this->field_152 = 1;
             this->field_153 = 1;
         }
         return 0;
     }
 
-    if ((this->input->repeated & DPAD_UP) && this->field_191[this->field_194]) {
-        u16 sprite;
+    if ((this->input->repeated & DPAD_UP) && this->itemCounts[this->selectedItemList]) {
+        u16 keyItemSpriteId;
 
-        if (this->field_194 == 1) {
-            sprite = stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4;
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            keyItemSpriteId =
+                stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId;
         }
-        if (this->field_18B[this->field_194] == 0) {
-            this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
+
+        if (this->itemCursors[this->selectedItemList] == 0) {
+            this->itemCursors[this->selectedItemList] = this->itemCounts[this->selectedItemList] - 1;
         } else {
-            this->field_18B[this->field_194]--;
+            this->itemCursors[this->selectedItemList]--;
         }
-        if (this->field_191[this->field_194] <= 6
-            && this->field_18B[this->field_194] == this->field_191[this->field_194] - 1) {
-            this->field_18E[this->field_194] = this->field_18B[this->field_194];
-        } else if (this->field_18E[this->field_194] != 0) {
-            this->field_18E[this->field_194]--;
+
+        if (this->itemCounts[this->selectedItemList] <= 6
+            && this->itemCursors[this->selectedItemList]
+                   == this->itemCounts[this->selectedItemList] - 1) {
+            this->itemCursorRows[this->selectedItemList] = this->itemCursors[this->selectedItemList];
+        } else if (this->itemCursorRows[this->selectedItemList] != 0) {
+            this->itemCursorRows[this->selectedItemList]--;
         }
-        if (this->field_191[this->field_194] != 1) {
+
+        if (this->itemCounts[this->selectedItemList] != 1) {
             play_sfx_80195B4(95, -1);
         }
-        this->field_30->xPosition = 78;
-        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
-        if (this->field_194 == 0) {
-            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
-                && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 <= 9) {
+
+        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        this->arrowSprite->yPosition =
+            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+
+        if (this->selectedItemList == ITEM_LIST_ITEMS) {
+            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
+                        .field_0
+                    >= 4
+                && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                            & ITEM_CURSOR_INDEX]]
+                           .field_0
+                       <= 9) {
                 BUFFER_REG_BG2CNT =
                     BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
             } else {
                 BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
-        } else if (this->field_194 == 1) {
-            if (sprite != stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4) {
-                this->field_197 = 1;
+        } else if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            if (keyItemSpriteId
+                != stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId) {
+                this->keyItemSpriteChanged = true;
             } else {
                 sprite_set_animation(
-                    this->field_40,
-                    stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
-                sprite_show(this->field_40);
+                    this->keyItemSprite,
+                    stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
+                sprite_show(this->keyItemSprite);
             }
         }
+
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
-    } else if ((this->input->repeated & DPAD_DOWN) && this->field_191[this->field_194]) {
-        u16 sprite;
+    } else if ((this->input->repeated & DPAD_DOWN) && this->itemCounts[this->selectedItemList]) {
+        u16 keyItemSpriteId;
 
-        if (this->field_194 == 1) {
-            sprite = stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4;
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            keyItemSpriteId =
+                stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId;
         }
-        if (this->field_18B[this->field_194] == this->field_191[this->field_194] - 1) {
-            this->field_18B[this->field_194] = 0;
+
+        if (this->itemCursors[this->selectedItemList] == this->itemCounts[this->selectedItemList] - 1) {
+            this->itemCursors[this->selectedItemList] = 0;
         } else {
-            this->field_18B[this->field_194]++;
+            this->itemCursors[this->selectedItemList]++;
         }
-        if (this->field_191[this->field_194] <= 6 && this->field_18B[this->field_194] == 0) {
-            this->field_18E[this->field_194] = 0;
-        } else if (this->field_18E[this->field_194] != 5) {
-            this->field_18E[this->field_194]++;
+
+        if (this->itemCounts[this->selectedItemList] <= 6
+            && this->itemCursors[this->selectedItemList] == 0) {
+            this->itemCursorRows[this->selectedItemList] = 0;
+        } else if (this->itemCursorRows[this->selectedItemList] != 5) {
+            this->itemCursorRows[this->selectedItemList]++;
         }
-        if (this->field_191[this->field_194] != 1) {
+
+        if (this->itemCounts[this->selectedItemList] != 1) {
             play_sfx_80195B4(95, -1);
         }
-        this->field_30->xPosition = 78;
-        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
-        if (this->field_194 == 0) {
-            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
-                && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 <= 9) {
+
+        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        this->arrowSprite->yPosition =
+            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+
+        if (this->selectedItemList == ITEM_LIST_ITEMS) {
+            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
+                        .field_0
+                    >= 4
+                && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                            & ITEM_CURSOR_INDEX]]
+                           .field_0
+                       <= 9) {
                 BUFFER_REG_BG2CNT =
                     BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
             } else {
                 BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
-        } else if (this->field_194 == 1) {
-            if (sprite != stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4) {
-                this->field_197 = 1;
+        } else if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            if (keyItemSpriteId
+                != stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId) {
+                this->keyItemSpriteChanged = true;
             } else {
                 sprite_set_animation(
-                    this->field_40,
-                    stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
-                sprite_show(this->field_40);
+                    this->keyItemSprite,
+                    stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
+                sprite_show(this->keyItemSprite);
             }
         }
+
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
-    } else if ((this->input->pressed & A_BUTTON) && this->field_194 == 0) {
+    } else if ((this->input->pressed & A_BUTTON) && this->selectedItemList == ITEM_LIST_ITEMS) {
         u16 hp = 0;
 
         if (!parent->brothersTogether) {
             hp = dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E;
             dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = 0;
         }
-        this->field_196 = sub_8116E84(this->field_8C[this->field_18B[this->field_194]]);
-        if ((stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_4 & 1) == 0) {
-            this->field_196 |= 0xFF;
+
+        this->itemTarget = sub_8116E84(this->items[this->itemCursors[this->selectedItemList]]);
+
+        if ((stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
+                 .field_4
+             & 1)
+            == 0) {
+            this->itemTarget |= ITEM_TARGET_NONE;
         }
+
         if (dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E == 0) {
             dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = hp;
         }
-        if (this->field_196 == 0xFF) {
+
+        if (this->itemTarget == ITEM_TARGET_NONE) {
             play_sfx_80195B4(80, -1);
             return 0;
         }
-        if (this->field_196 == 253) {
+
+        if (this->itemTarget == ITEM_TARGET_BOTH) {
             if (!parent->brothersTogether) {
-                this->field_196 = parent->leadingBrother;
-                this->field_30->xPosition = xs[this->field_196];
-                this->field_30->yPosition = 93;
+                this->itemTarget = parent->leadingBrother;
+                this->arrowSprite->xPosition = xs[this->itemTarget];
+                this->arrowSprite->yPosition = 93;
             } else {
-                this->field_30->xPosition = 102;
-                this->field_30->yPosition = 53;
-                sprite_set_animation(this->field_30, 5, 0);
+                this->arrowSprite->xPosition = 102;
+                this->arrowSprite->yPosition = 53;
+                sprite_set_animation(this->arrowSprite, 5, 0);
             }
-            this->field_18B[this->field_194] |= 0x80;
+            this->itemCursors[this->selectedItemList] |= ITEM_CURSOR_PICKED;
             play_sfx_80195B4(96, -1);
             this->field_152 = 1;
             this->field_153 = 1;
             return 0;
         }
-        this->field_18B[this->field_194] |= 0x80;
+
+        this->itemCursors[this->selectedItemList] |= ITEM_CURSOR_PICKED;
         play_sfx_80195B4(96, -1);
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
-        this->field_30->xPosition = xs[this->field_196];
-        this->field_30->yPosition = 93;
+        this->arrowSprite->xPosition = xs[this->itemTarget];
+        this->arrowSprite->yPosition = 93;
     } else if (this->input->pressed & B_BUTTON) {
         sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
         this->field_156 = 1;
-        if (this->field_194 == 1) {
-            sprite_hide(this->field_40);
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(this->keyItemSprite);
         }
         this->field_14F = 6;
         this->field_17E = 0x3E40;
@@ -1549,68 +1612,89 @@ u8 Menu::sub_8119C38() {
         this->field_198 = 0;
         return 2;
     } else if (this->input->pressed & L_BUTTON) {
-        if (this->field_194 == 1) {
-            sprite_hide(this->field_40);
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(this->keyItemSprite);
         }
-        if (this->field_194 == 0) {
-            this->field_194 = 2;
+
+        if (this->selectedItemList == ITEM_LIST_ITEMS) {
+            this->selectedItemList = ITEM_LIST_BEANS;
         } else {
-            this->field_194--;
+            this->selectedItemList--;
         }
-        if (this->field_191[this->field_194] == 0) {
-            sprite_hide(this->field_30);
+
+        if (this->itemCounts[this->selectedItemList] == 0) {
+            sprite_hide(this->arrowSprite);
         } else {
-            sprite_show(this->field_30);
+            sprite_show(this->arrowSprite);
         }
-        if (this->field_194 == 1) {
-            sprite_show(this->field_40);
-        } else if (this->field_194 == 0
-                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
-                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0
+
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_show(this->keyItemSprite);
+        } else if (this->selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                               & ITEM_CURSOR_INDEX]]
+                              .field_0
+                          >= 4
+                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                               & ITEM_CURSOR_INDEX]]
+                              .field_0
                           <= 9) {
             BUFFER_REG_BG2CNT =
                 BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
         } else {
             BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
+
         play_sfx_80195B4(95, -1);
-        this->field_30->xPosition = 78;
-        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        this->arrowSprite->yPosition =
+            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
     } else if (this->input->pressed & R_BUTTON) {
-        if (this->field_194 == 1) {
-            sprite_hide(this->field_40);
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(this->keyItemSprite);
         }
-        if (this->field_194 == 2) {
-            this->field_194 = 0;
+
+        if (this->selectedItemList == ITEM_LIST_BEANS) {
+            this->selectedItemList = ITEM_LIST_ITEMS;
         } else {
-            this->field_194++;
+            this->selectedItemList++;
         }
-        if (this->field_191[this->field_194] == 0) {
-            sprite_hide(this->field_30);
+
+        if (this->itemCounts[this->selectedItemList] == 0) {
+            sprite_hide(this->arrowSprite);
         } else {
-            sprite_show(this->field_30);
+            sprite_show(this->arrowSprite);
         }
-        if (this->field_194 == 1) {
-            sprite_show(this->field_40);
-        } else if (this->field_194 == 0
-                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
-                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0
+
+        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_show(this->keyItemSprite);
+        } else if (this->selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                               & ITEM_CURSOR_INDEX]]
+                              .field_0
+                          >= 4
+                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
+                                               & ITEM_CURSOR_INDEX]]
+                              .field_0
                           <= 9) {
             BUFFER_REG_BG2CNT =
                 BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
         } else {
             BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
+
         play_sfx_80195B4(95, -1);
-        this->field_30->xPosition = 78;
-        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        this->arrowSprite->yPosition =
+            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
         this->field_152 = 1;
         this->field_153 = 1;
         this->field_198 = 0;
     }
+
     return 0;
 }
 
@@ -1692,7 +1776,7 @@ u8 Menu::sub_811AB8C() {
         } else if (this->input->pressed & B_BUTTON) {
             this->field_19E &= 0x7F;
             BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[6] >> 11) | BGCNT_PRIORITY(2);
-            this->field_30->yPosition =
+            this->arrowSprite->yPosition =
                 44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
                 + this->field_19E
@@ -1713,7 +1797,7 @@ u8 Menu::sub_811AB8C() {
                 this->field_1A5--;
             }
             play_sfx_80195B4(95, -1);
-            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
             this->field_152 = 1;
             this->field_153 = 1;
         } else if (this->input->repeated & DPAD_DOWN) {
@@ -1729,7 +1813,7 @@ u8 Menu::sub_811AB8C() {
                 this->field_1A5++;
             }
             play_sfx_80195B4(95, -1);
-            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
             this->field_152 = 1;
             this->field_153 = 1;
         }
@@ -1738,7 +1822,7 @@ u8 Menu::sub_811AB8C() {
             this->field_1A4 = this->field_1A1[this->field_19E] - 1;
             this->field_1A5 = 0;
             this->field_19E |= 0x80;
-            this->field_30->yPosition = this->field_1A5 * 11 + 28;
+            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
             BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[5] >> 11) | BGCNT_PRIORITY(2);
             this->field_152 = 1;
             this->field_153 = 1;
@@ -1763,7 +1847,7 @@ u8 Menu::sub_811AB8C() {
                 play_sfx_80195B4(95, -1);
                 this->field_152 = 1;
                 this->field_153 = 1;
-                this->field_30->yPosition =
+                this->arrowSprite->yPosition =
                     44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                     - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
                     + this->field_19E
@@ -1795,7 +1879,7 @@ u8 Menu::sub_811AB8C() {
                 play_sfx_80195B4(95, -1);
                 this->field_152 = 1;
                 this->field_153 = 1;
-                this->field_30->yPosition =
+                this->arrowSprite->yPosition =
                     44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                     - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
                     + this->field_19E
@@ -1998,16 +2082,16 @@ u8 Menu::sub_811B798() {
         if (this->field_1BE != 0xFF) {
             play_sfx_80195B4(95, -1);
             this->field_1BE ^= 1;
-            sprite_set_animation(this->field_30, this->field_1BE);
-            sprite_show(this->field_30);
+            sprite_set_animation(this->arrowSprite, this->field_1BE);
+            sprite_show(this->arrowSprite);
         }
     }
 }
 
 /**
  * Creates the sprites of the menu (state 4 of the update):
- * - field_30 and field_34: positioned from the selected page (field_189) and the page count
- *   (field_18A), unless the menu was opened from a script (field_151)
+ * - arrowSprite and field_34: positioned from selectedPage and pageCount, unless the menu was opened
+ *   from a script (field_151)
  * - field_84
  * - with flag 0x225 (and not opened from a script, field_1BE != 0xFF), the map markers:
  *   field_4C (one per brother, at stru_83BADD4[field_1BF[i]]), field_58 (bits 0-3 of global
@@ -2015,8 +2099,8 @@ u8 Menu::sub_811B798() {
  *   field_68 (bits 0-6 of global variable 0x1B9E, only when bit 7 is set); a set bit hides the
  *   marker
  * - field_3C: Mario and Luigi, or only the brother who is alone
- * - field_40: the sprite of an item (stru_83BCA64), only when list 1 of the items page is not
- *   empty (field_191[1])
+ * - keyItemSprite: the sprite of the key item at the cursor (stru_83BCA64), only when there are key
+ *   items
  * - field_44: one sprite per brother from dword_3000FF8, or a placeholder when it is empty or the
  *   brother is away
  * - field_38
@@ -2027,30 +2111,30 @@ void Menu::sub_811B9E4() {
     FieldManager* parent = (FieldManager*)this->parentProcess;
 
     sub_8021574(5, PALETTE_ID(5, 0), 0, 0, 0, this->field_148, -1);
-    this->field_30 = sprite_create(5, SPRITE_ID(5, 0));
-    sprite_set_animation(this->field_30, 0);
-    sprite_show(this->field_30);
+    this->arrowSprite = sprite_create(5, SPRITE_ID(5, 0));
+    sprite_set_animation(this->arrowSprite, 0);
+    sprite_show(this->arrowSprite);
     if (this->field_151 != 0xFF) {
         if (this->field_14F == 0) {
-            this->field_30->xPosition = 24;
-            this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-            this->field_30->priority0 = 1;
-            this->field_30->priority1 = 1;
-            this->field_30->priority2 = 1;
-            this->field_30->priority3 = 1;
+            this->arrowSprite->xPosition = 24;
+            this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+            this->arrowSprite->priority0 = 1;
+            this->arrowSprite->priority1 = 1;
+            this->arrowSprite->priority2 = 1;
+            this->arrowSprite->priority3 = 1;
         }
     } else {
-        this->field_30->xPosition = 24;
-        this->field_30->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
-        this->field_30->priority0 = 1;
-        this->field_30->priority1 = 1;
-        this->field_30->priority2 = 1;
-        this->field_30->priority3 = 1;
+        this->arrowSprite->xPosition = 24;
+        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        this->arrowSprite->priority0 = 1;
+        this->arrowSprite->priority1 = 1;
+        this->arrowSprite->priority2 = 1;
+        this->arrowSprite->priority3 = 1;
     }
-    this->field_30->field_E = 0xEFFF;
-    this->field_30->field_10_1 = 0;
-    this->field_30->callbackEveryFrame = false;
-    this->field_30->field_28_13 = 0;
+    this->arrowSprite->field_E = 0xEFFF;
+    this->arrowSprite->field_10_1 = 0;
+    this->arrowSprite->callbackEveryFrame = false;
+    this->arrowSprite->field_28_13 = 0;
 
     this->field_34 = sprite_create(5, SPRITE_ID(5, 0));
     if (this->field_151 != 0xFF && this->field_14F != 0) {
@@ -2064,7 +2148,7 @@ void Menu::sub_811B9E4() {
         this->field_34->yPosition = 16;
         this->field_34->paused = true;
     } else {
-        this->field_34->yPosition = 70 - this->field_18A * 8 + this->field_189 * 24;
+        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
     }
     this->field_34->field_E = 0xEFFF;
     this->field_34->priority0 = 1;
@@ -2216,21 +2300,22 @@ void Menu::sub_811B9E4() {
     this->field_3C->callbackEveryFrame = false;
     this->field_3C->field_28_13 = 0;
 
-    if (this->field_191[1] != 0) {
-        this->field_40 =
-            sprite_create(7, stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4);
-        sprite_set_animation(this->field_40,
-                             stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
-        this->field_40->xPosition = 200;
-        this->field_40->yPosition = 52;
-        this->field_40->field_E = 0xEFFF;
-        this->field_40->priority0 = 1;
-        this->field_40->priority1 = 1;
-        this->field_40->priority2 = 1;
-        this->field_40->priority3 = 1;
-        this->field_40->field_10_1 = 0;
-        this->field_40->callbackEveryFrame = false;
-        this->field_40->field_28_13 = 0;
+    if (this->itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
+        this->keyItemSprite = sprite_create(
+            7, stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId);
+        sprite_set_animation(
+            this->keyItemSprite,
+            stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
+        this->keyItemSprite->xPosition = 200;
+        this->keyItemSprite->yPosition = 52;
+        this->keyItemSprite->field_E = 0xEFFF;
+        this->keyItemSprite->priority0 = 1;
+        this->keyItemSprite->priority1 = 1;
+        this->keyItemSprite->priority2 = 1;
+        this->keyItemSprite->priority3 = 1;
+        this->keyItemSprite->field_10_1 = 0;
+        this->keyItemSprite->callbackEveryFrame = false;
+        this->keyItemSprite->field_28_13 = 0;
     }
 
     for (int i = 0; i < 2; i++) {

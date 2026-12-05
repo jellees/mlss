@@ -9,12 +9,33 @@ class Tmap;
 
 #pragma interface
 
-// Renderer process of the menu ("TMDR").
-class MenuRenderer : public Process {
-  public:
-    MenuRenderer(u8 priority, char* label) : Process(priority, label) {
-    }
-    virtual void update();
+enum ItemList {
+    ITEM_LIST_ITEMS,
+    ITEM_LIST_KEY_ITEMS,
+    ITEM_LIST_BEANS,
+
+    ITEM_LIST_COUNT
+};
+
+#define ITEM_LIST_ITEMS_SIZE     26
+#define ITEM_LIST_KEY_ITEMS_SIZE 52
+#define ITEM_LIST_BEANS_SIZE     4
+
+// Position of the arrow on the items page: x, y of the first row and the height of a row.
+#define ITEM_LIST_ARROW_X    78
+#define ITEM_LIST_ARROW_Y    12
+#define ITEM_LIST_ROW_HEIGHT 11
+
+// Menu::itemTarget: who the picked item is used on; 0 and 1 are a brother (leadingBrother values).
+enum ItemTarget {
+    ITEM_TARGET_BOTH = 253,
+    ITEM_TARGET_NONE = 255,
+};
+
+// Menu::itemCursors: index of the cursor, with a flag set while the item at the cursor is picked.
+enum ItemCursor {
+    ITEM_CURSOR_INDEX = 0x7F,
+    ITEM_CURSOR_PICKED = 0x80,
 };
 
 // Scrolling of one background in the menu ("MBGW").
@@ -30,6 +51,14 @@ struct MenuBackground {
     u8 field_D;
 };
 
+// Renderer process of the menu ("TMDR").
+class MenuRenderer : public Process {
+  public:
+    MenuRenderer(u8 priority, char* label) : Process(priority, label) {
+    }
+    virtual void update();
+};
+
 /**
  * The menu in the suitcase, opened with SELECT: items, equipment, bros. info and map ("MENU").
  */
@@ -40,21 +69,21 @@ class Menu : public Process {
     Tmev* tmev;
     Tmap* field_28; // Made by sub_8059704, only if flag 0x225 is set
     void* field_2C; // "BSPL", made by sub_801B75C
-    struct Sprite* field_30;
+    struct Sprite* arrowSprite;
     struct Sprite* field_34;
     struct Sprite* field_38;
     struct Sprite* field_3C;
-    struct Sprite* field_40;
+    struct Sprite* keyItemSprite;
     struct Sprite* field_44[2];
     struct Sprite* field_4C[2];
     struct Sprite* field_54;
     struct Sprite* field_58[4];
     struct Sprite* field_68[7];
     struct Sprite* field_84;
-    MenuBackground* field_88; // "MBGW": BG3, BG2, BG1 and the fourth one only with flag 0x226
-    u8 field_8C[0x1A];
-    u8 field_A6[0x34];
-    u8 field_DA[4];
+    MenuBackground* field_88;       // "MBGW": BG3, BG2, BG1 and the fourth one only with flag 0x226
+    u8 items[ITEM_LIST_ITEMS_SIZE]; // Item list of the items page
+    u8 keyItems[ITEM_LIST_KEY_ITEMS_SIZE]; // Key item list of the items page
+    u8 beans[ITEM_LIST_BEANS_SIZE];        // Bean list of the items page
     u8 field_DE[0x2E];
     u8 field_10C[0x2C];
     u8 field_138[0xC];
@@ -93,15 +122,15 @@ class Menu : public Process {
     u8 repeatDelay;    // Saved input->repeatDelay
     u8 repeatInterval; // Saved input->repeatInterval
     u8 field_188;
-    u8 field_189;    // Selected page
-    u8 field_18A;    // Number of pages
-    u8 field_18B[3]; // Cursor in each list of the items page (bit 7: item picked)
-    u8 field_18E[3]; // Row of the cursor on screen (0-5)
-    u8 field_191[3]; // Number of items in each list
-    u8 field_194;    // List shown on the items page
+    u8 selectedPage;
+    u8 pageCount;
+    u8 itemCursors[ITEM_LIST_COUNT];    // Cursor in each list of the items page (enum ItemCursor)
+    u8 itemCursorRows[ITEM_LIST_COUNT]; // Row of the cursor on screen (0-5)
+    u8 itemCounts[ITEM_LIST_COUNT];     // Number of items in each list
+    u8 selectedItemList;                // List shown on the items page (enum ItemList)
     u8 pad195;
-    u8 field_196; // Brother to use the item on (253: both, 255: none)
-    u8 field_197;
+    u8 itemTarget;             // enum ItemTarget
+    bool keyItemSpriteChanged; // keyItemSprite gets a different sprite on the next update
     u8 field_198;
     u8 field_199;
     u8 field_19A;
