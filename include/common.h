@@ -716,6 +716,7 @@ extern struct struc_3000FF4* dword_3000FF4;
 extern struct struc_83BD844 gBadges[];
 extern struct struc_83BD844 gPants[];
 extern struct struc_83BF370 gEquipmentEffects[];
+extern struct struc_83BF370 stru_83BEBB8[]; // Equipment of the third list, field_4: effect
 extern struct LoadMenuItem* dword_3000FF8;
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;
