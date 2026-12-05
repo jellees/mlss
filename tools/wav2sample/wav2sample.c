@@ -11,6 +11,9 @@
 //   u32 loop start    in samples, 0 when the sample doesn't loop
 //   u32 length        in samples
 //   u8  data[length]  unsigned, like in the WAV file
+//
+// The header is the same as the one of Nintendo's m4a samples (like pokeemerald's wav2agb makes), but
+// m4a samples are signed.
 
 #include <stdint.h>
 #include <stdio.h>
