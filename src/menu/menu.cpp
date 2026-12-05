@@ -373,22 +373,22 @@ struct struc_83BADD4 stru_83BADD4[54] = {
 };
 
 Menu::Menu(u8 priority, char* label, int arg3, int arg4, int arg5) : Process(priority, label) {
-    this->field_151 = arg3;
-    this->input = &gGameState.input;
-    this->enabledKeys = gGameState.enabledKeys;
+    field_151 = arg3;
+    input = &gGameState.input;
+    enabledKeys = gGameState.enabledKeys;
     gGameState.enabledKeys = KEYS_MASK;
-    this->repeatDelay = this->input->repeatDelay;
-    this->repeatInterval = this->input->repeatInterval;
-    this->input->repeatDelay = 10;
-    this->input->repeatInterval = 8;
+    repeatDelay = input->repeatDelay;
+    repeatInterval = input->repeatInterval;
+    input->repeatDelay = 10;
+    input->repeatInterval = 8;
 
     BUFFER_REG_DISPCNT = 0;
     BUFFER_REG_BLDCNT = 0;
 
-    this->tmdr = new (0, "TMDR", 1) MenuRenderer(8, "TMDR");
-    this->fade = new (0, "FADE", 1) PANM(8, "FADE", 8);
-    this->field_2C = sub_801B75C(operator new(0x10, 0, "BSPL", 1));
-    this->tmdr->parentProcess = this;
+    tmdr = new (0, "TMDR", 1) MenuRenderer(8, "TMDR");
+    fade = new (0, "FADE", 1) PANM(8, "FADE", 8);
+    field_2C = sub_801B75C(operator new(0x10, 0, "BSPL", 1));
+    tmdr->parentProcess = this;
 }
 
 Menu::~Menu() {
@@ -400,47 +400,47 @@ Menu::~Menu() {
     BUFFER_REG_BLDCNT = 0;
 
     for (i = 10; i >= 0; i--) {
-        if (this->field_1E0[i]) {
-            operator delete[](this->field_1E0[i]);
+        if (field_1E0[i]) {
+            operator delete[](field_1E0[i]);
         }
     }
 
-    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-        && this->field_151 == 0xFF && this->field_28) {
-        sub_8059E5C(this->field_28, 3);
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) && field_151 == 0xFF
+        && field_28) {
+        sub_8059E5C(field_28, 3);
     }
 
-    if (this->tmev) {
-        sub_80FAFD8(this->tmev, 3);
+    if (tmev) {
+        sub_80FAFD8(tmev, 3);
     }
 
     sprite_context_release();
 
     for (i = 1; i >= 0; i--) {
-        if (this->field_258[i]) {
-            operator delete[](this->field_258[i]);
+        if (field_258[i]) {
+            operator delete[](field_258[i]);
         }
     }
-    if (this->field_158) {
-        operator delete[](this->field_158);
+    if (field_158) {
+        operator delete[](field_158);
     }
-    if (this->field_88) {
-        operator delete[](this->field_88);
+    if (field_88) {
+        operator delete[](field_88);
     }
-    if (this->field_144) {
-        operator delete[](this->field_144);
+    if (field_144) {
+        operator delete[](field_144);
     }
-    if (this->field_220) {
-        operator delete[](this->field_220);
+    if (field_220) {
+        operator delete[](field_220);
     }
-    operator delete(this->field_2C);
+    operator delete(field_2C);
 
-    if (this->fade) {
-        sub_81166AC(this->fade, 3);
+    if (fade) {
+        sub_81166AC(fade, 3);
     }
 
-    if (this->tmdr) {
-        delete this->tmdr;
+    if (tmdr) {
+        delete tmdr;
     }
 }
 
@@ -454,14 +454,14 @@ Menu::~Menu() {
     }
 
 void Menu::update() {
-    FieldManager* parent = (FieldManager*)this->parentProcess;
+    FieldManager* parent = (FieldManager*)parentProcess;
 
-    switch (this->state) {
+    switch (state) {
         case 0: {
             dword_3001034(0, (void*)VRAM, 0x10000);
-            this->field_220 = new (1, "MMSB", 1) u8[0x800];
-            this->field_144 = new (1, "MRST", 1) u16[160];
-            dword_3000FE8 = dword_3000FE4 = this->field_144;
+            field_220 = new (1, "MMSB", 1) u8[0x800];
+            field_144 = new (1, "MRST", 1) u16[160];
+            dword_3000FE8 = dword_3000FE4 = field_144;
             for (int i = 0; i < 160; i++) {
                 u16 y = i;
                 int halfWidth;
@@ -483,99 +483,98 @@ void Menu::update() {
                 dword_3000FE4[i] = window;
             }
             dword_3000FE4 = dword_3000FE8;
-            this->field_88 = new (1, "MBGW", 1) MenuBackground[4];
-            this->field_158 = new (1, "MEVD", 1) u8[0x300];
-            if (this->field_151 == 0xFF) {
-                this->field_14F = 0;
-                this->selectedPage = 0;
-                this->pageCount =
+            field_88 = new (1, "MBGW", 1) MenuBackground[4];
+            field_158 = new (1, "MEVD", 1) u8[0x300];
+            if (field_151 == 0xFF) {
+                field_14F = 0;
+                selectedPage = 0;
+                pageCount =
                     CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) ? 4 : 3;
             } else {
-                this->field_14F = stru_83BA9F0[this->field_151].field_C;
-                switch (this->field_14F) {
+                field_14F = stru_83BA9F0[field_151].field_C;
+                switch (field_14F) {
                     case 0:
-                        this->selectedPage = 0;
+                        selectedPage = 0;
                         break;
                     case 1:
-                        this->selectedPage = 0;
+                        selectedPage = 0;
                         break;
                 }
-                this->pageCount =
+                pageCount =
                     CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) ? 4 : 3;
             }
-            this->field_164 = 1;
-            this->field_167 = 0;
-            this->field_152 = 0;
-            this->field_153 = 0;
-            this->field_154 = 0;
-            this->field_155 = 0;
-            this->itemCounts[ITEM_LIST_ITEMS] = sub_8116B48(this->items, 3, 0);
-            this->itemCounts[ITEM_LIST_KEY_ITEMS] = sub_8116B48(this->keyItems, 1, 1);
-            this->itemCounts[ITEM_LIST_BEANS] = sub_8116B48(this->beans, 1, 2);
-            this->selectedItemList = ITEM_LIST_ITEMS;
+            field_164 = 1;
+            field_167 = 0;
+            field_152 = 0;
+            field_153 = 0;
+            field_154 = 0;
+            field_155 = 0;
+            itemCounts[ITEM_LIST_ITEMS] = sub_8116B48(items, 3, 0);
+            itemCounts[ITEM_LIST_KEY_ITEMS] = sub_8116B48(keyItems, 1, 1);
+            itemCounts[ITEM_LIST_BEANS] = sub_8116B48(beans, 1, 2);
+            selectedItemList = ITEM_LIST_ITEMS;
             for (int i = 0; i < ITEM_LIST_COUNT; i++) {
-                this->itemCursors[i] = 0;
-                this->itemCursorRows[i] = 0;
+                itemCursors[i] = 0;
+                itemCursorRows[i] = 0;
             }
             for (int i = 0; i < ITEM_LIST_COUNT; i++) {
-                if (this->itemCounts[i]) {
-                    this->selectedItemList = i;
+                if (itemCounts[i]) {
+                    selectedItemList = i;
                     break;
                 }
             }
-            this->keyItemSpriteChanged = false;
-            this->field_198 = 0;
-            this->field_199 = 0;
-            this->field_19A = 0;
-            this->field_19B = 0;
-            this->field_19E = 0;
-            this->field_19F = 0;
-            this->field_1A0 = 0;
-            this->field_1A6 = 0;
-            this->field_1A4 = 45;
-            this->field_1A5 = 0;
-            this->field_1A1[0] = sub_811795C(0, this->field_DE, 0);
-            this->field_1A1[1] = sub_811795C(1, this->field_10C, 0);
-            this->field_1A1[2] = sub_811795C(2, this->field_138, 0);
-            this->field_1BC = 0;
-            this->field_1BD = 0;
-            this->field_156 = 0;
-            this->field_1BE = 0;
+            keyItemSpriteChanged = false;
+            field_198 = 0;
+            field_199 = 0;
+            field_19A = 0;
+            field_19B = 0;
+            field_19E = 0;
+            field_19F = 0;
+            field_1A0 = 0;
+            field_1A6 = 0;
+            field_1A4 = 45;
+            field_1A5 = 0;
+            field_1A1[0] = sub_811795C(0, field_DE, 0);
+            field_1A1[1] = sub_811795C(1, field_10C, 0);
+            field_1A1[2] = sub_811795C(2, field_138, 0);
+            field_1BC = 0;
+            field_1BD = 0;
+            field_156 = 0;
+            field_1BE = 0;
             if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-                && this->field_151 == 0xFF) {
+                && field_151 == 0xFF) {
                 u32** font = sub_81980C8(1);
 
-                this->field_1BF[parent->leadingBrother] = stru_83A78D4[parent->roomId].mapIconIndex;
+                field_1BF[parent->leadingBrother] = stru_83A78D4[parent->roomId].mapIconIndex;
                 if (parent->brothersTogether || parent->field_2D8_0 == 0x1F) {
-                    this->field_1BF[1 - parent->leadingBrother] =
-                        stru_83A78D4[parent->roomId].mapIconIndex;
+                    field_1BF[1 - parent->leadingBrother] = stru_83A78D4[parent->roomId].mapIconIndex;
                 } else {
-                    this->field_1BF[1 - parent->leadingBrother] =
+                    field_1BF[1 - parent->leadingBrother] =
                         stru_83A78D4[parent->followerRoomId].mapIconIndex;
                 }
-                if (this->field_1BF[parent->leadingBrother] == 0) {
-                    this->field_1BE = 0xFF;
+                if (field_1BF[parent->leadingBrother] == 0) {
+                    field_1BE = 0xFF;
                 } else {
                     for (int i = 0; i < 2; i++) {
                         u8* text;
                         u8* tiles;
 
-                        this->field_1C1[i] = 0;
+                        field_1C1[i] = 0;
                         if (i != 0) {
                             if (CommonEvent::getGlobalVariable(0x1BC8) == 0
-                                || this->field_1BF[parent->leadingBrother]
+                                || field_1BF[parent->leadingBrother]
                                        == CommonEvent::getGlobalVariable(0x1BC8)) {
-                                this->field_258[i] = NULL;
+                                field_258[i] = NULL;
                                 break;
                             }
-                            if (this->field_1BF[parent->leadingBrother] == 53
+                            if (field_1BF[parent->leadingBrother] == 53
                                 && CommonEvent::getGlobalVariable(0x1BC8) == 16) {
-                                this->field_258[i] = NULL;
+                                field_258[i] = NULL;
                                 break;
                             }
-                            if (this->field_1BF[parent->leadingBrother] == 2
+                            if (field_1BF[parent->leadingBrother] == 2
                                 && CommonEvent::getGlobalVariable(0x1BC8) == 3) {
-                                this->field_258[i] = NULL;
+                                field_258[i] = NULL;
                                 break;
                             }
                             text = sub_81232E0(
@@ -602,157 +601,151 @@ void Menu::update() {
                                 }
                                 c = *text++;
                             }
-                            this->field_1C1[i] =
-                                this->field_1C1[i]
-                                + (((font[k][(c / 8) + 1] >> ((c & 7) * 4)) & 0xF) + 1);
+                            field_1C1[i] =
+                                field_1C1[i] + (((font[k][(c / 8) + 1] >> ((c & 7) * 4)) & 0xF) + 1);
                         }
-                        if (this->field_1C1[i] == 0) {
-                            this->field_258[i] = NULL;
+                        if (field_1C1[i] == 0) {
+                            field_258[i] = NULL;
                         } else {
-                            this->field_1C1[i] = ((this->field_1C1[i] + 7) & ~7) + 8;
+                            field_1C1[i] = ((field_1C1[i] + 7) & ~7) + 8;
                             // 16 rows of 4bpp pixels, and room to align them to 32 bytes.
                             //! Possible fake match: the cast to u16.
-                            this->field_258[i] =
-                                new (1, "MMPP", 1) u8[(u16)(this->field_1C1[i] * 16) / 2 + 32];
-                            tiles = (u8*)(((u32)this->field_258[i] + 31) & ~31);
+                            field_258[i] = new (1, "MMPP", 1) u8[(u16)(field_1C1[i] * 16) / 2 + 32];
+                            tiles = (u8*)(((u32)field_258[i] + 31) & ~31);
                             if (i != 0) {
                                 text = sub_81232E0(
                                     stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].nameIndex);
                             } else {
                                 text = sub_8123308(parent->roomId);
                             }
-                            sub_8127CDC(tiles, this->field_1C1[i] / 8, 0, 0, text, 2);
+                            sub_8127CDC(tiles, field_1C1[i] / 8, 0, 0, text, 2);
                         }
                     }
-                    if (this->field_258[0]) {
-                        this->field_1C3[0] = stru_83BADD4[this->field_1BF[parent->leadingBrother]].x;
-                        if (this->field_1C3[0] + this->field_1C1[0] > 239) {
-                            this->field_1C3[0] = 239 - this->field_1C1[0];
+                    if (field_258[0]) {
+                        field_1C3[0] = stru_83BADD4[field_1BF[parent->leadingBrother]].x;
+                        if (field_1C3[0] + field_1C1[0] > 239) {
+                            field_1C3[0] = 239 - field_1C1[0];
                         }
-                        this->field_1C5[0] =
-                            stru_83BADD4[this->field_1BF[parent->leadingBrother]].y + 4;
-                        if (this->field_1C5[0] + 16 > 159) {
-                            this->field_1C5[0] =
-                                stru_83BADD4[this->field_1BF[parent->leadingBrother]].y - 4;
+                        field_1C5[0] = stru_83BADD4[field_1BF[parent->leadingBrother]].y + 4;
+                        if (field_1C5[0] + 16 > 159) {
+                            field_1C5[0] = stru_83BADD4[field_1BF[parent->leadingBrother]].y - 4;
                         }
                     }
-                    if (this->field_258[1]) {
-                        this->field_1C3[1] = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
-                        if (this->field_1C3[1] + this->field_1C1[1] > 239) {
-                            this->field_1C3[1] = 239 - this->field_1C1[1];
+                    if (field_258[1]) {
+                        field_1C3[1] = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
+                        if (field_1C3[1] + field_1C1[1] > 239) {
+                            field_1C3[1] = 239 - field_1C1[1];
                         }
-                        this->field_1C5[1] = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y + 4;
-                        if (this->field_1C5[1] + 12 > 159) {
-                            this->field_1C5[1] =
-                                stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y - 4;
+                        field_1C5[1] = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y + 4;
+                        if (field_1C5[1] + 12 > 159) {
+                            field_1C5[1] = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y - 4;
                         }
-                        if (this->field_1C5[1] - this->field_1C5[0] > -12
-                            && this->field_1C5[1] - this->field_1C5[0] < 12) {
-                            if (this->field_1C5[0] < 80) {
-                                if (this->field_1C5[1] < this->field_1C5[0]) {
-                                    this->field_1C5[0] = this->field_1C5[0] + 12;
+                        if (field_1C5[1] - field_1C5[0] > -12 && field_1C5[1] - field_1C5[0] < 12) {
+                            if (field_1C5[0] < 80) {
+                                if (field_1C5[1] < field_1C5[0]) {
+                                    field_1C5[0] = field_1C5[0] + 12;
                                 } else {
-                                    this->field_1C5[1] = this->field_1C5[1] + 12;
+                                    field_1C5[1] = field_1C5[1] + 12;
                                 }
                             } else {
-                                if (this->field_1C5[1] < this->field_1C5[0]) {
-                                    this->field_1C5[1] = this->field_1C5[1] - 12;
+                                if (field_1C5[1] < field_1C5[0]) {
+                                    field_1C5[1] = field_1C5[1] - 12;
                                 } else {
-                                    this->field_1C5[0] = this->field_1C5[0] - 12;
+                                    field_1C5[0] = field_1C5[0] - 12;
                                 }
                             }
                         }
                     }
                 }
             } else {
-                this->field_258[0] = NULL;
-                this->field_258[1] = NULL;
+                field_258[0] = NULL;
+                field_258[1] = NULL;
             }
             for (int i = 0; i < 2; i++) {
-                this->field_4C[i] = NULL;
+                field_4C[i] = NULL;
             }
-            this->field_54 = NULL;
+            field_54 = NULL;
             for (int i = 0; i < 4; i++) {
-                this->field_58[i] = NULL;
+                field_58[i] = NULL;
             }
             for (int i = 0; i < 7; i++) {
-                this->field_68[i] = NULL;
+                field_68[i] = NULL;
             }
-            this->field_14D = 0;
-            this->field_14E = 4;
-            this->field_188 = 0;
-            this->field_168 = 0;
-            this->field_14A = 0;
-            this->state = 1;
+            field_14D = 0;
+            field_14E = 4;
+            field_188 = 0;
+            field_168 = 0;
+            field_14A = 0;
+            state = 1;
             break;
         }
 
         case 1:
             gBackgroundTask = NULL;
             gGameState.field_884 = 0;
-            this->field_170 = sub_8127ECC(0, 0);
-            this->field_16C = getDecompressedSize(this->field_170);
-            this->field_174 = heap_alloc(1, this->field_16C, "WORK");
-            gDecompress(this->field_170, this->field_174);
-            this->field_170 = sub_8127ECC(gGameState.field_8C0 + 1, 0);
-            sub_8127E50(this->field_170, (u8*)this->field_174 + 0x1400, 0);
-            this->state = 2;
+            field_170 = sub_8127ECC(0, 0);
+            field_16C = getDecompressedSize(field_170);
+            field_174 = heap_alloc(1, field_16C, "WORK");
+            gDecompress(field_170, field_174);
+            field_170 = sub_8127ECC(gGameState.field_8C0 + 1, 0);
+            sub_8127E50(field_170, (u8*)field_174 + 0x1400, 0);
+            state = 2;
             break;
 
         case 2:
-            CpuCopy32(this->field_174, (void*)0x6010400, this->field_16C);
-            heap_free(this->field_174);
-            this->state = 3;
+            CpuCopy32(field_174, (void*)0x6010400, field_16C);
+            heap_free(field_174);
+            state = 3;
             break;
 
         case 3:
-            sprite_context_init(this->field_16C + 0x400, 0, 0, 0);
-            this->state = 4;
+            sprite_context_init(field_16C + 0x400, 0, 0, 0);
+            state = 4;
             break;
 
         case 4:
             sub_811B9E4();
-            this->state = 5;
+            state = 5;
             break;
 
         case 5:
-            this->tmev = (Tmev*)sub_80FB080(operator new(0x2C, 0, "TMEV", 0), 7, "TMEV");
-            this->tmev->parentProcess = this;
+            tmev = (Tmev*)sub_80FB080(operator new(0x2C, 0, "TMEV", 0), 7, "TMEV");
+            tmev->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
-            this->field_15C = sub_80F92DC(this->tmev, 0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
-                                          this->field_220, 0, 0x7000, 0xF, 0);
-            this->field_152 = 3;
+            field_15C =
+                sub_80F92DC(tmev, 0, 0xF, (void*)(VRAM + 0x8000), 0x4B00, field_220, 0, 0x7000, 0xF, 0);
+            field_152 = 3;
             sub_811EE20();
             if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-                || this->field_151 != 0xFF) {
-                this->state = 7;
+                || field_151 != 0xFF) {
+                state = 7;
             } else {
-                this->state = 6;
+                state = 6;
             }
             break;
 
         case 6:
-            this->field_28 = (Tmap*)sub_8059704(operator new(0x80, 0, "TMAP", 1), 8, "TMAP", 0x200, 7);
-            this->state = 7;
+            field_28 = (Tmap*)sub_8059704(operator new(0x80, 0, "TMAP", 1), 8, "TMAP", 0x200, 7);
+            state = 7;
             break;
 
         case 7:
-            this->field_17C = 0;
-            this->field_170 = sub_8127ECC(13, 0);
-            this->field_178 = getDecompressedSize(this->field_170);
-            this->field_174 = heap_alloc(1, this->field_178, "WORK");
-            gDecompress(this->field_170, this->field_174);
-            this->field_170 = sub_8127ECC(gGameState.field_8C0 + 14, 0);
-            sub_8127E50(this->field_170, (u8*)this->field_174 + 0x3800, 0);
-            this->state = 8;
+            field_17C = 0;
+            field_170 = sub_8127ECC(13, 0);
+            field_178 = getDecompressedSize(field_170);
+            field_174 = heap_alloc(1, field_178, "WORK");
+            gDecompress(field_170, field_174);
+            field_170 = sub_8127ECC(gGameState.field_8C0 + 14, 0);
+            sub_8127E50(field_170, (u8*)field_174 + 0x3800, 0);
+            state = 8;
             break;
 
         case 8:
-            CpuCopy32(this->field_174, (void*)(VRAM + this->field_17C), this->field_178);
-            heap_free(this->field_174);
-            this->field_17C += this->field_178;
-            VRAM_ALIGN_800(this->field_17C);
-            this->state = 9;
+            CpuCopy32(field_174, (void*)(VRAM + field_17C), field_178);
+            heap_free(field_174);
+            field_17C += field_178;
+            VRAM_ALIGN_800(field_17C);
+            state = 9;
             break;
 
         case 9: {
@@ -760,15 +753,15 @@ void Menu::update() {
             int j = 0;
 
             for (int i = 0; i < 3; i++) {
-                this->field_170 = sub_8127ECC(ids[i], 0);
-                this->field_1C8[i] = this->field_17C;
-                dword_3001034(0, (void*)(VRAM + this->field_17C), 0x800);
-                this->field_178 = sub_8127E50(this->field_170, (void*)(VRAM + this->field_17C), 0);
-                this->field_17C += this->field_178;
-                VRAM_ALIGN_800(this->field_17C);
+                field_170 = sub_8127ECC(ids[i], 0);
+                field_1C8[i] = field_17C;
+                dword_3001034(0, (void*)(VRAM + field_17C), 0x800);
+                field_178 = sub_8127E50(field_170, (void*)(VRAM + field_17C), 0);
+                field_17C += field_178;
+                VRAM_ALIGN_800(field_17C);
             }
             for (int i = 0; i < 11; i++, j++) {
-                this->field_1E0[i] = new (1, "MSCR", 1) u8[0x800];
+                field_1E0[i] = new (1, "MSCR", 1) u8[0x800];
                 if (i == 10) {
                     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)) {
                         i = 11;
@@ -777,10 +770,10 @@ void Menu::update() {
                         i++;
                     }
                 }
-                this->field_170 = sub_8127ECC(ids[i + 3], 0);
-                this->field_178 = sub_8127E50(this->field_170, this->field_1E0[j], 0);
+                field_170 = sub_8127ECC(ids[i + 3], 0);
+                field_178 = sub_8127E50(field_170, field_1E0[j], 0);
             }
-            this->state = 10;
+            state = 10;
             break;
         }
 
@@ -788,84 +781,84 @@ void Menu::update() {
             int size;
 
             if (gGameState.isGameBoyPlayer == false) {
-                this->field_170 = sub_8127ECC(19, &size);
+                field_170 = sub_8127ECC(19, &size);
             } else {
-                this->field_170 = sub_8127ECC(20, &size);
+                field_170 = sub_8127ECC(20, &size);
             }
-            CpuCopy32(this->field_170, (void*)BUFFER_PLTT, size);
+            CpuCopy32(field_170, (void*)BUFFER_PLTT, size);
             gGameState.field_2 = 0xFFFF;
             BUFFER_REG_BG0VOFS = 224;
-            BUFFER_REG_BG1HOFS = this->field_88[2].hofs = 0;
-            BUFFER_REG_BG1VOFS = this->field_88[2].vofs = 0;
-            BUFFER_REG_BG2HOFS = this->field_88[1].hofs = 0;
-            BUFFER_REG_BG2VOFS = this->field_88[1].vofs = 0;
-            BUFFER_REG_BG3HOFS = this->field_88[0].hofs = 0;
-            BUFFER_REG_BG3VOFS = this->field_88[0].vofs = 96;
-            BUFFER_REG_BG0CNT = BGCNT_SCREENBASE(this->field_1C8[2] >> 11);
-            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(this->field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
-            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_1C8[1] >> 11) | BGCNT_PRIORITY(2);
-            this->field_17E = 0x3D40;
+            BUFFER_REG_BG1HOFS = field_88[2].hofs = 0;
+            BUFFER_REG_BG1VOFS = field_88[2].vofs = 0;
+            BUFFER_REG_BG2HOFS = field_88[1].hofs = 0;
+            BUFFER_REG_BG2VOFS = field_88[1].vofs = 0;
+            BUFFER_REG_BG3HOFS = field_88[0].hofs = 0;
+            BUFFER_REG_BG3VOFS = field_88[0].vofs = 96;
+            BUFFER_REG_BG0CNT = BGCNT_SCREENBASE(field_1C8[2] >> 11);
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_1C8[1] >> 11) | BGCNT_PRIORITY(2);
+            field_17E = 0x3D40;
             BUFFER_REG_WIN0H = 240;
             BUFFER_REG_WIN0V = 0x90A0;
             BUFFER_REG_WININ = 0x3F;
             BUFFER_REG_WINOUT = 0x1F00;
             BUFFER_REG_BLDCNT = 0x1E41;
-            BUFFER_REG_BLDALPHA = this->field_14E << 8 | this->field_14D;
-            this->state = 11;
+            BUFFER_REG_BLDALPHA = field_14E << 8 | field_14D;
+            state = 11;
             break;
         }
 
         case 11:
             if (gDecompressJobCount == 0) {
                 if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-                    && this->field_151 == 0xFF) {
-                    if (this->field_28->field_1C != 0) {
+                    && field_151 == 0xFF) {
+                    if (field_28->field_1C != 0) {
                         break;
                     }
-                    CpuCopy32(this->field_28->field_78, (void*)(BUFFER_PLTT + 0xE0), 0xA0);
+                    CpuCopy32(field_28->field_78, (void*)(BUFFER_PLTT + 0xE0), 0xA0);
                     gGameState.field_2 = 0xFFFF;
                 }
                 gBackgroundTask = runDecompressJobs;
-                this->state = 14;
-                this->field_152 = 1;
-                if (this->field_151 != 0xFF) {
-                    sub_80FAF8C(this->tmev, stru_83BA9F0[this->field_151].field_0);
-                    this->state = 19;
+                state = 14;
+                field_152 = 1;
+                if (field_151 != 0xFF) {
+                    sub_80FAF8C(tmev, stru_83BA9F0[field_151].field_0);
+                    state = 19;
                 }
             }
             break;
 
         case 14:
-            if (this->field_38->paused) {
+            if (field_38->paused) {
                 play_sfx_80195B4(100, -1);
                 sub_8121A20();
-                this->field_38->paused = false;
-                this->field_188 = 1;
+                field_38->paused = false;
+                field_188 = 1;
             }
-            this->state = 15;
+            state = 15;
             break;
 
         case 15:
-            if (this->field_38->animationComplete) {
-                sprite_hide(this->field_38);
-                this->field_188 = 0;
+            if (field_38->animationComplete) {
+                sprite_hide(field_38);
+                field_188 = 0;
                 BUFFER_REG_WININ = 0x1B;
                 BUFFER_REG_WINOUT = 0x1F;
                 sub_811E7E4();
-                this->state = 16;
+                state = 16;
             }
             break;
 
         case 12:
-            if (this->field_156 != 1) {
+            if (field_156 != 1) {
                 sub_8121A20();
             }
-            this->state = 13;
+            state = 13;
             break;
 
         case 13:
             if (!sub_81219C4()) {
-                this->state = 16;
+                state = 16;
             }
             break;
 
@@ -874,34 +867,34 @@ void Menu::update() {
                 case 1:
                     break;
                 case 2:
-                    this->state = 20;
+                    state = 20;
                     break;
             }
             break;
 
         case 19:
-            if (sub_80FAEEC(this->tmev) == 1) {
-                this->state = 14;
-                sub_80FAF8C(this->tmev, stru_83BA9F0[this->field_151].field_4);
+            if (sub_80FAEEC(tmev) == 1) {
+                state = 14;
+                sub_80FAF8C(tmev, stru_83BA9F0[field_151].field_4);
             }
             break;
 
         case 20:
             sub_81219EC();
-            this->state = 21;
+            state = 21;
             break;
 
         case 21:
             if (!sub_81219C4()) {
-                if (this->field_14F == 2) {
+                if (field_14F == 2) {
                     runtime_install_interrupt_callback(2, NULL);
                     DmaStop(0);
                 }
                 *(u16*)BUFFER_PLTT = 0;
                 gGameState.field_2 = 1;
-                gGameState.enabledKeys = this->enabledKeys;
-                this->input->repeatDelay = this->repeatDelay;
-                this->input->repeatInterval = this->repeatInterval;
+                gGameState.enabledKeys = enabledKeys;
+                input->repeatDelay = repeatDelay;
+                input->repeatInterval = repeatInterval;
                 delete this;
                 parent->enable();
             }
@@ -910,30 +903,30 @@ void Menu::update() {
 }
 
 u8 Menu::sub_8118FEC() {
-    if (this->field_156 != 0) {
-        if (this->fade->field_34 - this->fade->field_4A == 5) {
-            sub_8116610(this->fade);
-            this->field_156 = 2;
+    if (field_156 != 0) {
+        if (fade->field_34 - fade->field_4A == 5) {
+            sub_8116610(fade);
+            field_156 = 2;
         }
-        if (this->field_156 == 2) {
-            if (this->field_14F <= 4) {
-                sub_81165CC(this->fade, 1);
-                this->field_156 = 3;
+        if (field_156 == 2) {
+            if (field_14F <= 4) {
+                sub_81165CC(fade, 1);
+                field_156 = 3;
             }
-        } else if (this->field_156 == 3) {
-            if (sub_8116620(this->fade) == 0) {
-                this->field_156 = 0;
-                if (this->field_14F == 1 && this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-                    sprite_show(this->keyItemSprite);
+        } else if (field_156 == 3) {
+            if (sub_8116620(fade) == 0) {
+                field_156 = 0;
+                if (field_14F == 1 && selectedItemList == ITEM_LIST_KEY_ITEMS) {
+                    sprite_show(keyItemSprite);
                 }
             }
         }
     } else {
-        if (this->field_151 != 0xFF && sub_80FAEEC(this->tmev) == 0) {
-            sub_80FAF28(this->tmev);
+        if (field_151 != 0xFF && sub_80FAEEC(tmev) == 0) {
+            sub_80FAF28(tmev);
             return 2;
         }
-        switch (this->field_14F) {
+        switch (field_14F) {
             case 0:
                 if (sub_81191F4() == 2) {
                     return 2;
@@ -943,23 +936,23 @@ u8 Menu::sub_8118FEC() {
                 sub_8119C38();
                 break;
             case 2:
-                if (this->field_1A6 == 1) {
-                    if (!sub_801B1C8(this->field_2C, &this->field_1A8, &this->field_1AC)) {
-                        u8* items[3] = { this->field_DE, this->field_10C, this->field_138 };
+                if (field_1A6 == 1) {
+                    if (!sub_801B1C8(field_2C, &field_1A8, &field_1AC)) {
+                        u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
 
-                        sprite_set_animation(this->field_84, 6);
-                        sprite_show(this->field_84);
-                        this->field_84->animationEndAction = 2;
-                        sub_8117778(this->field_19E & 0x7F,
-                                    items[this->field_19E & 0x7F][this->field_1A4], this->field_19F, 0);
-                        this->field_1A6 = 2;
-                        this->field_152 = 1;
-                        this->field_153 = 1;
+                        sprite_set_animation(field_84, 6);
+                        sprite_show(field_84);
+                        field_84->animationEndAction = 2;
+                        sub_8117778(field_19E & 0x7F, equipmentLists[field_19E & 0x7F][field_1A4],
+                                    field_19F, 0);
+                        field_1A6 = 2;
+                        field_152 = 1;
+                        field_153 = 1;
                         play_sfx_80195B4(103, -1);
                     }
-                } else if (this->field_1A6 == 2) {
-                    if (this->field_84->animationComplete) {
-                        this->field_1A6 = 0;
+                } else if (field_1A6 == 2) {
+                    if (field_84->animationComplete) {
+                        field_1A6 = 0;
                     }
                 } else {
                     sub_811AB8C();
@@ -982,215 +975,213 @@ u8 Menu::sub_8118FEC() {
  * Returns 2 if the menu should close (B or SELECT).
  */
 u8 Menu::sub_81191F4() {
-    if (this->input->repeated & DPAD_UP) {
-        if (this->selectedPage == 0) {
-            this->selectedPage = this->pageCount - 1;
+    if (input->repeated & DPAD_UP) {
+        if (selectedPage == 0) {
+            selectedPage = pageCount - 1;
         } else {
-            this->selectedPage--;
+            selectedPage--;
         }
         play_sfx_80195B4(95, -1);
-        this->field_152 = 1;
-        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
-        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        field_152 = 1;
+        arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
+        field_34->yPosition = 70 - pageCount * 8 + selectedPage * 24;
         // Never true, because selectedPage is always less than pageCount.
         if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-            && this->selectedPage == this->pageCount) {
-            sprite_set_animation(this->field_34, this->selectedPage + 2, 0);
+            && selectedPage == pageCount) {
+            sprite_set_animation(field_34, selectedPage + 2, 0);
         } else {
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
+            sprite_set_animation(field_34, selectedPage + 1, 0);
         }
-    } else if (this->input->repeated & DPAD_DOWN) {
-        if (this->selectedPage == this->pageCount - 1) {
-            this->selectedPage = 0;
+    } else if (input->repeated & DPAD_DOWN) {
+        if (selectedPage == pageCount - 1) {
+            selectedPage = 0;
         } else {
-            this->selectedPage++;
+            selectedPage++;
         }
         play_sfx_80195B4(95, -1);
-        this->field_152 = 1;
-        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
-        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        field_152 = 1;
+        arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
+        field_34->yPosition = 70 - pageCount * 8 + selectedPage * 24;
         // Never true, because selectedPage is always less than pageCount.
         if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-            && this->selectedPage == this->pageCount) {
-            sprite_set_animation(this->field_34, this->selectedPage + 2, 0);
+            && selectedPage == pageCount) {
+            sprite_set_animation(field_34, selectedPage + 2, 0);
         } else {
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
+            sprite_set_animation(field_34, selectedPage + 1, 0);
         }
-    } else if (this->input->pressed & A_BUTTON) {
-        if (this->selectedPage == 0
-            && (this->itemCounts[ITEM_LIST_ITEMS] || this->itemCounts[ITEM_LIST_KEY_ITEMS]
-                || this->itemCounts[ITEM_LIST_BEANS])) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 6;
-            IWRAM_COPY(this->field_1E0[0], (void*)(VRAM + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[1], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[2], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
-            this->field_17E = 0x3C40;
+    } else if (input->pressed & A_BUTTON) {
+        if (selectedPage == 0
+            && (itemCounts[ITEM_LIST_ITEMS] || itemCounts[ITEM_LIST_KEY_ITEMS]
+                || itemCounts[ITEM_LIST_BEANS])) {
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 6;
+            IWRAM_COPY(field_1E0[0], (void*)(VRAM + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[1], (void*)(VRAM + 0x800 + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[2], (void*)(VRAM + 0x1000 + field_17C), 0x800);
+            field_17E = 0x3C40;
             BUFFER_REG_WININ = 0x1B;
-            this->field_154 = 1;
-            this->field_88[0].field_C = 1;
-            this->field_88[1].field_4 = this->field_17C;
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_6 = -136;
-            this->field_88[1].field_A = 240;
-            this->field_88[1].field_8 = -80;
-            this->field_88[1].field_B = 9;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = this->field_17C + 0x1000;
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = 0;
-            this->field_88[2].field_A = 2;
-            this->field_88[2].field_8 = 80;
-            this->field_88[2].field_B = 250;
-            this->field_88[2].field_D = 0;
-            this->field_152 = 3;
-            this->field_164 = 1;
-            this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
-            this->field_34->paused = true;
+            field_154 = 1;
+            field_88[0].field_C = 1;
+            field_88[1].field_4 = field_17C;
+            field_88[1].field_C = 1;
+            field_88[1].field_6 = -136;
+            field_88[1].field_A = 240;
+            field_88[1].field_8 = -80;
+            field_88[1].field_B = 9;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = field_17C + 0x1000;
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = 0;
+            field_88[2].field_A = 2;
+            field_88[2].field_8 = 80;
+            field_88[2].field_B = 250;
+            field_88[2].field_D = 0;
+            field_152 = 3;
+            field_164 = 1;
+            field_167 = 0;
+            sprite_set_animation(field_34, selectedPage + 1, 0);
+            field_34->paused = true;
             play_sfx_80195B4(96, -1);
-            this->field_14A = this->field_34->yPosition;
-            this->field_14B = (this->field_34->yPosition + 16) / 16;
-            this->field_14C = 240;
-        } else if (this->selectedPage == 1) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 8;
-            IWRAM_COPY(this->field_1E0[7], (void*)(VRAM + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[8], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[9], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[10], (void*)(VRAM + 0x1800 + this->field_17C), 0x800);
-            this->field_1C8[3] = this->field_17C;
-            this->field_1C8[4] = this->field_17C + 0x800;
-            this->field_1C8[5] = this->field_17C + 0x1000;
-            this->field_1C8[6] = this->field_17C + 0x1800;
-            this->field_17E = 0x3C40;
+            field_14A = field_34->yPosition;
+            field_14B = (field_34->yPosition + 16) / 16;
+            field_14C = 240;
+        } else if (selectedPage == 1) {
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 8;
+            IWRAM_COPY(field_1E0[7], (void*)(VRAM + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[8], (void*)(VRAM + 0x800 + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[9], (void*)(VRAM + 0x1000 + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[10], (void*)(VRAM + 0x1800 + field_17C), 0x800);
+            field_1C8[3] = field_17C;
+            field_1C8[4] = field_17C + 0x800;
+            field_1C8[5] = field_17C + 0x1000;
+            field_1C8[6] = field_17C + 0x1800;
+            field_17E = 0x3C40;
             BUFFER_REG_WININ = 0x1B;
-            this->field_154 = 1;
-            this->field_88[0].field_C = 1;
-            this->field_88[1].field_4 = this->field_1C8[this->field_19F + 3];
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_6 = -136;
-            this->field_88[1].field_A = 240;
-            this->field_88[1].field_8 = -160;
-            this->field_88[1].field_B = 20;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = this->field_1C8[6];
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = 0;
-            this->field_88[2].field_A = 2;
-            this->field_88[2].field_8 = 80;
-            this->field_88[2].field_B = 248;
-            this->field_88[2].field_D = 0;
-            this->field_152 = 3;
-            this->field_164 = 1;
-            this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
-            this->field_34->paused = true;
+            field_154 = 1;
+            field_88[0].field_C = 1;
+            field_88[1].field_4 = field_1C8[field_19F + 3];
+            field_88[1].field_C = 1;
+            field_88[1].field_6 = -136;
+            field_88[1].field_A = 240;
+            field_88[1].field_8 = -160;
+            field_88[1].field_B = 20;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = field_1C8[6];
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = 0;
+            field_88[2].field_A = 2;
+            field_88[2].field_8 = 80;
+            field_88[2].field_B = 248;
+            field_88[2].field_D = 0;
+            field_152 = 3;
+            field_164 = 1;
+            field_167 = 0;
+            sprite_set_animation(field_34, selectedPage + 1, 0);
+            field_34->paused = true;
             play_sfx_80195B4(96, -1);
-            this->field_14A = this->field_34->yPosition;
-            this->field_14B = (this->field_34->yPosition + 16) / 16;
-            this->field_14C = 240;
-        } else if (this->selectedPage == 2) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 10;
-            IWRAM_COPY(this->field_1E0[3], (void*)(VRAM + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[4], (void*)(VRAM + 0x800 + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[5], (void*)(VRAM + 0x1000 + this->field_17C), 0x800);
-            IWRAM_COPY(this->field_1E0[6], (void*)(VRAM + 0x1800 + this->field_17C), 0x800);
-            this->field_1C8[3] = this->field_17C;
-            this->field_1C8[4] = this->field_17C + 0x800;
-            this->field_1C8[5] = this->field_17C + 0x1000;
-            this->field_1C8[6] = this->field_17C + 0x1800;
-            this->field_17E = 0x3C40;
+            field_14A = field_34->yPosition;
+            field_14B = (field_34->yPosition + 16) / 16;
+            field_14C = 240;
+        } else if (selectedPage == 2) {
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 10;
+            IWRAM_COPY(field_1E0[3], (void*)(VRAM + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[4], (void*)(VRAM + 0x800 + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[5], (void*)(VRAM + 0x1000 + field_17C), 0x800);
+            IWRAM_COPY(field_1E0[6], (void*)(VRAM + 0x1800 + field_17C), 0x800);
+            field_1C8[3] = field_17C;
+            field_1C8[4] = field_17C + 0x800;
+            field_1C8[5] = field_17C + 0x1000;
+            field_1C8[6] = field_17C + 0x1800;
+            field_17E = 0x3C40;
             BUFFER_REG_WININ = 0x19;
-            this->field_154 = 1;
-            this->field_88[0].field_C = 1;
-            this->field_88[1].field_4 = this->field_1C8[this->field_1BC * 2 + 4];
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_6 = -120;
-            this->field_88[1].field_A = 241;
-            this->field_88[1].field_8 = -160;
-            this->field_88[1].field_B = 20;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = this->field_1C8[this->field_1BC * 2 + 3];
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = 0;
-            this->field_88[2].field_A = 8;
-            this->field_88[2].field_8 = -160;
-            this->field_88[2].field_B = 20;
-            this->field_88[2].field_D = 0;
-            this->field_152 = 3;
-            this->field_164 = 1;
-            this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
-            this->field_34->paused = true;
+            field_154 = 1;
+            field_88[0].field_C = 1;
+            field_88[1].field_4 = field_1C8[field_1BC * 2 + 4];
+            field_88[1].field_C = 1;
+            field_88[1].field_6 = -120;
+            field_88[1].field_A = 241;
+            field_88[1].field_8 = -160;
+            field_88[1].field_B = 20;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = field_1C8[field_1BC * 2 + 3];
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = 0;
+            field_88[2].field_A = 8;
+            field_88[2].field_8 = -160;
+            field_88[2].field_B = 20;
+            field_88[2].field_D = 0;
+            field_152 = 3;
+            field_164 = 1;
+            field_167 = 0;
+            sprite_set_animation(field_34, selectedPage + 1, 0);
+            field_34->paused = true;
             play_sfx_80195B4(96, -1);
-            this->field_14A = this->field_34->yPosition;
-            this->field_14B = (this->field_34->yPosition + 16) / 16;
-            this->field_14C = 240;
-        } else if (this->selectedPage == this->pageCount - 1
+            field_14A = field_34->yPosition;
+            field_14B = (field_34->yPosition + 16) / 16;
+            field_14C = 240;
+        } else if (selectedPage == pageCount - 1
                    && CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 12;
-            sub_8018218(this->field_28->field_70, (void*)(VRAM + 0x8000), 0x6000, 32, 0);
-            sub_8018218(this->field_28->field_68, (void*)(VRAM + 0xE000), 0x1800, 32, 0);
-            if (this->field_258[0]) {
-                CpuFastCopy((void*)(((u32)this->field_258[0] + 31) & ~31),
-                            (void*)(OBJ_VRAM0 + 0x8000 - this->field_1C1[0] * 8),
-                            this->field_1C1[0] * 8);
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 12;
+            sub_8018218(field_28->field_70, (void*)(VRAM + 0x8000), 0x6000, 32, 0);
+            sub_8018218(field_28->field_68, (void*)(VRAM + 0xE000), 0x1800, 32, 0);
+            if (field_258[0]) {
+                CpuFastCopy((void*)(((u32)field_258[0] + 31) & ~31),
+                            (void*)(OBJ_VRAM0 + 0x8000 - field_1C1[0] * 8), field_1C1[0] * 8);
             }
-            if (this->field_258[1]) {
-                CpuFastCopy(
-                    (void*)(((u32)this->field_258[1] + 31) & ~31),
-                    (void*)(OBJ_VRAM0 + 0x8000 - this->field_1C1[0] * 8 - this->field_1C1[1] * 8),
-                    this->field_1C1[1] * 8);
+            if (field_258[1]) {
+                CpuFastCopy((void*)(((u32)field_258[1] + 31) & ~31),
+                            (void*)(OBJ_VRAM0 + 0x8000 - field_1C1[0] * 8 - field_1C1[1] * 8),
+                            field_1C1[1] * 8);
             }
-            this->field_17E = 0x3C40;
-            this->field_154 = 1;
-            this->field_88[0].field_C = 1;
-            this->field_88[1].field_4 = 0xF600;
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_6 = -120;
-            this->field_88[1].field_A = 241;
-            this->field_88[1].field_8 = 160;
-            this->field_88[1].field_B = 236;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = 0xE800;
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = 0;
-            this->field_88[2].field_A = 8;
-            this->field_88[2].field_8 = 160;
-            this->field_88[2].field_B = 236;
-            this->field_88[2].field_D = 0;
+            field_17E = 0x3C40;
+            field_154 = 1;
+            field_88[0].field_C = 1;
+            field_88[1].field_4 = 0xF600;
+            field_88[1].field_C = 1;
+            field_88[1].field_6 = -120;
+            field_88[1].field_A = 241;
+            field_88[1].field_8 = 160;
+            field_88[1].field_B = 236;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = 0xE800;
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = 0;
+            field_88[2].field_A = 8;
+            field_88[2].field_8 = 160;
+            field_88[2].field_B = 236;
+            field_88[2].field_D = 0;
             if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
-                this->field_88[3].field_4 = 0xE000;
-                this->field_88[3].field_C = 1;
-                this->field_88[3].field_6 = 0;
-                this->field_88[3].field_A = 8;
-                this->field_88[3].field_8 = 160;
-                this->field_88[3].field_B = 236;
-                this->field_88[3].field_D = 0;
+                field_88[3].field_4 = 0xE000;
+                field_88[3].field_C = 1;
+                field_88[3].field_6 = 0;
+                field_88[3].field_A = 8;
+                field_88[3].field_8 = 160;
+                field_88[3].field_B = 236;
+                field_88[3].field_D = 0;
             }
             BUFFER_REG_WININ = 0x18;
-            this->field_164 = 1;
-            this->field_167 = 0;
-            sprite_set_animation(this->field_34, this->selectedPage + 1, 0);
-            this->field_34->paused = true;
+            field_164 = 1;
+            field_167 = 0;
+            sprite_set_animation(field_34, selectedPage + 1, 0);
+            field_34->paused = true;
             play_sfx_80195B4(96, -1);
-            this->field_14A = this->field_34->yPosition;
-            this->field_14B = (this->field_34->yPosition + 16) / 16;
-            this->field_14C = 240;
+            field_14A = field_34->yPosition;
+            field_14B = (field_34->yPosition + 16) / 16;
+            field_14C = 240;
         } else {
             play_sfx_80195B4(80, -1);
         }
-    } else if (this->input->pressed & B_BUTTON) {
+    } else if (input->pressed & B_BUTTON) {
         play_sfx_80195B4(97, -1);
         return 2;
-    } else if (this->input->held == SELECT_BUTTON && this->input->pressed == SELECT_BUTTON) {
+    } else if (input->held == SELECT_BUTTON && input->pressed == SELECT_BUTTON) {
         play_sfx_80195B4(97, -1);
         return 2;
     }
@@ -1208,330 +1199,298 @@ u8 Menu::sub_81191F4() {
  * Returns 2 when B closes the page.
  */
 u8 Menu::sub_8119C38() {
-    FieldManager* parent = (FieldManager*)this->parentProcess;
+    FieldManager* parent = (FieldManager*)parentProcess;
     int xs[2] = { 172, 62 };
 
-    if (this->field_198 == 0) {
-        if (++this->field_19B % 6 == 0) {
-            this->field_19A = this->field_199;
-            this->field_199 = sub_8199F30() % 6;
-            if (this->field_199 == this->field_19A && ++this->field_199 > 5) {
-                this->field_199 = 0;
+    if (field_198 == 0) {
+        if (++field_19B % 6 == 0) {
+            field_19A = field_199;
+            field_199 = sub_8199F30() % 6;
+            if (field_199 == field_19A && ++field_199 > 5) {
+                field_199 = 0;
             }
         }
-    } else if (this->field_198 == 2) {
-        if (++this->field_19B > 60) {
-            u8 count = this->itemCounts[this->selectedItemList];
+    } else if (field_198 == 2) {
+        if (++field_19B > 60) {
+            u8 count = itemCounts[selectedItemList];
 
-            sub_8117270(this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
-                        this->itemTarget, this->field_199);
-            this->itemTarget = 0;
-            this->itemCounts[this->selectedItemList] = sub_8116B48(this->items, 3, 0);
-            if (this->itemCounts[this->selectedItemList] == 0) {
-                this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
-                sprite_hide(this->arrowSprite);
-            } else if (count == 7 && this->itemCounts[this->selectedItemList] == 6) {
-                this->itemCursors[this->selectedItemList] = 0;
-                this->itemCursorRows[this->selectedItemList] = 0;
+            sub_8117270(items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX], itemTarget,
+                        field_199);
+            itemTarget = 0;
+            itemCounts[selectedItemList] = sub_8116B48(items, 3, 0);
+            if (itemCounts[selectedItemList] == 0) {
+                itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
+                sprite_hide(arrowSprite);
+            } else if (count == 7 && itemCounts[selectedItemList] == 6) {
+                itemCursors[selectedItemList] = 0;
+                itemCursorRows[selectedItemList] = 0;
             } else {
-                this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
-                if (this->itemCounts[this->selectedItemList] - 1
-                    < this->itemCursors[this->selectedItemList]) {
-                    this->itemCursors[this->selectedItemList] =
-                        this->itemCounts[this->selectedItemList] - 1;
-                    if (this->itemCounts[this->selectedItemList] - 1 <= 5
-                        && this->itemCursors[this->selectedItemList]
-                               < this->itemCursorRows[this->selectedItemList]) {
-                        this->itemCursorRows[this->selectedItemList] =
-                            this->itemCursors[this->selectedItemList];
+                itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
+                if (itemCounts[selectedItemList] - 1 < itemCursors[selectedItemList]) {
+                    itemCursors[selectedItemList] = itemCounts[selectedItemList] - 1;
+                    if (itemCounts[selectedItemList] - 1 <= 5
+                        && itemCursors[selectedItemList] < itemCursorRows[selectedItemList]) {
+                        itemCursorRows[selectedItemList] = itemCursors[selectedItemList];
                     }
                 }
             }
-            sprite_set_animation(this->arrowSprite, 0, 0);
-            if (this->itemCounts[this->selectedItemList]) {
-                sprite_show(this->arrowSprite);
+            sprite_set_animation(arrowSprite, 0, 0);
+            if (itemCounts[selectedItemList]) {
+                sprite_show(arrowSprite);
             }
-            this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-            this->arrowSprite->yPosition =
-                this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+            arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+            arrowSprite->yPosition =
+                itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
             play_sfx_80195B4(103, -1);
-            this->field_152 = 1;
-            this->field_153 = 1;
-            this->field_198 = 1;
-            this->field_19B = 0;
+            field_152 = 1;
+            field_153 = 1;
+            field_198 = 1;
+            field_19B = 0;
         }
         return 0;
     }
 
-    if (this->keyItemSpriteChanged && this->field_152 == 0) {
-        sprite_change(this->keyItemSprite, 7,
-                      stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId);
-        sprite_set_animation(
-            this->keyItemSprite,
-            stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
-        sprite_show(this->keyItemSprite);
-        this->keyItemSpriteChanged = false;
+    if (keyItemSpriteChanged && field_152 == 0) {
+        sprite_change(keyItemSprite, 7, stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId);
+        sprite_set_animation(keyItemSprite,
+                             stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+        sprite_show(keyItemSprite);
+        keyItemSpriteChanged = false;
         return 0;
     }
 
-    if (this->itemCursors[this->selectedItemList] & ITEM_CURSOR_PICKED) {
-        if ((this->input->pressed & DPAD_LEFT) && this->itemTarget != ITEM_TARGET_BOTH) {
-            if (this->itemTarget == 1) {
+    if (itemCursors[selectedItemList] & ITEM_CURSOR_PICKED) {
+        if ((input->pressed & DPAD_LEFT) && itemTarget != ITEM_TARGET_BOTH) {
+            if (itemTarget == 1) {
                 return 0;
             }
-            this->itemTarget = 1;
+            itemTarget = 1;
             play_sfx_80195B4(95, -1);
-            this->arrowSprite->xPosition = xs[this->itemTarget];
-            this->arrowSprite->yPosition = 93;
+            arrowSprite->xPosition = xs[itemTarget];
+            arrowSprite->yPosition = 93;
             return 0;
         }
 
-        if ((this->input->pressed & DPAD_RIGHT) && this->itemTarget != ITEM_TARGET_BOTH) {
-            if (this->itemTarget == 0) {
+        if ((input->pressed & DPAD_RIGHT) && itemTarget != ITEM_TARGET_BOTH) {
+            if (itemTarget == 0) {
                 return 0;
             }
-            this->itemTarget = 0;
+            itemTarget = 0;
             play_sfx_80195B4(95, -1);
-            this->arrowSprite->xPosition = xs[this->itemTarget];
-            this->arrowSprite->yPosition = 93;
+            arrowSprite->xPosition = xs[itemTarget];
+            arrowSprite->yPosition = 93;
             return 0;
         }
 
-        if (this->input->pressed & A_BUTTON) {
+        if (input->pressed & A_BUTTON) {
             u16 stats[6] = {
-                dword_3000FF4->field_0[this->itemTarget].baseMaxHp,
-                dword_3000FF4->field_0[this->itemTarget].field_1E,
-                dword_3000FF4->field_0[this->itemTarget].field_26,
-                dword_3000FF4->field_0[this->itemTarget].baseMaxBp,
-                dword_3000FF4->field_0[this->itemTarget].basePow,
-                dword_3000FF4->field_0[this->itemTarget].baseDef,
+                dword_3000FF4->field_0[itemTarget].baseMaxHp,
+                dword_3000FF4->field_0[itemTarget].field_1E,
+                dword_3000FF4->field_0[itemTarget].field_26,
+                dword_3000FF4->field_0[itemTarget].baseMaxBp,
+                dword_3000FF4->field_0[itemTarget].basePow,
+                dword_3000FF4->field_0[itemTarget].baseDef,
             };
             bool found = false;
 
-            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
-                    .field_0
-                == 10) {
-                if (!parent->brothersTogether && parent->leadingBrother == this->itemTarget) {
-                    this->field_199 = 0xFF;
+            if (stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 == 10) {
+                if (!parent->brothersTogether && parent->leadingBrother == itemTarget) {
+                    field_199 = 0xFF;
                 } else {
                     int i;
 
                     for (i = 0; i < 6; i++) {
-                        if (stats[this->field_199] <= 998) {
-                            this->field_198 = 1;
+                        if (stats[field_199] <= 998) {
+                            field_198 = 1;
                             break;
                         }
-                        if (++this->field_199 == 6) {
-                            this->field_199 = 0;
+                        if (++field_199 == 6) {
+                            field_199 = 0;
                         }
                     }
                     if (i == 6) {
-                        this->field_199 = 0xFF;
+                        field_199 = 0xFF;
                     }
                 }
-                if (this->field_199 != 0xFF) {
+                if (field_199 != 0xFF) {
                     play_sfx_80195B4(103, -1);
-                    sprite_hide(this->arrowSprite);
-                    this->field_198 = 2;
-                    this->field_19B = 0;
+                    sprite_hide(arrowSprite);
+                    field_198 = 2;
+                    field_19B = 0;
                 } else {
                     play_sfx_80195B4(80, -1);
                 }
             } else {
-                this->field_199 = 0xFF;
+                field_199 = 0xFF;
                 if (!parent->brothersTogether) {
-                    if (parent->leadingBrother == this->itemTarget
-                        && sub_8117270(this->items[this->itemCursors[this->selectedItemList]
-                                                   & ITEM_CURSOR_INDEX],
-                                       this->itemTarget, this->field_199)
+                    if (parent->leadingBrother == itemTarget
+                        && sub_8117270(items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX],
+                                       itemTarget, field_199)
                                == 1) {
                         found = true;
                     }
-                } else if (this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]
-                               >= 4
-                           && this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]
-                                  <= 7) {
-                    if (sub_8117270(
-                            this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
-                            this->itemTarget, this->field_199)
+                } else if (items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX] >= 4
+                           && items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX] <= 7) {
+                    if (sub_8117270(items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX],
+                                    itemTarget, field_199)
                         == 1) {
                         found = true;
                     }
                 } else {
-                    if (sub_8117270(
-                            this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX],
-                            this->itemTarget, this->field_199)
+                    if (sub_8117270(items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX],
+                                    itemTarget, field_199)
                         == 1) {
                         found = true;
                     }
                 }
-                if (found) {
-                    u8 count = this->itemCounts[this->selectedItemList];
 
-                    this->itemTarget = 0;
-                    this->itemCounts[this->selectedItemList] = sub_8116B48(this->items, 3, 0);
-                    if (this->itemCounts[this->selectedItemList] == 0) {
-                        this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
-                        sprite_hide(this->arrowSprite);
-                    } else if (count == 7 && this->itemCounts[this->selectedItemList] == 6) {
-                        this->itemCursors[this->selectedItemList] = 0;
-                        this->itemCursorRows[this->selectedItemList] = 0;
+                if (found) {
+                    u8 count = itemCounts[selectedItemList];
+
+                    itemTarget = 0;
+                    itemCounts[selectedItemList] = sub_8116B48(items, 3, 0);
+                    if (itemCounts[selectedItemList] == 0) {
+                        itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
+                        sprite_hide(arrowSprite);
+                    } else if (count == 7 && itemCounts[selectedItemList] == 6) {
+                        itemCursors[selectedItemList] = 0;
+                        itemCursorRows[selectedItemList] = 0;
                     } else {
-                        this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
-                        if (this->itemCounts[this->selectedItemList] - 1
-                            < this->itemCursors[this->selectedItemList]) {
-                            this->itemCursors[this->selectedItemList] =
-                                this->itemCounts[this->selectedItemList] - 1;
-                            if (this->itemCounts[this->selectedItemList] - 1 <= 5
-                                && this->itemCursors[this->selectedItemList]
-                                       < this->itemCursorRows[this->selectedItemList]) {
-                                this->itemCursorRows[this->selectedItemList] =
-                                    this->itemCursors[this->selectedItemList];
+                        itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
+                        if (itemCounts[selectedItemList] - 1 < itemCursors[selectedItemList]) {
+                            itemCursors[selectedItemList] = itemCounts[selectedItemList] - 1;
+                            if (itemCounts[selectedItemList] - 1 <= 5
+                                && itemCursors[selectedItemList] < itemCursorRows[selectedItemList]) {
+                                itemCursorRows[selectedItemList] = itemCursors[selectedItemList];
                             }
                         }
                     }
-                    sprite_set_animation(this->arrowSprite, 0, 0);
-                    this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-                    this->arrowSprite->yPosition =
-                        this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT
-                        + ITEM_LIST_ARROW_Y;
+
+                    sprite_set_animation(arrowSprite, 0, 0);
+                    arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+                    arrowSprite->yPosition =
+                        itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
                     play_sfx_80195B4(103, -1);
-                    this->field_152 = 1;
-                    this->field_153 = 1;
+                    field_152 = 1;
+                    field_153 = 1;
                 } else {
                     play_sfx_80195B4(80, -1);
                 }
             }
-        } else if (this->input->pressed & B_BUTTON) {
-            this->itemCursors[this->selectedItemList] &= ITEM_CURSOR_INDEX;
-            this->itemTarget = 0;
+        } else if (input->pressed & B_BUTTON) {
+            itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
+            itemTarget = 0;
             play_sfx_80195B4(97, -1);
-            sprite_set_animation(this->arrowSprite, 0, 0);
-            this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-            this->arrowSprite->yPosition =
-                this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
-            this->field_152 = 1;
-            this->field_153 = 1;
+            sprite_set_animation(arrowSprite, 0, 0);
+            arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+            arrowSprite->yPosition =
+                itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+            field_152 = 1;
+            field_153 = 1;
         }
         return 0;
     }
 
-    if ((this->input->repeated & DPAD_UP) && this->itemCounts[this->selectedItemList]) {
+    if ((input->repeated & DPAD_UP) && itemCounts[selectedItemList]) {
         u16 keyItemSpriteId;
 
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            keyItemSpriteId =
-                stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId;
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            keyItemSpriteId = stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId;
         }
 
-        if (this->itemCursors[this->selectedItemList] == 0) {
-            this->itemCursors[this->selectedItemList] = this->itemCounts[this->selectedItemList] - 1;
+        if (itemCursors[selectedItemList] == 0) {
+            itemCursors[selectedItemList] = itemCounts[selectedItemList] - 1;
         } else {
-            this->itemCursors[this->selectedItemList]--;
+            itemCursors[selectedItemList]--;
         }
 
-        if (this->itemCounts[this->selectedItemList] <= 6
-            && this->itemCursors[this->selectedItemList]
-                   == this->itemCounts[this->selectedItemList] - 1) {
-            this->itemCursorRows[this->selectedItemList] = this->itemCursors[this->selectedItemList];
-        } else if (this->itemCursorRows[this->selectedItemList] != 0) {
-            this->itemCursorRows[this->selectedItemList]--;
+        if (itemCounts[selectedItemList] <= 6
+            && itemCursors[selectedItemList] == itemCounts[selectedItemList] - 1) {
+            itemCursorRows[selectedItemList] = itemCursors[selectedItemList];
+        } else if (itemCursorRows[selectedItemList] != 0) {
+            itemCursorRows[selectedItemList]--;
         }
 
-        if (this->itemCounts[this->selectedItemList] != 1) {
+        if (itemCounts[selectedItemList] != 1) {
             play_sfx_80195B4(95, -1);
         }
 
-        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-        this->arrowSprite->yPosition =
-            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+        arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        arrowSprite->yPosition =
+            itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
 
-        if (this->selectedItemList == ITEM_LIST_ITEMS) {
-            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
-                        .field_0
-                    >= 4
-                && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                            & ITEM_CURSOR_INDEX]]
-                           .field_0
+        if (selectedItemList == ITEM_LIST_ITEMS) {
+            if (stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 >= 4
+                && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                        <= 9) {
                 BUFFER_REG_BG2CNT =
-                    BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+                    BGCNT_SCREENBASE((field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
             } else {
-                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
-        } else if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            if (keyItemSpriteId
-                != stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId) {
-                this->keyItemSpriteChanged = true;
+        } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            if (keyItemSpriteId != stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId) {
+                keyItemSpriteChanged = true;
             } else {
-                sprite_set_animation(
-                    this->keyItemSprite,
-                    stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
-                sprite_show(this->keyItemSprite);
+                sprite_set_animation(keyItemSprite,
+                                     stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                sprite_show(keyItemSprite);
             }
         }
 
-        this->field_152 = 1;
-        this->field_153 = 1;
-        this->field_198 = 0;
-    } else if ((this->input->repeated & DPAD_DOWN) && this->itemCounts[this->selectedItemList]) {
+        field_152 = 1;
+        field_153 = 1;
+        field_198 = 0;
+    } else if ((input->repeated & DPAD_DOWN) && itemCounts[selectedItemList]) {
         u16 keyItemSpriteId;
 
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            keyItemSpriteId =
-                stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId;
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            keyItemSpriteId = stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId;
         }
 
-        if (this->itemCursors[this->selectedItemList] == this->itemCounts[this->selectedItemList] - 1) {
-            this->itemCursors[this->selectedItemList] = 0;
+        if (itemCursors[selectedItemList] == itemCounts[selectedItemList] - 1) {
+            itemCursors[selectedItemList] = 0;
         } else {
-            this->itemCursors[this->selectedItemList]++;
+            itemCursors[selectedItemList]++;
         }
 
-        if (this->itemCounts[this->selectedItemList] <= 6
-            && this->itemCursors[this->selectedItemList] == 0) {
-            this->itemCursorRows[this->selectedItemList] = 0;
-        } else if (this->itemCursorRows[this->selectedItemList] != 5) {
-            this->itemCursorRows[this->selectedItemList]++;
+        if (itemCounts[selectedItemList] <= 6 && itemCursors[selectedItemList] == 0) {
+            itemCursorRows[selectedItemList] = 0;
+        } else if (itemCursorRows[selectedItemList] != 5) {
+            itemCursorRows[selectedItemList]++;
         }
 
-        if (this->itemCounts[this->selectedItemList] != 1) {
+        if (itemCounts[selectedItemList] != 1) {
             play_sfx_80195B4(95, -1);
         }
 
-        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-        this->arrowSprite->yPosition =
-            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+        arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        arrowSprite->yPosition =
+            itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
 
-        if (this->selectedItemList == ITEM_LIST_ITEMS) {
-            if (stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
-                        .field_0
-                    >= 4
-                && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                            & ITEM_CURSOR_INDEX]]
-                           .field_0
+        if (selectedItemList == ITEM_LIST_ITEMS) {
+            if (stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 >= 4
+                && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                        <= 9) {
                 BUFFER_REG_BG2CNT =
-                    BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+                    BGCNT_SCREENBASE((field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
             } else {
-                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
             }
-        } else if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            if (keyItemSpriteId
-                != stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId) {
-                this->keyItemSpriteChanged = true;
+        } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            if (keyItemSpriteId != stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId) {
+                keyItemSpriteChanged = true;
             } else {
-                sprite_set_animation(
-                    this->keyItemSprite,
-                    stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
-                sprite_show(this->keyItemSprite);
+                sprite_set_animation(keyItemSprite,
+                                     stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+                sprite_show(keyItemSprite);
             }
         }
 
-        this->field_152 = 1;
-        this->field_153 = 1;
-        this->field_198 = 0;
-    } else if ((this->input->pressed & A_BUTTON) && this->selectedItemList == ITEM_LIST_ITEMS) {
+        field_152 = 1;
+        field_153 = 1;
+        field_198 = 0;
+    } else if ((input->pressed & A_BUTTON) && selectedItemList == ITEM_LIST_ITEMS) {
         u16 hp = 0;
 
         if (!parent->brothersTogether) {
@@ -1539,160 +1498,149 @@ u8 Menu::sub_8119C38() {
             dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = 0;
         }
 
-        this->itemTarget = sub_8116E84(this->items[this->itemCursors[this->selectedItemList]]);
+        itemTarget = sub_8116E84(items[itemCursors[selectedItemList]]);
 
-        if ((stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList] & ITEM_CURSOR_INDEX]]
-                 .field_4
-             & 1)
-            == 0) {
-            this->itemTarget |= ITEM_TARGET_NONE;
+        if ((stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_4 & 1) == 0) {
+            itemTarget |= ITEM_TARGET_NONE;
         }
 
         if (dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E == 0) {
             dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = hp;
         }
 
-        if (this->itemTarget == ITEM_TARGET_NONE) {
+        if (itemTarget == ITEM_TARGET_NONE) {
             play_sfx_80195B4(80, -1);
             return 0;
         }
 
-        if (this->itemTarget == ITEM_TARGET_BOTH) {
+        if (itemTarget == ITEM_TARGET_BOTH) {
             if (!parent->brothersTogether) {
-                this->itemTarget = parent->leadingBrother;
-                this->arrowSprite->xPosition = xs[this->itemTarget];
-                this->arrowSprite->yPosition = 93;
+                itemTarget = parent->leadingBrother;
+                arrowSprite->xPosition = xs[itemTarget];
+                arrowSprite->yPosition = 93;
             } else {
-                this->arrowSprite->xPosition = 102;
-                this->arrowSprite->yPosition = 53;
-                sprite_set_animation(this->arrowSprite, 5, 0);
+                arrowSprite->xPosition = 102;
+                arrowSprite->yPosition = 53;
+                sprite_set_animation(arrowSprite, 5, 0);
             }
-            this->itemCursors[this->selectedItemList] |= ITEM_CURSOR_PICKED;
+            itemCursors[selectedItemList] |= ITEM_CURSOR_PICKED;
             play_sfx_80195B4(96, -1);
-            this->field_152 = 1;
-            this->field_153 = 1;
+            field_152 = 1;
+            field_153 = 1;
             return 0;
         }
 
-        this->itemCursors[this->selectedItemList] |= ITEM_CURSOR_PICKED;
+        itemCursors[selectedItemList] |= ITEM_CURSOR_PICKED;
         play_sfx_80195B4(96, -1);
-        this->field_152 = 1;
-        this->field_153 = 1;
-        this->field_198 = 0;
-        this->arrowSprite->xPosition = xs[this->itemTarget];
-        this->arrowSprite->yPosition = 93;
-    } else if (this->input->pressed & B_BUTTON) {
-        sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-        this->field_156 = 1;
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            sprite_hide(this->keyItemSprite);
+        field_152 = 1;
+        field_153 = 1;
+        field_198 = 0;
+        arrowSprite->xPosition = xs[itemTarget];
+        arrowSprite->yPosition = 93;
+    } else if (input->pressed & B_BUTTON) {
+        sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+        field_156 = 1;
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(keyItemSprite);
         }
-        this->field_14F = 6;
-        this->field_17E = 0x3E40;
-        this->field_154 = 1;
+        field_14F = 6;
+        field_17E = 0x3E40;
+        field_154 = 1;
         play_sfx_80195B4(97, -1);
-        this->field_88[0].field_C = 3;
-        this->field_88[1].field_4 = this->field_1C8[1];
-        this->field_88[1].field_C = 1;
-        this->field_88[1].field_8 = -128;
-        this->field_88[1].field_B = 16;
-        this->field_88[1].field_6 = -80;
-        this->field_88[1].field_A = 248;
-        this->field_88[1].field_D = 1;
-        this->field_88[2].field_4 = 0;
-        this->field_88[2].field_C = 1;
-        this->field_88[2].field_6 = 80;
-        this->field_88[2].field_A = 6;
-        this->field_88[2].field_8 = 0;
-        this->field_88[2].field_B = 0;
-        this->field_88[2].field_D = 1;
-        this->field_152 = 2;
-        this->field_164 = 1;
-        this->field_167 = 0;
-        this->field_198 = 0;
+        field_88[0].field_C = 3;
+        field_88[1].field_4 = field_1C8[1];
+        field_88[1].field_C = 1;
+        field_88[1].field_8 = -128;
+        field_88[1].field_B = 16;
+        field_88[1].field_6 = -80;
+        field_88[1].field_A = 248;
+        field_88[1].field_D = 1;
+        field_88[2].field_4 = 0;
+        field_88[2].field_C = 1;
+        field_88[2].field_6 = 80;
+        field_88[2].field_A = 6;
+        field_88[2].field_8 = 0;
+        field_88[2].field_B = 0;
+        field_88[2].field_D = 1;
+        field_152 = 2;
+        field_164 = 1;
+        field_167 = 0;
+        field_198 = 0;
         return 2;
-    } else if (this->input->pressed & L_BUTTON) {
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            sprite_hide(this->keyItemSprite);
+    } else if (input->pressed & L_BUTTON) {
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(keyItemSprite);
         }
 
-        if (this->selectedItemList == ITEM_LIST_ITEMS) {
-            this->selectedItemList = ITEM_LIST_BEANS;
+        if (selectedItemList == ITEM_LIST_ITEMS) {
+            selectedItemList = ITEM_LIST_BEANS;
         } else {
-            this->selectedItemList--;
+            selectedItemList--;
         }
 
-        if (this->itemCounts[this->selectedItemList] == 0) {
-            sprite_hide(this->arrowSprite);
+        if (itemCounts[selectedItemList] == 0) {
+            sprite_hide(arrowSprite);
         } else {
-            sprite_show(this->arrowSprite);
+            sprite_show(arrowSprite);
         }
 
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            sprite_show(this->keyItemSprite);
-        } else if (this->selectedItemList == ITEM_LIST_ITEMS
-                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                               & ITEM_CURSOR_INDEX]]
-                              .field_0
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_show(keyItemSprite);
+        } else if (selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                           >= 4
-                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                               & ITEM_CURSOR_INDEX]]
-                              .field_0
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                           <= 9) {
             BUFFER_REG_BG2CNT =
-                BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+                BGCNT_SCREENBASE((field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
         } else {
-            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
 
         play_sfx_80195B4(95, -1);
-        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-        this->arrowSprite->yPosition =
-            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
-        this->field_152 = 1;
-        this->field_153 = 1;
-        this->field_198 = 0;
-    } else if (this->input->pressed & R_BUTTON) {
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            sprite_hide(this->keyItemSprite);
+        arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        arrowSprite->yPosition =
+            itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+        field_152 = 1;
+        field_153 = 1;
+        field_198 = 0;
+    } else if (input->pressed & R_BUTTON) {
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_hide(keyItemSprite);
         }
 
-        if (this->selectedItemList == ITEM_LIST_BEANS) {
-            this->selectedItemList = ITEM_LIST_ITEMS;
+        if (selectedItemList == ITEM_LIST_BEANS) {
+            selectedItemList = ITEM_LIST_ITEMS;
         } else {
-            this->selectedItemList++;
+            selectedItemList++;
         }
 
-        if (this->itemCounts[this->selectedItemList] == 0) {
-            sprite_hide(this->arrowSprite);
+        if (itemCounts[selectedItemList] == 0) {
+            sprite_hide(arrowSprite);
         } else {
-            sprite_show(this->arrowSprite);
+            sprite_show(arrowSprite);
         }
 
-        if (this->selectedItemList == ITEM_LIST_KEY_ITEMS) {
-            sprite_show(this->keyItemSprite);
-        } else if (this->selectedItemList == ITEM_LIST_ITEMS
-                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                               & ITEM_CURSOR_INDEX]]
-                              .field_0
+        if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
+            sprite_show(keyItemSprite);
+        } else if (selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                           >= 4
-                   && stru_83BBDD0[this->items[this->itemCursors[this->selectedItemList]
-                                               & ITEM_CURSOR_INDEX]]
-                              .field_0
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
                           <= 9) {
             BUFFER_REG_BG2CNT =
-                BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+                BGCNT_SCREENBASE((field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
         } else {
-            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
 
         play_sfx_80195B4(95, -1);
-        this->arrowSprite->xPosition = ITEM_LIST_ARROW_X;
-        this->arrowSprite->yPosition =
-            this->itemCursorRows[this->selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
-        this->field_152 = 1;
-        this->field_153 = 1;
-        this->field_198 = 0;
+        arrowSprite->xPosition = ITEM_LIST_ARROW_X;
+        arrowSprite->yPosition =
+            itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
+        field_152 = 1;
+        field_153 = 1;
+        field_198 = 0;
     }
 
     return 0;
@@ -1702,187 +1650,183 @@ u8 Menu::sub_8119C38() {
  * Equipment page.
  */
 u8 Menu::sub_811AB8C() {
-    FieldManager* parent = (FieldManager*)this->parentProcess;
+    FieldManager* parent = (FieldManager*)parentProcess;
 
-    if (this->field_1A0 != 0) {
-        if (this->field_1A0 == 2) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 8;
-            this->field_17E = 0x3E40;
+    if (field_1A0 != 0) {
+        if (field_1A0 == 2) {
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 8;
+            field_17E = 0x3E40;
             BUFFER_REG_WIN0H = 240;
             BUFFER_REG_WININ = 0x19;
             BUFFER_REG_WINOUT = 0x1F;
-            this->field_154 = 1;
+            field_154 = 1;
             play_sfx_80195B4(97, -1);
-            this->field_88[0].field_C = 3;
-            this->field_88[1].field_4 = this->field_1C8[1];
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_8 = -136;
-            this->field_88[1].field_B = 16;
-            this->field_88[1].field_6 = -160;
-            this->field_88[1].field_A = 236;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = 0;
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = 80;
-            this->field_88[2].field_A = 8;
-            this->field_88[2].field_8 = 0;
-            this->field_88[2].field_B = 0;
-            this->field_88[2].field_D = 1;
-            this->field_152 = 2;
+            field_88[0].field_C = 3;
+            field_88[1].field_4 = field_1C8[1];
+            field_88[1].field_C = 1;
+            field_88[1].field_8 = -136;
+            field_88[1].field_B = 16;
+            field_88[1].field_6 = -160;
+            field_88[1].field_A = 236;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = 0;
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = 80;
+            field_88[2].field_A = 8;
+            field_88[2].field_8 = 0;
+            field_88[2].field_B = 0;
+            field_88[2].field_D = 1;
+            field_152 = 2;
             runtime_install_interrupt_callback(2, NULL);
             DmaStop(0);
-            this->field_164 = 1;
-            this->field_167 = 0;
-            this->field_1A0 = 0;
-        } else if (this->field_3C->animationComplete
-                   || (this->field_3C->frame == 0 && this->field_3C->speed < 0)) {
-            this->field_1A0 = 0;
-            this->field_19F ^= 1;
-            sprite_set_animation(this->field_3C, this->field_19F + 1);
-            sprite_show(this->field_3C);
-            BUFFER_REG_BG2CNT =
-                BGCNT_SCREENBASE(this->field_1C8[this->field_19F + 3] >> 11) | BGCNT_PRIORITY(2);
-            this->field_152 = 1;
-            this->field_153 = 1;
+            field_164 = 1;
+            field_167 = 0;
+            field_1A0 = 0;
+        } else if (field_3C->animationComplete || (field_3C->frame == 0 && field_3C->speed < 0)) {
+            field_1A0 = 0;
+            field_19F ^= 1;
+            sprite_set_animation(field_3C, field_19F + 1);
+            sprite_show(field_3C);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_1C8[field_19F + 3] >> 11) | BGCNT_PRIORITY(2);
+            field_152 = 1;
+            field_153 = 1;
         }
         return 0;
     }
 
-    if (this->field_19E & 0x80) {
-        if (this->input->pressed & A_BUTTON) {
-            u8* items[3] = { this->field_DE, this->field_10C, this->field_138 };
+    if (field_19E & 0x80) {
+        if (input->pressed & A_BUTTON) {
+            u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
 
-            if (!parent->brothersTogether && parent->leadingBrother != this->field_19F) {
+            if (!parent->brothersTogether && parent->leadingBrother != field_19F) {
                 play_sfx_80195B4(80, -1);
-            } else if (sub_8117778(this->field_19E & 0x7F,
-                                   items[this->field_19E & 0x7F][this->field_1A4], this->field_19F,
-                                   1)) {
-                this->field_1A6 = 1;
-                this->field_1B0[0] = 100;
-                this->field_1B0[1] = this->field_1A5 * 11 + 24;
-                this->field_1B0[4] = 100;
-                this->field_1B0[5] = 8;
-                this->field_1B0[2] = 80;
-                this->field_1B0[3] = IWRAM_DIV(this->field_1B0[1] + this->field_1B0[5], 2);
-                sub_801B748(this->field_2C, this->field_1B0, 3, 0x1000);
-                this->field_1A8 = 100 << 8;
-                this->field_1AC = (this->field_1A5 * 11 + 24) << 8;
+            } else if (sub_8117778(field_19E & 0x7F, equipmentLists[field_19E & 0x7F][field_1A4],
+                                   field_19F, 1)) {
+                field_1A6 = 1;
+                field_1B0[0] = 100;
+                field_1B0[1] = field_1A5 * 11 + 24;
+                field_1B0[4] = 100;
+                field_1B0[5] = 8;
+                field_1B0[2] = 80;
+                field_1B0[3] = IWRAM_DIV(field_1B0[1] + field_1B0[5], 2);
+                sub_801B748(field_2C, field_1B0, 3, 0x1000);
+                field_1A8 = 100 << 8;
+                field_1AC = (field_1A5 * 11 + 24) << 8;
                 play_sfx_80195B4(96, -1);
             } else {
                 play_sfx_80195B4(80, -1);
             }
-        } else if (this->input->pressed & B_BUTTON) {
-            this->field_19E &= 0x7F;
-            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[6] >> 11) | BGCNT_PRIORITY(2);
-            this->arrowSprite->yPosition =
+        } else if (input->pressed & B_BUTTON) {
+            field_19E &= 0x7F;
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_1C8[6] >> 11) | BGCNT_PRIORITY(2);
+            arrowSprite->yPosition =
                 44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
-                + this->field_19E
+                + field_19E
                       * (32
                          - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8);
-            this->field_152 = 1;
-            this->field_153 = 1;
+            field_152 = 1;
+            field_153 = 1;
             play_sfx_80195B4(97, -1);
-        } else if (this->input->repeated & DPAD_UP) {
-            if (this->field_1A4 == this->field_1A1[this->field_19E & 0x7F] - 1) {
-                this->field_1A4 = 0;
+        } else if (input->repeated & DPAD_UP) {
+            if (field_1A4 == field_1A1[field_19E & 0x7F] - 1) {
+                field_1A4 = 0;
             } else {
-                this->field_1A4++;
+                field_1A4++;
             }
-            if (this->field_1A1[this->field_19E & 0x7F] <= 6 && this->field_1A4 == 0) {
-                this->field_1A5 = this->field_1A1[this->field_19E & 0x7F] - 1;
-            } else if (this->field_1A5 != 0) {
-                this->field_1A5--;
+            if (field_1A1[field_19E & 0x7F] <= 6 && field_1A4 == 0) {
+                field_1A5 = field_1A1[field_19E & 0x7F] - 1;
+            } else if (field_1A5 != 0) {
+                field_1A5--;
             }
             play_sfx_80195B4(95, -1);
-            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
-            this->field_152 = 1;
-            this->field_153 = 1;
-        } else if (this->input->repeated & DPAD_DOWN) {
-            if (this->field_1A4 == 0) {
-                this->field_1A4 = this->field_1A1[this->field_19E & 0x7F] - 1;
+            arrowSprite->yPosition = field_1A5 * 11 + 28;
+            field_152 = 1;
+            field_153 = 1;
+        } else if (input->repeated & DPAD_DOWN) {
+            if (field_1A4 == 0) {
+                field_1A4 = field_1A1[field_19E & 0x7F] - 1;
             } else {
-                this->field_1A4--;
+                field_1A4--;
             }
-            if (this->field_1A1[this->field_19E & 0x7F] <= 6
-                && this->field_1A4 == this->field_1A1[this->field_19E & 0x7F] - 1) {
-                this->field_1A5 = 0;
-            } else if (this->field_1A5 != 5) {
-                this->field_1A5++;
+            if (field_1A1[field_19E & 0x7F] <= 6 && field_1A4 == field_1A1[field_19E & 0x7F] - 1) {
+                field_1A5 = 0;
+            } else if (field_1A5 != 5) {
+                field_1A5++;
             }
             play_sfx_80195B4(95, -1);
-            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
-            this->field_152 = 1;
-            this->field_153 = 1;
+            arrowSprite->yPosition = field_1A5 * 11 + 28;
+            field_152 = 1;
+            field_153 = 1;
         }
     } else {
-        if (this->input->pressed & A_BUTTON) {
-            this->field_1A4 = this->field_1A1[this->field_19E] - 1;
-            this->field_1A5 = 0;
-            this->field_19E |= 0x80;
-            this->arrowSprite->yPosition = this->field_1A5 * 11 + 28;
-            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(this->field_1C8[5] >> 11) | BGCNT_PRIORITY(2);
-            this->field_152 = 1;
-            this->field_153 = 1;
+        if (input->pressed & A_BUTTON) {
+            field_1A4 = field_1A1[field_19E] - 1;
+            field_1A5 = 0;
+            field_19E |= 0x80;
+            arrowSprite->yPosition = field_1A5 * 11 + 28;
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_1C8[5] >> 11) | BGCNT_PRIORITY(2);
+            field_152 = 1;
+            field_153 = 1;
             play_sfx_80195B4(95, -1);
-        } else if (this->input->pressed & B_BUTTON) {
-            this->field_1A0 = 2;
-            sprite_hide(this->field_3C);
-        } else if (this->input->repeated & DPAD_UP) {
-            u8 old = this->field_19E;
+        } else if (input->pressed & B_BUTTON) {
+            field_1A0 = 2;
+            sprite_hide(field_3C);
+        } else if (input->repeated & DPAD_UP) {
+            u8 old = field_19E;
 
             if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)) {
                 if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
-                    && this->field_19E == 0) {
-                    this->field_19E = 2;
-                } else if (this->field_19E == 0) {
-                    this->field_19E = 1;
+                    && field_19E == 0) {
+                    field_19E = 2;
+                } else if (field_19E == 0) {
+                    field_19E = 1;
                 } else {
-                    this->field_19E--;
+                    field_19E--;
                 }
             }
-            if (old != this->field_19E) {
+            if (old != field_19E) {
                 play_sfx_80195B4(95, -1);
-                this->field_152 = 1;
-                this->field_153 = 1;
-                this->arrowSprite->yPosition =
+                field_152 = 1;
+                field_153 = 1;
+                arrowSprite->yPosition =
                     44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                     - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
-                    + this->field_19E
+                    + field_19E
                           * (32
                              - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                                    * 8);
             }
-        } else if (this->input->repeated & DPAD_DOWN) {
-            u8 old = this->field_19E;
+        } else if (input->repeated & DPAD_DOWN) {
+            u8 old = field_19E;
 
             if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)) {
                 if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
-                    && this->field_19E == 2) {
-                    this->field_19E = 0;
-                    this->field_152 = 1;
-                    this->field_153 = 1;
+                    && field_19E == 2) {
+                    field_19E = 0;
+                    field_152 = 1;
+                    field_153 = 1;
                 } else if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
-                           && this->field_19E == 1) {
-                    this->field_19E = 0;
-                    this->field_152 = 1;
-                    this->field_153 = 1;
+                           && field_19E == 1) {
+                    field_19E = 0;
+                    field_152 = 1;
+                    field_153 = 1;
                 } else {
-                    this->field_19E++;
-                    this->field_152 = 1;
-                    this->field_153 = 1;
+                    field_19E++;
+                    field_152 = 1;
+                    field_153 = 1;
                 }
             }
-            if (old != this->field_19E) {
+            if (old != field_19E) {
                 play_sfx_80195B4(95, -1);
-                this->field_152 = 1;
-                this->field_153 = 1;
-                this->arrowSprite->yPosition =
+                field_152 = 1;
+                field_153 = 1;
+                arrowSprite->yPosition =
                     44 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 16
                     - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8
-                    + this->field_19E
+                    + field_19E
                           * (32
                              - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                                    * 8);
@@ -1890,7 +1834,7 @@ u8 Menu::sub_811AB8C() {
         }
     }
 
-    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_19F == 1) {
+    if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_19F == 1) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
                 play_sfx_80195B4(6, -1);
@@ -1900,13 +1844,13 @@ u8 Menu::sub_811AB8C() {
         } else {
             play_sfx_80195B4(6, -1);
         }
-        this->field_1A0 = 1;
-        sprite_set_animation(this->field_3C, 0, 5);
-        sprite_show(this->field_3C);
-        this->field_3C->speed = -16;
-        this->field_3C->animationEndAction = 1;
+        field_1A0 = 1;
+        sprite_set_animation(field_3C, 0, 5);
+        sprite_show(field_3C);
+        field_3C->speed = -16;
+        field_3C->animationEndAction = 1;
     }
-    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_19F == 0) {
+    if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_19F == 0) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
                 play_sfx_80195B4(3, -1);
@@ -1916,11 +1860,11 @@ u8 Menu::sub_811AB8C() {
         } else {
             play_sfx_80195B4(25, -1);
         }
-        this->field_1A0 = 1;
-        sprite_set_animation(this->field_3C, 0, 0);
-        sprite_show(this->field_3C);
-        this->field_3C->speed = 16;
-        this->field_3C->animationEndAction = 1;
+        field_1A0 = 1;
+        sprite_set_animation(field_3C, 0, 0);
+        sprite_show(field_3C);
+        field_3C->speed = 16;
+        field_3C->animationEndAction = 1;
     }
     return 0;
 }
@@ -1929,62 +1873,59 @@ u8 Menu::sub_811AB8C() {
  * Page 3: bro info.
  */
 u8 Menu::sub_811B478() {
-    FieldManager* parent = (FieldManager*)this->parentProcess;
+    FieldManager* parent = (FieldManager*)parentProcess;
 
-    if (this->field_1BD != 0) {
-        if (this->field_1BD == 2) {
-            sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-            this->field_156 = 1;
-            this->field_14F = 10;
-            this->field_17E = 0x3E40;
+    if (field_1BD != 0) {
+        if (field_1BD == 2) {
+            sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+            field_156 = 1;
+            field_14F = 10;
+            field_17E = 0x3E40;
             BUFFER_REG_WIN0H = 240;
             BUFFER_REG_WININ = 0x19;
             BUFFER_REG_WINOUT = 0x1F;
-            this->field_154 = 1;
+            field_154 = 1;
             play_sfx_80195B4(97, -1);
-            this->field_88[0].field_C = 3;
-            this->field_88[1].field_4 = this->field_1C8[1];
-            this->field_88[1].field_C = 1;
-            this->field_88[1].field_8 = -120;
-            this->field_88[1].field_B = 15;
-            this->field_88[1].field_6 = -160;
-            this->field_88[1].field_A = 240;
-            this->field_88[1].field_D = 1;
-            this->field_88[2].field_4 = 0;
-            this->field_88[2].field_C = 1;
-            this->field_88[2].field_6 = -160;
-            this->field_88[2].field_A = 240;
-            this->field_88[2].field_8 = 0;
-            this->field_88[2].field_B = 0;
-            this->field_88[2].field_D = 1;
-            this->field_152 = 2;
+            field_88[0].field_C = 3;
+            field_88[1].field_4 = field_1C8[1];
+            field_88[1].field_C = 1;
+            field_88[1].field_8 = -120;
+            field_88[1].field_B = 15;
+            field_88[1].field_6 = -160;
+            field_88[1].field_A = 240;
+            field_88[1].field_D = 1;
+            field_88[2].field_4 = 0;
+            field_88[2].field_C = 1;
+            field_88[2].field_6 = -160;
+            field_88[2].field_A = 240;
+            field_88[2].field_8 = 0;
+            field_88[2].field_B = 0;
+            field_88[2].field_D = 1;
+            field_152 = 2;
             runtime_install_interrupt_callback(2, NULL);
             DmaStop(0);
-            this->field_164 = 1;
-            this->field_167 = 0;
-            this->field_1BD = 0;
-        } else if (this->field_3C->animationComplete
-                   || (this->field_3C->frame == 0 && this->field_3C->speed < 0)) {
-            this->field_1BD = 0;
-            this->field_1BC ^= 1;
-            sprite_set_animation(this->field_3C, this->field_1BC + 1);
-            sprite_show(this->field_3C);
+            field_164 = 1;
+            field_167 = 0;
+            field_1BD = 0;
+        } else if (field_3C->animationComplete || (field_3C->frame == 0 && field_3C->speed < 0)) {
+            field_1BD = 0;
+            field_1BC ^= 1;
+            sprite_set_animation(field_3C, field_1BC + 1);
+            sprite_show(field_3C);
             BUFFER_REG_BG2CNT =
-                BGCNT_SCREENBASE(this->field_1C8[this->field_1BC * 2 + 4] / 0x800 & 0x1F)
-                | BGCNT_PRIORITY(2);
+                BGCNT_SCREENBASE(field_1C8[field_1BC * 2 + 4] / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
             BUFFER_REG_BG1CNT =
-                BGCNT_SCREENBASE(this->field_1C8[this->field_1BC * 2 + 3] / 0x800 & 0x1F)
-                | BGCNT_PRIORITY(2);
-            this->field_152 = 1;
+                BGCNT_SCREENBASE(field_1C8[field_1BC * 2 + 3] / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+            field_152 = 1;
         }
         return 0;
     }
 
-    if (this->input->pressed & B_BUTTON) {
-        this->field_1BD = 2;
-        sprite_hide(this->field_3C);
+    if (input->pressed & B_BUTTON) {
+        field_1BD = 2;
+        sprite_hide(field_3C);
     }
-    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_1BC == 0) {
+    if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_1BC == 0) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
                 play_sfx_80195B4(3, -1);
@@ -1994,13 +1935,13 @@ u8 Menu::sub_811B478() {
         } else {
             play_sfx_80195B4(25, -1);
         }
-        this->field_1BD = 1;
-        sprite_set_animation(this->field_3C, 0, 0);
-        sprite_show(this->field_3C);
-        this->field_3C->speed = 16;
-        this->field_3C->animationEndAction = 1;
+        field_1BD = 1;
+        sprite_set_animation(field_3C, 0, 0);
+        sprite_show(field_3C);
+        field_3C->speed = 16;
+        field_3C->animationEndAction = 1;
     }
-    if ((this->input->pressed & (L_BUTTON | R_BUTTON)) && this->field_1BC == 1) {
+    if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_1BC == 1) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
                 play_sfx_80195B4(6, -1);
@@ -2010,11 +1951,11 @@ u8 Menu::sub_811B478() {
         } else {
             play_sfx_80195B4(6, -1);
         }
-        this->field_1BD = 1;
-        sprite_set_animation(this->field_3C, 0, 5);
-        sprite_show(this->field_3C);
-        this->field_3C->speed = -16;
-        this->field_3C->animationEndAction = 1;
+        field_1BD = 1;
+        sprite_set_animation(field_3C, 0, 5);
+        sprite_show(field_3C);
+        field_3C->speed = -16;
+        field_3C->animationEndAction = 1;
     }
     return 0;
 }
@@ -2023,67 +1964,67 @@ u8 Menu::sub_811B478() {
  * Page 4, the map
  */
 u8 Menu::sub_811B798() {
-    if (this->input->pressed & B_BUTTON) {
+    if (input->pressed & B_BUTTON) {
         for (int i = 0; i < 2; i++) {
-            if (this->field_4C[i]) {
-                sprite_hide(this->field_4C[i]);
+            if (field_4C[i]) {
+                sprite_hide(field_4C[i]);
             }
         }
-        if (this->field_54) {
-            sprite_hide(this->field_54);
+        if (field_54) {
+            sprite_hide(field_54);
         }
         for (int i = 0; i < 4; i++) {
-            if (this->field_58[i]) {
-                sprite_hide(this->field_58[i]);
+            if (field_58[i]) {
+                sprite_hide(field_58[i]);
             }
         }
         for (int i = 0; i < 7; i++) {
-            if (this->field_68[i]) {
-                sprite_hide(this->field_68[i]);
+            if (field_68[i]) {
+                sprite_hide(field_68[i]);
             }
         }
-        sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
-        this->field_156 = 1;
-        this->field_14F = 12;
+        sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+        field_156 = 1;
+        field_14F = 12;
         if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
-            this->field_17E = 0x3F40;
+            field_17E = 0x3F40;
         } else {
-            this->field_17E = 0x3E40;
+            field_17E = 0x3E40;
         }
-        this->field_154 = 1;
+        field_154 = 1;
         play_sfx_80195B4(97, -1);
-        this->field_88[0].field_C = 3;
-        this->field_88[1].field_4 = this->field_1C8[1];
-        this->field_88[1].field_C = 1;
-        this->field_88[1].field_8 = -120;
-        this->field_88[1].field_B = 15;
-        this->field_88[1].field_6 = 160;
-        this->field_88[1].field_A = 20;
-        this->field_88[1].field_D = 1;
-        this->field_88[2].field_4 = 0;
-        this->field_88[2].field_C = 1;
-        this->field_88[2].field_6 = 160;
-        this->field_88[2].field_A = 20;
-        this->field_88[2].field_8 = 0;
-        this->field_88[2].field_B = 0;
-        this->field_88[2].field_D = 1;
+        field_88[0].field_C = 3;
+        field_88[1].field_4 = field_1C8[1];
+        field_88[1].field_C = 1;
+        field_88[1].field_8 = -120;
+        field_88[1].field_B = 15;
+        field_88[1].field_6 = 160;
+        field_88[1].field_A = 20;
+        field_88[1].field_D = 1;
+        field_88[2].field_4 = 0;
+        field_88[2].field_C = 1;
+        field_88[2].field_6 = 160;
+        field_88[2].field_A = 20;
+        field_88[2].field_8 = 0;
+        field_88[2].field_B = 0;
+        field_88[2].field_D = 1;
         if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
-            this->field_88[3].field_4 = 0;
-            this->field_88[3].field_C = 1;
-            this->field_88[3].field_6 = 160;
-            this->field_88[3].field_A = 20;
-            this->field_88[3].field_8 = 0;
-            this->field_88[3].field_B = 0;
-            this->field_88[3].field_D = 1;
+            field_88[3].field_4 = 0;
+            field_88[3].field_C = 1;
+            field_88[3].field_6 = 160;
+            field_88[3].field_A = 20;
+            field_88[3].field_8 = 0;
+            field_88[3].field_B = 0;
+            field_88[3].field_D = 1;
         }
-        this->field_164 = 1;
-        this->field_167 = 0;
-    } else if (this->input->pressed & A_BUTTON) {
-        if (this->field_1BE != 0xFF) {
+        field_164 = 1;
+        field_167 = 0;
+    } else if (input->pressed & A_BUTTON) {
+        if (field_1BE != 0xFF) {
             play_sfx_80195B4(95, -1);
-            this->field_1BE ^= 1;
-            sprite_set_animation(this->arrowSprite, this->field_1BE);
-            sprite_show(this->arrowSprite);
+            field_1BE ^= 1;
+            sprite_set_animation(arrowSprite, field_1BE);
+            sprite_show(arrowSprite);
         }
     }
 }
@@ -2108,270 +2049,267 @@ u8 Menu::sub_811B798() {
  * Then updates, draws and sorts the sprites once.
  */
 void Menu::sub_811B9E4() {
-    FieldManager* parent = (FieldManager*)this->parentProcess;
+    FieldManager* parent = (FieldManager*)parentProcess;
 
-    sub_8021574(5, PALETTE_ID(5, 0), 0, 0, 0, this->field_148, -1);
-    this->arrowSprite = sprite_create(5, SPRITE_ID(5, 0));
-    sprite_set_animation(this->arrowSprite, 0);
-    sprite_show(this->arrowSprite);
-    if (this->field_151 != 0xFF) {
-        if (this->field_14F == 0) {
-            this->arrowSprite->xPosition = 24;
-            this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
-            this->arrowSprite->priority0 = 1;
-            this->arrowSprite->priority1 = 1;
-            this->arrowSprite->priority2 = 1;
-            this->arrowSprite->priority3 = 1;
+    sub_8021574(5, PALETTE_ID(5, 0), 0, 0, 0, field_148, -1);
+    arrowSprite = sprite_create(5, SPRITE_ID(5, 0));
+    sprite_set_animation(arrowSprite, 0);
+    sprite_show(arrowSprite);
+    if (field_151 != 0xFF) {
+        if (field_14F == 0) {
+            arrowSprite->xPosition = 24;
+            arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
+            arrowSprite->priority0 = 1;
+            arrowSprite->priority1 = 1;
+            arrowSprite->priority2 = 1;
+            arrowSprite->priority3 = 1;
         }
     } else {
-        this->arrowSprite->xPosition = 24;
-        this->arrowSprite->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
-        this->arrowSprite->priority0 = 1;
-        this->arrowSprite->priority1 = 1;
-        this->arrowSprite->priority2 = 1;
-        this->arrowSprite->priority3 = 1;
+        arrowSprite->xPosition = 24;
+        arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
+        arrowSprite->priority0 = 1;
+        arrowSprite->priority1 = 1;
+        arrowSprite->priority2 = 1;
+        arrowSprite->priority3 = 1;
     }
-    this->arrowSprite->field_E = 0xEFFF;
-    this->arrowSprite->field_10_1 = 0;
-    this->arrowSprite->callbackEveryFrame = false;
-    this->arrowSprite->field_28_13 = 0;
+    arrowSprite->field_E = 0xEFFF;
+    arrowSprite->field_10_1 = 0;
+    arrowSprite->callbackEveryFrame = false;
+    arrowSprite->field_28_13 = 0;
 
-    this->field_34 = sprite_create(5, SPRITE_ID(5, 0));
-    if (this->field_151 != 0xFF && this->field_14F != 0) {
-        sprite_set_animation(this->field_34, this->field_14F + 1);
+    field_34 = sprite_create(5, SPRITE_ID(5, 0));
+    if (field_151 != 0xFF && field_14F != 0) {
+        sprite_set_animation(field_34, field_14F + 1);
     } else {
-        sprite_set_animation(this->field_34, 1);
+        sprite_set_animation(field_34, 1);
     }
-    sprite_show(this->field_34);
-    this->field_34->xPosition = 24;
-    if (this->field_151 != 0xFF && this->field_14F != 0) {
-        this->field_34->yPosition = 16;
-        this->field_34->paused = true;
+    sprite_show(field_34);
+    field_34->xPosition = 24;
+    if (field_151 != 0xFF && field_14F != 0) {
+        field_34->yPosition = 16;
+        field_34->paused = true;
     } else {
-        this->field_34->yPosition = 70 - this->pageCount * 8 + this->selectedPage * 24;
+        field_34->yPosition = 70 - pageCount * 8 + selectedPage * 24;
     }
-    this->field_34->field_E = 0xEFFF;
-    this->field_34->priority0 = 1;
-    this->field_34->priority1 = 1;
-    this->field_34->priority2 = 1;
-    this->field_34->priority3 = 1;
-    this->field_34->field_10_1 = 0;
-    this->field_34->callbackEveryFrame = false;
-    this->field_34->field_28_13 = 0;
+    field_34->field_E = 0xEFFF;
+    field_34->priority0 = 1;
+    field_34->priority1 = 1;
+    field_34->priority2 = 1;
+    field_34->priority3 = 1;
+    field_34->field_10_1 = 0;
+    field_34->callbackEveryFrame = false;
+    field_34->field_28_13 = 0;
 
-    this->field_84 = sprite_create(5, SPRITE_ID(5, 0));
-    sprite_set_animation(this->field_84, 6);
-    this->field_84->xPosition = 108;
-    this->field_84->yPosition = 16;
-    this->field_84->field_E = 0xEFFF;
-    this->field_84->priority0 = 0;
-    this->field_84->priority1 = 0;
-    this->field_84->priority2 = 0;
-    this->field_84->priority3 = 0;
-    this->field_84->field_10_1 = 0;
-    this->field_84->callbackEveryFrame = false;
-    this->field_84->field_28_13 = 0;
-    this->field_84->animationEndAction = 2;
+    field_84 = sprite_create(5, SPRITE_ID(5, 0));
+    sprite_set_animation(field_84, 6);
+    field_84->xPosition = 108;
+    field_84->yPosition = 16;
+    field_84->field_E = 0xEFFF;
+    field_84->priority0 = 0;
+    field_84->priority1 = 0;
+    field_84->priority2 = 0;
+    field_84->priority3 = 0;
+    field_84->field_10_1 = 0;
+    field_84->callbackEveryFrame = false;
+    field_84->field_28_13 = 0;
+    field_84->animationEndAction = 2;
 
-    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
-        && this->field_151 == 0xFF && this->field_1BE != 0xFF) {
-        sub_8021574(7, PALETTE_ID(7, 178), 0, 0, 0, this->field_148, -1);
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) && field_151 == 0xFF
+        && field_1BE != 0xFF) {
+        sub_8021574(7, PALETTE_ID(7, 178), 0, 0, 0, field_148, -1);
         for (int i = 0; i < 2; i++) {
-            this->field_4C[i] = sprite_create(7, SPRITE_ID(7, 216));
+            field_4C[i] = sprite_create(7, SPRITE_ID(7, 216));
             if ((CommonEvent::getGlobalVariable(0x1BC8) == 22
                  || CommonEvent::getGlobalVariable(0x1BC8) == 25)
                 && i == 0) {
-                sprite_set_animation(this->field_4C[0], 2);
+                sprite_set_animation(field_4C[0], 2);
             } else {
-                sprite_set_animation(this->field_4C[i], i);
+                sprite_set_animation(field_4C[i], i);
             }
             if (CommonEvent::getGlobalVariable(0x1BC8) == 22 && i == 0) {
-                this->field_4C[0]->xPosition = stru_83BADD4[21].x;
-                this->field_4C[0]->yPosition = stru_83BADD4[21].y;
+                field_4C[0]->xPosition = stru_83BADD4[21].x;
+                field_4C[0]->yPosition = stru_83BADD4[21].y;
             } else if (CommonEvent::getGlobalVariable(0x1BC8) == 25 && i == 0) {
-                this->field_4C[0]->xPosition = stru_83BADD4[25].x;
-                this->field_4C[0]->yPosition = stru_83BADD4[25].y;
+                field_4C[0]->xPosition = stru_83BADD4[25].x;
+                field_4C[0]->yPosition = stru_83BADD4[25].y;
             } else {
-                if (this->field_1BF[0] == this->field_1BF[1]) {
-                    this->field_4C[i]->xPosition =
-                        stru_83BADD4[this->field_1BF[i]].x + (i != 0 ? -5 : 6);
+                if (field_1BF[0] == field_1BF[1]) {
+                    field_4C[i]->xPosition = stru_83BADD4[field_1BF[i]].x + (i != 0 ? -5 : 6);
                 } else {
-                    this->field_4C[i]->xPosition = stru_83BADD4[this->field_1BF[i]].x;
+                    field_4C[i]->xPosition = stru_83BADD4[field_1BF[i]].x;
                 }
-                this->field_4C[i]->yPosition = stru_83BADD4[this->field_1BF[i]].y;
+                field_4C[i]->yPosition = stru_83BADD4[field_1BF[i]].y;
             }
             if (i == parent->leadingBrother) {
-                this->field_4C[i]->field_E = 0xDFFF;
+                field_4C[i]->field_E = 0xDFFF;
             } else {
-                this->field_4C[i]->field_E = 0xEFFF;
+                field_4C[i]->field_E = 0xEFFF;
             }
-            this->field_4C[i]->priority0 = 0;
-            this->field_4C[i]->priority1 = 0;
-            this->field_4C[i]->priority2 = 0;
-            this->field_4C[i]->priority3 = 0;
-            this->field_4C[i]->field_10_1 = 0;
-            this->field_4C[i]->callbackEveryFrame = false;
-            this->field_4C[i]->field_28_13 = 0;
+            field_4C[i]->priority0 = 0;
+            field_4C[i]->priority1 = 0;
+            field_4C[i]->priority2 = 0;
+            field_4C[i]->priority3 = 0;
+            field_4C[i]->field_10_1 = 0;
+            field_4C[i]->callbackEveryFrame = false;
+            field_4C[i]->field_28_13 = 0;
         }
 
-        sub_8021574(7, PALETTE_ID(7, 180), 0, 0, 0, this->field_148, -1);
+        sub_8021574(7, PALETTE_ID(7, 180), 0, 0, 0, field_148, -1);
         if (CommonEvent::getGlobalVariable(0x1B9A) & 0x80) {
             u8 mask = 1;
             for (int i = 0; i < 4; i++, mask <<= 1) {
                 int index = i + 26;
                 if ((CommonEvent::getGlobalVariable(0x1B9A) & mask) == 0) {
-                    this->field_58[i] = sprite_create(7, SPRITE_ID(7, 218));
-                    sprite_set_animation(this->field_58[i], i);
+                    field_58[i] = sprite_create(7, SPRITE_ID(7, 218));
+                    sprite_set_animation(field_58[i], i);
                     if (i == 0 && (CommonEvent::getGlobalVariable(0x1B9A) & 0x40)) {
-                        this->field_58[0]->xPosition = stru_83BADD4[index + 4].x;
-                        this->field_58[0]->yPosition = stru_83BADD4[index + 4].y;
+                        field_58[0]->xPosition = stru_83BADD4[index + 4].x;
+                        field_58[0]->yPosition = stru_83BADD4[index + 4].y;
                     } else {
-                        this->field_58[i]->xPosition = stru_83BADD4[index].x;
-                        this->field_58[i]->yPosition = stru_83BADD4[index].y;
+                        field_58[i]->xPosition = stru_83BADD4[index].x;
+                        field_58[i]->yPosition = stru_83BADD4[index].y;
                     }
-                    this->field_58[i]->priority0 = 1;
-                    this->field_58[i]->priority1 = 1;
-                    this->field_58[i]->priority2 = 1;
-                    this->field_58[i]->priority3 = 1;
-                    this->field_58[i]->field_E = 0xEFFF;
-                    this->field_58[i]->field_10_1 = 0;
-                    this->field_58[i]->callbackEveryFrame = false;
-                    this->field_58[i]->field_28_13 = 0;
+                    field_58[i]->priority0 = 1;
+                    field_58[i]->priority1 = 1;
+                    field_58[i]->priority2 = 1;
+                    field_58[i]->priority3 = 1;
+                    field_58[i]->field_E = 0xEFFF;
+                    field_58[i]->field_10_1 = 0;
+                    field_58[i]->callbackEveryFrame = false;
+                    field_58[i]->field_28_13 = 0;
                 }
             }
         } else if (CommonEvent::getGlobalVariable(0x1BC8) != 0
                    && CommonEvent::getGlobalVariable(0x1BC8) != 25) {
-            this->field_54 = sprite_create(7, SPRITE_ID(7, 219));
-            sprite_set_animation(this->field_54, 0);
-            this->field_54->xPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
-            this->field_54->yPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y;
-            this->field_54->priority0 = 1;
-            this->field_54->priority1 = 1;
-            this->field_54->priority2 = 1;
-            this->field_54->priority3 = 1;
-            this->field_54->field_E = 0xEFFF;
-            this->field_54->field_10_1 = 0;
-            this->field_54->callbackEveryFrame = false;
-            this->field_54->field_28_13 = 0;
+            field_54 = sprite_create(7, SPRITE_ID(7, 219));
+            sprite_set_animation(field_54, 0);
+            field_54->xPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
+            field_54->yPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y;
+            field_54->priority0 = 1;
+            field_54->priority1 = 1;
+            field_54->priority2 = 1;
+            field_54->priority3 = 1;
+            field_54->field_E = 0xEFFF;
+            field_54->field_10_1 = 0;
+            field_54->callbackEveryFrame = false;
+            field_54->field_28_13 = 0;
         }
 
         if (CommonEvent::getGlobalVariable(0x1B9E) & 0x80) {
             u8 mask = 1;
-            sub_8021574(7, PALETTE_ID(7, 179), 0, 0, 0, this->field_148, -1);
+            sub_8021574(7, PALETTE_ID(7, 179), 0, 0, 0, field_148, -1);
             for (int i = 0; i < 7; i++, mask <<= 1) {
                 int index = i + 31;
                 if ((CommonEvent::getGlobalVariable(0x1B9E) & mask) == 0) {
-                    this->field_68[i] = sprite_create(7, SPRITE_ID(7, 217));
-                    sprite_set_animation(this->field_68[i], i);
-                    this->field_68[i]->xPosition = stru_83BADD4[index].x;
-                    this->field_68[i]->yPosition = stru_83BADD4[index].y;
-                    this->field_68[i]->priority0 = 1;
-                    this->field_68[i]->priority1 = 1;
-                    this->field_68[i]->priority2 = 1;
-                    this->field_68[i]->priority3 = 1;
-                    this->field_68[i]->field_E = 0xEFFF;
-                    this->field_68[i]->field_10_1 = 0;
-                    this->field_68[i]->callbackEveryFrame = false;
-                    this->field_68[i]->field_28_13 = 0;
+                    field_68[i] = sprite_create(7, SPRITE_ID(7, 217));
+                    sprite_set_animation(field_68[i], i);
+                    field_68[i]->xPosition = stru_83BADD4[index].x;
+                    field_68[i]->yPosition = stru_83BADD4[index].y;
+                    field_68[i]->priority0 = 1;
+                    field_68[i]->priority1 = 1;
+                    field_68[i]->priority2 = 1;
+                    field_68[i]->priority3 = 1;
+                    field_68[i]->field_E = 0xEFFF;
+                    field_68[i]->field_10_1 = 0;
+                    field_68[i]->callbackEveryFrame = false;
+                    field_68[i]->field_28_13 = 0;
                 }
             }
         }
     }
 
-    sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_148, -1);
+    sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, field_148, -1);
     if (!parent->brothersTogether && !parent->field_208_6) {
         if (!parent->leadingBrother) {
-            this->field_3C = sprite_create(5, SPRITE_ID(5, 3));
+            field_3C = sprite_create(5, SPRITE_ID(5, 3));
         } else {
-            this->field_3C = sprite_create(5, SPRITE_ID(5, 4));
+            field_3C = sprite_create(5, SPRITE_ID(5, 4));
         }
     } else {
-        this->field_3C = sprite_create(5, SPRITE_ID(5, 2));
+        field_3C = sprite_create(5, SPRITE_ID(5, 2));
     }
-    sprite_set_animation(this->field_3C, 1);
-    this->field_3C->xPosition = 40;
-    this->field_3C->yPosition = 46;
-    this->field_3C->field_E = 0xEFFF;
-    this->field_3C->priority0 = 1;
-    this->field_3C->priority1 = 1;
-    this->field_3C->priority2 = 1;
-    this->field_3C->priority3 = 1;
-    this->field_3C->field_10_1 = 0;
-    this->field_3C->callbackEveryFrame = false;
-    this->field_3C->field_28_13 = 0;
+    sprite_set_animation(field_3C, 1);
+    field_3C->xPosition = 40;
+    field_3C->yPosition = 46;
+    field_3C->field_E = 0xEFFF;
+    field_3C->priority0 = 1;
+    field_3C->priority1 = 1;
+    field_3C->priority2 = 1;
+    field_3C->priority3 = 1;
+    field_3C->field_10_1 = 0;
+    field_3C->callbackEveryFrame = false;
+    field_3C->field_28_13 = 0;
 
-    if (this->itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
-        this->keyItemSprite = sprite_create(
-            7, stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].spriteId);
-        sprite_set_animation(
-            this->keyItemSprite,
-            stru_83BCA64[this->keyItems[this->itemCursors[this->selectedItemList]]].animation);
-        this->keyItemSprite->xPosition = 200;
-        this->keyItemSprite->yPosition = 52;
-        this->keyItemSprite->field_E = 0xEFFF;
-        this->keyItemSprite->priority0 = 1;
-        this->keyItemSprite->priority1 = 1;
-        this->keyItemSprite->priority2 = 1;
-        this->keyItemSprite->priority3 = 1;
-        this->keyItemSprite->field_10_1 = 0;
-        this->keyItemSprite->callbackEveryFrame = false;
-        this->keyItemSprite->field_28_13 = 0;
+    if (itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
+        keyItemSprite =
+            sprite_create(7, stru_83BCA64[keyItems[itemCursors[selectedItemList]]].spriteId);
+        sprite_set_animation(keyItemSprite,
+                             stru_83BCA64[keyItems[itemCursors[selectedItemList]]].animation);
+        keyItemSprite->xPosition = 200;
+        keyItemSprite->yPosition = 52;
+        keyItemSprite->field_E = 0xEFFF;
+        keyItemSprite->priority0 = 1;
+        keyItemSprite->priority1 = 1;
+        keyItemSprite->priority2 = 1;
+        keyItemSprite->priority3 = 1;
+        keyItemSprite->field_10_1 = 0;
+        keyItemSprite->callbackEveryFrame = false;
+        keyItemSprite->field_28_13 = 0;
     }
 
     for (int i = 0; i < 2; i++) {
         if (dword_3000FF8[i].id == 0
             || (!parent->brothersTogether && !parent->field_208_6 && parent->leadingBrother != i)) {
-            sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_148, -1);
-            this->field_44[i] = sprite_create(5, SPRITE_ID(5, 6));
-            sprite_set_animation(this->field_44[i], i);
-            sprite_show(this->field_44[i]);
-            this->field_44[i]->xPosition = 204 - i * 96;
-            this->field_44[i]->yPosition = 80;
-            this->field_44[i]->field_E = 0xEFFF;
-            this->field_44[i]->priority0 = 3;
-            this->field_44[i]->priority1 = 3;
-            this->field_44[i]->priority2 = 3;
-            this->field_44[i]->priority3 = 3;
-            this->field_44[i]->field_10_1 = 0;
-            this->field_44[i]->callbackEveryFrame = false;
-            this->field_44[i]->field_28_13 = 0;
+            sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, field_148, -1);
+            field_44[i] = sprite_create(5, SPRITE_ID(5, 6));
+            sprite_set_animation(field_44[i], i);
+            sprite_show(field_44[i]);
+            field_44[i]->xPosition = 204 - i * 96;
+            field_44[i]->yPosition = 80;
+            field_44[i]->field_E = 0xEFFF;
+            field_44[i]->priority0 = 3;
+            field_44[i]->priority1 = 3;
+            field_44[i]->priority2 = 3;
+            field_44[i]->priority3 = 3;
+            field_44[i]->field_10_1 = 0;
+            field_44[i]->callbackEveryFrame = false;
+            field_44[i]->field_28_13 = 0;
         } else {
-            sub_8021574(0, sprite_get_info(0, dword_3000FF8[i].id)->palette, 0, 0, 0, this->field_148,
-                        -1);
-            this->field_44[i] = sprite_create(0, dword_3000FF8[i].id);
-            sprite_set_animation(this->field_44[i], dword_3000FF8[i].field_2);
-            sprite_set_animation(this->field_44[i], dword_3000FF8[i].field_2, dword_3000FF8[i].field_3);
-            sprite_show(this->field_44[i]);
-            this->field_44[i]->xPosition = 204 - i * 96;
-            this->field_44[i]->yPosition = 80;
-            this->field_44[i]->field_E = 0xEFFF;
-            this->field_44[i]->priority0 = 3;
-            this->field_44[i]->priority1 = 3;
-            this->field_44[i]->priority2 = 3;
-            this->field_44[i]->priority3 = 3;
-            this->field_44[i]->field_10_1 = 0;
-            this->field_44[i]->callbackEveryFrame = false;
-            this->field_44[i]->field_28_13 = 0;
-            this->field_44[i]->paused = true;
-            this->field_44[i]->animationEndAction = 1;
+            sub_8021574(0, sprite_get_info(0, dword_3000FF8[i].id)->palette, 0, 0, 0, field_148, -1);
+            field_44[i] = sprite_create(0, dword_3000FF8[i].id);
+            sprite_set_animation(field_44[i], dword_3000FF8[i].field_2);
+            sprite_set_animation(field_44[i], dword_3000FF8[i].field_2, dword_3000FF8[i].field_3);
+            sprite_show(field_44[i]);
+            field_44[i]->xPosition = 204 - i * 96;
+            field_44[i]->yPosition = 80;
+            field_44[i]->field_E = 0xEFFF;
+            field_44[i]->priority0 = 3;
+            field_44[i]->priority1 = 3;
+            field_44[i]->priority2 = 3;
+            field_44[i]->priority3 = 3;
+            field_44[i]->field_10_1 = 0;
+            field_44[i]->callbackEveryFrame = false;
+            field_44[i]->field_28_13 = 0;
+            field_44[i]->paused = true;
+            field_44[i]->animationEndAction = 1;
         }
     }
 
-    this->field_38 = sprite_create(5, SPRITE_ID(5, 1));
-    sprite_set_animation(this->field_38, 0);
-    sprite_show(this->field_38);
-    this->field_38->xPosition = 120;
-    this->field_38->yPosition = 32;
-    this->field_38->field_E = 0xEFFF;
-    this->field_38->priority0 = 0;
-    this->field_38->priority1 = 0;
-    this->field_38->priority2 = 0;
-    this->field_38->priority3 = 0;
-    this->field_38->field_10_1 = 0;
-    this->field_38->callbackEveryFrame = false;
-    this->field_38->field_28_13 = 0;
-    this->field_38->animationEndAction = 1;
-    this->field_38->paused = true;
+    field_38 = sprite_create(5, SPRITE_ID(5, 1));
+    sprite_set_animation(field_38, 0);
+    sprite_show(field_38);
+    field_38->xPosition = 120;
+    field_38->yPosition = 32;
+    field_38->field_E = 0xEFFF;
+    field_38->priority0 = 0;
+    field_38->priority1 = 0;
+    field_38->priority2 = 0;
+    field_38->priority3 = 0;
+    field_38->field_10_1 = 0;
+    field_38->callbackEveryFrame = false;
+    field_38->field_28_13 = 0;
+    field_38->animationEndAction = 1;
+    field_38->paused = true;
 
     sprites_update();
     sprites_draw();
