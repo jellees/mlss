@@ -174,11 +174,13 @@ class Menu : public Process {
     u8 sub_811B478();
     u8 sub_811B798();
     void sub_811B9E4();
+    u16* sub_811C71C(u16* oam);
     void sub_811E7E4();
     void sub_811EE20();
     u8 sub_81219C4();
     void sub_81219EC();
     void sub_8121A20();
+    u16* sub_8121ABC(u16* oam);
 };
 
 // Texts per language (menu.cpp)

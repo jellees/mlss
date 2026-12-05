@@ -8,11 +8,14 @@
 #include "background_task.h"
 #include "decompress.h"
 #include "field/field.h"
+#include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 #define IWRAM_DIV(a, b)                                                                                \
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
+#define IWRAM_MOD(a, b)                                                                                \
+    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
 
 #define NEWLINE "\xFF\0" // Control code in the texts
 
@@ -2329,4 +2332,91 @@ void Menu::sub_811B9E4() {
     sprites_update();
     sprites_draw();
     gOamNodesSort(gSpriteContext.oamNodes, gSpriteContext.oamNodes + OAM_NODE_COUNT - 1);
+}
+
+/**
+ * Draws the OAM of the status bar shown with the pages (field_14F 0):
+ * - the levels of both brothers (sub_8121ABC), only when field_188 is set
+ * - the coins and the play time (99:59 when it is past 99:59:00)
+ * - the frames around them
+ * - the page tabs, from the bottom: an icon for every page but the selected one (the tiles skip
+ *   one icon without flag 0x225) and a tab background for every page
+ * - per brother: HP, max HP, BP and max BP, the portrait (dword_3000FF8[i].field_4 picks the tiles
+ *   and palette) and the HP and BP labels
+ *
+ * Returns the next free OAM entry.
+ */
+u16* Menu::sub_811C71C(u16* oam) {
+    u16 tiles[2] = {
+        dword_3000FF8[0].field_4 ? 0x270 : 0x110,
+        dword_3000FF8[1].field_4 ? 0x270 : 0x110,
+    };
+    u8 palettes[2] = {
+        dword_3000FF8[0].field_4 ? 7 : 6,
+        dword_3000FF8[1].field_4 ? 7 : 6,
+    };
+
+    if (field_188) {
+        oam = sub_8121ABC(oam);
+    }
+    oam = MenuGraphics::drawNumber(16, dword_3000FF4->field_88, oam, 108, 8, 4, -1, 7);
+    if (gGameState.playTime > (99 * 60 + 59) * 60 * 60) {
+        oam = MenuGraphics::drawNumber(2, 99, oam, 158, 8, 2, -1, 6);
+        oam = MenuGraphics::drawNumber(2, 59, oam, 172, 8, 2, -1, 6);
+    } else {
+        int time = IWRAM_DIV(gGameState.playTime, 60);
+
+        for (int i = 0; i < 2; i++) {
+            int value;
+            u16 x = 172;
+
+            time /= 60;
+            value = IWRAM_MOD(time, i ? 99 : 60);
+            if (IWRAM_DIV(value, 10) == 0) {
+                oam = MenuGraphics::drawNumber(2, 0, oam, 172 - i * 14, 8, 1, -1, -1);
+                x = 178;
+            }
+            oam = MenuGraphics::drawNumber(2, value, oam, x - i * 14, 8, 2, -1, 6);
+        }
+    }
+    oam = MenuGraphics::drawSprite(oam, 169, 8, 0, 2, 0, 74, 2, 1, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 96, 0, 0, 1, 3, 256, 2, 1, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 160, 0, 0, 0, 2, 288, 2, 1, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 32, 0, 0, 1, 3, 352, 2, 4, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 192, 0, 0, 0, 2, 388, 2, 4, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 176, 16, 0, 0, 1, 384, 2, 4, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 114, 103, 0, 0, 2, 404, 2, 4, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 114, 135, 0, 1, 1, 420, 2, 4, 0, 0);
+
+    int n = 0;
+    for (int i = 0; i < pageCount; i++, n++) {
+        if (i == 0 && !CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)) {
+            n++;
+        }
+        if (selectedPage != pageCount - 1 - i) {
+            oam = MenuGraphics::drawSprite(oam, 8, pageCount * 16 + 32 - i * 24, 0, 0, 2, 176 - n * 16,
+                                           2, 3, 0, 0);
+        }
+        oam = MenuGraphics::drawSprite(oam, 16, pageCount * 16 + 48 - i * 24, 0, 0, 1, 104, 2, 5, 0, 0);
+    }
+
+    for (int i = 0; i < 2; i++) {
+        oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[i].field_E, oam, 160 - i * 96, 80, 3,
+                                       -1, -1);
+        oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[i].maxHp, oam, 192 - i * 96, 84, 3, -1,
+                                       -1);
+        oam = MenuGraphics::drawSprite(oam, 185 - i * 96, 88, 0, 0, 0, 73, 1, 0, 0, 0);
+        oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[i].field_14, oam, 160 - i * 96, 104, 3,
+                                       -1, -1);
+        oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[i].maxBp, oam, 192 - i * 96, 108, 3,
+                                       -1, -1);
+        oam = MenuGraphics::drawSprite(oam, 185 - i * 96, 112, 0, 0, 0, 73, 1, 0, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 188 - i * 96, 44, 0, 0, 2, tiles[i] + 32, 3, palettes[i], 0,
+                                       0);
+        oam = MenuGraphics::drawSprite(oam, 188 - i * 96, 76, 0, 1, 1, tiles[i] + 48, 3, palettes[i], 0,
+                                       0);
+        oam = MenuGraphics::drawSprite(oam, 128 - i * 96, 80, 0, 1, 2, 192, 2, 2, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 128 - i * 96, 104, 0, 1, 2, 200, 2, 2, 0, 0);
+    }
+    return oam;
 }
