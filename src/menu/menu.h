@@ -178,6 +178,7 @@ class Menu : public Process {
     u16* sub_811CCD0(u16* oam);
     u16* sub_811D37C(u16* oam);
     u16* sub_811D4F8(u16* oam);
+    u16* sub_811DE10(u16* oam);
     void sub_811E7E4();
     void sub_811EE20();
     u8 sub_81219C4();

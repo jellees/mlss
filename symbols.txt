@@ -26,6 +26,7 @@ byte_829956B = 0x0829956B;
 byte_829958B = 0x0829958B;
 gBadges = 0x083BD844;
 gPants = 0x083BE67C;
+stru_83BAEAC = 0x083BAEAC;
 stru_83BEBB8 = 0x083BEBB8;
 gEquipmentEffects = 0x083BF370;
 stru_3000D40 = 0x03000D40;

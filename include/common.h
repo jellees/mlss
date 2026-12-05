@@ -213,7 +213,8 @@ struct SaveSlotPlayer {
 };
 
 struct struc_3000FF4_0 {
-    u8 pad0[0x7];
+    u8 pad0[0x4];
+    u32 field_4 : 24; // Experience? (sub_811DE10 shows the table stru_83BAEAC's value minus it)
     u8 field_7_0 : 2;
     u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
     u16 field_8_0 : 6; // Bits 3-5
@@ -252,6 +253,14 @@ struct struc_3000FF4 {
     u8 field_F2[0x38]; // Number of each item of gPants
     u8 field_12A[0x10];
     u8 field_13A[0x38];
+};
+
+// One entry per brother and level (0x083BAEAC, levels 1-99)
+struct struc_83BAEAC {
+    u8 field_0[6];
+    u16 field_6; // Bits 0-15 of a 24-bit value (experience for the next level?)
+    u8 field_8;  // Bits 16-23
+    u8 pad9[3];
 };
 
 // Equipment (0x083BD844 and 0x083BE67C, one entry per item)
@@ -715,6 +724,7 @@ extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct struc_83BD844 gBadges[];
 extern struct struc_83BD844 gPants[];
+extern struct struc_83BAEAC stru_83BAEAC[2][99];
 extern struct struc_83BF370 gEquipmentEffects[];
 extern struct struc_83BF370 stru_83BEBB8[]; // Equipment of the third list, field_4: effect
 extern struct LoadMenuItem* dword_3000FF8;

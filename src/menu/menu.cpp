@@ -2770,3 +2770,79 @@ u16* Menu::sub_811D4F8(u16* oam) {
     }
     return oam;
 }
+
+/**
+ * Draws the OAM of a brother's status (brother field_1BC):
+ * - the sprites at the bottom left: the first always, the second with flag 0x203 (its palette is
+ *   5 plus flags 0x204 and 0x205), the third (tile per brother) with flag 0x208 + brother
+ * - level, field_E / maxHp, field_14 / maxBp, pow, def, field_20 and field_28 with their labels
+ * - field_4 (24 bits), and the table stru_83BAEAC's value for the current level minus field_4, or
+ *   sprite 77 at level 99
+ * - the icons of the equipped pants, badge and pad33[0] (0xFF: none); the y of the first two
+ *   depends on flags 0x220 and 0x222
+ *
+ * Returns the next free OAM entry.
+ */
+u16* Menu::sub_811DE10(u16* oam) {
+    oam = MenuGraphics::drawSprite(oam, 16, 128, 0, 0, 2, 480, 2, 5, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 24, 141, 0, 0, 1, 104, 2, 5, 0, 0);
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x203)) {
+        u8 palette = 5 + CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x204)
+                     + CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x205);
+
+        oam = MenuGraphics::drawSprite(oam, 48, 128, 0, 0, 2, 496, 2, palette, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 56, 141, 0, 0, 1, 104, 2, 5, 0, 0);
+    }
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x208 + field_1BC)) {
+        oam = MenuGraphics::drawSprite(oam, 80, 128, 0, 0, 2, field_1BC * 16 + 512, 2, 5, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 88, 141, 0, 0, 1, 104, 2, 5, 0, 0);
+    }
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].level, oam, 144, 24, 2, -1, -1);
+    oam =
+        MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].field_E, oam, 104, 40, 3, -1, -1);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].maxHp, oam, 136, 44, 3, -1, -1);
+    oam = MenuGraphics::drawSprite(oam, 128, 50, 0, 0, 0, 73, 1, 0, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 72, 40, 0, 1, 2, 192, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].field_14, oam, 104, 64, 3, -1,
+                                   -1);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].maxBp, oam, 136, 68, 3, -1, -1);
+    oam = MenuGraphics::drawSprite(oam, 128, 74, 0, 0, 0, 73, 1, 0, 0, 0);
+    oam = MenuGraphics::drawSprite(oam, 72, 64, 0, 1, 2, 200, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].pow, oam, 200, 24, 3, -1, -1);
+    oam = MenuGraphics::drawSprite(oam, 168, 24, 0, 1, 2, 208, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].def, oam, 200, 40, 3, -1, -1);
+    oam = MenuGraphics::drawSprite(oam, 168, 40, 0, 1, 2, 216, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].field_20, oam, 200, 56, 3, -1,
+                                   -1);
+    oam = MenuGraphics::drawSprite(oam, 168, 56, 0, 1, 2, 224, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(8, dword_3000FF4->field_0[field_1BC].field_28, oam, 200, 72, 3, -1,
+                                   -1);
+    oam = MenuGraphics::drawSprite(oam, 168, 72, 0, 1, 2, 232, 2, 2, 0, 0);
+    oam = MenuGraphics::drawNumber(16, dword_3000FF4->field_0[field_1BC].field_4, oam, 176, 104, 6, -1,
+                                   -1);
+    if (dword_3000FF4->field_0[field_1BC].level == 99) {
+        oam = MenuGraphics::drawSprite(oam, 216, 138, 0, 0, 0, 77, 2, 0, 0, 0);
+    } else {
+        u16 low = stru_83BAEAC[field_1BC][dword_3000FF4->field_0[field_1BC].level - 1].field_6;
+        u8 high = stru_83BAEAC[field_1BC][dword_3000FF4->field_0[field_1BC].level - 1].field_8;
+        oam =
+            MenuGraphics::drawNumber(16, (high << 16 | low) - dword_3000FF4->field_0[field_1BC].field_4,
+                                     oam, 176, 128, 6, -1, -1);
+    }
+    if (dword_3000FF4->field_0[field_1BC].pants != 0xFF) {
+        oam = MenuGraphics::drawSprite(
+            oam, 13,
+            108 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 5
+                - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 6,
+            0, 0, 0, gPants[dword_3000FF4->field_0[field_1BC].pants].field_11 + 474, 2, 2, 0, 0);
+    }
+    if (dword_3000FF4->field_0[field_1BC].badge != 0xFF) {
+        oam = MenuGraphics::drawSprite(
+            oam, 13, 114 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 6,
+            0, 0, 0, 474, 2, 2, 0, 0);
+    }
+    if (dword_3000FF4->field_0[field_1BC].pad33[0] != 0xFF) {
+        oam = MenuGraphics::drawSprite(oam, 13, 119, 0, 0, 0, 478, 2, 2, 0, 0);
+    }
+    return oam;
+}
