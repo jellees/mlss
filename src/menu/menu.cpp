@@ -1192,3 +1192,422 @@ u8 Menu::sub_81191F4() {
     }
     return 0;
 }
+
+/**
+ * Items page: three lists, switched with L and R, with a cursor per list.
+ *
+ * Only the items of list 0 can be used: A picks the item, then left and right choose the brother
+ * (field_196) and A uses it. Items of type 10 raise one of six stats, picked by a roulette that
+ * changes every 6 frames (field_199); stats that are already 999 are skipped.
+ *
+ * Returns 2 when B closes the page.
+ */
+u8 Menu::sub_8119C38() {
+    FieldManager* parent = (FieldManager*)this->parentProcess;
+    int xs[2] = { 172, 62 };
+
+    if (this->field_198 == 0) {
+        if (++this->field_19B % 6 == 0) {
+            this->field_19A = this->field_199;
+            this->field_199 = sub_8199F30() % 6;
+            if (this->field_199 == this->field_19A && ++this->field_199 > 5) {
+                this->field_199 = 0;
+            }
+        }
+    } else if (this->field_198 == 2) {
+        if (++this->field_19B > 60) {
+            u8 count = this->field_191[this->field_194];
+
+            sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F], this->field_196,
+                        this->field_199);
+            this->field_196 = 0;
+            this->field_191[this->field_194] = sub_8116B48(this->field_8C, 3, 0);
+            if (this->field_191[this->field_194] == 0) {
+                this->field_18B[this->field_194] &= 0x7F;
+                sprite_hide(this->field_30);
+            } else if (count == 7 && this->field_191[this->field_194] == 6) {
+                this->field_18B[this->field_194] = 0;
+                this->field_18E[this->field_194] = 0;
+            } else {
+                this->field_18B[this->field_194] &= 0x7F;
+                if (this->field_191[this->field_194] - 1 < this->field_18B[this->field_194]) {
+                    this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
+                    if (this->field_191[this->field_194] - 1 <= 5
+                        && this->field_18B[this->field_194] < this->field_18E[this->field_194]) {
+                        this->field_18E[this->field_194] = this->field_18B[this->field_194];
+                    }
+                }
+            }
+            sprite_set_animation(this->field_30, 0, 0);
+            if (this->field_191[this->field_194]) {
+                sprite_show(this->field_30);
+            }
+            this->field_30->xPosition = 78;
+            this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+            play_sfx_80195B4(103, -1);
+            this->field_152 = 1;
+            this->field_153 = 1;
+            this->field_198 = 1;
+            this->field_19B = 0;
+        }
+        return 0;
+    }
+
+    if (this->field_197 && this->field_152 == 0) {
+        sprite_change(this->field_40, 7,
+                      stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4);
+        sprite_set_animation(this->field_40,
+                             stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
+        sprite_show(this->field_40);
+        this->field_197 = 0;
+        return 0;
+    }
+
+    if (this->field_18B[this->field_194] & 0x80) {
+        if ((this->input->pressed & DPAD_LEFT) && this->field_196 != 253) {
+            if (this->field_196 == 1) {
+                return 0;
+            }
+            this->field_196 = 1;
+            play_sfx_80195B4(95, -1);
+            this->field_30->xPosition = xs[this->field_196];
+            this->field_30->yPosition = 93;
+            return 0;
+        }
+        if ((this->input->pressed & DPAD_RIGHT) && this->field_196 != 253) {
+            if (this->field_196 == 0) {
+                return 0;
+            }
+            this->field_196 = 0;
+            play_sfx_80195B4(95, -1);
+            this->field_30->xPosition = xs[this->field_196];
+            this->field_30->yPosition = 93;
+            return 0;
+        }
+        if (this->input->pressed & A_BUTTON) {
+            u16 stats[6] = {
+                dword_3000FF4->field_0[this->field_196].baseMaxHp,
+                dword_3000FF4->field_0[this->field_196].field_1E,
+                dword_3000FF4->field_0[this->field_196].field_26,
+                dword_3000FF4->field_0[this->field_196].baseMaxBp,
+                dword_3000FF4->field_0[this->field_196].basePow,
+                dword_3000FF4->field_0[this->field_196].baseDef,
+            };
+            bool found = false;
+
+            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 == 10) {
+                if (!parent->brothersTogether && parent->leadingBrother == this->field_196) {
+                    this->field_199 = 0xFF;
+                } else {
+                    int i;
+
+                    for (i = 0; i < 6; i++) {
+                        if (stats[this->field_199] <= 998) {
+                            this->field_198 = 1;
+                            break;
+                        }
+                        if (++this->field_199 == 6) {
+                            this->field_199 = 0;
+                        }
+                    }
+                    if (i == 6) {
+                        this->field_199 = 0xFF;
+                    }
+                }
+                if (this->field_199 != 0xFF) {
+                    play_sfx_80195B4(103, -1);
+                    sprite_hide(this->field_30);
+                    this->field_198 = 2;
+                    this->field_19B = 0;
+                } else {
+                    play_sfx_80195B4(80, -1);
+                }
+            } else {
+                this->field_199 = 0xFF;
+                if (!parent->brothersTogether) {
+                    if (parent->leadingBrother == this->field_196
+                        && sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
+                                       this->field_196, this->field_199)
+                               == 1) {
+                        found = true;
+                    }
+                } else if (this->field_8C[this->field_18B[this->field_194] & 0x7F] >= 4
+                           && this->field_8C[this->field_18B[this->field_194] & 0x7F] <= 7) {
+                    if (sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
+                                    this->field_196, this->field_199)
+                        == 1) {
+                        found = true;
+                    }
+                } else {
+                    if (sub_8117270(this->field_8C[this->field_18B[this->field_194] & 0x7F],
+                                    this->field_196, this->field_199)
+                        == 1) {
+                        found = true;
+                    }
+                }
+                if (found) {
+                    u8 count = this->field_191[this->field_194];
+
+                    this->field_196 = 0;
+                    this->field_191[this->field_194] = sub_8116B48(this->field_8C, 3, 0);
+                    if (this->field_191[this->field_194] == 0) {
+                        this->field_18B[this->field_194] &= 0x7F;
+                        sprite_hide(this->field_30);
+                    } else if (count == 7 && this->field_191[this->field_194] == 6) {
+                        this->field_18B[this->field_194] = 0;
+                        this->field_18E[this->field_194] = 0;
+                    } else {
+                        this->field_18B[this->field_194] &= 0x7F;
+                        if (this->field_191[this->field_194] - 1 < this->field_18B[this->field_194]) {
+                            this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
+                            if (this->field_191[this->field_194] - 1 <= 5
+                                && this->field_18B[this->field_194]
+                                       < this->field_18E[this->field_194]) {
+                                this->field_18E[this->field_194] = this->field_18B[this->field_194];
+                            }
+                        }
+                    }
+                    sprite_set_animation(this->field_30, 0, 0);
+                    this->field_30->xPosition = 78;
+                    this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+                    play_sfx_80195B4(103, -1);
+                    this->field_152 = 1;
+                    this->field_153 = 1;
+                } else {
+                    play_sfx_80195B4(80, -1);
+                }
+            }
+        } else if (this->input->pressed & B_BUTTON) {
+            this->field_18B[this->field_194] &= 0x7F;
+            this->field_196 = 0;
+            play_sfx_80195B4(97, -1);
+            sprite_set_animation(this->field_30, 0, 0);
+            this->field_30->xPosition = 78;
+            this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+            this->field_152 = 1;
+            this->field_153 = 1;
+        }
+        return 0;
+    }
+
+    if ((this->input->repeated & DPAD_UP) && this->field_191[this->field_194]) {
+        u16 sprite;
+
+        if (this->field_194 == 1) {
+            sprite = stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4;
+        }
+        if (this->field_18B[this->field_194] == 0) {
+            this->field_18B[this->field_194] = this->field_191[this->field_194] - 1;
+        } else {
+            this->field_18B[this->field_194]--;
+        }
+        if (this->field_191[this->field_194] <= 6
+            && this->field_18B[this->field_194] == this->field_191[this->field_194] - 1) {
+            this->field_18E[this->field_194] = this->field_18B[this->field_194];
+        } else if (this->field_18E[this->field_194] != 0) {
+            this->field_18E[this->field_194]--;
+        }
+        if (this->field_191[this->field_194] != 1) {
+            play_sfx_80195B4(95, -1);
+        }
+        this->field_30->xPosition = 78;
+        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        if (this->field_194 == 0) {
+            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
+                && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 <= 9) {
+                BUFFER_REG_BG2CNT =
+                    BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+            } else {
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+            }
+        } else if (this->field_194 == 1) {
+            if (sprite != stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4) {
+                this->field_197 = 1;
+            } else {
+                sprite_set_animation(
+                    this->field_40,
+                    stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
+                sprite_show(this->field_40);
+            }
+        }
+        this->field_152 = 1;
+        this->field_153 = 1;
+        this->field_198 = 0;
+    } else if ((this->input->repeated & DPAD_DOWN) && this->field_191[this->field_194]) {
+        u16 sprite;
+
+        if (this->field_194 == 1) {
+            sprite = stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4;
+        }
+        if (this->field_18B[this->field_194] == this->field_191[this->field_194] - 1) {
+            this->field_18B[this->field_194] = 0;
+        } else {
+            this->field_18B[this->field_194]++;
+        }
+        if (this->field_191[this->field_194] <= 6 && this->field_18B[this->field_194] == 0) {
+            this->field_18E[this->field_194] = 0;
+        } else if (this->field_18E[this->field_194] != 5) {
+            this->field_18E[this->field_194]++;
+        }
+        if (this->field_191[this->field_194] != 1) {
+            play_sfx_80195B4(95, -1);
+        }
+        this->field_30->xPosition = 78;
+        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        if (this->field_194 == 0) {
+            if (stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
+                && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 <= 9) {
+                BUFFER_REG_BG2CNT =
+                    BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+            } else {
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+            }
+        } else if (this->field_194 == 1) {
+            if (sprite != stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_4) {
+                this->field_197 = 1;
+            } else {
+                sprite_set_animation(
+                    this->field_40,
+                    stru_83BCA64[this->field_A6[this->field_18B[this->field_194]]].field_8);
+                sprite_show(this->field_40);
+            }
+        }
+        this->field_152 = 1;
+        this->field_153 = 1;
+        this->field_198 = 0;
+    } else if ((this->input->pressed & A_BUTTON) && this->field_194 == 0) {
+        u16 hp = 0;
+
+        if (!parent->brothersTogether) {
+            hp = dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E;
+            dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = 0;
+        }
+        this->field_196 = sub_8116E84(this->field_8C[this->field_18B[this->field_194]]);
+        if ((stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_4 & 1) == 0) {
+            this->field_196 |= 0xFF;
+        }
+        if (dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E == 0) {
+            dword_3000FF4->field_0[parent->leadingBrother ^ 1].field_E = hp;
+        }
+        if (this->field_196 == 0xFF) {
+            play_sfx_80195B4(80, -1);
+            return 0;
+        }
+        if (this->field_196 == 253) {
+            if (!parent->brothersTogether) {
+                this->field_196 = parent->leadingBrother;
+                this->field_30->xPosition = xs[this->field_196];
+                this->field_30->yPosition = 93;
+            } else {
+                this->field_30->xPosition = 102;
+                this->field_30->yPosition = 53;
+                sprite_set_animation(this->field_30, 5, 0);
+            }
+            this->field_18B[this->field_194] |= 0x80;
+            play_sfx_80195B4(96, -1);
+            this->field_152 = 1;
+            this->field_153 = 1;
+            return 0;
+        }
+        this->field_18B[this->field_194] |= 0x80;
+        play_sfx_80195B4(96, -1);
+        this->field_152 = 1;
+        this->field_153 = 1;
+        this->field_198 = 0;
+        this->field_30->xPosition = xs[this->field_196];
+        this->field_30->yPosition = 93;
+    } else if (this->input->pressed & B_BUTTON) {
+        sub_81151E4(this->fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+        this->field_156 = 1;
+        if (this->field_194 == 1) {
+            sprite_hide(this->field_40);
+        }
+        this->field_14F = 6;
+        this->field_17E = 0x3E40;
+        this->field_154 = 1;
+        play_sfx_80195B4(97, -1);
+        this->field_88[0].field_C = 3;
+        this->field_88[1].field_4 = this->field_1C8[1];
+        this->field_88[1].field_C = 1;
+        this->field_88[1].field_8 = -128;
+        this->field_88[1].field_B = 16;
+        this->field_88[1].field_6 = -80;
+        this->field_88[1].field_A = 248;
+        this->field_88[1].field_D = 1;
+        this->field_88[2].field_4 = 0;
+        this->field_88[2].field_C = 1;
+        this->field_88[2].field_6 = 80;
+        this->field_88[2].field_A = 6;
+        this->field_88[2].field_8 = 0;
+        this->field_88[2].field_B = 0;
+        this->field_88[2].field_D = 1;
+        this->field_152 = 2;
+        this->field_164 = 1;
+        this->field_167 = 0;
+        this->field_198 = 0;
+        return 2;
+    } else if (this->input->pressed & L_BUTTON) {
+        if (this->field_194 == 1) {
+            sprite_hide(this->field_40);
+        }
+        if (this->field_194 == 0) {
+            this->field_194 = 2;
+        } else {
+            this->field_194--;
+        }
+        if (this->field_191[this->field_194] == 0) {
+            sprite_hide(this->field_30);
+        } else {
+            sprite_show(this->field_30);
+        }
+        if (this->field_194 == 1) {
+            sprite_show(this->field_40);
+        } else if (this->field_194 == 0
+                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
+                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0
+                          <= 9) {
+            BUFFER_REG_BG2CNT =
+                BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+        } else {
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+        }
+        play_sfx_80195B4(95, -1);
+        this->field_30->xPosition = 78;
+        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        this->field_152 = 1;
+        this->field_153 = 1;
+        this->field_198 = 0;
+    } else if (this->input->pressed & R_BUTTON) {
+        if (this->field_194 == 1) {
+            sprite_hide(this->field_40);
+        }
+        if (this->field_194 == 2) {
+            this->field_194 = 0;
+        } else {
+            this->field_194++;
+        }
+        if (this->field_191[this->field_194] == 0) {
+            sprite_hide(this->field_30);
+        } else {
+            sprite_show(this->field_30);
+        }
+        if (this->field_194 == 1) {
+            sprite_show(this->field_40);
+        } else if (this->field_194 == 0
+                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0 >= 4
+                   && stru_83BBDD0[this->field_8C[this->field_18B[this->field_194] & 0x7F]].field_0
+                          <= 9) {
+            BUFFER_REG_BG2CNT =
+                BGCNT_SCREENBASE((this->field_17C + 0x800) / 0x800 & 0x1F) | BGCNT_PRIORITY(2);
+        } else {
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(this->field_17C / 0x800) | BGCNT_PRIORITY(2);
+        }
+        play_sfx_80195B4(95, -1);
+        this->field_30->xPosition = 78;
+        this->field_30->yPosition = this->field_18E[this->field_194] * 11 + 12;
+        this->field_152 = 1;
+        this->field_153 = 1;
+        this->field_198 = 0;
+    }
+    return 0;
+}

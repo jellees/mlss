@@ -227,10 +227,13 @@ struct struc_3000FF4_0 {
     u16 maxBp;
     u16 basePow;
     u16 pow;
-    u8 pad1E[4];
+    u16 field_1E; // Base value of field_20
+    u16 field_20;
     u16 baseDef;
     u16 def;
-    u8 pad26[0xA];
+    u16 field_26; // Base value of field_28
+    u16 field_28;
+    u8 pad2A[6];
     u8 level;
     u8 badge; // Index in gBadges
     u8 pants; // Index in gPants
@@ -425,8 +428,18 @@ struct struc_15 {
 };
 
 struct struc_83BBDD0 {
-    u8 pad_0[0xC];
+    u8 field_0; // Type
+    u8 pad_1[3];
+    u8 field_4;
+    u8 pad_5[7];
     u8*** field_C;
+};
+
+struct struc_83BCA64 {
+    u8* field_0;
+    u16 field_4; // Sprite
+    u16 field_6;
+    u32 field_8; // Animation
 };
 
 struct struc_83BCDC4 {
@@ -507,6 +520,8 @@ u8* sub_81232E0(u8);
 u8* sub_8123308(u16);
 u8 sub_8116B48(u8*, u8, u8);
 u8 sub_811795C(u8, u8*, u8);
+int sub_8116E84(u8);
+u8 sub_8117270(u8, u8, u8);
 void* sub_8059704(void*, u8, char*, u16, u16);
 u8 sub_80FAEEC(void*);
 void sub_80FAF28(void*);
@@ -839,6 +854,7 @@ extern s16 word_83A06E0[][2];
 extern s16 word_8198504[];
 extern s16 word_8198584[];
 extern struct struc_83BBDD0 stru_83BBDD0[];
+extern struct struc_83BCA64 stru_83BCA64[];
 extern struct struc_83BCDC4 stru_83BCDC4[];
 extern int dword_83A0E94[];
 extern int dword_83A1F60[];

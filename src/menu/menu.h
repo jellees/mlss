@@ -93,13 +93,14 @@ class Menu : public Process {
     u8 repeatDelay;    // Saved input->repeatDelay
     u8 repeatInterval; // Saved input->repeatInterval
     u8 field_188;
-    u8 field_189; // Selected page
-    u8 field_18A; // Number of pages
-    u8 field_18B[3];
-    u8 field_18E[3];
-    u8 field_191[3];
-    u8 field_194;
-    u8 pad195[2];
+    u8 field_189;    // Selected page
+    u8 field_18A;    // Number of pages
+    u8 field_18B[3]; // Cursor in each list of the items page (bit 7: item picked)
+    u8 field_18E[3]; // Row of the cursor on screen (0-5)
+    u8 field_191[3]; // Number of items in each list
+    u8 field_194;    // List shown on the items page
+    u8 pad195;
+    u8 field_196; // Brother to use the item on (253: both, 255: none)
     u8 field_197;
     u8 field_198;
     u8 field_199;
@@ -139,7 +140,7 @@ class Menu : public Process {
     virtual void update();
     u8 sub_8118FEC();
     u8 sub_81191F4();
-    void sub_8119C38();
+    u8 sub_8119C38();
     void sub_811AB8C();
     void sub_811B478();
     void sub_811B798();
