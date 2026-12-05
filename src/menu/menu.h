@@ -41,7 +41,7 @@ enum ItemCursor {
 // Scrolling of one background in the menu ("MBGW").
 struct MenuBackground {
     u16 hofs;
-    u16 vofs;
+    s16 vofs;
     u16 field_4; // Tilemap (offset in VRAM)
     s16 field_6;
     s16 field_8;
@@ -106,7 +106,7 @@ class Menu : public Process {
     void* field_158; // "MEVD"
     void* field_15C;
     u8 pad160[4];
-    u16 field_164;
+    s16 field_164;
     u8 pad166;
     u8 field_167;
     u8 field_168;
@@ -180,6 +180,7 @@ class Menu : public Process {
     u16* sub_811D4F8(u16* oam);
     u16* sub_811DE10(u16* oam);
     u16* sub_811E414(u16* oam);
+    u8 sub_811E55C();
     void sub_811E7E4();
     void sub_811EE20();
     u8 sub_81219C4();

@@ -2878,3 +2878,69 @@ u16* Menu::sub_811E414(u16* oam) {
     }
     return oam;
 }
+
+/**
+ * Scrolls the background field_88[0] vertically for its state field_C:
+ * - 1: up to vofs 0, then state 2 (returns 1)
+ * - 3: down to vofs 96, then state 0 (returns 2)
+ * The speed field_164 grows by 1 a frame while field_167 is 0, stays at 8 while field_167 counts
+ * up from 1 to 6 (one per frame), then shrinks by 1 a frame (never below 1). When the scroll ends
+ * the speed is reset to 128.
+ *
+ * Returns 0 while scrolling or with no scroll (state 0 or 2).
+ */
+u8 Menu::sub_811E55C() {
+    u8 result = 0;
+
+    if (field_88->field_C == 0) {
+        return 0;
+    }
+    switch (field_88->field_C) {
+        case 1:
+            if (field_88->vofs > 0) {
+                if (field_88->vofs - field_164 < 0) {
+                    field_88->vofs = 0;
+                } else {
+                    field_88->vofs -= field_164;
+                }
+                if (field_167 == 0) {
+                    field_164++;
+                } else if (field_167 == 6) {
+                    field_164--;
+                }
+                if (field_164 <= 0) {
+                    field_164 = 1;
+                } else if (field_164 == 8 && ++field_167 == 6) {
+                    field_164 = 7;
+                }
+            } else {
+                field_164 = 128;
+                field_88->field_C = 2;
+                result = 1;
+            }
+            break;
+        case 3:
+            if (field_88->vofs < 96) {
+                field_88->vofs += field_164;
+                if (field_88->vofs > 96) {
+                    field_88->vofs = 96;
+                }
+                if (field_167 == 0) {
+                    field_164++;
+                } else if (field_167 == 6) {
+                    field_164--;
+                }
+                if (field_164 <= 0) {
+                    field_164 = 1;
+                } else if (field_164 == 8 && ++field_167 == 6) {
+                    field_164 = 7;
+                }
+            } else {
+                field_164 = 128;
+                field_88->field_C = 0;
+                result = 2;
+            }
+            break;
+    }
+    return result;
+}
