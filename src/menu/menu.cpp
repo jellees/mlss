@@ -2420,3 +2420,122 @@ u16* Menu::sub_811C71C(u16* oam) {
     }
     return oam;
 }
+
+/**
+ * Draws the OAM of the items page (field_14F 1):
+ * - scroll arrows when the selected list has more than 6 entries
+ * - the icons of the 6 visible rows (items: stru_83BBDD0[item].field_2, beans: by bean index),
+ *   starting at the row of the cursor; not for key items
+ * - the title of the selected list and the tabs of the other two lists
+ * - per brother: with an item of type 4-9 at the cursor, the stat it raises (field_0 - 4 in the
+ *   stats below), and the value after using it (stat + field_8, capped at 999); with type 10 the
+ *   stat field_199 and stat + field_8; otherwise HP and BP. Then the portrait.
+ *
+ * Returns the next free OAM entry.
+ */
+u16* Menu::sub_811CCD0(u16* oam) {
+    u16 tiles[2] = {
+        dword_3000FF8[0].field_4 ? 0x270 : 0x110,
+        dword_3000FF8[1].field_4 ? 0x270 : 0x110,
+    };
+    u8 palettes[2] = {
+        dword_3000FF8[0].field_4 ? 7 : 6,
+        dword_3000FF8[1].field_4 ? 7 : 6,
+    };
+
+    if (itemCounts[selectedItemList] > 6) {
+        for (int i = 0; i < 2; i++) {
+            oam = MenuGraphics::drawSprite(oam, 124, i * 73, 0, 0, 0, 103, 0, 2, 0, i);
+        }
+    }
+    if (selectedItemList != ITEM_LIST_KEY_ITEMS) {
+        int index =
+            (itemCursors[selectedItemList] & ITEM_CURSOR_INDEX) - itemCursorRows[selectedItemList];
+
+        if (index < 0) {
+            index = itemCounts[selectedItemList] + (itemCursors[selectedItemList] & ITEM_CURSOR_INDEX)
+                    - itemCursorRows[selectedItemList];
+        }
+        for (int i = 0; i < (itemCounts[selectedItemList] > 5 ? 6 : itemCounts[selectedItemList]);
+             i++) {
+            u16 tile;
+            u8 item = selectedItemList ? beans[index] : items[index];
+
+            if (selectedItemList) {
+                tile = item + 437;
+            } else {
+                tile = stru_83BBDD0[item].field_2 + 428;
+            }
+            oam = MenuGraphics::drawSprite(oam, 70, i * 11 + 9, 0, 0, 0, tile + 32, 2, 2, 0, 0);
+            index++;
+            if (index >= itemCounts[selectedItemList]) {
+                index = 0;
+            }
+        }
+    }
+    oam = MenuGraphics::drawSprite(oam, 32, 4, 0, 0, 2, selectedItemList * 16 + 544, 1, 2, 0, 0);
+
+    for (int i = 0; i < 2; i++) {
+        u8 list = selectedItemList + i + 1;
+
+        if (list > 2) {
+            list -= 3;
+        }
+        oam = MenuGraphics::drawSprite(oam, 32 - i * 24, 48, 0, 0, 1, list * 4 + 592, 1, 2, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 32 - i * 24, 64, 0, 0, 1, 338 - i * 4, 1, 0, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 24 - i * 24, 40, 0, 0, 2, 112, 1, 0, 0, 0);
+    }
+
+    for (int i = 0; i < 2; i++) {
+        struct struc_83BBDD0* item =
+            &stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]];
+        u16 stats[6] = {
+            dword_3000FF4->field_0[i].baseMaxHp, dword_3000FF4->field_0[i].field_20,
+            dword_3000FF4->field_0[i].field_28,  dword_3000FF4->field_0[i].baseMaxBp,
+            dword_3000FF4->field_0[i].pow,       dword_3000FF4->field_0[i].def,
+        };
+        u16 limits[6] = { 999, 999, 999, 999, 999, 999 };
+
+        if (selectedItemList == ITEM_LIST_ITEMS
+            && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 >= 4
+            && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0 <= 9) {
+            u8 stat = item->field_0 - 4;
+
+            oam = MenuGraphics::drawNumber(17, stats[stat], oam, 168 - i * 112, 108, 3, -1, -1);
+            if (stats[stat] <= limits[stat]) {
+                if (stats[stat] + item->field_8 >= limits[stat]) {
+                    oam = MenuGraphics::drawNumber(0, limits[stat], oam, 200 - i * 112, 108, 3, -1, -1);
+                } else {
+                    oam = MenuGraphics::drawNumber(0, stats[stat] + item->field_8, oam, 200 - i * 112,
+                                                   108, 3, -1, -1);
+                }
+                oam = MenuGraphics::drawSprite(oam, 194 - i * 112, 116, 0, 0, 0, 76, 1, 0, 0, 0);
+            }
+        } else if (selectedItemList == ITEM_LIST_ITEMS
+                   && stru_83BBDD0[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]].field_0
+                          == 10) {
+            oam = MenuGraphics::drawNumber(17, stats[field_199], oam, 168 - i * 112, 108, 3, -1, -1);
+            if (stats[field_199] != limits[field_199]) {
+                oam = MenuGraphics::drawNumber(0, stats[field_199] + item->field_8, oam, 200 - i * 112,
+                                               108, 3, -1, -1);
+                oam = MenuGraphics::drawSprite(oam, 194 - i * 112, 116, 0, 0, 0, 76, 1, 0, 0, 0);
+            }
+        } else {
+            oam = MenuGraphics::drawNumber(16, dword_3000FF4->field_0[i].field_E, oam, 168 - i * 112,
+                                           100, 3, -1, -1);
+            oam = MenuGraphics::drawNumber(1, dword_3000FF4->field_0[i].maxHp, oam, 200 - i * 112, 100,
+                                           3, -1, -1);
+            oam = MenuGraphics::drawSprite(oam, 194 - i * 112, 108, 0, 0, 0, 73, 1, 0, 0, 0);
+            oam = MenuGraphics::drawNumber(16, dword_3000FF4->field_0[i].field_14, oam, 168 - i * 112,
+                                           116, 3, -1, -1);
+            oam = MenuGraphics::drawNumber(1, dword_3000FF4->field_0[i].maxBp, oam, 200 - i * 112, 116,
+                                           3, -1, -1);
+            oam = MenuGraphics::drawSprite(oam, 194 - i * 112, 124, 0, 0, 0, 73, 1, 0, 0, 0);
+        }
+        oam = MenuGraphics::drawSprite(oam, 120 - i * 112, 88, 0, 0, 2, tiles[i] + 32, 3, palettes[i],
+                                       0, 0);
+        oam = MenuGraphics::drawSprite(oam, 120 - i * 112, 120, 0, 1, 1, tiles[i] + 48, 3, palettes[i],
+                                       0, 0);
+    }
+    return oam;
+}

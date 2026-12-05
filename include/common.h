@@ -429,9 +429,13 @@ struct struc_15 {
 
 struct struc_83BBDD0 {
     u8 field_0; // Type
-    u8 pad_1[3];
+    u8 pad_1;
+    u8 field_2; // Icon (tile offset in the items page)
+    u8 pad_3;
     u8 field_4;
-    u8 pad_5[7];
+    u8 pad_5[3];
+    u16 field_8; // Amount added to a stat (types 4-10)
+    u8 padA[2];
     u8*** field_C;
 };
 
