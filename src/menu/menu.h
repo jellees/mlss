@@ -45,8 +45,8 @@ struct MenuBackground {
     u16 field_4; // Tilemap (offset in VRAM)
     s16 field_6;
     s16 field_8;
-    u8 field_A;
-    u8 field_B;
+    s8 field_A;
+    s8 field_B;
     u8 field_C;
     u8 field_D;
 };
@@ -180,7 +180,8 @@ class Menu : public Process {
     u16* sub_811D4F8(u16* oam);
     u16* sub_811DE10(u16* oam);
     u16* sub_811E414(u16* oam);
-    u8 sub_811E55C();
+    int sub_811E55C();
+    u8 sub_811E684(MenuBackground* background, u8 index);
     void sub_811E7E4();
     void sub_811EE20();
     u8 sub_81219C4();

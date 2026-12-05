@@ -2889,8 +2889,8 @@ u16* Menu::sub_811E414(u16* oam) {
  *
  * Returns 0 while scrolling or with no scroll (state 0 or 2).
  */
-u8 Menu::sub_811E55C() {
-    u8 result = 0;
+int Menu::sub_811E55C() {
+    int result = 0;
 
     if (field_88->field_C == 0) {
         return 0;
@@ -2943,4 +2943,291 @@ u8 Menu::sub_811E55C() {
             break;
     }
     return result;
+}
+
+/**
+ * Updates the vertical scroll of a menu background (BG index) for its state field_C:
+ * - 1: scrolls by field_A a frame towards vofs field_6, then state 2 (with field_6 0: counts vofs
+ *   up until it passes field_A)
+ * - 2: sets vofs to field_8 and state 3. The first time (field_D 0) it turns the BG on in field_17E
+ *   (DISPCNT) and sets field_D; afterwards, with vofs 0, it turns the BG off and goes to state 0
+ *   (returns 1). Otherwise it sets the BG's BGCNT from the tilemap field_4 (priority 2, char base
+ *   2 when the tilemap is above 0x8000)
+ * - 3: scrolls by field_B a frame towards vofs 0, then state 0 (returns 1)
+ *
+ * Returns 1 when the background went to state 0, otherwise 0.
+ */
+u8 Menu::sub_811E684(MenuBackground* background, u8 index) {
+    u8 result = 0;
+
+    switch (background->field_C) {
+        case 1:
+            if (background->field_6 == 0) {
+                if (++background->vofs > background->field_A) {
+                    background->field_C = 2;
+                }
+            } else if ((background->field_6 < 0 && background->vofs > background->field_6)
+                       || (background->field_6 > 0 && background->vofs < background->field_6)) {
+                background->vofs += background->field_A;
+                if ((background->field_6 < 0 && background->vofs < background->field_6)
+                    || (background->field_6 > 0 && background->vofs > background->field_6)) {
+                    background->vofs = background->field_6;
+                }
+            } else {
+                background->field_C = 2;
+            }
+            break;
+        case 2: {
+            u16 charBase = background->field_4 > 0x8000 ? 0x8000 : 0;
+
+            background->field_C = 3;
+            background->vofs = background->field_8;
+            if (background->field_D != 0) {
+                if (background->vofs == 0 && (field_17E & (DISPCNT_BG0_ON << index))) {
+                    field_17E -= DISPCNT_BG0_ON << index;
+                    background->field_C = 0;
+                    result = 1;
+                    break;
+                }
+            } else {
+                field_17E |= DISPCNT_BG0_ON << index;
+                background->field_D = 1;
+            }
+            (&BUFFER_REG_BG0CNT)[index] = BGCNT_SCREENBASE(background->field_4 / 0x800)
+                                          | BGCNT_PRIORITY(2) | BGCNT_CHARBASE(charBase / 0x4000);
+            break;
+        }
+        case 3:
+            if ((background->field_8 > 0 && background->vofs > 0)
+                || (background->field_8 < 0 && background->vofs < 0)) {
+                background->vofs += background->field_B;
+                if ((background->field_8 > 0 && background->vofs <= 0)
+                    || (background->field_8 < 0 && background->vofs >= 0)) {
+                    background->vofs = 0;
+                }
+            } else {
+                background->field_C = 0;
+                result = 1;
+            }
+            break;
+    }
+    return result;
+}
+
+/**
+ * Updates the menu backgrounds for the background state field_14F:
+ * - 0-4: sets the scroll of the backgrounds field_88[0-2], the BGCNTs and field_17E (DISPCNT) for
+ *   that state (4: also BG0 with flag 0x226), then clears field_154
+ * - 6, 8, 10, 12: one step of a transition: counts field_155, scrolls field_88[0] (sub_811E55C) and
+ *   field_88[1-2] (and field_88[3] with flag 0x226 in 12) (sub_811E684), and sets window 0's height
+ *   from field_88[1]'s vofs. When sub_811E55C reports the end, it goes to state 1, 2, 3 or 4
+ *   (8 and 10 also set up the windows and the V-Blank callback sub_8121B14), or back to state 0
+ *   (12 also clears VRAM 0x06008000-0x0600F7FF and sets field_152)
+ * Then copies the scroll of field_88 (field_88[3] only with flag 0x226) and field_17E to the
+ * buffered registers.
+ */
+void Menu::sub_811E7E4() {
+    int result;
+    u16 height;
+    s16 vofs;
+
+    switch (field_14F) {
+        case 0:
+            field_88[2].hofs = 0;
+            field_88[2].vofs = 0;
+            field_88[1].hofs = 0;
+            field_88[1].vofs = 0;
+            field_88[0].hofs = 0;
+            field_88[0].vofs = 96;
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_1C8[1] >> 11) | BGCNT_PRIORITY(2);
+            BUFFER_REG_BG0CNT = 0x1A08;
+            field_17E = 0x1D40;
+            field_154 = 0;
+            break;
+        case 6:
+            field_155++;
+            result = sub_811E55C();
+            sub_811E684(&field_88[1], 2);
+            sub_811E684(&field_88[2], 1);
+            vofs = field_88[1].vofs;
+            height = vofs < 0 ? -vofs : vofs;
+            if (vofs <= 0) {
+                BUFFER_REG_WIN0V = height;
+            } else {
+                BUFFER_REG_WIN0V = (160 - height) << 8 | 160;
+            }
+            switch (result) {
+                case 1:
+                    field_14F = 1;
+                    field_17E = 0x1F40;
+                    break;
+                case 2:
+                    field_14F = 0;
+                    field_17E = 0x1D40;
+                    break;
+            }
+            break;
+        case 1:
+            field_88[2].hofs = 0;
+            field_88[2].vofs = 0;
+            field_88[1].hofs = 0;
+            field_88[1].vofs = 0;
+            field_88[0].hofs = 0;
+            field_88[0].vofs = 0;
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_88[1].field_4 >> 11) | BGCNT_PRIORITY(2);
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_88[2].field_4 >> 11) | BGCNT_PRIORITY(2);
+            field_17E = 0x1F40;
+            field_154 = 0;
+            break;
+        case 8:
+            field_155++;
+            result = sub_811E55C();
+            sub_811E684(&field_88[1], 2);
+            sub_811E684(&field_88[2], 1);
+            vofs = field_88[1].vofs;
+            height = vofs < 0 ? -vofs : vofs;
+            if (vofs <= 0) {
+                BUFFER_REG_WIN0V = height;
+            } else {
+                BUFFER_REG_WIN0V = (160 - height) << 8 | 160;
+            }
+            switch (result) {
+                case 1:
+                    field_14F = 2;
+                    BUFFER_REG_WIN0H = 0x849;
+                    BUFFER_REG_WIN0V = 0x1051;
+                    BUFFER_REG_WIN1H = 80;
+                    BUFFER_REG_WIN1V = 89;
+                    BUFFER_REG_WININ = 0xF19;
+                    BUFFER_REG_WINOUT = 0x1F1F;
+                    field_17E = 0x7F40;
+                    runtime_install_interrupt_callback(2, sub_8121B14);
+                    REG_IME = 0;
+                    BUFFER_REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
+                    REG_IE |= INTR_FLAG_VBLANK;
+                    REG_IF |= INTR_FLAG_VBLANK;
+                    REG_IME = 1;
+                    break;
+                case 2:
+                    field_14F = 0;
+                    field_17E = 0x1D40;
+                    break;
+            }
+            break;
+        case 10:
+            field_155++;
+            result = sub_811E55C();
+            sub_811E684(&field_88[1], 2);
+            sub_811E684(&field_88[2], 1);
+            vofs = field_88[1].vofs;
+            height = vofs < 0 ? -vofs : vofs;
+            if (vofs <= 0) {
+                BUFFER_REG_WIN0V = height;
+            } else {
+                BUFFER_REG_WIN0V = (160 - height) << 8 | 160;
+            }
+            switch (result) {
+                case 1:
+                    field_14F = 3;
+                    BUFFER_REG_WIN0H = 0x849;
+                    BUFFER_REG_WIN0V = 0x1051;
+                    BUFFER_REG_WIN1H = 80;
+                    BUFFER_REG_WIN1V = 89;
+                    BUFFER_REG_WININ = 0xF19;
+                    BUFFER_REG_WINOUT = 0x1F1F;
+                    field_17E = 0x7F40;
+                    runtime_install_interrupt_callback(2, sub_8121B14);
+                    REG_IME = 0;
+                    BUFFER_REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
+                    REG_IE |= INTR_FLAG_VBLANK;
+                    REG_IF |= INTR_FLAG_VBLANK;
+                    REG_IME = 1;
+                    break;
+                case 2:
+                    field_14F = 0;
+                    field_17E = 0x1D40;
+                    break;
+            }
+            break;
+        case 2:
+        case 3:
+            field_88[2].hofs = 0;
+            field_88[2].vofs = 0;
+            field_88[1].hofs = 0;
+            field_88[1].vofs = 0;
+            field_88[0].hofs = 0;
+            field_88[0].vofs = 0;
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_88[1].field_4 >> 11) | BGCNT_PRIORITY(2);
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_88[2].field_4 >> 11) | BGCNT_PRIORITY(2);
+            field_17E = 0x7F40;
+            field_154 = 0;
+            break;
+        case 12:
+            field_155++;
+            result = sub_811E55C();
+            sub_811E684(&field_88[1], 2);
+            sub_811E684(&field_88[2], 1);
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+                sub_811E684(&field_88[3], 0);
+            }
+            vofs = field_88[1].vofs;
+            height = vofs < 0 ? -vofs : vofs;
+            if (vofs <= 0) {
+                BUFFER_REG_WIN0V = height;
+            } else {
+                BUFFER_REG_WIN0V = (160 - height) << 8 | 160;
+            }
+            switch (result) {
+                case 1:
+                    field_14F = 4;
+                    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+                        field_17E = 0x1F40;
+                    } else {
+                        field_17E = 0x1E40;
+                    }
+                    break;
+                case 2:
+                    field_14F = 0;
+                    dword_3001034(0, (void*)(VRAM + 0x8000), 0x7800);
+                    field_152 = 1;
+                    field_17E = 0x1D40;
+                    break;
+            }
+            break;
+        case 4:
+            field_88[2].hofs = 0;
+            field_88[2].vofs = 0;
+            field_88[1].hofs = 0;
+            field_88[1].vofs = 0;
+            field_88[0].hofs = 0;
+            field_88[0].vofs = 0;
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE(field_1C8[0] >> 11) | BGCNT_PRIORITY(3);
+            BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_88[1].field_4 / 0x800 & 0x1F) | BGCNT_PRIORITY(2)
+                                | BGCNT_CHARBASE(2);
+            BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_88[2].field_4 / 0x800 & 0x1F) | BGCNT_PRIORITY(2)
+                                | BGCNT_CHARBASE(2);
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+                BUFFER_REG_BG0CNT = BGCNT_SCREENBASE(field_88[3].field_4 / 0x800 & 0x1F)
+                                    | BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2);
+                field_17E = 0x1F40;
+            } else {
+                field_17E = 0x1E40;
+            }
+            field_154 = 0;
+            break;
+    }
+    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x226)) {
+        BUFFER_REG_BG0HOFS = (u8)field_88[3].hofs;
+        BUFFER_REG_BG0VOFS = (u8)field_88[3].vofs;
+    }
+    BUFFER_REG_BG1HOFS = (u8)field_88[2].hofs;
+    BUFFER_REG_BG1VOFS = (u8)field_88[2].vofs;
+    BUFFER_REG_BG2HOFS = (u8)field_88[1].hofs;
+    BUFFER_REG_BG2VOFS = (u8)field_88[1].vofs;
+    BUFFER_REG_BG3HOFS = (u8)field_88[0].hofs;
+    BUFFER_REG_BG3VOFS = (u8)field_88[0].vofs;
+    BUFFER_REG_DISPCNT = field_17E;
 }
