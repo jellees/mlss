@@ -74,7 +74,7 @@ struct GameState {
     u32 field_884;
     u16 field_888_0 : 1;
     u16 isGameBoyPlayer : 2; // Keep an eye on this, is probably an enum.
-    u16 field_888_3 : 1;
+    u32 field_888_3 : 1;
     u16 field_888_4 : 1;
     u16 field_888_5 : 1;
     u16 field_888_6 : 1;

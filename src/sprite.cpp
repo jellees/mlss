@@ -559,7 +559,8 @@ struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg
             p = cursor;
 
             if (!sprite->field_28_11) {
-                u16* base = &gGameState.oamBuffers[gGameState.field_888_3][0].affineParam;
+                u8 buffer = gGameState.field_888_3;
+                u16* base = &gGameState.oamBuffers[buffer][0].affineParam;
 
                 for (i = 0; i < 4; i++) {
                     if (matrices[i] != -1) {

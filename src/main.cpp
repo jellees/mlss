@@ -148,7 +148,6 @@ void AgbMain(void) {
     }
 }
 
-// not matching
 void sub_8017E34(void) {
     u32 temp_r1;
     s32 var_r5;
@@ -206,7 +205,6 @@ void sub_8017E34(void) {
     }
 
     if (!gGameState.field_888_4) {
-        // TODO: field_888_3 needs to be u32 to match this function, but doing so breaks sprite_draw
         gGameState.field_888_3 ^= gGameState.field_888_5;
         gGameState.oamCursor = (u16*)gGameState.oamBuffers[gGameState.field_888_3];
         var_r12 = gGameState.oamCursor;
