@@ -52,6 +52,47 @@ struct MenuBackground {
 };
 
 // Renderer process of the menu ("TMDR").
+// "MEVD", 12 entries at Menu::field_158. Positions are 24.8 fixed point.
+struct MenuEventData {
+    struct Sprite* field_0;
+    // Copy of the sprite's state (sub_81210D4)
+    u16 field_4;
+    u16 field_6;
+    u16 field_8; // SPRITE_ID
+    u16 field_A;
+    u8 field_C;
+    u8 field_D;
+    u8 field_E;
+    u8 field_F;
+    u8 field_10_0 : 1;
+    u8 field_10_1 : 1;
+    u8 field_10_2 : 1;
+    u8 field_10_3 : 2;
+    u8 field_10_5 : 2;
+    u16 field_10_7 : 2; // u16: crosses the byte
+    u8 field_10_9 : 2;
+    u16 field_12;
+    s32 field_14;
+    s32 field_18;
+    s32 field_1C;
+    s32 field_20;
+    s32 field_24;
+    s32 field_28;
+    s16 field_2C;
+    s16 field_2E;
+    u16 field_30;
+    u16 field_32;
+    u8 field_34; // Angle
+    u8 pad35;
+    s16 field_36;
+    s16 field_38;
+    u16 field_3A;
+    u8 field_3C_0 : 1;
+    u8 field_3C_1 : 2;
+    u8 field_3D;
+    u8 pad3E[2];
+};
+
 class MenuRenderer : public Process {
   public:
     MenuRenderer(u8 priority, char* label) : Process(priority, label) {
@@ -103,7 +144,7 @@ class Menu : public Process {
     u8 field_155;
     u8 field_156; // 1: fading, 2: fade paused near its end, 3: fading back (0: no fade)
     u8 pad157;
-    void* field_158; // "MEVD"
+    struct MenuEventData* field_158; // "MEVD"
     void* field_15C;
     u8 pad160[4];
     s16 field_164;
@@ -188,9 +229,23 @@ class Menu : public Process {
     void sub_811E7E4();
     void sub_811EE20();
     int sub_8120B80();
+    void sub_8120C54(u8 index, int mode, int relative, int x, int y, u16 speed);
+    u8 sub_8120E90(u8 index);
+    void sub_81210D4();
+    void sub_812182C(u16* tilemap, int x, int y, int width, int height, u16 tile, u8 increment);
+    u16 sub_81218B0(void* tiles);
+    void sub_81218C8();
+    void sub_81218D4();
+    int sub_81218E0();
+    void sub_81218E4(u8 index, int animation, int frame);
+    void sub_8121910(u8 index, int spriteId);
+    u8 sub_8121970();
+    void sub_812198C(u8 index, int spriteId);
     u8 sub_81219C4();
     void sub_81219EC();
     void sub_8121A20();
+    void sub_8121A74(s16 vofs, u8 window);
+    static void sub_8121B14();
     u16* sub_8121ABC(u16* oam);
 };
 

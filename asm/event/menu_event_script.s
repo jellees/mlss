@@ -1090,12 +1090,12 @@ sub_80FA104:
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
-	bl sub_8121910
+	bl sub_8121910__4MenuUci
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x08]
 	movs r3, #0x00
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldrb r1, [r4, #0x00]
 	adds r0, r5, #0x0
 	bl sub_80F95FC
@@ -1207,7 +1207,7 @@ _080FA1EA:
 	adds r1, r7, #0x0
 	adds r2, r4, #0x0
 	adds r3, r6, #0x0
-	bl sub_8120C54
+	bl sub_8120C54__4MenuUciiiiUs
 	mov r2, r8
 	adds r2, #0xA0
 	ldrh r1, [r2, #0x00]
@@ -1933,7 +1933,7 @@ sub_80FA734:
 	str r1, [sp, #0x008]
 	adds r1, r4, #0x0
 	movs r3, #0x01
-	bl sub_8120C54
+	bl sub_8120C54__4MenuUciiiiUs
 	movs r0, #0xA0
 	add r8, r0
 	mov r3, r8
@@ -1959,11 +1959,11 @@ sub_80FA7A0:
 	b _080FA7BC
 _080FA7AE:
 	ldr r0, [r0, #0x14]
-	bl sub_81218C8
+	bl sub_81218C8__4Menu
 	b _080FA7BC
 _080FA7B6:
 	ldr r0, [r0, #0x14]
-	bl sub_81218D4
+	bl sub_81218D4__4Menu
 _080FA7BC:
 	movs r0, #0x01
 	pop {r1}
@@ -2099,7 +2099,7 @@ sub_80FA8A4:
 	adds r2, #0x24
 	ldrb r2, [r2, #0x00]
 	ldr r3, [r4, #0x04]
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldr r0, [r6, #0x14]
 	ldr r1, [r4, #0x00]
 	adds r0, r0, r5
@@ -2141,7 +2141,7 @@ sub_80FA908:
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
 	ldr r3, [r4, #0x08]
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldr r0, [r5, #0x14]
 	ldr r1, [r4, #0x00]
 	movs r6, #0xAC
@@ -2188,7 +2188,7 @@ sub_80FA960:
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
 	movs r3, #0x00
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldr r0, [r5, #0x14]
 	ldr r1, [r4, #0x00]
 	movs r2, #0xAC
@@ -2237,12 +2237,12 @@ sub_80FA9C4:
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
-	bl sub_8121910
+	bl sub_8121910__4MenuUci
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x08]
 	ldr r3, [r4, #0x0C]
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldrb r1, [r4, #0x00]
 	adds r0, r5, #0x0
 	bl sub_80F95FC
@@ -2300,7 +2300,7 @@ sub_80FAA34:
 	ldr r2, [r5, #0x00]
 	ldr r3, [r5, #0x04]
 	adds r1, r4, #0x0
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldr r0, [r6, #0x14]
 	movs r1, #0xAC
 	lsls r1, r1, #0x01
@@ -2357,7 +2357,7 @@ sub_80FAAA0:
 	ldr r2, [r6, #0x00]
 	adds r1, r4, #0x0
 	movs r3, #0x00
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	ldr r0, [r5, #0x14]
 	movs r1, #0xAC
 	lsls r1, r1, #0x01
@@ -2417,12 +2417,12 @@ sub_80FAB18:
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x00]
 	adds r1, r4, #0x0
-	bl sub_8121910
+	bl sub_8121910__4MenuUci
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x04]
 	ldr r3, [r6, #0x08]
 	adds r1, r4, #0x0
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
 	bl sub_80F95FC
@@ -2483,12 +2483,12 @@ sub_80FAB9C:
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x00]
 	adds r1, r4, #0x0
-	bl sub_8121910
+	bl sub_8121910__4MenuUci
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x04]
 	adds r1, r4, #0x0
 	movs r3, #0x00
-	bl sub_81218E4
+	bl sub_81218E4__4MenuUcii
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
 	bl sub_80F95FC
@@ -2889,7 +2889,7 @@ sub_80FAEC4:
 	lsls r1, r2, #0x18
 	lsrs r1, r1, #0x18
 	ldr r0, [r0, #0x14]
-	bl sub_8120E90
+	bl sub_8120E90__4MenuUc
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01

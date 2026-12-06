@@ -505,7 +505,6 @@ struct struc_16 {
 void sub_8017E34(void);
 void sub_8018218(void*, void*, size_t, int, int);
 void runtime_install_interrupt_callback(int, void (*)(void));
-void sub_8121B14(void); // V-Blank callback of the menu (set by Menu::sub_811E7E4)
 void sub_80193B4(int, u8, u8);
 void sub_8019460(int, u8, u8);
 void sub_8019508(u8, u8);
