@@ -32,11 +32,23 @@ struct KeyInput {
     u8 repeatTimers[10]; // Per key countdown to the next repeat
 };
 
+struct GameState_4 {
+    void *field_0;
+    void *field_4;
+    u32 field_8_0:19;
+    u32 field_A_3:1;
+    u32 field_A_4:1;
+    u32 field_A_5:1;
+    u8 padB[0xC - 0xB];
+    u32 field_C;
+};
+
 struct GameState {
     u16 field_0;
     u16 field_2;
-    u32 field_4;
-    u8 gap8[4];
+    struct GameState_4* field_4;
+    u8 field_8;
+    u8 gap8[3];
     struct Process* startProcessLink;
     struct Process* nextProcess;
     struct Process* currentProcess;
@@ -51,7 +63,8 @@ struct GameState {
     u16 field_78_10 : 2;
     u16 field_78_12 : 1;
     u16 field_78_13 : 1;
-    u16 field_78_14 : 2;
+    u16 field_78_14 : 1;
+    u16 field_78_15 : 1;
     u16 field_7A; // Flags set and cleared by sub_80EAB20
     u16 field_7C; // Flags set by sub_80EAB20
     u8 pad7E[0x2];
@@ -66,23 +79,31 @@ struct GameState {
     u16 field_888_5 : 1;
     u16 field_888_6 : 1;
     u16 field_888_7 : 1;
-    u16 field_889 : 8;
-    s32 field_88A_0 : 3;
+    u16 field_889_0 : 1;
+    u32 field_889_1 : 4;
+    u16 field_889_5 : 4;
+    u16 field_88A_1 : 1;
+    s32 field_88A_2 : 1;
     s32 field_88A_3 : 1;
     u32 field_88A_4 : 1;
     u32 field_88A_5 : 1;
-    s32 field_88A_6 : 2;
+    s32 field_88A_6 : 1;
+    s32 field_88A_7 : 1;
     u32 rumbleEnabled : 1;
     u32 field_88B_1 : 7;
     u8 field_88C_0 : 1;
-    u8 field_88C_1 : 7;
+    u8 field_88C_1 : 2;
+    u8 field_88C_3 : 5;
     u8 pad2[0xF];
     u16 field_89C;
     u8 pad2_2[0x22];
     u8 field_8C0;
     u8 field_8C1; // Frame step (sub_803E070)
-    u8 pad3[0xE];
-    void* field_8D0;
+    u8 pad2_3[0x2];
+    void (*field_8C4)();
+    void (*field_8C8)();
+    void (*field_8CC)();
+    void (*field_8D0)();
 };
 
 // RoomHeader::flags
@@ -166,12 +187,13 @@ struct struc_203FFF8 {
     u32 field_0;
     u8 field_4;
     u8 field_5;
-    u8 field_6;
+    u8 field_6 : 7;
+    u8 field_6_7 : 1;
     u8 field_7_0 : 2;
     u8 field_7_2 : 1;
     u8 field_7_3 : 1;
     u8 field_7_4 : 3;
-    u8 field_7_7 : 1;
+    u32 field_7_7 : 1; // TODO: either this or isGameBoyPlayer is u32
 };
 
 struct LoadMenuItem {
@@ -709,7 +731,6 @@ void sub_8122BFC(void);
 u16 sub_8199624(struct struc_15*);
 void sub_8199D5C(struct struc_15*, int, u8, int);
 void sub_8199D78(struct struc_15*, void*, int, u8, u8, int, int, int, int, int);
-void SoftResetRom(int);
 
 // EWRAM
 // These have likely their address defined by hand as they are at the end of EWRAM. We should find a
@@ -722,6 +743,7 @@ extern struct struc_203FFF8 stru_203FFF8;
 extern u16 word_203FFC4[];
 
 // IWRAM
+extern void (*gIntrTable[])(void);
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct struc_83BD844 gBadges[];
@@ -737,6 +759,7 @@ extern struct FieldManager* dword_3000D7C;
 extern u16* dword_3000FE4; // The two pointers to the WIN0H table of the suitcase menu
 extern u16* dword_3000FE8;
 extern struct struc_3000D44* dword_3000D44;
+extern s32 gUnk_03000D0C;
 extern u16 word_2000272;
 extern u8 byte_3000C24;
 extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
@@ -810,6 +833,7 @@ extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unuse
 extern u32 dword_86527F4[]; // Archive: offsets from its start
 extern u32 dword_8A57994[]; // Archive of menu graphics: offsets from its start
 extern int loc_8198220();
+extern int loc_8198220_2();
 // ARM routines in ROM that sprite_routines_copy copies to IWRAM (gOamNodesSort, gOamNodesCopy,
 // gOamNodesReset)
 extern u8 arm_8000850[];
