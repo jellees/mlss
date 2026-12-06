@@ -435,34 +435,23 @@ s32 sub_80183A4(s32 arg0, void* arg1, u32 arg2, s32 arg3, s32 arg4) {
     return 1;
 }
 
-// (98.90%) https://decomp.me/scratch/lk4Xf
 s32 sub_80184F4(struct GameState_4* arg0) {
     s32 var_r3;
     s32 var_r4;
-    struct GameState_4* temp_r0;
-    struct GameState_4* temp_r1;
 
-    var_r3 = 0;
-    var_r4 = 0;
-    while (var_r3 < gGameState.field_8) {
-        if (gGameState.field_4[var_r4].field_4 == arg0) {
+    for (var_r3 = 0; var_r3 < gGameState.field_8; var_r3++) {
+        if (gGameState.field_4[var_r3].field_4 == arg0) {
             REG_IME = 0;
-            while (var_r3 < (gGameState.field_8 - 1)) {
-                temp_r1 = &gGameState.field_4[var_r4];
-                temp_r0 = &gGameState.field_4[var_r3 + 1];
-                *temp_r1 = *temp_r0;
-                var_r4 += 1;
-                var_r3 += 1;
+            for (var_r4 = var_r3 + 1; var_r3 < (gGameState.field_8 - 1); var_r4++) {
+                gGameState.field_4[var_r3] = gGameState.field_4[var_r4];
+                var_r3++;
             }
-            gGameState.field_4[var_r4].field_0 = 0;
-            gGameState.field_4[var_r4].field_4 = 0;
+            gGameState.field_4[var_r3].field_0 = 0;
+            gGameState.field_4[var_r3].field_4 = 0;
             gGameState.field_8 -= 1;
             REG_IME = 1;
             return 1;
         }
-
-        var_r4 += 1;
-        var_r3 += 1;
     }
 
     return 0;
