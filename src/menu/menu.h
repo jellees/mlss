@@ -187,6 +187,7 @@ class Menu : public Process {
     u8 sub_811E684(MenuBackground* background, u8 index);
     void sub_811E7E4();
     void sub_811EE20();
+    int sub_8120B80();
     u8 sub_81219C4();
     void sub_81219EC();
     void sub_8121A20();

@@ -3756,3 +3756,36 @@ void Menu::sub_811EE20() {
     }
     sub_8018218(field_220, (void*)0x600D000, 0x800, 32, 2);
 }
+
+/**
+ * Animates the suitcase opening while field_188 is set (called from update):
+ *  - WIN0V top follows the frame of the opening sprite field_38 (windowTops).
+ *  - Every 5th frame raises the EVB of BLDALPHA (field_14E) by 1, up to 8.
+ *  - Once the counter field_168 passes 16, BG0 scrolls by (field_168 - 16)^2 from 224. Once it
+ *    passes 26, it stops: field_156 = 0, BG0 gets its final BG0CNT, scroll 0, blending off.
+ *
+ * Declared int but returns nothing (the original pops the return address into r1).
+ */
+int Menu::sub_8120B80() {
+    u8 windowTops[20] = { 104, 100, 96, 92, 92, 92, 90, 84, 80, 70, 60, 52, 36, 16 };
+    int vofs = 224;
+    u16 range = windowTops[field_38->frame] << 8 | 160;
+    BUFFER_REG_WIN0V = range;
+    if (field_38->frame % 5 == 0) {
+        if (++field_14E > 8) {
+            field_14E = 8;
+        }
+        BUFFER_REG_BLDALPHA = field_14E << 8 | field_14D;
+    }
+    if (++field_168 > 16) {
+        vofs = (field_168 - 16) * (field_168 - 16) + 224;
+        if (vofs > 96 && field_168 > 26) {
+            field_156 = 0;
+            BUFFER_REG_BG0CNT = 0x1A08;
+            vofs = 0;
+            BUFFER_REG_BLDCNT = 0;
+            BUFFER_REG_BLDALPHA = 0;
+        }
+    }
+    BUFFER_REG_BG0VOFS = vofs;
+}
