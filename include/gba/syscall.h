@@ -13,9 +13,13 @@
 
 void SoftReset(u32 resetFlags);
 
+void SoftResetRom(u32 resetFlags);
+
 void RegisterRamReset(u32 resetFlags);
 
 void VBlankIntrWait(void);
+
+void IntrWait(s32 flagClear, s32 interruptFlags);
 
 u16 Sqrt(u32 num);
 
@@ -44,5 +48,9 @@ void RLUnCompWram(const void *src, void *dest);
 void RLUnCompVram(const void *src, void *dest);
 
 int MultiBoot(struct MultiBootParam *mp);
+
+void SoundBiasReset(void);
+
+void SoundBiasSet(void);
 
 #endif // GUARD_GBA_SYSCALL_H

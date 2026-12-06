@@ -36,6 +36,7 @@ SECTIONS
         asm/decompress.o(.text);
         asm/background_task.o(.text);
         asm/text08000850.o(.text);
+        asm/main.o(.text);
         src/heap.o(.text);
         asm/text08018E24.o(.text);
         src/background_task.o(.text);
