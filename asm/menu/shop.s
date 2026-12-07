@@ -117,7 +117,7 @@ _._4Shop:
 	adds r0, #0x06
 	strh r1, [r0, #0x00]
 	ldr r0, _0812AADC @ =0x0600D000
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	bl sprite_context_release__Fv
 	ldr r0, [r4, #0x24]
 	cmp r0, #0x00
@@ -5706,7 +5706,7 @@ _0812E33C:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _0812E35C:
 	ldr r3, [sp, #0x030]
 	ldrb r0, [r3, #0x00]
@@ -6344,7 +6344,7 @@ _0812E818:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _0812E838:
 	ldr r3, [sp, #0x030]
 	ldrb r0, [r3, #0x00]
@@ -6967,7 +6967,7 @@ _0812ECF0:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	b _0812EF0C
 _0812ED12:
 	.byte 0x48, 0x46, 0x02, 0x28, 0x43, 0xD1, 0x20, 0x4D, 0xF9, 0x6D, 0xA2, 0x22, 0x12, 0x01, 0x2B, 0x68

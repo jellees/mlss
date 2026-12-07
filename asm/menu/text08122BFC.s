@@ -279,7 +279,7 @@ _08122DBC:
 	adds r1, r1, r2
 	strb r0, [r1, #0x00]
 	movs r0, #0x00
-	bl sub_8018A4C
+	bl sub_8018A4C__FUi
 	add sp, #0x004
 	pop {r4, r5, r6, r7}
 	pop {r0}

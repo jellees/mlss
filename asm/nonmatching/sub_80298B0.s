@@ -49,7 +49,7 @@ _080298E6:
 _080298FA:
 	movs r0, #0x02
 	adds r1, r6, #0x0
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

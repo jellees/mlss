@@ -41,7 +41,7 @@ sub_812F5D8:
 	strb r0, [r2, #0x00]
 	movs r0, #0x00
 	bl sub_8019628
-	bl sub_8017E34
+	bl sub_8017E34__Fv
 	ldr r7, _0812F9D0 @ =0x03001034
 	movs r1, #0xC3
 	lsls r1, r1, #0x02
@@ -59131,7 +59131,7 @@ _08150C28:
 	movs r3, #0x01
 	str r3, [sp, #0x000]
 	movs r3, #0x10
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	add sp, #0x004
 	pop {r4, r5, r6}
 	pop {r0}
@@ -60348,7 +60348,7 @@ sub_8151650:
 	bl sub_8019628
 	movs r0, #0x02
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r3, _08151728 @ =0x04000208
 	movs r0, #0x00
 	strh r0, [r3, #0x00]
@@ -60371,7 +60371,7 @@ sub_8151650:
 	strh r0, [r3, #0x00]
 	movs r0, #0x04
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	adds r0, r4, #0x0
 	bl sub_8151BBC
 	ldr r1, _0815173C @ =0x00001F30
@@ -60385,7 +60385,7 @@ _081516AE:
 	ldr r5, _08151740 @ =0x03001014
 	ldr r0, [r5, #0x00]
 	adds r0, #0x04
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	ldr r1, _08151744 @ =0x00001CB4
 	adds r0, r4, r1
 	ldr r0, [r0, #0x00]
@@ -65134,10 +65134,10 @@ sub_8154D38:
 	strh r2, [r3, #0x00]
 	ldr r1, _08154F08 @ =0x081592ED
 	movs r0, #0x02
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r1, _08154F0C @ =0x0815928D
 	movs r0, #0x04
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	movs r1, #0x00
 	mov r0, r9
 	strh r1, [r0, #0x00]
@@ -70001,7 +70001,7 @@ sub_815A288:
 	bl sub_8019628
 	movs r0, #0x02
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r3, _0815A360 @ =0x04000208
 	movs r0, #0x00
 	strh r0, [r3, #0x00]
@@ -70024,7 +70024,7 @@ sub_815A288:
 	strh r0, [r3, #0x00]
 	movs r0, #0x04
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	adds r0, r4, #0x0
 	bl sub_815A5D0
 	ldr r1, _0815A374 @ =0x00001CB8
@@ -75355,10 +75355,10 @@ sub_815DC94:
 	strh r0, [r1, #0x00]
 	ldr r1, _0815DE20 @ =0x08159A91
 	movs r0, #0x02
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r1, _0815DE24 @ =0x08159BD9
 	movs r0, #0x04
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	movs r0, #0x00
 	mov r2, r9
 	strh r0, [r2, #0x00]
@@ -76012,7 +76012,7 @@ _0815E4EC:
 	movs r0, #0x04
 	str r2, [sp, #0x004]
 	str r3, [sp, #0x008]
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r3, [sp, #0x008]
 	strh r7, [r3, #0x00]
 	ldr r2, [sp, #0x004]
@@ -80108,7 +80108,7 @@ _081613EC:
 	strh r5, [r0, #0x00]
 	ldr r1, _081614C4 @ =0x081615E5
 	movs r0, #0x02
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r0, [r7, #0x00]
 	adds r0, #0x01
 	str r0, [r7, #0x00]
@@ -84371,7 +84371,7 @@ sub_8163DB8:
 	mov r1, r8
 	adds r2, r6, #0x0
 	movs r3, #0x10
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	adds r0, r4, #0x0
 	bl heap_free__FPv
 	add sp, #0x004
@@ -86209,7 +86209,7 @@ sub_816504C:
 	bl sub_8164B58
 	adds r5, r0, #0x0
 	ldr r0, [r4, #0x38]
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x38]
 	movs r2, #0x00
@@ -86217,7 +86217,7 @@ sub_816504C:
 	movs r2, #0xC0
 	lsls r2, r2, #0x06
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	adds r0, r5, #0x0
 	add sp, #0x004
 	pop {r4, r5}
@@ -86255,7 +86255,7 @@ sub_81650A8:
 	cmp r4, #0x00
 	beq _081650D2
 	ldr r0, [r5, #0x38]
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	ldr r0, [r5, #0x20]
 	ldr r1, [r5, #0x38]
 	movs r2, #0x00
@@ -86263,7 +86263,7 @@ sub_81650A8:
 	movs r2, #0xC0
 	lsls r2, r2, #0x06
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _081650D2:
 	add sp, #0x004
 	pop {r4, r5}
@@ -86276,7 +86276,7 @@ sub_81650DC:
 	add sp, #-0x004
 	adds r4, r0, #0x0
 	ldr r0, [r4, #0x38]
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x38]
 	movs r2, #0xC0
@@ -86284,7 +86284,7 @@ sub_81650DC:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	add sp, #0x004
 	pop {r4}
 	pop {r0}
@@ -86512,7 +86512,7 @@ sub_8165420:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	ldr r1, [r4, #0x2C]
 	ldr r0, [r4, #0x24]
 	strh r0, [r1, #0x00]
@@ -91720,7 +91720,7 @@ _08169C98:
 	str r5, [r0, #0x00]
 	ldr r1, _08169D04 @ =0x0816B385
 	movs r0, #0x02
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r1, _08169CE0 @ =0x02000080
 	movs r0, #0x00
 	strh r0, [r1, #0x00]
@@ -91758,7 +91758,7 @@ sub_8169D10:
 	str r0, [r4, #0x18]
 	movs r0, #0x02
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r1, _08169DF8 @ =0x040000BA
 	movs r0, #0x00
 	strh r0, [r1, #0x00]

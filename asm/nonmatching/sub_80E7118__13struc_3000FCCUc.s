@@ -80,7 +80,7 @@ _080E7152:
 	adds r1, r3, r5
 	str r6, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _080E71B0:
 	mov r0, r8
 	adds r0, #0x01

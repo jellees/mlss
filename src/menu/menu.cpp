@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "common.h"
+#include "main.h"
 #include "sprite.h"
 #include "heap.h"
 #include "event/event.h"

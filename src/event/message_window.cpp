@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "main.h"
 #include "heap.h"
 #include "sprite.h"
 #include "event/message_window.h"

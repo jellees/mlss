@@ -1134,7 +1134,7 @@ sub_801BC40:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _0801BC6E:
 	adds r3, r6, #0x0
 	adds r3, #0x28
@@ -1360,7 +1360,7 @@ __4BGBMUsUsUc:
 	movs r2, #0xA0
 	lsls r2, r2, #0x07
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	adds r0, r5, #0x0
 	add sp, #0x004
 	pop {r3, r4, r5}
@@ -2752,7 +2752,7 @@ sub_801DB58:
 	movs r4, #0x00
 	str r4, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	movs r0, #0x01
 	mov r9, r0
 	strh r0, [r6, #0x00]
@@ -2765,7 +2765,7 @@ sub_801DB58:
 	str r4, [sp, #0x000]
 	mov r2, r8
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	mov r0, r9
 	strh r0, [r6, #0x00]
 	strh r4, [r6, #0x00]
@@ -2779,7 +2779,7 @@ sub_801DB58:
 	str r4, [sp, #0x000]
 	mov r2, r8
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	mov r0, r9
 	strh r0, [r6, #0x00]
 	strh r4, [r6, #0x00]
@@ -2793,7 +2793,7 @@ sub_801DB58:
 	str r4, [sp, #0x000]
 	mov r2, r8
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	mov r0, r9
 	strh r0, [r6, #0x00]
 	add sp, #0x004
@@ -3190,7 +3190,7 @@ _0801DEA0:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	add sp, #0x004
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -3213,26 +3213,26 @@ _._4BGBM:
 	movs r1, #0xC0
 	lsls r1, r1, #0x13
 	adds r0, r0, r1
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	movs r5, #0x01
 	strh r5, [r4, #0x00]
 	strh r6, [r4, #0x00]
 	ldrh r0, [r7, #0x0C]
 	ldr r1, _0801DFA4 @ =0x06001400
 	adds r0, r0, r1
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	strh r5, [r4, #0x00]
 	strh r6, [r4, #0x00]
 	ldrh r0, [r7, #0x0C]
 	ldr r1, _0801DFA8 @ =0x06002800
 	adds r0, r0, r1
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	strh r5, [r4, #0x00]
 	strh r6, [r4, #0x00]
 	ldrh r0, [r7, #0x0C]
 	ldr r1, _0801DFAC @ =0x06003C00
 	adds r0, r0, r1
-	bl sub_80184F4
+	bl sub_80184F4__FPv
 	strh r5, [r4, #0x00]
 	ldr r0, [r7, #0x18]
 	cmp r0, #0x00

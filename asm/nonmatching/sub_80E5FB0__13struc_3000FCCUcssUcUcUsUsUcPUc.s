@@ -436,7 +436,7 @@ _080E62E4:
 	str r0, [sp, #0x000]
 	mov r0, r8
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	b _080E6348
 _080E631C: .4byte 0x03001034
 _080E6320: .4byte 0x000001B3

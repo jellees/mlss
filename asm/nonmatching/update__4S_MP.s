@@ -93,7 +93,7 @@ _08057F22:
 	movs r4, #0x00
 	str r4, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	strb r4, [r5, #0x00]
 _08057F46:
 	add sp, #0x004

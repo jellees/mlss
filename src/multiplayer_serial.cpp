@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "main.h"
 #include "multiplayer_serial.h"
 
 void multiplayer_serial_interrupt(void) {

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "main.h"
 #include "decompress.h"
 #include "heap.h"
 #include "process.h"

@@ -41,7 +41,7 @@ sub_8054378:
 	subs r1, #0x54
 	movs r0, #0x00
 	strh r0, [r1, #0x00]
-	bl sub_8017E34
+	bl sub_8017E34__Fv
 	ldr r1, _08054408 @ =0x084F4740
 	lsls r0, r7, #0x02
 	adds r0, r0, r1

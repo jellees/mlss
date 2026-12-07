@@ -22,7 +22,7 @@ Init: @ 0x080000C0
 	ldr r1, =INTR_VECTOR
 	adr r0, IntrMain
 	str r0, [r1]
-	ldr r1, =AgbMain
+	ldr r1, =AgbMain__Fv
 	mov lr, pc
 	bx r1
 	b Init

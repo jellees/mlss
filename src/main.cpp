@@ -5,17 +5,9 @@
 #include "game_boy_player.h"
 #include "game_mode.h"
 #include "heap.h"
+#include "main.h"
 #include "system_screens.h"
 #include "title_screen.h"
-
-void sub_8018080(void);
-void nullsub_16();
-void sub_8018920(u16 arg0, u32 arg1);
-void sub_8018170(void);
-void sub_801859C(void);
-void sub_80187A8(void);
-void reset_game_80189C4(void);
-void sub_8018A68(void);
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -674,7 +666,7 @@ void sub_8018AEC(void) {
     }
 }
 
-void nullsub_16() {
+void nullsub_16(void) {
     return;
 }
 

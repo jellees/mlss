@@ -2334,7 +2334,7 @@ btl_80FC310: @ 080FC310
 	adds r0, r0, r1
 	ldr r1, [r0, #0x00]
 	movs r0, #0x02
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r0, [r4, #0x00]
 	ldr r4, [r0, #0x78]
 	cmp r4, #0x00
@@ -2635,7 +2635,7 @@ btl_80FC5C0: @ 080FC5C0
 	add sp, #-0x004
 	mov r0, sp
 	bl sub_8199470
-	bl sub_8018818
+	bl sub_8018818__Fv
 	ldr r4, _080FC65C @ =0x0300034C
 	adds r2, r4, #0x0
 	adds r2, #0x79
@@ -2964,7 +2964,7 @@ _080FC852:
 	bne _080FC878
 	movs r0, #0x03
 	movs r1, #0x00
-	bl runtime_install_interrupt_callback
+	bl runtime_install_interrupt_callback__FiPFv_v
 	ldr r0, _080FC8A0 @ =0x03000FE0
 	str r4, [r0, #0x00]
 _080FC878:
@@ -30446,7 +30446,7 @@ sub_810A984:
 	lsls r2, r2, #0x01
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	ldr r0, [r4, #0x00]
 	movs r3, #0xAF
 	lsls r3, r3, #0x02
@@ -30476,7 +30476,7 @@ _0810A9D8:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _0810A9FC:
 	ldr r0, _0810AA20 @ =0x03000FD8
 	ldr r1, [r0, #0x00]
@@ -34511,7 +34511,7 @@ sub_810CB04:
 	lsls r2, r2, #0x02
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	cmp r4, #0x01
 	beq _0810CB74
 	cmp r4, #0x01
@@ -35172,7 +35172,7 @@ sub_810D098:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 	b _0810D10A
 _0810D0D0: .4byte 0x03000FD8
 _0810D0D4: .4byte 0x03000FDC
@@ -35198,7 +35198,7 @@ _0810D0E0:
 	movs r3, #0x00
 	str r3, [sp, #0x000]
 	movs r3, #0x20
-	bl sub_8018218
+	bl sub_8018218__FPvT0Ulii
 _0810D10A:
 	add sp, #0x004
 	pop {r0}
