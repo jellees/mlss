@@ -547,8 +547,6 @@ void sub_8018E24(void);
 void sub_8018FC4(void);
 void sub_8019694(void);
 void sub_80196BC(void);
-void sub_08019F24(void);
-void sub_0801A2A0(void);
 s32 sub_8057568(void);
 u8 sub_81233B4(void);
 void copy_callarm_fill_memory(void (*buffer)(void));
