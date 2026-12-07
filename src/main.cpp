@@ -17,30 +17,21 @@ void sub_80187A8(void);
 void reset_game_80189C4(void);
 void sub_8018A68(void);
 
-extern void sub_8018FC4(void);
-extern void sub_8019694(void);
-extern void sub_80196BC(void);
-extern void sub_8019F24(void);
-extern void sub_801A2A0(void);
+struct Unk_0839EC6C {
+    u16 unk0;
+    u16 unk2;
+};
+// Keys whose repeat timers sub_8018920 updates, two at a time.
+struct Unk_0839EC6C gUnk_0839EC6C[] = {
+    { DPAD_UP | DPAD_DOWN, DPAD_RIGHT | DPAD_LEFT },
+    { A_BUTTON, B_BUTTON },
+    { START_BUTTON, SELECT_BUTTON },
+    { L_BUTTON, R_BUTTON },
+};
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
 extern u8 gIntrMainBuf[];
-extern u8 gUnk_081DD790[]; // "VBCP"
-extern u8 gUnk_081DD798[]; // "MATH"
-extern u8 gUnk_081DD7A0[]; // "CLEA"
-extern u8 gUnk_081DD7A8[]; // "RAND"
-extern u8 gUnk_081DD7B0[]; // "MBER"
-extern u8 gUnk_081DD7B8[]; // "OPEN"
-extern u8 gUnk_081DD7C0[]; // "GBS "
-
-extern void sub_8018E24();
-extern void sub_8199498(...);
-extern u8 sub_81233B4(...);
-extern s32 sub_8057568();
-extern void sub_81DD76C();
-extern void IntrMain();
-extern void copy_callarm_fill_memory(...);
 
 void AgbMain(void) {
     s32 var_r7;
@@ -69,7 +60,7 @@ void AgbMain(void) {
     gGameState.field_8C4 = &nullsub_16;
     INTR_VECTOR = &gIntrMainBuf;
     heap_init();
-    gGameState.field_4 = (struct GameState_4*)operator new[](0x800, 1, (char*)&gUnk_081DD790, 0);
+    gGameState.field_4 = (struct GameState_4*)operator new[](0x800, 1, "VBCP", 0);
     CpuFill32(0, gGameState.field_4, 0x800);
 
     var_r6 = (u64*)&gGameState.oamBuffers[0][0];
@@ -87,20 +78,20 @@ void AgbMain(void) {
     gGameState.field_889_1 = 0;
 
     if (gGameState.field_8C8 == NULL) {
-        gGameState.field_8C8 = (void (*)()) operator new((u32)&word_8198504 - (u32)&loc_8198220, 0,
-                                                         (char*)&gUnk_081DD798, 0);
+        gGameState.field_8C8 =
+            (void (*)()) operator new[]((u32)&word_8198504 - (u32)&loc_8198220, 0, "MATH", 0);
     }
 
     sub_8199498(gGameState.field_8C8);
     if (gGameState.field_8CC == NULL) {
         // TODO: second loc_8198220 symbol create here, what did devs originally do
-        gGameState.field_8CC = (void (*)()) operator new((u32)&loc_8198220_2 - (u32)&loc_81980D8, 0,
-                                                         (char*)&gUnk_081DD7A0, 0);
+        gGameState.field_8CC =
+            (void (*)()) operator new[]((u32)&loc_8198220_2 - (u32)&loc_81980D8, 0, "CLEA", 0);
     }
 
     copy_callarm_fill_memory(gGameState.field_8CC);
     if (gGameState.field_8D0 == NULL) {
-        gGameState.field_8D0 = (void (*)()) operator new(0x9C8, 1, (char*)&gUnk_081DD7A8, 0);
+        gGameState.field_8D0 = (void (*)()) operator new[](0x9C8, 1, "RAND", 0);
     }
 
     sub_819A138(gGameState.field_8D0, 0x49895963);
@@ -132,13 +123,12 @@ void AgbMain(void) {
         stru_203FFF8.field_7_0 = 0;
         if (!stru_203FFF8.field_6_7) {
             stru_203FFF8.field_6_7 = 0;
-            new (0, (char*)&gUnk_081DD7B0, 0) MarioBrosSaveError(8, (char*)gUnk_081DD7B8);
+            new (0, "MBER", 0) MarioBrosSaveError(8, "OPEN");
         } else {
-            new (0, (char*)gUnk_081DD7B8, 0) TitleScreen(8, (char*)gUnk_081DD7B8, 2);
+            new (0, "OPEN", 0) TitleScreen(8, "OPEN", 2);
         }
     } else {
-        new (0, (char*)gUnk_081DD7C0, 0)
-            GameBoyPlayerLogo(1, (char*)gUnk_081DD7C0, &GameMode::sub_801B034);
+        new (0, "GBS ", 0) GameBoyPlayerLogo(1, "GBS ", &GameMode::sub_801B034);
     }
 
     while (1) {
@@ -385,12 +375,12 @@ int sub_80183A4(int value, void* dest, size_t size, int bits, int mode) {
     return 1;
 }
 
-s32 sub_80184F4(struct GameState_4* arg0) {
+int sub_80184F4(void* dest) {
     s32 var_r3;
     s32 var_r4;
 
     for (var_r3 = 0; var_r3 < gGameState.field_8; var_r3++) {
-        if (gGameState.field_4[var_r3].field_4 == arg0) {
+        if (gGameState.field_4[var_r3].field_4 == dest) {
             REG_IME = 0;
             for (var_r4 = var_r3 + 1; var_r3 < (gGameState.field_8 - 1); var_r4++) {
                 gGameState.field_4[var_r3] = gGameState.field_4[var_r4];
@@ -562,12 +552,6 @@ void sub_8018818(void) {
     gGameState.field_7C = 0;
 }
 
-struct Unk_0839EC6C {
-    u16 unk0;
-    u16 unk2;
-};
-extern struct Unk_0839EC6C gUnk_0839EC6C[];
-
 void sub_8018920(u16 arg0, u32 arg1) {
     struct Unk_0839EC6C* var_r6;
     struct KeyInput* input;
@@ -648,7 +632,7 @@ void nullsub_17(void) {
     return;
 }
 
-void sub_8018A4C(s32 playTime) {
+void sub_8018A4C(u32 playTime) {
     gGameState.playTime = playTime;
     gGameState.field_889_0 = 1;
 }

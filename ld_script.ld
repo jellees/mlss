@@ -36,7 +36,7 @@ SECTIONS
         asm/decompress.o(.text);
         asm/background_task.o(.text);
         asm/text08000850.o(.text);
-        asm/main.o(.text);
+        src/main.o(.text);
         src/heap.o(.text);
         asm/text08018E24.o(.text);
         src/background_task.o(.text);
@@ -127,7 +127,7 @@ SECTIONS
 
     .rodata :
     {
-        asm/rodata081DD790.o(.rodata);
+        src/main.o(.rodata);
         src/heap.o(.rodata);
         src/decompress.o(.rodata);
         asm/rodata081DD7D8.o(.rodata);
@@ -174,6 +174,8 @@ SECTIONS
     .data :
     {
         asm/data0821DC0C.o(.data);
+        src/main.o(.data);
+        asm/data0839EC7C.o(.data);
         src/sprite.o(.data);
         asm/data0839EF68.o(.data);
         src/field/field.o(.data);

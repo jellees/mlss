@@ -502,6 +502,8 @@ struct struc_16 {
 };
 
 // Function prototypes
+void AgbMain(void);
+void IntrMain(void);
 void sub_8017E34(void);
 int sub_8018218(void* src, void* dest, size_t size, int bits, int mode);
 int sub_80183A4(int value, void* dest, size_t size, int bits, int mode);
@@ -530,7 +532,7 @@ void sub_8115048(void*, u8, u8);
 void sub_8019308(int, int, int);
 void sub_81994EC(int*, void*);
 u16* sub_80FB790(u16, u8*);
-void sub_80184F4(void*);
+int sub_80184F4(void* dest);
 void sub_8116610(struct Process*);
 void sub_80507E0__12FieldMonster(struct FieldMonster*);
 u16* sub_80FB7BC(u16, u8*);
@@ -538,6 +540,17 @@ void sub_81165CC(struct Process*, int);
 void sub_815085C(int);
 void sub_812F5D8(void*, u8, char*);
 void sub_8018818(void);
+void sub_8018E24(void);
+void sub_8018FC4(void);
+void sub_8019694(void);
+void sub_80196BC(void);
+void sub_8019F24(void);
+void sub_801A2A0(void);
+s32 sub_8057568(void);
+u8 sub_81233B4(void);
+void copy_callarm_fill_memory(void (*buffer)(void));
+void sub_8199498(void (*buffer)(void));
+void sub_81DD76C(void);
 void sub_812418C(void);
 u16 sub_8124270(u16, int);
 void sub_805A1A8(struct Process*);

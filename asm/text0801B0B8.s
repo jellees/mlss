@@ -652,7 +652,7 @@ sub_801B870:
 	movs r2, #0x01
 	movs r3, #0x01
 	bl sub_801B7B0
-	bl sub_80187A8
+	bl sub_80187A8__Fv
 	cmp r4, #0x00
 	beq _0801B8BC
 	adds r0, r4, #0x0
