@@ -260,7 +260,10 @@ struct struc_3000FF4_0 {
     u8 level;
     u8 badge; // Index in gBadges
     u8 pants; // Index in gPants
-    u8 pad33[9];
+    u8 pad33[3];
+    u8 field_36; // gPants[pants].field_6
+    u8 field_37; // gPants[pants].field_A
+    u8 pad38[4];
 };
 
 struct struc_3000FF4 {
@@ -275,6 +278,8 @@ struct struc_3000FF4 {
     u8 field_F2[0x38]; // Number of each item of gPants
     u8 field_12A[0x10];
     u8 field_13A[0x38];
+    u8 field_172[0x38];
+    u8 field_1AA[0x10];
 };
 
 // One entry per brother and level (0x083BAEAC, levels 1-99)
@@ -566,8 +571,8 @@ void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
 void sub_8083860(void*, u8, u16, u16, u8*, u8);
 void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
-u8* sub_81232E0(u8);
-u8* sub_8123308(u16);
+u8* sub_81232E0(u16 nameIndex);
+u8* sub_8123308(u16 roomId);
 u8 sub_8116B48(u8*, u8, u8);
 u8 sub_811795C(u8, u8*, u8);
 int sub_8116E84(u8);
@@ -607,7 +612,7 @@ void sub_80E91B4(struct struc_3000FCC*, u8* tiles, s16 x, s16 y, u8 width, u8 he
 void sub_80EFC08(struct EVTS*);
 void sub_80EFE7C(struct EVTS*);
 void sub_80F0000(struct EVTS*);
-void sub_8122E30(u8, u8, u8);
+u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 u32 sub_8199F30(void);     // Random number
@@ -731,7 +736,7 @@ void sub_805C9DC(void*, u8);
 struct Process* sub_8079D1C(void*, int, char*, u8, u16, u16*, int, int, void (*)(s16*));
 void sub_80292A0(s16*);
 void sub_801BD50(int);
-void sub_8122BFC(void);
+void sub_81230D0(u8 brother);
 u16 sub_8199624(struct struc_15*);
 void sub_8199D5C(struct struc_15*, int, u8, int);
 void sub_8199D78(struct struc_15*, void*, int, u8, u8, int, int, int, int, int);
@@ -756,6 +761,7 @@ extern struct struc_83BAEAC stru_83BAEAC[2][99];
 extern struct struc_83BF370 gEquipmentEffects[];
 extern struct struc_83BF370 stru_83BEBB8[]; // Equipment of the third list, field_4: effect
 extern struct LoadMenuItem* dword_3000FF8;
+extern struct struc_3000FF4_0 stru_83C0578[2]; // Initial stats of each brother
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;
 extern struct struc_3000D40 stru_3000D40;
@@ -832,6 +838,7 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
+extern u8*** off_83C03E8[]; // Room names: [RoomHeader::nameIndex][language] points to the name
 extern u8 dword_821F808[];
 extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[]; // Archive: offsets from its start

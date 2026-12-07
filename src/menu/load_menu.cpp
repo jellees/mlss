@@ -10,6 +10,7 @@
 #include "game_mode.h"
 #include "menu/menu.h"
 #include "menu/load_menu.h"
+#include "menu/text08122BFC.h"
 #include "asm_processes.h"
 #include "title_screen.h"
 #include "menu/text08121B5C.h"
