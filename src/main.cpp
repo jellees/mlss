@@ -8,6 +8,7 @@
 #include "main.h"
 #include "system_screens.h"
 #include "title_screen.h"
+#include "text08019CA4.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -175,7 +176,7 @@ void sub_8017E34(void) {
     }
 
     gGameState.field_8C1 = 0;
-    sub_8019F24();
+    sub_08019F24();
     gGameState.field_1C += 1;
     if (gGameState.playTime <= -2) {
         gGameState.playTime += gGameState.field_889_0;
@@ -207,7 +208,7 @@ void sub_8017E34(void) {
 }
 
 void sub_8018080(void) {
-    sub_801A2A0();
+    sub_0801A2A0();
     if (!gGameState.field_88C_1) {
         sub_80196BC();
     }

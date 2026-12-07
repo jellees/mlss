@@ -547,8 +547,8 @@ void sub_8018E24(void);
 void sub_8018FC4(void);
 void sub_8019694(void);
 void sub_80196BC(void);
-void sub_8019F24(void);
-void sub_801A2A0(void);
+void sub_08019F24(void);
+void sub_0801A2A0(void);
 s32 sub_8057568(void);
 u8 sub_81233B4(void);
 void copy_callarm_fill_memory(void (*buffer)(void));
@@ -774,7 +774,6 @@ extern struct FieldManager* dword_3000D7C;
 extern u16* dword_3000FE4; // The two pointers to the WIN0H table of the suitcase menu
 extern u16* dword_3000FE8;
 extern struct struc_3000D44* dword_3000D44;
-extern s32 gUnk_03000D0C;
 extern u16 word_2000272;
 extern u8 byte_3000C24;
 extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes

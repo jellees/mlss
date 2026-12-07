@@ -42,7 +42,7 @@ SECTIONS
         src/background_task.o(.text);
         src/decompress.o(.text);
         src/process.o(.text);
-        asm/text08019CA4.o(.text);
+        src/text08019CA4.o(.text);
         src/game_boy_player.o(.text);
         src/game_mode.o(.text);
         asm/text0801B0B8.o(.text);
@@ -131,7 +131,7 @@ SECTIONS
         src/main.o(.rodata);
         src/heap.o(.rodata);
         src/decompress.o(.rodata);
-        asm/rodata081DD7D8.o(.rodata);
+        src/text08019CA4.o(.rodata);
         src/game_boy_player.o(.rodata);
         asm/rodata081E1EF4.o(.rodata);
         src/game_mode.o(.rodata);
