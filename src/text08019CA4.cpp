@@ -4,8 +4,6 @@
 #include "main.h"
 #include "text08019CA4.h"
 
-void sub_0801A1D4(void*);
-
 extern u8 sub_080003E8_start[];
 extern u8 sub_080003E8_end[];
 extern u8 sub_080003A4_start[];
