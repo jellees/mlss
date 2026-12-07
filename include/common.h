@@ -503,7 +503,8 @@ struct struc_16 {
 
 // Function prototypes
 void sub_8017E34(void);
-void sub_8018218(void*, void*, size_t, int, int);
+int sub_8018218(void* src, void* dest, size_t size, int bits, int mode);
+int sub_80183A4(int value, void* dest, size_t size, int bits, int mode);
 void runtime_install_interrupt_callback(int, void (*)(void));
 void sub_80193B4(int, u8, u8);
 void sub_8019460(int, u8, u8);
