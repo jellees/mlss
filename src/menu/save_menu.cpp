@@ -73,12 +73,12 @@ SaveMenu::~SaveMenu() {
     }
 }
 
-static inline u8* get_text(u8** texts, int index) {
+static inline char* get_text(char** texts, int index) {
     return texts[index];
 }
 
-static inline u8* get_text_indexed(u8** texts, int index) {
-    u8** text = texts + index;
+static inline char* get_text_indexed(char** texts, int index) {
+    char** text = texts + index;
     return *text;
 }
 
@@ -96,8 +96,8 @@ void SaveMenu::update() {
 
     switch (this->state) {
         case 0: {
-            u8** texts = off_83BADC0[gGameState.field_8C0];
-            u8* name;
+            char** texts = off_83BADC0[gGameState.field_8C0];
+            char* name;
             int n;
 
             this->save = dword_3000FFC;
@@ -113,7 +113,7 @@ void SaveMenu::update() {
                 u32** font = sub_81980C8(3);
 
                 if (this->save->slots[stru_3000D40.slot].field_0 == 0xFF) {
-                    u8** texts2 = off_83BADC0[gGameState.field_8C0];
+                    char** texts2 = off_83BADC0[gGameState.field_8C0];
 
                     this->field_B0 = 1;
                     dword_3001034(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
@@ -471,7 +471,7 @@ u8 SaveMenu::sub_8128D74() {
     if (this->field_AD & 0x80) {
         if (this->input->pressed & A_BUTTON) {
             u32** font;
-            u8* name;
+            char* name;
 
             //! Fake match (found by decomp-permuter): the unused assignment shifts the numbering
             //! of the compiler's temporaries, which puts the spilled values in the right stack slots.
@@ -562,7 +562,7 @@ u8 SaveMenu::sub_8128D74() {
             }
             //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             if ((this->field_B0 & 1) == 0) {
-                u8* name1 = sub_8123308(this->entry.field_12);
+                char* name1 = sub_8123308(this->entry.field_12);
                 name = sub_8123308(
                     this->save->slots[stru_3000D40.slot]
                         .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
@@ -937,8 +937,8 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
 void SaveMenu::sub_8129C98() {
-    u8* name;
-    u8** texts;
+    char* name;
+    char** texts;
 
     if (this->field_67 == 1) {
         name = NULL;

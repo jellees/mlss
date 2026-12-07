@@ -251,10 +251,10 @@ class Menu : public Process {
 
 // Texts per language (menu.cpp)
 struct struc_83BAA50 {
-    u8* texts[14];
+    char* texts[14];
 };
 extern struct struc_83BAA50* off_83BAD98[]; // Suitcase menu
-extern u8** off_83BADAC[];                  // Load menu
-extern u8** off_83BADC0[];                  // Save menu, also used by the load menu
+extern char** off_83BADAC[];                // Load menu
+extern char** off_83BADC0[];                // Save menu, also used by the load menu
 
 #endif

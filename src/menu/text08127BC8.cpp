@@ -41,7 +41,7 @@ void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot) {
     }
 }
 
-void sub_8127CDC(void* tiles, u8 columns, u16 x, u16 y, u8* text, u8 color) {
+void sub_8127CDC(void* tiles, u8 columns, u16 x, u16 y, char* text, u8 color) {
     u32** font = sub_81980C8(1);
 
     y += (font[0][0] & 0xF) * 4;

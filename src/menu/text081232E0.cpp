@@ -2,11 +2,11 @@
 #include "common.h"
 #include "heap.h"
 
-u8* sub_81232E0(u16 nameIndex) {
+char* sub_81232E0(u16 nameIndex) {
     return *off_83C03E8[nameIndex][gGameState.field_8C0];
 }
 
-u8* sub_8123308(u16 roomId) {
+char* sub_8123308(u16 roomId) {
     return *off_83C03E8[stru_83A78D4[roomId].nameIndex][gGameState.field_8C0];
 }
 

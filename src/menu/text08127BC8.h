@@ -12,7 +12,7 @@ void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot);
 /**
  * Draws a string with font 1 on 4bpp tiles, until the string ends or the row of tiles is full.
  */
-void sub_8127CDC(void* tiles, u8 columns, u16 x, u16 y, u8* text, u8 color);
+void sub_8127CDC(void* tiles, u8 columns, u16 x, u16 y, char* text, u8 color);
 
 /**
  * Fills a rectangle of a 32x32 tilemap with consecutive tiles, or clears it.

@@ -862,7 +862,7 @@ u16* LoadMenu::sub_81270E4(u16* oam) {
 #define TMEV_BASE(menu) (*(u32*)((menu)->field_160->field_28->field_4 + 0x194))
 
 void LoadMenu::sub_8127238() {
-    u8** texts;
+    char** texts;
     int i;
 
     if (this->field_EE == 1) {
@@ -886,7 +886,7 @@ void LoadMenu::sub_8127238() {
                 sub_8199624(&this->field_64);
             }
         } else if (this->field_E8 == 0xFFFF) {
-            u8** texts2 = off_83BADC0[gGameState.field_8C0];
+            char** texts2 = off_83BADC0[gGameState.field_8C0];
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 9, 4);
@@ -933,7 +933,7 @@ void LoadMenu::sub_8127238() {
 
         dword_3001034(0, this->field_5C, 0x8A0);
         if (this->entries[this->field_FA].field_12 == 0xFFFF) {
-            u8** texts2 = off_83BADC0[gGameState.field_8C0];
+            char** texts2 = off_83BADC0[gGameState.field_8C0];
 
             sub_8199D78(&this->field_B4, this->field_5C, 0x17, 0, 0, 0, 0, 2, 11, 4);
             sub_8199D5C(&this->field_B4, 0, 8, (int)texts2[10]);

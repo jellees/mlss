@@ -260,10 +260,10 @@ struct struc_3000FF4_0 {
     u8 level;
     u8 badge; // Index in gBadges
     u8 pants; // Index in gPants
-    u8 pad33[3];
+    u8 field_33[3]; // field_33[0]: index in stru_83BEBB8 (0xFF: none)
     u8 field_36; // gPants[pants].field_6
     u8 field_37; // gPants[pants].field_A
-    u8 pad38[4];
+    u8 field_38[4];
 };
 
 struct struc_3000FF4 {
@@ -300,7 +300,9 @@ struct struc_83BD844 {
     u8 field_A; // Stat changed by field_C, or another effect
     u8 padB;
     u16 field_C;
-    u8 padE[3];
+    u8 field_E;
+    u8 field_F;
+    u8 field_10;
     u8 field_11; // Bit n: brother n can wear it
     u8 pad12[2];
 };
@@ -308,7 +310,8 @@ struct struc_83BD844 {
 struct struc_83BF370 {
     struct ItemText** texts; // One per language
     u8 field_4; // Sprite (drawEffectPreview, 0: none)
-    u8 pad5[3];
+    u8 field_5;
+    u8 pad6[2];
 };
 
 struct SaveSlotData {
@@ -465,20 +468,21 @@ struct struc_15 {
 
 struct struc_83BBDD0 {
     u8 field_0; // Type
-    u8 pad_1;
+    u8 field_1;
     u8 field_2; // Icon (tile offset in the items page)
-    u8 pad_3;
+    u8 field_3;
     u8 field_4;
-    u8 pad_5[3];
+    u8 field_5;
+    u8 pad6[2];
     u16 field_8; // Amount added to a stat (types 4-10)
-    u8 padA[2];
+    u16 field_A;
     struct ItemText** texts; // One per language
 };
 
 // Name and description of an item in one language.
 struct ItemText {
-    u8* name;
-    u8* description;
+    char* name;
+    char* description;
 };
 
 // Entries of dKeyItems
@@ -491,7 +495,8 @@ struct KeyItem {
 
 struct struc_83BCDC4 {
     struct ItemText** texts; // One per language
-    u8 pad_4[0x8];
+    u8 field_4;
+    u8 pad5[7];
 };
 
 // Parent process of the save menu; the real type is unknown.
@@ -569,10 +574,10 @@ void* sub_80F92DC(void*, int, int, void*, int, void*, int, int, int, int);
 void sub_80E9384(void*, int);
 void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
-void sub_8083860(void*, u8, u16, u16, u8*, u8);
+void sub_8083860(void*, u8, u16, u16, char*, u8);
 void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
-u8* sub_81232E0(u16 nameIndex);
-u8* sub_8123308(u16 roomId);
+char* sub_81232E0(u16 nameIndex);
+char* sub_8123308(u16 roomId);
 u8 sub_8116B48(u8*, u8, u8);
 u8 sub_811795C(u8, u8*, u8);
 int sub_8116E84(u8);
@@ -838,7 +843,7 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
-extern u8*** off_83C03E8[]; // Room names: [RoomHeader::nameIndex][language] points to the name
+extern char*** off_83C03E8[100]; // Room names: [RoomHeader::nameIndex][language] points to the name
 extern u8 dword_821F808[];
 extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[]; // Archive: offsets from its start
