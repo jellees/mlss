@@ -10,17 +10,17 @@ void sub_8122BFC(void) {
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        CpuCopy16(&stru_83C0578[i], &dword_3000FF4->field_0[i], sizeof(struct struc_3000FF4_0));
+        CpuCopy16(&dStartingStats[i], &dword_3000FF4->field_0[i], sizeof(struct struc_3000FF4_0));
     }
 
     if (!(dword_3000FF4->field_0[0].pants & 0x80)) {
-        dword_3000FF4->field_0[0].field_36 = gPants[dword_3000FF4->field_0[0].pants].field_6;
-        dword_3000FF4->field_0[0].field_37 = gPants[dword_3000FF4->field_0[0].pants].field_A;
+        dword_3000FF4->field_0[0].field_36 = dPants[dword_3000FF4->field_0[0].pants].field_6;
+        dword_3000FF4->field_0[0].field_37 = dPants[dword_3000FF4->field_0[0].pants].field_A;
         sub_81230D0(0);
     }
     if (!(dword_3000FF4->field_0[1].pants & 0x80)) {
-        dword_3000FF4->field_0[1].field_36 = gPants[dword_3000FF4->field_0[1].pants].field_6;
-        dword_3000FF4->field_0[1].field_37 = gPants[dword_3000FF4->field_0[1].pants].field_A;
+        dword_3000FF4->field_0[1].field_36 = dPants[dword_3000FF4->field_0[1].pants].field_6;
+        dword_3000FF4->field_0[1].field_37 = dPants[dword_3000FF4->field_0[1].pants].field_A;
         sub_81230D0(1);
     }
 
@@ -188,21 +188,21 @@ void sub_81230D0(u8 brother) {
     u16 values[4];
     int i;
 
-    stats[0] = gPants[dword_3000FF4->field_0[brother].pants].field_6;
-    stats[1] = gPants[dword_3000FF4->field_0[brother].pants].field_A;
+    stats[0] = dPants[dword_3000FF4->field_0[brother].pants].field_6;
+    stats[1] = dPants[dword_3000FF4->field_0[brother].pants].field_A;
     if (dword_3000FF4->field_0[brother].badge != 0xFF) {
-        stats[2] = gBadges[dword_3000FF4->field_0[brother].badge].field_6;
-        stats[3] = gBadges[dword_3000FF4->field_0[brother].badge].field_A;
+        stats[2] = dBadges[dword_3000FF4->field_0[brother].badge].field_6;
+        stats[3] = dBadges[dword_3000FF4->field_0[brother].badge].field_A;
     } else {
         stats[2] = 0xFF;
         stats[3] = 0xFF;
     }
 
-    values[0] = gPants[dword_3000FF4->field_0[brother].pants].field_8;
-    values[1] = gPants[dword_3000FF4->field_0[brother].pants].field_C;
+    values[0] = dPants[dword_3000FF4->field_0[brother].pants].field_8;
+    values[1] = dPants[dword_3000FF4->field_0[brother].pants].field_C;
     if (dword_3000FF4->field_0[brother].badge != 0xFF) {
-        values[2] = gBadges[dword_3000FF4->field_0[brother].badge].field_8;
-        values[3] = gBadges[dword_3000FF4->field_0[brother].badge].field_C;
+        values[2] = dBadges[dword_3000FF4->field_0[brother].badge].field_8;
+        values[3] = dBadges[dword_3000FF4->field_0[brother].badge].field_C;
     } else {
         values[2] = 0xFF;
         values[3] = 0xFF;

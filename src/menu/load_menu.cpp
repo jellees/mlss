@@ -945,7 +945,7 @@ void LoadMenu::sub_8127238() {
         } else if ((this->field_F1 >> this->field_FA) & 1) {
             sub_8199D78(&this->field_B4, this->field_5C, 0x17, 0, 0, 0, 0, 2, 11, 4);
             sub_8199D5C(&this->field_B4, 0, 8,
-                        (int)sub_8123308(this->entries[this->field_FA].field_12));
+                        (int)getRoomLocationName(this->entries[this->field_FA].field_12));
             do {
                 if (this->field_B4.field_8[0] == 0xFF && this->field_B4.field_8[1] == 0) {
                     this->field_B4.field_8 += 2;

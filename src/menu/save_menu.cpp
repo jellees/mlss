@@ -125,7 +125,7 @@ void SaveMenu::update() {
                     if (this->entry.field_12 == 0x113) {
                         this->field_AF |= 1;
                     }
-                    name = sub_8123308(this->entry.field_12);
+                    name = getRoomLocationName(this->entry.field_12);
                 }
                 this->field_B4 = 0;
                 if (name) {
@@ -498,10 +498,10 @@ u8 SaveMenu::sub_8128D74() {
                 == 0x113) {
                 this->field_AF |= 2;
             }
-            name =
-                sub_8123308(this->save->slots[stru_3000D40.slot]
-                                .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
-                                .roomId);
+            name = getRoomLocationName(
+                this->save->slots[stru_3000D40.slot]
+                    .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
+                    .roomId);
             this->field_B6 = 0;
             this->field_B5 = 0;
             if (name) {
@@ -562,8 +562,8 @@ u8 SaveMenu::sub_8128D74() {
             }
             //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             if ((this->field_B0 & 1) == 0) {
-                char* name1 = sub_8123308(this->entry.field_12);
-                name = sub_8123308(
+                char* name1 = getRoomLocationName(this->entry.field_12);
+                name = getRoomLocationName(
                     this->save->slots[stru_3000D40.slot]
                         .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
                         .roomId);
@@ -1042,14 +1042,14 @@ void SaveMenu::sub_8129C98() {
             if (this->field_BA == 0xFFFF || this->entry.field_12 == 0xFFFF) {
                 name = get_text(texts, 10);
             } else if (this->field_B8 == 1 || this->field_B7) {
-                name = sub_8123308(
+                name = getRoomLocationName(
                     this->save->slots[stru_3000D40.slot]
                         .data.field_4[this->save->slots[stru_3000D40.slot].data.leadingBrother]
                         .roomId);
                 this->field_B2 = 1;
                 //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             } else if ((this->field_B0 & 1) == 0) {
-                name = sub_8123308(this->entry.field_12);
+                name = getRoomLocationName(this->entry.field_12);
             }
             if (name) {
                 sub_8199D78(&this->field_108, this->field_124, 0x17, 0, 0, 0, 0, 2, 11, 4);

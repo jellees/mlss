@@ -877,7 +877,7 @@ _08054A50:
 	lsls r0, r0, #0x02
 	adds r2, r2, r0
 	ldrh r0, [r2, #0x04]
-	bl sub_8123308
+	bl getRoomLocationName
 	adds r3, r0, #0x0
 	mov r1, r9
 	ldr r0, [r1, #0x2C]
@@ -929,7 +929,7 @@ _08054AFE:
 	ldrh r0, [r0, #0x04]
 	lsls r0, r0, #0x11
 	lsrs r0, r0, #0x17
-	bl sub_8123308
+	bl getRoomLocationName
 	adds r3, r0, #0x0
 	mov r1, r9
 	ldr r0, [r1, #0x2C]

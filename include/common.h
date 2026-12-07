@@ -236,7 +236,7 @@ struct SaveSlotPlayer {
 
 struct struc_3000FF4_0 {
     u8 pad0[0x4];
-    u32 field_4 : 24; // Experience? (sub_811DE10 shows the table stru_83BAEAC's value minus it)
+    u32 field_4 : 24; // Experience? (sub_811DE10 shows the table dLevelUps's value minus it)
     u8 field_7_0 : 2;
     u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
     u16 field_8_0 : 6; // Bits 3-5
@@ -258,11 +258,11 @@ struct struc_3000FF4_0 {
     u16 field_28;
     u8 pad2A[6];
     u8 level;
-    u8 badge; // Index in gBadges
-    u8 pants; // Index in gPants
+    u8 badge; // Index in dBadges
+    u8 pants; // Index in dPants
     u8 field_33[3]; // field_33[0]: index in stru_83BEBB8 (0xFF: none)
-    u8 field_36; // gPants[pants].field_6
-    u8 field_37; // gPants[pants].field_A
+    u8 field_36; // dPants[pants].field_6
+    u8 field_37; // dPants[pants].field_A
     u8 field_38[4];
 };
 
@@ -274,8 +274,8 @@ struct struc_3000FF4 {
     u8 field_8A[0x20];
     u8 field_AA[8];
     u8 field_B2[8];
-    u8 field_BA[0x38]; // Number of each item of gBadges
-    u8 field_F2[0x38]; // Number of each item of gPants
+    u8 field_BA[0x38]; // Number of each item of dBadges
+    u8 field_F2[0x38]; // Number of each item of dPants
     u8 field_12A[0x10];
     u8 field_13A[0x38];
     u8 field_172[0x38];
@@ -283,7 +283,7 @@ struct struc_3000FF4 {
 };
 
 // One entry per brother and level (0x083BAEAC, levels 1-99)
-struct struc_83BAEAC {
+struct LevelUp {
     u8 field_0[6];
     u16 field_6; // Bits 0-15 of a 24-bit value (experience for the next level?)
     u8 field_8;  // Bits 16-23
@@ -291,7 +291,7 @@ struct struc_83BAEAC {
 };
 
 // Equipment (0x083BD844 and 0x083BE67C, one entry per item)
-struct struc_83BD844 {
+struct Equipment {
     struct ItemText** texts; // One per language
     u16 field_4;
     u8 field_6; // Stat changed by field_8 (100-103, drawStat), or another effect (struc_83BF370)
@@ -466,7 +466,7 @@ struct struc_15 {
     u16 field_12_10 : 6; // Width in tiles (sub_8199624)
 };
 
-struct struc_83BBDD0 {
+struct Item {
     u8 field_0; // Type
     u8 field_1;
     u8 field_2; // Icon (tile offset in the items page)
@@ -493,7 +493,7 @@ struct KeyItem {
     u32 animation;
 };
 
-struct struc_83BCDC4 {
+struct Bean {
     struct ItemText** texts; // One per language
     u8 field_4;
     u8 pad5[7];
@@ -576,8 +576,8 @@ void sub_8125220(u8, u8*, u8);
 u8 sub_81252BC(u8*, u8);
 void sub_8083860(void*, u8, u16, u16, char*, u8);
 void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
-char* sub_81232E0(u16 nameIndex);
-char* sub_8123308(u16 roomId);
+char* getLocationName(u16 nameIndex);
+char* getRoomLocationName(u16 roomId);
 u8 sub_8116B48(u8*, u8, u8);
 u8 sub_811795C(u8, u8*, u8);
 int sub_8116E84(u8);
@@ -760,13 +760,13 @@ extern u16 word_203FFC4[];
 extern void (*gIntrTable[])(void);
 extern struct EeprStruct1* dword_3000FFC;
 extern struct struc_3000FF4* dword_3000FF4;
-extern struct struc_83BD844 gBadges[];
-extern struct struc_83BD844 gPants[];
-extern struct struc_83BAEAC stru_83BAEAC[2][99];
-extern struct struc_83BF370 gEquipmentEffects[];
+extern struct Equipment dBadges[];
+extern struct Equipment dPants[];
+extern struct LevelUp dLevelUps[2][99];
+extern struct struc_83BF370 dEquipmentEffects[];
 extern struct struc_83BF370 stru_83BEBB8[]; // Equipment of the third list, field_4: effect
 extern struct LoadMenuItem* dword_3000FF8;
-extern struct struc_3000FF4_0 stru_83C0578[2]; // Initial stats of each brother
+extern struct struc_3000FF4_0 dStartingStats[2]; // Initial stats of each brother
 extern struct RoomHeader stru_3000DD0;
 extern struct DecompressJob stru_3000DC0;
 extern struct struc_3000D40 stru_3000D40;
@@ -843,7 +843,7 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
-extern char*** off_83C03E8[100]; // Room names: [RoomHeader::nameIndex][language] points to the name
+extern char*** dLocationNameTable[100]; // [RoomHeader::nameIndex][language] points to the location name
 extern u8 dword_821F808[];
 extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[]; // Archive: offsets from its start
@@ -918,9 +918,9 @@ extern s8 byte_83A06C0[8][4];
 extern s16 word_83A06E0[][2];
 extern s16 word_8198504[];
 extern s16 word_8198584[];
-extern struct struc_83BBDD0 stru_83BBDD0[];
+extern struct Item dItems[];
 extern struct KeyItem dKeyItems[]; // ITEM_LIST_KEY_ITEMS_SIZE entries
-extern struct struc_83BCDC4 stru_83BCDC4[];
+extern struct Bean dBeans[];
 extern int dword_83A0E94[];
 extern int dword_83A1F60[];
 extern u32 dword_83A13A0[];

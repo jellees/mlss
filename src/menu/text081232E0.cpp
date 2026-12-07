@@ -2,12 +2,12 @@
 #include "common.h"
 #include "heap.h"
 
-char* sub_81232E0(u16 nameIndex) {
-    return *off_83C03E8[nameIndex][gGameState.field_8C0];
+char* getLocationName(u16 nameIndex) {
+    return *dLocationNameTable[nameIndex][gGameState.field_8C0];
 }
 
-char* sub_8123308(u16 roomId) {
-    return *off_83C03E8[stru_83A78D4[roomId].nameIndex][gGameState.field_8C0];
+char* getRoomLocationName(u16 roomId) {
+    return *dLocationNameTable[stru_83A78D4[roomId].nameIndex][gGameState.field_8C0];
 }
 
 void sub_8123340(void) {

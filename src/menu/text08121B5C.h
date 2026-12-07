@@ -65,7 +65,7 @@ class MenuGraphics {
     static u16* drawStat(u16* oam, u8 brother, u8 stat);
 
     /**
-     * Draws a brother's max HP and DEF as they would be with other pants (gPants), with a sprite that
+     * Draws a brother's max HP and DEF as they would be with other pants (dPants), with a sprite that
      * shows if they go up, go down or stay the same, and the effects of the old and new pants.
      *
      * Draws nothing if the brother can't wear the pants, or if the other brother wears the only one
@@ -74,13 +74,13 @@ class MenuGraphics {
     static u16* drawPantsPreview(u16* oam, u8 brother, u8 oldItem, u8 newItem, u8 arg4);
 
     /**
-     * Same as drawPantsPreview for max BP and POW and the badges (gBadges, oldItem 0xFF: none).
+     * Same as drawPantsPreview for max BP and POW and the badges (dBadges, oldItem 0xFF: none).
      * Doesn't check which brother can wear the badge.
      */
     static u16* drawBadgePreview(u16* oam, u8 brother, u8 oldItem, u8 newItem, u8 arg4);
 
     /**
-     * Draws the sprites of the effects of the old and new item (gEquipmentEffects; 100 and up: none).
+     * Draws the sprites of the effects of the old and new item (dEquipmentEffects; 100 and up: none).
      * All effects have sprite 0 (none), so only the fixed sprite for a changed effect is ever drawn.
      */
     static u16* drawEffectPreview(u16* oam, u8 oldEffect, u8 newEffect);

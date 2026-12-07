@@ -210,14 +210,14 @@ u16* MenuGraphics::drawPantsPreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
         && !arg4) {
         return oam;
     }
-    if (((gPants[newItem].field_11 >> brother) & 1) == 0) {
+    if (((dPants[newItem].field_11 >> brother) & 1) == 0) {
         return oam;
     }
 
-    if (gPants[newItem].field_6 == 100) {
-        value = dword_3000FF4->field_0[brother].baseMaxHp + gPants[newItem].field_8;
-    } else if (gPants[newItem].field_A == 100) {
-        value = dword_3000FF4->field_0[brother].baseMaxHp + gPants[newItem].field_C;
+    if (dPants[newItem].field_6 == 100) {
+        value = dword_3000FF4->field_0[brother].baseMaxHp + dPants[newItem].field_8;
+    } else if (dPants[newItem].field_A == 100) {
+        value = dword_3000FF4->field_0[brother].baseMaxHp + dPants[newItem].field_C;
     } else {
         value = dword_3000FF4->field_0[brother].baseMaxHp;
     }
@@ -235,10 +235,10 @@ u16* MenuGraphics::drawPantsPreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
         }
     }
 
-    if (gPants[newItem].field_6 == 103) {
-        value = dword_3000FF4->field_0[brother].baseDef + gPants[newItem].field_8;
-    } else if (gPants[newItem].field_A == 103) {
-        value = dword_3000FF4->field_0[brother].baseDef + gPants[newItem].field_C;
+    if (dPants[newItem].field_6 == 103) {
+        value = dword_3000FF4->field_0[brother].baseDef + dPants[newItem].field_8;
+    } else if (dPants[newItem].field_A == 103) {
+        value = dword_3000FF4->field_0[brother].baseDef + dPants[newItem].field_C;
     } else {
         value = dword_3000FF4->field_0[brother].baseDef;
     }
@@ -256,7 +256,7 @@ u16* MenuGraphics::drawPantsPreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
         }
     }
 
-    oam = drawEffectPreview(oam, gPants[oldItem].field_A, gPants[newItem].field_A);
+    oam = drawEffectPreview(oam, dPants[oldItem].field_A, dPants[newItem].field_A);
     return oam;
 }
 
@@ -268,10 +268,10 @@ u16* MenuGraphics::drawBadgePreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
         return oam;
     }
 
-    if (gBadges[newItem].field_6 == 101) {
-        value = dword_3000FF4->field_0[brother].baseMaxBp + gBadges[newItem].field_8;
-    } else if (gBadges[newItem].field_A == 101) {
-        value = dword_3000FF4->field_0[brother].baseMaxBp + gBadges[newItem].field_C;
+    if (dBadges[newItem].field_6 == 101) {
+        value = dword_3000FF4->field_0[brother].baseMaxBp + dBadges[newItem].field_8;
+    } else if (dBadges[newItem].field_A == 101) {
+        value = dword_3000FF4->field_0[brother].baseMaxBp + dBadges[newItem].field_C;
     } else {
         value = dword_3000FF4->field_0[brother].baseMaxBp;
     }
@@ -289,10 +289,10 @@ u16* MenuGraphics::drawBadgePreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
         }
     }
 
-    if (gBadges[newItem].field_6 == 102) {
-        value = dword_3000FF4->field_0[brother].basePow + gBadges[newItem].field_8;
-    } else if (gBadges[newItem].field_A == 102) {
-        value = dword_3000FF4->field_0[brother].basePow + gBadges[newItem].field_C;
+    if (dBadges[newItem].field_6 == 102) {
+        value = dword_3000FF4->field_0[brother].basePow + dBadges[newItem].field_8;
+    } else if (dBadges[newItem].field_A == 102) {
+        value = dword_3000FF4->field_0[brother].basePow + dBadges[newItem].field_C;
     } else {
         value = dword_3000FF4->field_0[brother].basePow;
     }
@@ -311,9 +311,9 @@ u16* MenuGraphics::drawBadgePreview(u16* oam, u8 brother, u8 oldItem, u8 newItem
     }
 
     if (oldItem == 0xFF) {
-        oam = drawEffectPreview(oam, 0xFF, gBadges[newItem].field_A);
+        oam = drawEffectPreview(oam, 0xFF, dBadges[newItem].field_A);
     } else {
-        oam = drawEffectPreview(oam, gBadges[oldItem].field_A, gBadges[newItem].field_A);
+        oam = drawEffectPreview(oam, dBadges[oldItem].field_A, dBadges[newItem].field_A);
     }
     return oam;
 }
@@ -323,13 +323,13 @@ u16* MenuGraphics::drawEffectPreview(u16* oam, u8 oldEffect, u8 newEffect) {
         if (oldEffect != newEffect && oldEffect != 0xFF) {
             oam = drawSprite(oam, 32, 120, 0, 0, 1, 0x148, 0, 0, 0, 0);
         }
-        if (gEquipmentEffects[oldEffect].field_4) {
-            oam = drawSprite(oam, 8, 116, 0, 1, 2, gEquipmentEffects[oldEffect].field_4 * 8 - 0x260, 2,
+        if (dEquipmentEffects[oldEffect].field_4) {
+            oam = drawSprite(oam, 8, 116, 0, 1, 2, dEquipmentEffects[oldEffect].field_4 * 8 - 0x260, 2,
                              2, 0, 0);
         }
     }
-    if (newEffect < 100 && oldEffect != newEffect && gEquipmentEffects[newEffect].field_4) {
-        oam = drawSprite(oam, 112, 116, 0, 1, 2, gEquipmentEffects[newEffect].field_4 * 8 - 0x260, 2, 2,
+    if (newEffect < 100 && oldEffect != newEffect && dEquipmentEffects[newEffect].field_4) {
+        oam = drawSprite(oam, 112, 116, 0, 1, 2, dEquipmentEffects[newEffect].field_4 * 8 - 0x260, 2, 2,
                          0, 0);
     }
     return oam;

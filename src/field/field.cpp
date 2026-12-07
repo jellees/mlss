@@ -2212,9 +2212,9 @@ void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
     const u8* src;
 
     if (arg2 >= 4 && arg2 <= 11) {
-        text = stru_83BBDD0[arg3].texts[gGameState.field_8C0]->name;
+        text = dItems[arg3].texts[gGameState.field_8C0]->name;
     } else if (arg2 > 11) {
-        text = *(stru_83BCDC4 + arg3)->field_0[gGameState.field_8C0];
+        text = *(dBeans + arg3)->field_0[gGameState.field_8C0];
     }
     if (text != 0) {
         sub_80F032C(evts);
