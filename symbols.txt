@@ -35,7 +35,6 @@ gEquipmentEffects = 0x083BF370;
 stru_3000D40 = 0x03000D40;
 gBuzzerKeys = 0x03000D3C;
 gIwramHeap = 0x03001BD8;
-gIwramHeapEnd = 0x080000F4;
 dword_3000D78 = 0x03000D78;
 dword_3000D7C = 0x03000D7C;
 dword_3000FE4 = 0x03000FE4;
