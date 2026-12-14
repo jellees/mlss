@@ -4945,7 +4945,7 @@ void FieldManager::sub_802C588(FieldPlayerCharacter* player) {
 
                 player->field_239 = player->sprite->speed = field_FA_11;
                 player->startAirborne(player->defaultJumpVelocity, player->defaultGravity, -1);
-                player->state = FIELD_OBJECT_STATE_RISING;
+                player->state = FIELD_OBJECT_STATE_ASCENDING;
                 if (player->objectIndex == BROTHER_MARIO) {
                     sound = player->isMini ? 0x2F : 0x2B;
                 } else {
@@ -5368,7 +5368,7 @@ void FieldManager::sub_802D544(struct KeyInput* arg) {
                     follower->field_239 = follower->sprite->speed = field_FA_11;
                     follower->startAirborne(follower->defaultJumpVelocity, follower->defaultGravity,
                                             (s16)follower->field_23E);
-                    follower->state = FIELD_OBJECT_STATE_RISING;
+                    follower->state = FIELD_OBJECT_STATE_ASCENDING;
                     if (follower->objectIndex == BROTHER_MARIO) {
                         sound = follower->isMini ? 0x2F : 0x2B;
                     } else {

@@ -146,9 +146,9 @@ void FieldObject::sub_804034C() {
     if (field_20C_0 && field_214_21 == 0) {
         if (airFrames >= 0) {
             if (z + height >= previousZ + previousHeight) {
-                state = FIELD_OBJECT_STATE_RISING;
+                state = FIELD_OBJECT_STATE_ASCENDING;
             } else {
-                state = FIELD_OBJECT_STATE_FALLING;
+                state = FIELD_OBJECT_STATE_DESCENDING;
             }
         } else if (velocityX != 0 || velocityY != 0) {
             state = FIELD_OBJECT_STATE_MOVING;

@@ -16,8 +16,8 @@ class S_MP;
 enum FieldObjectState {
     FIELD_OBJECT_STATE_IDLE,
     FIELD_OBJECT_STATE_MOVING,
-    FIELD_OBJECT_STATE_RISING,
-    FIELD_OBJECT_STATE_FALLING,
+    FIELD_OBJECT_STATE_ASCENDING,
+    FIELD_OBJECT_STATE_DESCENDING,
 };
 
 // FieldObject::type: the type of the object's record in the room's object list (record byte 0x12 bits
