@@ -82,7 +82,7 @@ void FieldEventScript::sub_80EB248() {
                 && (current->type != FIELD_OBJECT_TYPE_FMON
                     || (((FieldMonster*)current)->field_33C_0 == 1
                         && ((FieldMonster*)current)->field_33C_1 == 0))) {
-                current->script.field_140((FieldManager*)parentProcess, current);
+                current->script.behavior((FieldManager*)parentProcess, current);
             }
         } else if (script->flags & 0x100) {
             if (!(*objects)->field_214_21) {
@@ -1687,7 +1687,7 @@ s8 FieldEventScript::sub_80EE26C(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Installs callback arguments[0] (< 0x34) of off_83C9FC0 as the object's script callback (field_140,
+// Installs callback arguments[0] (< 0x34) of off_83C9FC0 as the object's behavior (script.behavior,
 // enabled by flag 0x400); a larger value disables it. Also sets field_2B6_7, and field_2B6_6 to 1 for
 // callback 0 and to 0 for callback 1.
 s8 FieldEventScript::sub_80EE440(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
@@ -1703,7 +1703,7 @@ s8 FieldEventScript::sub_80EE440(FieldObject* object, FieldObjectEvent* script, 
             break;
     }
     if (arguments[0] < 0x34) {
-        objectScript->field_140 = off_83C9FC0[arguments[0]];
+        objectScript->behavior = off_83C9FC0[arguments[0]];
         objectScript->flags |= 0x400;
         objectScript->field_17E_1 = 0;
         objectScript->field_17E_0 = 0;
@@ -1729,7 +1729,7 @@ s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, 
             break;
     }
     if (arguments[0] < 0x34) {
-        objectScript->field_140 = off_83C9FC0[arguments[0]];
+        objectScript->behavior = off_83C9FC0[arguments[0]];
         objectScript->flags |= 0x400;
         objectScript->field_17E_1 = 0;
         objectScript->field_17E_0 = 0;
@@ -2473,7 +2473,7 @@ void EVTS::sub_80EF70C() {
 }
 
 // Starts the scripts of the map: resets the MapEventInfo state, starts every field object's script
-// (its field_228), updates once and starts script in MapEventInfo::scripts[0].
+// (startScript), updates once and starts script in MapEventInfo::scripts[0].
 void EVTS::sub_80EF79C(u8* script) {
     s16 i;
     FieldObject** objects;
@@ -2486,7 +2486,7 @@ void EVTS::sub_80EF79C(u8* script) {
     for (i = ((FieldManager*)parentProcess)->objectCount,
         objects = ((FieldManager*)parentProcess)->objects;
          i > 0; i--, objects++) {
-        startScript(&(*objects)->script, (u8*)(*objects)->field_228, NULL, 1, 0xFF);
+        startScript(&(*objects)->script, (u8*)(*objects)->startScript, NULL, 1, 0xFF);
     }
     update();
     startScript(&dword_3000FD0->scripts[0], script, NULL, 1, 0xFF);

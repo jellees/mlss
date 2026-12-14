@@ -831,7 +831,7 @@ extern u8 sub_80018A8[];
 extern u8 sub_8001A60[];
 extern u8 sub_8001AF8[];
 extern u8* dword_83D6C58[]; // Object list header per list index (see init_fobj_with_data_80FB128)
-// Callbacks a field object's script can install in FieldObjectEvent::field_140 (sub_80EE440, 0x34
+// Callbacks a field object's script can install in FieldObjectEvent::behavior (sub_80EE440, 0x34
 // entries).
 extern void (*off_83C9FC0[])(struct FieldManager* fieldManager, struct FieldObject* object);
 extern u16 gBuzzerKeys; // Keys that play the buzzer (sfx 0x50) when pressed in FIELD_MODE_NORMAL; saved

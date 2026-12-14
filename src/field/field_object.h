@@ -46,7 +46,7 @@ enum FieldObjectFlickerMode {
 struct FieldManager;
 
 // Behavior parameters and work area of an object's script (FieldObjectEvent::field_A8). The callbacks
-// installed by sub_80EE440 (off_83C9FC0) are behaviors: each sets up handler pointers from field_140
+// installed by sub_80EE440 (off_83C9FC0) are behaviors: each sets up handler pointers from behavior
 // on and uses this block. The parameters at 0x00-0x41 are the ones sub_8139AA0 loads from the ROM
 // record at field_158 and script command 131 (sub_80EE26C) sets. The rest is a work area each behavior
 // uses in its own way, so script commands write it as an array (work) or through their own view
@@ -99,7 +99,7 @@ union FieldObjectEventA8 {
 struct FieldObjectEvent : EventThread {
     union FieldObjectEventA8 field_A8; // Size 0x94
     u8 pad_13C[0x4];
-    void (*field_140)(FieldManager* fieldManager, class FieldObject* object);
+    void (*behavior)(FieldManager* fieldManager, class FieldObject* object);
     u8 pad_144[0x14];
     s32 field_158; // Set by sub_80EE4CC
     s32 field_15C;
@@ -233,7 +233,7 @@ class FieldObject {
     u8 field_222;
     u8 field_223;
     struct Coldef* field_224; // Last wall cell hit (method13)
-    u32 field_228;
+    u32 startScript; // Record +8, run in the object's own script on room load (EVTS::sub_80EF79C)
     u32 field_22C_0 : 10;
     u32 field_22C_10 : 12;
     u32 field_22C_22 : 10;
