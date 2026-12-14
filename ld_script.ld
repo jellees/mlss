@@ -89,6 +89,8 @@ SECTIONS
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);
+        asm/field_object_behavior.o(.text);
+        asm/text0815085C.o(.text);
         asm/sound_data.o(.text);
         /* Edited songs can be smaller, but the rest of the ROM can't move yet */
         . = 0x001DA690;
@@ -198,6 +200,8 @@ SECTIONS
         src/menu/text081233B4.o(.data);
         asm/menu/shop.o(.data);
         asm/data083C0D98.o(.data);
+        asm/field_object_behavior.o(.data);
+        asm/data083CA090.o(.data);
         asm/sound_samples.o(.data);
         /* Edited samples can be smaller, but the rest of the ROM can't move yet */
         . = 0x00ABDA20;
