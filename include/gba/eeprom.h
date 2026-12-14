@@ -3,6 +3,16 @@
 
 #include "gba/types.h"
 
+typedef struct EEPROMConfig {
+    u32 unk_00;
+    u16 size;
+    u16 waitcnt;
+    u8 address_width;
+    // u8 filler[3];
+} EEPROMConfig;
+
+extern const EEPROMConfig* gEEPROMConfig;
+
 // error codes
 #define EEPROM_OUT_OF_RANGE 0x80ff
 #define EEPROM_COMPARE_FAILED 0x8000
@@ -17,6 +27,7 @@
  */
 u16 EEPROMConfigure(u16 sizeInKbit);
 u16 EEPROMRead(u16 address, u16* data);
+u16 EEPROMWrite1(u16 address, const u16* data);
 u16 EEPROMCompare(u16 address, const u16* data);
 u16 EEPROMWrite0_8k_Check(u16 address, const u16* data);
 

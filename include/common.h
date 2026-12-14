@@ -94,7 +94,9 @@ struct GameState {
     u8 field_88C_0 : 1;
     u8 field_88C_1 : 2;
     u8 field_88C_3 : 5;
-    u8 pad2[0xF];
+    u8 pad2[0xB];
+    u16 field_898;
+    u16 field_89A;
     u16 field_89C;
     u8 pad2_2[0x22];
     u8 field_8C0;
@@ -337,9 +339,12 @@ struct SaveSlotData {
 };
 
 struct SaveSlot {
-    u8 field_0;
+    u8 field_0; // Slot index
+    u8 field_1; // Checksum of data
+    u8 field_2; // 'A'
+    u8 field_3; // 'D'
     struct SaveSlotData data;
-    u32 field_6F4;
+    u8 field_6F4[4];
 };
 
 struct EeprStruct1 {
@@ -351,7 +356,8 @@ struct EeprStruct1 {
     u8 field_8_4 : 1;
     u8 field_8_5 : 1;
     u8 field_8_6 : 1;
-    u8 pad9[7];
+    u8 pad9[6];
+    u8 field_F; // Checksum of bytes 0x8-0xE
     struct SaveSlot slots[3];
 };
 
@@ -551,11 +557,17 @@ void sub_8019F24(void);
 void sub_801A2A0(void);
 s32 sub_8057568(void);
 u8 sub_81233B4(void);
+u8 sub_8124740(struct struc_203FFF8*, u8);
+bool sub_8124978(int, u8);
+void sub_8124C44(u8*, u16);
+u16 sub_8124D84(int, int, u16);
+bool sub_8124E9C(u8*);
+bool sub_8125000(u8*);
 void copy_callarm_fill_memory(void (*buffer)(void));
 void sub_8199498(void (*buffer)(void));
 void sub_81DD76C(void);
 void sub_812418C(void);
-u16 sub_8124270(u16, int);
+u16 sub_8124270(u16, u16);
 void sub_805A1A8(struct Process*);
 void stop_all_sfx_801959C(void);
 void* sub_801B75C(void*);
@@ -592,8 +604,9 @@ u8 sub_8117778(u8, u8, u8, u8);
 void* sub_80E9414(void*, int);
 void sub_81151E4(void*, u8, u16, u16, u16, u16, int, int);
 u8 sub_8116620(void*);
-u16 sub_8123DC4(u16, int);
+u16 sub_8123DC4(u16, u16);
 void sub_8123BA8(int);
+u8 sub_812378C(int, u8, u8*);
 void sub_819A43C(void);
 u32** sub_81980C8(int);
 void sub_8199E48(void*, int, int, int, u32*, u8, int, u8);
@@ -759,6 +772,8 @@ extern u16 word_203FFC4[];
 // IWRAM
 extern void (*gIntrTable[])(void);
 extern struct EeprStruct1* dword_3000FFC;
+extern u8 byte_3001004;
+extern u8 byte_3001006[2];
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct Equipment dBadges[];
 extern struct Equipment dPants[];

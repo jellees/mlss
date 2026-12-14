@@ -1,16 +1,7 @@
 #include "global.h"
 #include "gba/eeprom.h"
 
-typedef struct EEPROMConfig {
-    u32 unk_00;
-    u16 size;
-    u16 waitcnt;
-    u8 address_width;
-    // u8 filler[3];
-} EEPROMConfig;
-
 const char EEPROM_V124[] = "EEPROM_V124";
-extern const EEPROMConfig* gEEPROMConfig;
 const EEPROMConfig gEEPROMConfig512 = { 0x200, 0x40, 0x300, 0x6 };
 const EEPROMConfig gEEPROMConfig8k = { 0x2000, 0x400, 0x300, 0xe };
 
