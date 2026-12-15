@@ -527,6 +527,7 @@ void stop_sfx_80195A8(int);
 void play_sfx_80195B4(int, int);
 u16 sub_81152FC(void*, u16);
 u16 ArcTan2(s16, s16);
+u16 sub_80E9594(s16, s16); // Like ArcTan2 (in the message window file)
 void sub_801B5A0(void*, int, int, int, int, int, int, int, int, int);
 void sub_801B390(void*, u8, int*, int*, int*);
 void sub_8116654(void*, u8);
@@ -725,6 +726,8 @@ void init_fobj_with_data_80FB128(u16 roomId, u8 index, void* object);
 u8 get_field_object_type(u16 roomId, u8 index);
 u8 sub_80FB6D4(u16 roomId, u8* arg1, void* object);
 void sub_80FB448(u8 arg0, void* owner, void* object);
+// Writes a brother index (enum Brother) to brother; returns 0 without writing it.
+u8 sub_80FBD44(struct FieldManager* fieldManager, u8* brother);
 void sub_80FC1F8(void);
 void sub_801BD30(void);
 void sub_801BC40(struct struc_3000D44*, u16, u8);

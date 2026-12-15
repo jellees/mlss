@@ -44,6 +44,17 @@ enum FieldObjectFlickerMode {
 };
 
 struct FieldManager;
+struct FieldObjectBehaviorHandlers;
+
+// A step of a behavior that runs as a sequence of handlers (behavior 2, sub_8139A04: sub_813B380 calls
+// FieldObjectEvent::handlers.field_0). Each step gets the handlers and installs the next one.
+typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class FieldObject* object,
+                                           FieldObjectBehaviorHandlers* handlers);
+
+struct FieldObjectBehaviorHandlers {
+    FieldObjectBehaviorHandler field_0; // Called each frame
+    FieldObjectBehaviorHandler field_4;
+};
 
 // Behavior parameters and work area of an object's script (FieldObjectEvent::field_A8). The callbacks
 // installed by sub_80EE440 (off_83C9FC0) are behaviors: each sets up handler pointers from behavior
@@ -72,6 +83,8 @@ union FieldObjectEventA8 {
         s16 x[16];
         s16 y[16];
         s16 z[16];
+        s8 field_92; // Point the object is moving to (sub_81368AC)
+        s8 field_93; // Point counter, stepped forwards or backwards (sub_81368AC)
     } points;
     // Set by sub_80EE26C
     struct Values80EE26C {
@@ -84,13 +97,31 @@ union FieldObjectEventA8 {
         u8 pad_0[0x30];
         u8 field_30_0 : 2;
         u8 field_30_2 : 1;
-        u8 pad_30_3 : 5;
-        u8 field_31;
+        u8 field_30_3 : 1;
+        u8 pad_30_4 : 4;
+        s8 field_31;
         u8 pad_32[0x2];
         s16 field_34;
         u8 field_36;
         u8 field_37_0 : 3;
     } values_80EE1A4;
+    // Used by sub_81370C4
+    struct Values81370C4 {
+        u8 pad_0[0x30];
+        s16 field_30[2]; // Distances, one picked at random
+        u8 pad_34[0x2];
+        u8 field_36; // Bit 0: keep the move inside field_38-field_3E
+        u8 pad_37;
+        s16 field_38; // Smallest y
+        s16 field_3A; // Largest y
+        s16 field_3C; // Smallest x
+        s16 field_3E; // Largest x
+    } values_81370C4;
+    // Used by sub_813774C
+    struct Values813774C {
+        u8 pad_0[0x46];
+        s16 field_46[8]; // Weights of the 8 directions around the other object
+    } values_813774C;
 };
 
 // Script state of an object (FieldObject::script). The field event script code
@@ -100,10 +131,28 @@ struct FieldObjectEvent : EventThread {
     union FieldObjectEventA8 field_A8; // Size 0x94
     u8 pad_13C[0x4];
     void (*behavior)(FieldManager* fieldManager, class FieldObject* object);
-    u8 pad_144[0x14];
+    u8 pad_144[0x4];
+    struct FieldObjectBehaviorHandlers handlers;
+    u8 pad_150[0x4];
+    FieldObjectBehaviorHandler field_154; // Set by sub_8136C3C and sub_8139758
+
     s32 field_158; // Set by sub_80EE4CC
     s32 field_15C;
-    u8 pad_160[0x1E];
+    s16 field_160; // Target x, y and z in pixels (sub_81368AC)
+    s16 field_162;
+    s16 field_164;
+    s16 field_166;
+    u8 pad_168[0x4];
+    s16 field_16C; // Start x, y and z in pixels (sub_81378CC); x and y copied to field_160 /
+                   // field_162 by sub_8136EFC
+    s16 field_16E;
+    s16 field_170; // z of the start position (sub_81378CC)
+    u8 pad_172[0x2];
+    s32 field_174; // Move distance (sub_81378CC); sub_8137440 sets one of the values_81370C4.field_30
+                   // distances << 8
+    u16 field_178; // Index of the parameters picked by sub_81368AC
+    u16 field_17A; // parameters.field_28 entry picked by sub_8136A84
+    u8 pad_17C[0x2];
     u8 field_17E_0 : 1; // Cleared by sub_80EE440
     u8 field_17E_1 : 1;
     u8 pad_17F[0x15];

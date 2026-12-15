@@ -89,6 +89,7 @@ SECTIONS
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);
+        src/field_object_behavior.o(.text);
         asm/field_object_behavior.o(.text);
         asm/text0815085C.o(.text);
         asm/sound_data.o(.text);
