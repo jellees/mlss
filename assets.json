@@ -6762,7 +6762,8 @@
         "size": 912,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/field_characters/palettes/5.pal"
+        "palette": "sprites/field_characters/palettes/5.pal",
+        "palette_banks": [[0, 1], [20, 0], [36, 1], [40, 0]]
     },
     {
         "path": "sprites/field_characters/tiles/15.4bpp.png",
@@ -7217,7 +7218,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 287,
-        "palette": "sprites/field_characters/palettes/21.pal"
+        "palette": "sprites/field_characters/palettes/21.pal",
+        "palette_banks": [[32, 1], [48, 0], [176, 1], [192, 0]]
     },
     {
         "path": "sprites/field_characters/tiles/66.4bpp.png",
@@ -7596,7 +7598,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 95,
-        "palette": "sprites/field_characters/palettes/33.pal"
+        "palette": "sprites/field_characters/palettes/33.pal",
+        "palette_banks": [[0, 1], [4, 0], [13, 1], [27, 0], [28, 1], [32, 0], [41, 1], [59, 0], [67, 1], [79, 0], [87, 1]]
     },
     {
         "path": "sprites/field_characters/tiles/109.4bpp.png",
@@ -15270,7 +15273,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 298,
-        "palette": "sprites/objects/palettes/177.pal"
+        "palette": "sprites/objects/palettes/177.pal",
+        "palette_banks": [[192, 1], [224, 0], [254, 1], [259, 0], [266, 1], [268, 0], [285, 1]]
     },
     {
         "path": "sprites/objects/tiles/193.4bpp.png",
@@ -15366,7 +15370,8 @@
         "size": 4218,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/objects/palettes/187.pal"
+        "palette": "sprites/objects/palettes/187.pal",
+        "palette_banks": [[4, 1], [8, 0], [52, 1], [116, 0], [132, 1], [172, 0]]
     },
     {
         "path": "sprites/objects/tiles/204.4bpp.png",
@@ -15522,7 +15527,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 373,
-        "palette": "sprites/objects/palettes/201.pal"
+        "palette": "sprites/objects/palettes/201.pal",
+        "palette_banks": [[0, 1], [103, 0], [111, 1], [131, 0], [147, 1], [167, 0], [183, 1], [206, 0]]
     },
     {
         "path": "sprites/objects/tiles/222.4bpp.png",
@@ -15573,7 +15579,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/228.4bpp.png",
@@ -15581,7 +15588,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/229.4bpp.png",
@@ -15789,7 +15797,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 228,
-        "palette": "sprites/objects/palettes/226.pal"
+        "palette": "sprites/objects/palettes/226.pal",
+        "palette_banks": [[156, 1]]
     },
     {
         "path": "sprites/objects/tiles/254.4bpp.png",
@@ -15877,7 +15886,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/264.4bpp.png",
@@ -15885,7 +15895,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/265.4bpp.png",
@@ -15893,7 +15904,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/266.4bpp.png",
@@ -15901,7 +15913,8 @@
         "size": 2080,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/objects/tiles/267.4bpp.png",
@@ -15909,7 +15922,8 @@
         "size": 2848,
         "width": 16,
         "num_tiles": 89,
-        "palette": "sprites/objects/palettes/207.pal"
+        "palette": "sprites/objects/palettes/207.pal",
+        "palette_banks": [[0, 2]]
     },
     {
         "path": "sprites/objects/tiles/268.4bpp.png",
@@ -16185,7 +16199,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 355,
-        "palette": "sprites/objects/palettes/262.pal"
+        "palette": "sprites/objects/palettes/262.pal",
+        "palette_banks": [[56, 5], [64, 6], [256, 5], [285, 7], [286, 5], [295, 3], [316, 7], [320, 3], [336, 5], [342, 3], [350, 7]]
     },
     {
         "path": "sprites/objects/tiles/300.4bpp.png",
@@ -22803,7 +22818,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 410,
-        "palette": "sprites/battle_monsters/palettes/116.pal"
+        "palette": "sprites/battle_monsters/palettes/116.pal",
+        "palette_banks": [[144, 1], [160, 0], [206, 1], [310, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/1.4bpp.png",
@@ -22882,7 +22898,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 85,
-        "palette": "sprites/battle_monsters/palettes/9.pal"
+        "palette": "sprites/battle_monsters/palettes/9.pal",
+        "palette_banks": [[18, 1], [37, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/10.4bpp.png",
@@ -23093,7 +23110,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 156,
-        "palette": "sprites/battle_monsters/palettes/33.pal"
+        "palette": "sprites/battle_monsters/palettes/33.pal",
+        "palette_banks": [[0, 1], [22, 0], [58, 1], [103, 0], [107, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/34.4bpp.png",
@@ -23299,7 +23317,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 151,
-        "palette": "sprites/battle_monsters/palettes/62.pal"
+        "palette": "sprites/battle_monsters/palettes/62.pal",
+        "palette_banks": [[67, 1], [83, 0], [97, 1], [99, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/58.4bpp.png",
@@ -23325,7 +23344,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 98,
-        "palette": "sprites/battle_monsters/palettes/66.pal"
+        "palette": "sprites/battle_monsters/palettes/66.pal",
+        "palette_banks": [[94, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/61.4bpp.png",
@@ -23334,7 +23354,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 65,
-        "palette": "sprites/battle_monsters/palettes/67.pal"
+        "palette": "sprites/battle_monsters/palettes/67.pal",
+        "palette_banks": [[36, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/62.4bpp.png",
@@ -23351,7 +23372,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 24,
-        "palette": "sprites/battle_monsters/palettes/70.pal"
+        "palette": "sprites/battle_monsters/palettes/70.pal",
+        "palette_banks": [[8, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/64.4bpp.png",
@@ -23536,7 +23558,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 173,
-        "palette": "sprites/battle_monsters/palettes/108.pal"
+        "palette": "sprites/battle_monsters/palettes/108.pal",
+        "palette_banks": [[95, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/85.4bpp.png",
@@ -23594,7 +23617,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 214,
-        "palette": "sprites/battle_monsters/palettes/121.pal"
+        "palette": "sprites/battle_monsters/palettes/121.pal",
+        "palette_banks": [[0, 1], [118, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/92.4bpp.png",
@@ -23715,7 +23739,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 28,
-        "palette": "sprites/battle_monsters/palettes/142.pal"
+        "palette": "sprites/battle_monsters/palettes/142.pal",
+        "palette_banks": [[0, 1], [8, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/106.4bpp.png",
@@ -23750,7 +23775,8 @@
         "size": 720,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/battle_monsters/palettes/147.pal"
+        "palette": "sprites/battle_monsters/palettes/147.pal",
+        "palette_banks": [[0, 1], [16, 0]]
     },
     {
         "path": "sprites/battle_monsters/tiles/110.4bpp.png",
@@ -23851,7 +23877,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 242,
-        "palette": "sprites/battle_monsters/palettes/159.pal"
+        "palette": "sprites/battle_monsters/palettes/159.pal",
+        "palette_banks": [[20, 1], [44, 0], [54, 1]]
     },
     {
         "path": "sprites/battle_monsters/tiles/122.4bpp.png",
@@ -24235,7 +24262,8 @@
         "size": 527,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/battle_monsters/palettes/229.pal"
+        "palette": "sprites/battle_monsters/palettes/229.pal",
+        "palette_banks": [[16, 6]]
     },
     {
         "path": "sprites/battle_monsters/tiles/167.4bpp.png",
@@ -24440,7 +24468,8 @@
         "size": 6560,
         "width": 16,
         "num_tiles": 205,
-        "palette": "sprites/battle_interface/palettes/0.pal"
+        "palette": "sprites/battle_interface/palettes/0.pal",
+        "palette_banks": [[0, 2], [80, 0], [100, 1], [108, 0], [112, 1], [116, 0], [125, 2]]
     },
     {
         "path": "sprites/battle_interface/tiles/2.4bpp.png",
@@ -24457,7 +24486,8 @@
         "size": 1180,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[12, 1], [20, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/4.4bpp.png",
@@ -24466,7 +24496,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 68,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[32, 1], [64, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/5.4bpp.png",
@@ -24475,7 +24506,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 68,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[32, 1], [64, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/6.4bpp.png",
@@ -24484,7 +24516,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 68,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[32, 1], [64, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/7.4bpp.png",
@@ -24493,7 +24526,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 68,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[32, 1], [64, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/8.4bpp.png",
@@ -24502,7 +24536,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 68,
-        "palette": "sprites/battle_interface/palettes/1.pal"
+        "palette": "sprites/battle_interface/palettes/1.pal",
+        "palette_banks": [[32, 1], [64, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/9.4bpp.png",
@@ -24511,7 +24546,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 159,
-        "palette": "sprites/battle_interface/palettes/0.pal"
+        "palette": "sprites/battle_interface/palettes/0.pal",
+        "palette_banks": [[68, 1], [96, 0]]
     },
     {
         "path": "sprites/battle_interface/tiles/10.4bpp.png",
@@ -24619,7 +24655,8 @@
         "size": 4595,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/menu/palettes/2.pal"
+        "palette": "sprites/menu/palettes/2.pal",
+        "palette_banks": [[96, 1], [216, 0], [256, 1], [288, 0], [352, 1], [384, 0]]
     },
     {
         "path": "sprites/menu/tiles/3.4bpp.png",
@@ -24628,7 +24665,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 230,
-        "palette": "sprites/menu/palettes/2.pal"
+        "palette": "sprites/menu/palettes/2.pal",
+        "palette_banks": [[72, 1], [92, 0]]
     },
     {
         "path": "sprites/menu/tiles/4.4bpp.png",
@@ -24637,7 +24675,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 232,
-        "palette": "sprites/menu/palettes/2.pal"
+        "palette": "sprites/menu/palettes/2.pal",
+        "palette_banks": [[0, 1], [72, 0], [92, 1]]
     },
     {
         "path": "sprites/menu/tiles/5.4bpp.png",
@@ -24645,7 +24684,8 @@
         "size": 4614,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/menu/palettes/3.pal"
+        "palette": "sprites/menu/palettes/3.pal",
+        "palette_banks": [[64, 4], [128, 2], [146, 4], [192, 2], [224, 4], [248, 2], [256, 4], [300, 0], [320, 4], [376, 0]]
     },
     {
         "path": "sprites/menu/tiles/6.4bpp.png",
@@ -24654,7 +24694,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 40,
-        "palette": "sprites/menu/palettes/2.pal"
+        "palette": "sprites/menu/palettes/2.pal",
+        "palette_banks": [[20, 1]]
     },
     {
         "path": "sprites/title_and_ending/animations/0.bin",
@@ -25146,7 +25187,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 78,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 1], [44, 2], [54, 3], [66, 2], [70, 9]]
     },
     {
         "path": "sprites/title_and_ending/tiles/2.4bpp.png",
@@ -25155,7 +25197,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 462,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 6], [24, 5], [44, 6], [46, 5], [48, 6], [50, 5], [52, 8], [116, 7]]
     },
     {
         "path": "sprites/title_and_ending/tiles/3.4bpp.png",
@@ -25164,7 +25207,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 147,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 3]]
     },
     {
         "path": "sprites/title_and_ending/tiles/4.4bpp.png",
@@ -25173,7 +25217,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 72,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/5.4bpp.png",
@@ -25182,7 +25227,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 72,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/6.4bpp.png",
@@ -25191,7 +25237,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 108,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/7.4bpp.png",
@@ -25200,7 +25247,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 120,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/8.4bpp.png",
@@ -25208,7 +25256,8 @@
         "size": 1491,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/9.4bpp.png",
@@ -25217,7 +25266,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 84,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 4]]
     },
     {
         "path": "sprites/title_and_ending/tiles/10.4bpp.png",
@@ -25226,7 +25276,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 88,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 10]]
     },
     {
         "path": "sprites/title_and_ending/tiles/11.4bpp.png",
@@ -25235,7 +25286,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 172,
-        "palette": "sprites/title_and_ending/palettes/0.pal"
+        "palette": "sprites/title_and_ending/palettes/0.pal",
+        "palette_banks": [[0, 2]]
     },
     {
         "path": "sprites/title_and_ending/tiles/12.4bpp.png",
@@ -25262,7 +25314,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 150,
-        "palette": "sprites/title_and_ending/palettes/5.pal"
+        "palette": "sprites/title_and_ending/palettes/5.pal",
+        "palette_banks": [[38, 1], [92, 0], [94, 1], [148, 0]]
     },
     {
         "path": "sprites/title_and_ending/tiles/15.4bpp.png",
@@ -25364,7 +25417,8 @@
         "size": 180,
         "compressed": true,
         "width": 12,
-        "palette": "sprites/title_and_ending/palettes/16.pal"
+        "palette": "sprites/title_and_ending/palettes/16.pal",
+        "palette_banks": [[0, 1]]
     },
     {
         "path": "sprites/title_and_ending/tiles/27.4bpp.png",
@@ -25382,7 +25436,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 76,
-        "palette": "sprites/title_and_ending/palettes/18.pal"
+        "palette": "sprites/title_and_ending/palettes/18.pal",
+        "palette_banks": [[0, 1], [16, 0], [18, 1], [20, 0], [24, 1], [28, 0], [30, 1], [38, 0], [42, 1], [44, 0], [46, 1], [54, 0], [58, 1], [60, 0], [62, 1], [68, 0], [72, 1]]
     },
     {
         "path": "sprites/title_and_ending/tiles/29.4bpp.png",
@@ -25390,7 +25445,8 @@
         "size": 1715,
         "compressed": true,
         "width": 16,
-        "palette": "sprites/title_and_ending/palettes/19.pal"
+        "palette": "sprites/title_and_ending/palettes/19.pal",
+        "palette_banks": [[8, 1], [24, 0], [40, 1], [48, 0], [56, 1], [64, 0], [72, 1], [80, 0], [88, 1]]
     },
     {
         "path": "sprites/title_and_ending/tiles/30.4bpp.png",
@@ -25695,7 +25751,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 59,
-        "palette": "sprites/mini_games/palettes/2.pal"
+        "palette": "sprites/mini_games/palettes/2.pal",
+        "palette_banks": [[28, 3], [32, 1], [36, 2], [40, 0]]
     },
     {
         "path": "sprites/mini_games/tiles/3.4bpp.png",
@@ -25713,7 +25770,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 79,
-        "palette": "sprites/mini_games/palettes/4.pal"
+        "palette": "sprites/mini_games/palettes/4.pal",
+        "palette_banks": [[40, 2], [60, 1]]
     },
     {
         "path": "sprites/mini_games/tiles/5.4bpp.png",
@@ -25731,7 +25789,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 431,
-        "palette": "sprites/mini_games/palettes/6.pal"
+        "palette": "sprites/mini_games/palettes/6.pal",
+        "palette_banks": [[0, 1], [48, 2], [64, 3], [80, 7], [144, 1], [160, 4], [229, 5], [241, 6], [268, 4], [284, 7], [320, 6], [352, 4]]
     },
     {
         "path": "sprites/mini_games/tiles/7.4bpp.png",
@@ -25740,7 +25799,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 424,
-        "palette": "sprites/mini_games/palettes/7.pal"
+        "palette": "sprites/mini_games/palettes/7.pal",
+        "palette_banks": [[16, 1], [32, 0], [112, 3], [192, 4], [220, 5], [276, 6], [284, 3], [292, 6], [324, 7], [356, 1], [396, 8], [408, 5]]
     },
     {
         "path": "sprites/mini_games/tiles/8.4bpp.png",
@@ -25749,7 +25809,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 530,
-        "palette": "sprites/mini_games/palettes/8.pal"
+        "palette": "sprites/mini_games/palettes/8.pal",
+        "palette_banks": [[0, 1], [8, 2], [16, 1], [38, 3], [54, 1], [70, 8], [110, 3], [174, 2], [182, 7], [186, 3], [202, 2], [210, 9], [230, 4], [269, 10], [285, 5], [287, 10], [335, 4], [347, 6], [349, 11], [369, 3], [385, 7], [396, 10], [401, 3], [417, 2], [429, 7], [433, 11], [445, 7], [488, 9], [496, 10], [500, 7], [526, 0]]
     },
     {
         "path": "sprites/mini_games/tiles/9.4bpp.png",
@@ -25758,7 +25819,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 401,
-        "palette": "sprites/mini_games/palettes/9.pal"
+        "palette": "sprites/mini_games/palettes/9.pal",
+        "palette_banks": [[16, 1], [32, 5], [160, 8], [164, 5], [181, 6], [189, 7], [204, 6], [220, 7], [250, 0], [298, 3], [346, 5]]
     },
     {
         "path": "sprites/mini_games/tiles/10.4bpp.png",
@@ -25767,7 +25829,8 @@
         "compressed": true,
         "width": 16,
         "num_tiles": 86,
-        "palette": "sprites/mini_games/palettes/8.pal"
+        "palette": "sprites/mini_games/palettes/8.pal",
+        "palette_banks": [[0, 1], [16, 3], [32, 1], [48, 4], [56, 10], [70, 4]]
     },
     {
         "path": "sprites/mini_games/tiles/11.4bpp.png",

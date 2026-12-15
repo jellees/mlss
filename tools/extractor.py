@@ -22,6 +22,9 @@
 #   palette       path of a palette entry (.pal or .gbapal), used to color the png (default
 #                 grayscale)
 #   palette_bank  16-color bank of that palette to use for 4bpp graphics (default 0)
+#   palette_banks 4bpp graphics whose tiles use different banks of the palette: [first tile, bank]
+#                 pairs, each bank used up to the next pair. The png is then 8-bit with the whole
+#                 palette (pixel = bank * 16 + color); the build keeps the low 4 bits of each pixel.
 #   mwidth        metatile width in tiles (passed to gbagfx both ways)
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
 #   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
@@ -114,6 +117,22 @@ def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict, tem
         sys.exit(f"{entry['path']}: {tiles} tiles don't fill rows of {width}; change width or set num_tiles")
 
     raw = temp_dir / f"graphics.{bit_depth}bpp"
+    if "palette_banks" in entry:
+        if bit_depth != 4 or "palette" not in entry:
+            sys.exit(f"{entry['path']}: palette_banks needs 4bpp graphics and a palette")
+        # Each tile in its own bank: write 8bpp tiles with the bank in the high bits.
+        banks = sorted(entry["palette_banks"])
+        expanded = bytearray()
+        bank = 0
+        for tile in range(tiles):
+            while banks and banks[0][0] <= tile:
+                bank = banks.pop(0)[1]
+            for byte in data[tile * 32:(tile + 1) * 32]:
+                expanded += bytes((bank << 4 | byte & 0xF, bank << 4 | byte >> 4))
+        data = bytes(expanded)
+        bit_depth = 8
+        raw = temp_dir / "graphics.8bpp"
+
     raw.write_bytes(data)
     args = [str(raw), str(output), "-width", str(width)]
 
@@ -121,7 +140,13 @@ def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict, tem
         palette = palettes.get(entry["palette"])
         if palette is None:
             sys.exit(f"{entry['path']}: palette {entry['palette']} is not in the database for this region")
-        if bit_depth == 4:
+        if "palette_banks" in entry:
+            highest = max(bank for _, bank in entry["palette_banks"])
+            if len(palette) < (highest + 1) * 32:
+                sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {highest}")
+            # Color 0 is transparent: give every bank the same one, so the background is even.
+            palette = b"".join(palette[0:2] + palette[i + 2:i + 32] for i in range(0, len(palette), 32))
+        elif bit_depth == 4:
             bank = entry.get("palette_bank", 0)
             palette = palette[bank * 32:(bank + 1) * 32]
             if len(palette) != 32:
