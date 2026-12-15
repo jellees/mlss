@@ -73,7 +73,7 @@ struct SurfboardExit {
 #define ITEM_POP_OUT_COUNT 4
 
 // One of the pooled sprites of an item popping out of a block or out of the ground.
-// The sprite is SPRITE_ID(7, 9), with one animation per item type 1-15.
+// The sprite is SPRITE_ID(SPRITE_BANK_OBJECTS, 9), with one animation per item type 1-15.
 struct ItemPopOut {
     struct Sprite* sprite;
     s16 x; // Pixel position, offset by the camera in updateItemPopOutPositions

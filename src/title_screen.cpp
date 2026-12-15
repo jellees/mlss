@@ -80,15 +80,15 @@ u16 dTitleScreenPaletteGameBoyPlayer[] ALIGNED(4) = {
 
 // Sprite id and useTileMap of each TitleScreenSprites sprite.
 u16 dTitleScreenSprites[] = {
-    SPRITE_ID(9, 5),  1, // TS_SPRITE_PRESS_START_TEXT
-    SPRITE_ID(9, 1),  0, // TS_SPRITE_BEAN_POINTER
-    SPRITE_ID(9, 11), 0, // TS_SPRITE_ML_GAME_TEXT
-    SPRITE_ID(9, 11), 0, // TS_SPRITE_MB_GAME_TEXT
-    SPRITE_ID(9, 11), 0, // TS_SPRITE_OPTIONS_TEXT
-    SPRITE_ID(9, 0),  1, // TS_SPRITE_SUITCASE
-    SPRITE_ID(9, 1),  0, // TS_SPRITE_LICENSE_TEXT
-    SPRITE_ID(9, 2),  1, // TS_SPRITE_SUITCASE_VISUAL
-    SPRITE_ID(9, 10), 0, // TS_SPRITE_SS_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 5),  1, // TS_SPRITE_PRESS_START_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 1),  0, // TS_SPRITE_BEAN_POINTER
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 11), 0, // TS_SPRITE_ML_GAME_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 11), 0, // TS_SPRITE_MB_GAME_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 11), 0, // TS_SPRITE_OPTIONS_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 0),  1, // TS_SPRITE_SUITCASE
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 1),  0, // TS_SPRITE_LICENSE_TEXT
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 2),  1, // TS_SPRITE_SUITCASE_VISUAL
+    SPRITE_ID(SPRITE_BANK_TITLE_AND_ENDING, 10), 0, // TS_SPRITE_SS_TEXT
 };
 
 // Last scanline of each sky band.
@@ -141,24 +141,24 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
     sprite_context_init(0, 0, 0, 0x80);
     gSpriteContext.field_0_2 = 1;
 
-    mario = sprite_create(2, SPRITE_ID(0, 1));
+    mario = sprite_create(SPRITE_BANK_FIELD_CHARACTERS, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
     sprite_set_animation(mario, 12);
     mario->xPosition = 80;
     mario->yPosition = -35;
     mario->hFlip = true;
 
-    luigi = sprite_create(2, SPRITE_ID(0, 2));
+    luigi = sprite_create(SPRITE_BANK_FIELD_CHARACTERS, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     sprite_set_animation(luigi, 12);
     luigi->xPosition = 160;
     luigi->yPosition = -35;
 
-    alphaDreamLogo = sprite_create(7, SPRITE_ID(7, 335));
+    alphaDreamLogo = sprite_create(SPRITE_BANK_OBJECTS, SPRITE_ID(SPRITE_BANK_OBJECTS, 335));
     sprite_set_animation(alphaDreamLogo, 0);
     alphaDreamLogo->xPosition = 120;
     alphaDreamLogo->yPosition = 74;
 
-    sub_80213A0(0, SPRITE_ID(0, 13), -1, 1);
-    sub_80213A0(0, SPRITE_ID(0, 14), -1, 1);
+    sub_80213A0(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 13), -1, 1);
+    sub_80213A0(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 14), -1, 1);
     xPosMario = 20480;
     yPosMario = -8960;
     xPosLuigi = 40960;
@@ -321,7 +321,7 @@ void CompanyIntro::update() {
                 bool32 temp;
                 yPosMario = 24064;
                 yPosLuigi = 24064;
-                sprite_change(mario, 2, SPRITE_ID(0, 13));
+                sprite_change(mario, 2, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 13));
                 sprite_set_animation(mario, 0);
                 sprite_show(mario);
                 temp = mario->hFlip;
@@ -329,7 +329,7 @@ void CompanyIntro::update() {
                 mario->hFlip = temp;
                 mario->animationEndAction = ANIMATION_END_STOP;
 
-                sprite_change(luigi, 2, SPRITE_ID(0, 14));
+                sprite_change(luigi, 2, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 14));
                 sprite_set_animation(luigi, 0);
                 sprite_show(luigi);
                 luigi->animationEndAction = ANIMATION_END_STOP;
@@ -408,7 +408,8 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     sprite_context_init(0, 0, 0, 0);
 
     for (i = 0; i < 9; i++) {
-        sprites[i] = sprite_create(0, dTitleScreenSprites[i * 2], dTitleScreenSprites[i * 2 + 1]);
+        sprites[i] = sprite_create(SPRITE_BANK_FIELD_BROTHERS, dTitleScreenSprites[i * 2],
+                                   dTitleScreenSprites[i * 2 + 1]);
         sprite_set_animation(sprites[i], 0);
     }
 

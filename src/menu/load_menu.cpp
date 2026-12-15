@@ -119,7 +119,7 @@ void LoadMenu::update() {
 
         case 3:
             sprite_context_init(this->field_D0 + 0x400, 0, 0, 0);
-            sub_80213A0(5, SPRITE_ID(5, 5), -1, 1);
+            sub_80213A0(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 5), -1, 1);
             this->state = 4;
             break;
 
@@ -343,9 +343,10 @@ void LoadMenu::update() {
                                 this->sprites[this->field_154[this->field_FB - 1] * 2 + i]
                                     ->animationEndAction = ANIMATION_END_STOP;
                             } else {
-                                sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_4C, -1);
+                                sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 2), 0, 0, 0,
+                                            this->field_4C, -1);
                                 this->sprites[this->field_154[this->field_FB - 1] * 2 + i] =
-                                    sprite_create(5, SPRITE_ID(5, 6));
+                                    sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 6));
                                 sprite_set_animation(
                                     this->sprites[this->field_154[this->field_FB - 1] * 2 + i], i);
                                 sprite_show(this->sprites[this->field_154[this->field_FB - 1] * 2 + i]);
@@ -733,8 +734,8 @@ void LoadMenu::sub_8126C3C() {
     int index;
 
     if (this->field_F2 == 0) {
-        sub_8021574(5, PALETTE_ID(5, 3), 0, 0, 0, this->field_4C, -1);
-        this->cursor = sprite_create(5, SPRITE_ID(5, 5), 0);
+        sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 3), 0, 0, 0, this->field_4C, -1);
+        this->cursor = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 5), 0);
         sprite_set_animation(this->cursor, 0);
         sprite_show(this->cursor);
         this->cursor->xPosition = this->field_FA * 32 + 32;
@@ -749,7 +750,8 @@ void LoadMenu::sub_8126C3C() {
         this->cursor->field_28_13 = 0;
         this->field_F2 = 1;
     } else if (this->field_F2 == 1) {
-        this->arrows[this->field_EC] = sprite_create(5, SPRITE_ID(5, 5), 0);
+        this->arrows[this->field_EC] =
+            sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 5), 0);
         sprite_set_animation(this->arrows[this->field_EC], this->field_EC + 3);
         sprite_show(this->arrows[this->field_EC]);
         this->arrows[this->field_EC]->xPosition = arrowX[this->field_EC];
@@ -776,7 +778,8 @@ void LoadMenu::sub_8126C3C() {
                 index = slot * 2 + i;
                 if (this->entries[slot].items[i].id != 0
                     && (this->entries[slot].field_18 == 2 || this->entries[slot].field_18 == i)) {
-                    this->sprites[index] = sprite_create(0, this->entries[slot].items[i].id);
+                    this->sprites[index] =
+                        sprite_create(SPRITE_BANK_FIELD_BROTHERS, this->entries[slot].items[i].id);
                     sprite_set_animation(this->sprites[index], this->entries[slot].items[i].field_2);
                     sprite_set_animation(this->sprites[index], this->entries[slot].items[i].field_2,
                                          this->entries[slot].items[i].field_3);
@@ -794,8 +797,10 @@ void LoadMenu::sub_8126C3C() {
                     this->sprites[index]->paused = true;
                     this->sprites[index]->animationEndAction = ANIMATION_END_STOP;
                 } else if ((this->field_F1 >> slot) & 1) {
-                    sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, this->field_4C, -1);
-                    this->sprites[index] = sprite_create(5, SPRITE_ID(5, 6));
+                    sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 2), 0, 0, 0,
+                                this->field_4C, -1);
+                    this->sprites[index] =
+                        sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 6));
                     sprite_set_animation(this->sprites[index], i);
                     sprite_show(this->sprites[index]);
                     this->sprites[index]->xPosition = 0xBC - i * 40;

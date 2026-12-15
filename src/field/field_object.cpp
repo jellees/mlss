@@ -175,20 +175,24 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
     field_2AC = arg2;
     field_334 = arg3;
     if (spriteStateSaved) {
-        sprite = sprite_create(0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
+        sprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, field_218, field_214_17 != 0, -1, -1, -1,
+                               field_21E);
         field_26C = sub_81152FC(arg3, field_218);
     } else if (field_222 != 0xFF) {
         field_218 = arg1[field_222];
         field_21E = arg2[field_223];
-        sprite = sprite_create(0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
+        sprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, field_218, field_214_17 != 0, -1, -1, -1,
+                               field_21E);
         field_26C = sub_81152FC(arg3, field_218);
     } else {
-        sprite = sprite_create(0, SPRITE_ID(7, 6), field_214_17 != 0);
-        field_218 = SPRITE_ID(7, 6);
+        sprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 6),
+                               field_214_17 != 0);
+        field_218 = SPRITE_ID(SPRITE_BANK_OBJECTS, 6);
         field_21E = (sprite->paletteBank + 1) << 12 | sprite->paletteIndex;
     }
-    field_214_23 =
-        field_218 == SPRITE_ID(0, 1) || field_218 == SPRITE_ID(0, 2) || field_218 == SPRITE_ID(0, 40);
+    field_214_23 = field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                   || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)
+                   || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40);
     field_214_22 = 0;
     entry = &dSpriteInfo[sprite->bank][sprite->id];
     field_214_18 = entry->field_0_29;
@@ -253,8 +257,9 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
 //! original reads it as `(x >> 1) & 1`); the source probably passed the result of an inline bool
 //! getter.
 void FieldObject::sub_8040790() {
-    field_214_23 =
-        field_218 == SPRITE_ID(0, 1) || field_218 == SPRITE_ID(0, 2) || field_218 == SPRITE_ID(0, 40);
+    field_214_23 = field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                   || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)
+                   || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40);
     sprite_change(sprite, 0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
 }
 

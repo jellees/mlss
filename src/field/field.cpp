@@ -96,32 +96,32 @@ const u8* dItemNamePrefix = sItemNamePrefix;
 
 // Sprites used in every room, whose tiles are loaded when the field starts (loadCommonSpriteTiles)
 u16 dCommonSpriteTiles[11] = {
-    SPRITE_ID(7, 5),  // Shadows
-    SPRITE_ID(7, 0),  // "?" blocks
-    SPRITE_ID(7, 8),  // Save block
-    SPRITE_ID(7, 1),  // A/B button icons
-    SPRITE_ID(7, 2),  // Action icons
-    SPRITE_ID(7, 3),  // Arrow and speech bubble tails
-    SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
-    SPRITE_ID(7, 9),  // Items that pop out of blocks
-    SPRITE_ID(0, 50), // Mario hit
-    SPRITE_ID(0, 75), // Luigi hit
-    SPRITE_ID(7, 11), // Sparkle particles
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 5),         // Shadows
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0),         // "?" blocks
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 8),         // Save block
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 1),         // A/B button icons
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 2),         // Action icons
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 3),         // Arrow and speech bubble tails
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 6),         // Dotted square (default sprite of field objects)
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 9),         // Items that pop out of blocks
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), // Mario hit
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 75), // Luigi hit
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 11),        // Sparkle particles
 };
 
 // The same sprites, whose tile maps are loaded after the tiles (loadCommonSpriteTileMaps)
 u16 dCommonSpriteTileMaps[11] = {
-    SPRITE_ID(7, 5),  // Shadows
-    SPRITE_ID(7, 0),  // "?" blocks
-    SPRITE_ID(7, 8),  // Save block
-    SPRITE_ID(7, 1),  // A/B button icons
-    SPRITE_ID(7, 2),  // Action icons
-    SPRITE_ID(7, 3),  // Arrow and speech bubble tails
-    SPRITE_ID(7, 6),  // Dotted square (default sprite of field objects)
-    SPRITE_ID(7, 9),  // Items that pop out of blocks
-    SPRITE_ID(0, 50), // Mario hit
-    SPRITE_ID(0, 75), // Luigi hit
-    SPRITE_ID(7, 11), // Sparkle particles
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 5),         // Shadows
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0),         // "?" blocks
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 8),         // Save block
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 1),         // A/B button icons
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 2),         // Action icons
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 3),         // Arrow and speech bubble tails
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 6),         // Dotted square (default sprite of field objects)
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 9),         // Items that pop out of blocks
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), // Mario hit
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 75), // Luigi hit
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 11),        // Sparkle particles
 };
 
 // startEncounter sound per [field_2A9_2][brother]
@@ -1024,7 +1024,7 @@ void FieldManager::update() {
                     case BROTHERS_FORM_BARREL_LUIGI:
                         changeBrotherForm(brothersForm, false);
                         if (leaderStruct.actionMode == ACTION_MODE_MARIO_ON_BARREL) {
-                            leader->sub_8049000(SPRITE_ID(0, 69));
+                            leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69));
                             field_209_7 = 2;
                             field_246_1 = 0;
                             follower->x = leader->x;
@@ -1049,8 +1049,8 @@ void FieldManager::update() {
                         field_268 = 0;
                         follower->angle = leader->angle;
                         follower->direction = leader->direction;
-                        follower->sub_8049000(SPRITE_ID(0, 56));
-                        leader->sub_8049000(SPRITE_ID(0, 80));
+                        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 56));
+                        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 80));
                         leader->z = leader->height = follower->z = follower->height = 0;
                         field_209_7 = 2;
                         break;
@@ -2251,18 +2251,20 @@ void FieldManager::sub_80264F4(u16 arg1) {
     entry = field_CC;
 
     for (i = 0; i < field_10D; i++, entry++) {
-        sub_8021574(0, *entry, 0, 0, 0, buffer, -1);
+        sub_8021574(SPRITE_BANK_FIELD_BROTHERS, *entry, 0, 0, 0, buffer, -1);
     }
 
     if (brothersForm == BROTHERS_FORM_BARREL_LUIGI) {
-        sub_8021574(0, PALETTE_ID(0, 3), 0, 0, 0, buffer, 12);
+        sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_FIELD_BROTHERS, 3), 0, 0, 0,
+                    buffer, 12);
     } else if (brothersForm == BROTHERS_FORM_PUMP_MARIO) {
-        sub_8021574(0, PALETTE_ID(0, 4), 0, 0, 0, buffer, 12);
+        sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_FIELD_BROTHERS, 4), 0, 0, 0,
+                    buffer, 12);
     }
 
-    sub_8021574(0, PALETTE_ID(7, 3), 0, 0, 0, buffer, 13);
-    sub_8021574(0, PALETTE_ID(7, 0), 0, 0, 0, buffer, 14);
-    sub_8021574(0, PALETTE_ID(7, 1), 0, 0, 0, buffer, 15);
+    sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_OBJECTS, 3), 0, 0, 0, buffer, 13);
+    sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_OBJECTS, 0), 0, 0, 0, buffer, 14);
+    sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_OBJECTS, 1), 0, 0, 0, buffer, 15);
 }
 
 void FieldManager::createObjectSprites(u16 arg1) {
@@ -2270,7 +2272,8 @@ void FieldManager::createObjectSprites(u16 arg1) {
     int i;
 
     for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
-        field_1C->itemPopOuts[i].sprite = sprite_create(0, SPRITE_ID(7, 9));
+        field_1C->itemPopOuts[i].sprite =
+            sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 9));
         sprite_set_animation(field_1C->itemPopOuts[i].sprite, 0);
     }
 
@@ -3586,7 +3589,7 @@ void FieldManager::sub_80293B8() {
     int i;
 
     for (i = 0; i < field_10C; i++, entry++) {
-        field_1C->field_15C[i] = sub_80214A4(0, *entry, -1, 1);
+        field_1C->field_15C[i] = sub_80214A4(SPRITE_BANK_FIELD_BROTHERS, *entry, -1, 1);
     }
 }
 
@@ -3598,7 +3601,7 @@ void FieldManager::sub_80293F8(u16 id) {
     gBackgroundTask = NULL;
     entry = field_C8;
     for (i = 0; i < field_10C; i++, entry++) {
-        field_1C->field_5C[i] = sub_80213A0(0, *entry, -1, 1);
+        field_1C->field_5C[i] = sub_80213A0(SPRITE_BANK_FIELD_BROTHERS, *entry, -1, 1);
     }
     gBackgroundTask = runDecompressJobs;
 }
@@ -3613,7 +3616,7 @@ void FieldManager::loadCommonSpriteTileMaps() {
     int i;
 
     for (i = 0; i < 11; i++) {
-        field_1C->field_2C[i] = sub_80214A4(0, *entry, -1, 1);
+        field_1C->field_2C[i] = sub_80214A4(SPRITE_BANK_FIELD_BROTHERS, *entry, -1, 1);
         entry++;
     }
 }
@@ -3627,7 +3630,7 @@ void FieldManager::loadCommonSpriteTiles() {
 
     entry = dCommonSpriteTiles;
     for (i = 0; i < 11; i++) {
-        field_1C->field_0[i] = sub_80213A0(0, *entry, -1, 1);
+        field_1C->field_0[i] = sub_80213A0(SPRITE_BANK_FIELD_BROTHERS, *entry, -1, 1);
         entry++;
     }
 
@@ -3811,8 +3814,9 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
             leader->field_210_2 = 1;
             leader->field_20C_13 = 0;
             leader->field_20C_14 = 1;
-            leader->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 1)
-                                                                     : SPRITE_ID(0, 2));
+            leader->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                    ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                                    : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             leader->sprite->xScale = leader->sprite->yScale = 0x100;
             leader->field_212_6 = 0;
             leader->spriteYOffset = 0;
@@ -3843,8 +3847,9 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
             follower->field_350_14 = 0;
             follower->field_20C_13 = 0;
             follower->field_20C_14 = 1;
-            follower->sub_8049000(follower->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 1)
-                                                                         : SPRITE_ID(0, 2));
+            follower->sub_8049000(follower->objectIndex == BROTHER_MARIO
+                                      ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                                      : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             follower->sprite->xScale = follower->sprite->yScale = 0x100;
             follower->field_212_6 = 0;
             follower->spriteYOffset = 0;
@@ -3876,7 +3881,8 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
                 mario->sub_80492DC();
             }
 
-            sub_8021574(0, PALETTE_ID(0, 4), 0, 0, 0, buffer, 12);
+            sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_FIELD_BROTHERS, 4), 0, 0, 0,
+                        buffer, 12);
 
             if (mario->field_368->actionMode == ACTION_MODE_TALK
                 || mario->field_368->actionMode == ACTION_MODE_INTERACT) {
@@ -3889,7 +3895,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
 
             mario->isMini = false;
             mario->isPump = true;
-            mario->sub_8049000(SPRITE_ID(0, 46));
+            mario->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 46));
 
             if (shotBulletIndex == 0) {
                 shotBulletIndex = 3;
@@ -3937,7 +3943,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
 
             mario->isMini = true;
             mario->isPump = false;
-            mario->sub_8049000(SPRITE_ID(0, 40));
+            mario->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40));
 
             if (luigi->field_368->actionMode == ACTION_MODE_TALK
                 || luigi->field_368->actionMode == ACTION_MODE_INTERACT) {
@@ -3969,7 +3975,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
 
             setSpeed(luigi, 0x100 >> isUnderwater);
 
-            luigi->sub_8049000(SPRITE_ID(0, 67));
+            luigi->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 67));
             luigi->isMole = true;
             luigi->isBarrel = false;
             luigi->field_20C_13 = 1;
@@ -4024,7 +4030,7 @@ void FieldManager::changeBrotherForm(int form, bool32 moveStuckFollower) {
             luigi->isMole = false;
             luigi->isBarrel = true;
             luigi->field_350_15 = 1;
-            luigi->sub_8049000(SPRITE_ID(0, 70));
+            luigi->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 70));
 
             if (brothersTogether || luigi->field_352_7) {
                 if (luigi->field_368->field_12 == -1) {
@@ -5007,7 +5013,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                 field_20B_7 = 0;
                 field_208_0 = 1;
                 player->field_214_0 = 3;
-                player->sub_8049000(SPRITE_ID(0, 1));
+                player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 shotBullets[0]->sub_804FAF8();
                 sub_802DF80(0);
             }
@@ -5168,7 +5174,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                 player->field_214_0 = 2;
                 player->direction = 5;
                 player->jumpToHeight(12, 0x75 >> isUnderwater, -1);
-                player->sub_8049000(SPRITE_ID(0, 2));
+                player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 player->field_20C_13 = 0;
                 player->field_355 = 0;
                 player->state = 63;
@@ -5234,7 +5240,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
 
         case 70: // Wait 4 frames before jumping into barrel.
             if (--player->field_355 == 0) {
-                player->sub_8049000(SPRITE_ID(0, 70)); // Luigi as a barrel.
+                player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 70)); // Luigi as a barrel.
                 player->jumpToHeight(16, 100, (s16)walkSpeed);
                 player->state = 71;
             }
@@ -6159,14 +6165,17 @@ void FieldManager::sub_802EF18() {
         } else {
             if (leader->field_20C_0) {
                 leader->sub_8049000(leader->objectIndex == BROTHER_MARIO
-                                        ? (leader->isMini ? SPRITE_ID(0, 60) : SPRITE_ID(0, 59))
-                                        : SPRITE_ID(0, 82));
+                                        ? (leader->isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60)
+                                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59))
+                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 82));
                 leader->field_214_0 = 5;
             }
             if (brothersTogether && follower->field_20C_0) {
                 follower->sub_8049000(follower->objectIndex == BROTHER_MARIO
-                                          ? (follower->isMini ? SPRITE_ID(0, 60) : SPRITE_ID(0, 59))
-                                          : SPRITE_ID(0, 82));
+                                          ? (follower->isMini
+                                                 ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60)
+                                                 : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59))
+                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 82));
                 follower->field_214_0 = 5;
             }
         }
@@ -6997,7 +7006,7 @@ void FieldManager::sub_80313C0() {
     follower->field_20C_13 = 1;
     follower->field_35A_1 = 0;
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 63)); // Luigi swinging his hammer.
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 63)); // Luigi swinging his hammer.
     follower->jumpToHeight(16, 0xEE >> isUnderwater, (s16)walkSpeed);
     leader->field_239 = leader->sprite->speed = follower->field_239 = follower->sprite->speed =
         field_FA_11;
@@ -7013,9 +7022,9 @@ void FieldManager::sub_8031518() {
     follower->field_350_14 = leader->field_350_14 = 1;
     follower->field_358_3 = leader->field_358_3 = 1;
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 65)); // Luigi pushing.
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 65)); // Luigi pushing.
     leader->field_214_0 = 4;
-    leader->sub_8049000(SPRITE_ID(0, 48)); // Pump mario spitting out.
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 48)); // Pump mario spitting out.
     leader->field_239 = leader->sprite->speed = follower->field_239 = follower->sprite->speed =
         field_FA_11;
     shotBullets[0]->sub_804E0D8(4, leader, 0);
@@ -7030,7 +7039,7 @@ void FieldManager::sub_8031650(FieldPlayerCharacter* player) {
     player->field_350_14 = 1;
     player->spriteYOffset = 0;
     player->field_214_0 = 4;
-    player->sub_8049000(SPRITE_ID(0, 48));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 48));
     player->field_239 = player->sprite->speed = field_FA_11;
     shotBullets[0]->sub_804E0D8(4, leader, 0);
     player->field_355 = 70;
@@ -7103,9 +7112,9 @@ void FieldManager::sub_8031768() {
         field_208_0 = 1;
         field_20B_7 = 0;
         follower->field_214_0 = 3;
-        follower->sub_8049000(SPRITE_ID(0, 2));
+        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
         leader->field_214_0 = 3;
-        leader->sub_8049000(SPRITE_ID(0, 1));
+        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
         leader->field_368->field_10[0] = leader->field_368->field_12;
         leader->field_368->field_12 = -1;
         sub_802DDB4(leader, 0, 0);
@@ -7148,7 +7157,7 @@ void FieldManager::sub_8031768() {
                 field_26E = 0;
                 leader->sprite->yScale = 0x100;
                 follower->field_214_0 = 3;
-                follower->sub_8049000(SPRITE_ID(0, 2));
+                follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 if (!field_209_6) {
                     follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, leader->z / 256,
                                           walkSpeed);
@@ -7158,7 +7167,7 @@ void FieldManager::sub_8031768() {
                 if (shotBulletIndex != 0) {
                     break;
                 }
-                leader->sub_8049000(SPRITE_ID(0, 1));
+                leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 leader->sprite->yScale = 0x100;
                 break;
             case 57:
@@ -7286,8 +7295,8 @@ void FieldManager::sub_8031768() {
         case 51:
             if (field_26E < 0) {
                 field_208_0 = 1;
-                leader->sub_8049000(SPRITE_ID(0, 1));
-                leader->field_218 = SPRITE_ID(0, 1);
+                leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+                leader->field_218 = SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1);
                 leader->field_214_7 = 0;
                 leader->field_214_6 = 0;
                 follower->state = leader->state = 52;
@@ -7790,7 +7799,7 @@ void FieldManager::hammerIntoGround() {
     field_208_0 = 0;
     field_20B_7 = 1;
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 37));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37));
     follower->jumpToHeight(16, 0xEE >> isUnderwater, (s16)walkSpeed);
     follower->sprite->animationEndAction = ANIMATION_END_STOP;
     leader->field_368->field_12 = leader->field_368->field_10[0];
@@ -7827,7 +7836,7 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
     }
     player->field_352_6 = 0;
     player->field_214_0 = 4;
-    player->sub_8049000(SPRITE_ID(0, 68));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 68));
     player->sprite->animationEndAction = ANIMATION_END_STOP;
     player->sprite->speed = field_FA_11 << field_20A_1;
     field_20B_7 = 1;
@@ -7893,11 +7902,11 @@ void FieldManager::sub_8033F5C() {
             if (follower->sprite->frameTicksLeft == field_FA_11) {
                 if (follower->sprite->frame == 3) {
                     leader->field_214_0 = 4;
-                    leader->sub_8049000(SPRITE_ID(0, 66));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 66));
                 }
                 if (follower->sprite->frame == 6) {
                     leader->field_214_0 = 3;
-                    leader->sub_8049000(SPRITE_ID(0, 67));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 67));
                     leader->field_352_6 = 1;
                 }
                 leader->sprite->yScale = word_839FA9C[follower->sprite->frame];
@@ -7914,7 +7923,7 @@ void FieldManager::sub_8033F5C() {
                 break;
             }
             follower->field_214_0 = 3;
-            follower->sub_8049000(SPRITE_ID(0, 1));
+            follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
             {
                 FieldPlayerCharacter* f = follower;
                 FieldPlayerCharacter* l = leader;
@@ -8077,7 +8086,7 @@ void FieldManager::enterBarrel(FieldPlayerCharacter* player) {
     player->x = objects[player->field_33E]->x;
     player->y = objects[player->field_33E]->y;
     player->field_355 = 4;
-    player->sub_8049000(SPRITE_ID(0, 69));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69));
     brothersForm = BROTHERS_FORM_BARREL_LUIGI;
     sub_802DF80(0);
     play_sfx_80195B4(0x38, -1);
@@ -8093,7 +8102,7 @@ void FieldManager::breakOutOfBarrel(FieldPlayerCharacter* player) {
         }
         player->otherBrother->field_350_14 = 1;
     }
-    player->sub_8049000(SPRITE_ID(0, 2)); // Normal luigi sprite.
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)); // Normal luigi sprite.
     player->jumpToHeight(24, 0x75, (s16)walkSpeed);
     player->showBarrelBreakingSprite();
     player->field_36C->speed = field_FA_11 << field_20A_1;
@@ -8108,7 +8117,7 @@ void FieldManager::hammerBarrel() {
     follower->field_358_3 = leader->field_358_3 = 1;
     follower->field_20C_13 = 1;
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 37));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37));
     follower->sprite->animationEndAction = ANIMATION_END_STOP;
     follower->field_212_6 = 1;
     follower->sprite->speed = field_FA_11 << field_20A_1;
@@ -8118,7 +8127,7 @@ void FieldManager::hammerBarrel() {
 
 void FieldManager::jumpOntoBarrel() {
     sub_802C4D4(1, 1);
-    leader->sub_8049000(SPRITE_ID(0, 69));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69));
     field_246_1 = 0;
     field_248 = follower->x / 256;
     field_24A = follower->y / 256;
@@ -8150,7 +8159,7 @@ void FieldManager::sub_8034BF4() {
             }
             field_26E = 20;
             sprite_set_animation(follower->sprite, follower->sprite->animation + 10, 0, NULL, 0);
-            leader->sub_8049000(SPRITE_ID(0, 2));
+            leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             leader->showBarrelBreakingSprite();
             follower->state = leader->state = 74;
             break;
@@ -8163,7 +8172,7 @@ void FieldManager::sub_8034BF4() {
                 break;
             }
             follower->field_214_0 = 3;
-            follower->sub_8049000(SPRITE_ID(0, 1));
+            follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
             follower->field_212_6 = 0;
             leader->field_214_0 = 3;
             sprite_remove(leader->field_36C);
@@ -8437,7 +8446,7 @@ void FieldManager::sub_80350B4() {
             follower->field_358_3 = leader->field_358_3 = 0;
             follower->field_350_14 = leader->field_350_14 = 0;
             follower->field_214_0 = 3;
-            leader->sub_8049000(SPRITE_ID(0, 70));
+            leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 70));
             field_20B_7 = 0;
             sub_802DF80(0);
             if (field_20A_1) {
@@ -8486,7 +8495,7 @@ void FieldManager::sub_8035974() {
     if (leader->objectIndex == BROTHER_LUIGI) {
         luigi->direction += 4;
     }
-    luigi->sub_8049000(SPRITE_ID(0, 63));
+    luigi->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 63));
     luigi->jumpToHeight(16, 0xEE >> isUnderwater, (s16)walkSpeed);
     luigi->sprite->animationEndAction = ANIMATION_END_STOP;
     luigi->sprite->speed = field_FA_11 << field_20A_1;
@@ -8568,13 +8577,13 @@ void FieldManager::sub_8035DB0() {
                     speed = follower->field_2DE;
                     follower->sub_8046980();
                     follower->sub_8045A94(2, 0, field_248, field_24A, 0, speed);
-                    follower->sub_8049000(SPRITE_ID(0, 2));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                     follower->field_214_0 = 2;
                 }
                 if (follower->state != 103 && (follower->field_24_3 || follower->field_24_11)) {
                     follower->state = leader->state = 102;
                     follower->sub_8046980();
-                    follower->sub_8049000(SPRITE_ID(0, 2));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 }
                 if (!field_20A_1 && leader->airFrames == -1 && sub_8025D24(0)) {
                     leader->jumpToHeight(32, 0x75, (s16)walkSpeed);
@@ -8589,7 +8598,7 @@ void FieldManager::sub_8035DB0() {
 
                     follower->direction = leader->direction;
                     follower->angle = leader->angle;
-                    follower->sub_8049000(SPRITE_ID(0, 74));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 74));
                     follower->jumpToHeight(height, isUnderwater ? 48 : 97, (s16)walkSpeed);
                     leader->velocityZ = 0;
                     if (dword_3000FF4->field_0[1].field_E > 1) {
@@ -8609,7 +8618,7 @@ void FieldManager::sub_8035DB0() {
                            > leader->z + leader->height + leader->field_274) {
                     break;
                 }
-                follower->sub_8049000(SPRITE_ID(0, 2));
+                follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 follower->height = leader->z + leader->height + leader->field_274 - follower->z;
                 follower->field_350_14 = leader->field_350_14 = 1;
                 follower->state = leader->state = 104;
@@ -8703,8 +8712,8 @@ void FieldManager::sub_8035DB0() {
                     break;
                 }
                 follower->field_214_0 = 3;
-                follower->sub_8049000(SPRITE_ID(0, 2));
-                leader->sub_8049000(SPRITE_ID(0, 40));
+                follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+                leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40));
                 {
                     FieldPlayerCharacter* f = follower;
                     FieldPlayerCharacter* l = leader;
@@ -8768,7 +8777,7 @@ void FieldManager::sub_8035DB0() {
                 luigi->sprite->animationEndAction = ANIMATION_END_STOP;
                 mario->sprite->animationEndAction = ANIMATION_END_STOP;
                 mario->field_214_0 = 3;
-                mario->sub_8049000(SPRITE_ID(0, 1));
+                mario->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 mario->sprite->yScale = byte_839F65A[0] << 4;
                 mario->sprite->xScale = byte_839F649[0] << 4;
                 field_26E = 0;
@@ -8814,7 +8823,7 @@ void FieldManager::sub_8035DB0() {
                     }
                 } else if (field_26E == 14) {
                     luigi->field_214_0 = 0;
-                    luigi->sub_8049000(SPRITE_ID(0, 2));
+                    luigi->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                     luigi->field_212_6 = 0;
                     luigi->startAirborne(0);
                     luigi->airStartZ = mario->z;
@@ -8910,9 +8919,9 @@ void FieldManager::sub_8036E14() {
     field_208_0 = 0;
     field_20B_7 = 1;
     leader->field_214_0 = 4;
-    leader->sub_8049000(SPRITE_ID(0, 77));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 77));
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 38));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
     leader->field_239 = leader->sprite->speed = 8;
     brothersForm = BROTHERS_FORM_FIRE_DASH;
     play_sfx_80195B4(0x157, -1);
@@ -8971,7 +8980,7 @@ void FieldManager::sub_8036F84() {
         && leader->airFrames >= 0) {
         leader->field_214_0 = 3;
         leader->state = 116;
-        leader->sub_8049000(SPRITE_ID(0, 2));
+        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
         follower->field_20C_14 = 1;
         sprite_remove(follower->field_36C);
     }
@@ -9074,8 +9083,8 @@ void FieldManager::sub_8036F84() {
             sub_802DF80(0);
             follower->field_214_0 = 4;
             sprite_set_animation(follower->field_36C, 7, 0);
-            leader->sub_8049000(SPRITE_ID(0, 78));
-            follower->sub_8049000(SPRITE_ID(0, 51));
+            leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 78));
+            follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 51));
             field_20A_3 = 0;
             leader->field_239 = leader->sprite->speed = field_FA_11;
             play_sfx_80195B4(0xDB, -1);
@@ -9125,7 +9134,7 @@ void FieldManager::sub_8036F84() {
             if (follower->airFrames >= 0) {
                 follower->field_214_0 = 3;
                 follower->state = 116;
-                follower->sub_8049000(SPRITE_ID(0, 1));
+                follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 break;
             }
             if (field_20A_1) {
@@ -9196,7 +9205,7 @@ void FieldManager::sub_8036F84() {
                         }
                     }
                     if (follower->state == 114) {
-                        leader->sub_8049000(SPRITE_ID(0, 73));
+                        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 73));
                         sprite_remove(follower->field_36C);
                         follower->direction = leader->direction;
                         follower->x = leader->x - word_839F584[leader->direction][0] * 4;
@@ -9321,8 +9330,8 @@ void FieldManager::sub_8036F84() {
             leader->angle = leader->direction << 5;
             follower->field_214_0 = 3;
             leader->field_214_0 = 3;
-            follower->sub_8049000(SPRITE_ID(0, 1));
-            leader->sub_8049000(SPRITE_ID(0, 2));
+            follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+            leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             sprite_remove(follower->field_36C);
             leader->field_239 = leader->sprite->speed = field_FA_11;
             stop_sfx_80195A8(0x158);
@@ -9383,9 +9392,9 @@ void FieldManager::sub_8038140() {
     field_208_0 = 0;
     field_20B_7 = 1;
     leader->field_214_0 = 4;
-    leader->sub_8049000(SPRITE_ID(0, 52));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 52));
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 64));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
     brothersForm = BROTHERS_FORM_THUNDER_TICKLE;
     play_sfx_80195B4(0x87, -1);
 }
@@ -9568,8 +9577,8 @@ void FieldManager::sub_80382CC() {
                 leader->field_214_0 = 1;
                 follower->field_214_0 = 2;
                 sprite_set_animation(follower->field_36C, 6, 0);
-                leader->sub_8049000(SPRITE_ID(0, 53));
-                follower->sub_8049000(SPRITE_ID(0, 76));
+                leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 53));
+                follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 76));
                 field_26E = 240;
                 follower->field_35A_1 = follower->sub_804D18C();
                 follower->field_20C_13 = follower->field_35A_1;
@@ -9635,8 +9644,8 @@ void FieldManager::sub_80382CC() {
                     }
                 }
                 if (leader->state > 123 || follower->state > 123) {
-                    follower->sub_8049000(SPRITE_ID(0, 2));
-                    leader->sub_8049000(SPRITE_ID(0, 1));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                     follower->field_214_0 = 2;
                     leader->field_214_0 = 2;
                     sprite_remove(follower->field_36C);
@@ -9691,8 +9700,8 @@ void FieldManager::sub_80382CC() {
     leader->angle = leader->direction << 5;
     follower->field_214_0 = 3;
     leader->field_214_0 = 3;
-    follower->sub_8049000(SPRITE_ID(0, 2));
-    leader->sub_8049000(SPRITE_ID(0, 1));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
     sprite_remove(follower->field_36C);
     stop_sfx_80195A8(0x156);
     stop_sfx_80195A8(0xDA);
@@ -9738,7 +9747,9 @@ void FieldManager::sub_8039078() {
     field_208_0 = 0;
     field_20B_7 = 1;
     follower->field_214_0 = 4;
-    follower->sub_8049000(follower->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 37) : SPRITE_ID(0, 63));
+    follower->sub_8049000(follower->objectIndex == BROTHER_MARIO
+                              ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37)
+                              : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 63));
     follower->jumpToHeight(((leader->z + leader->height) - (follower->z + follower->height)) / 256 + 16,
                            0xEE >> isUnderwater, (s16)walkSpeed);
     follower->sprite->animationEndAction = ANIMATION_END_STOP;
@@ -9810,8 +9821,9 @@ void FieldManager::sub_8039250() {
                 }
             } else if (follower->sprite->frame == 0) {
                 follower->field_214_0 = 0;
-                follower->sub_8049000(follower->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 1)
-                                                                             : SPRITE_ID(0, 2));
+                follower->sub_8049000(follower->objectIndex == BROTHER_MARIO
+                                          ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 follower->field_212_6 = 0;
                 follower->startAirborne(0, -1, -1);
                 follower->airStartZ = leader->z;
@@ -9827,11 +9839,11 @@ void FieldManager::sub_8039250() {
                 follower->field_214_0 = 3;
                 leader->field_214_0 = 3;
                 if (follower->objectIndex == BROTHER_MARIO) {
-                    follower->sub_8049000(SPRITE_ID(0, 1));
-                    leader->sub_8049000(SPRITE_ID(0, 2));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 } else {
-                    follower->sub_8049000(SPRITE_ID(0, 2));
-                    leader->sub_8049000(SPRITE_ID(0, 1));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 }
                 field_26E = 8;
             }
@@ -9856,8 +9868,9 @@ void FieldManager::sub_8039250() {
             if (leader->airFrames == -1) {
                 leader->state++;
                 follower->state++;
-                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 102)
-                                                                         : SPRITE_ID(0, 132));
+                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                        ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 102)
+                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 132));
                 field_26E = 60;
                 play_sfx_80195B4(leader->objectIndex == BROTHER_MARIO ? 0xF0 : 0xFE, -1);
             }
@@ -9874,11 +9887,11 @@ void FieldManager::sub_8039250() {
                     f->field_214_0 = 3;
                 }
                 if (follower->objectIndex == BROTHER_MARIO) {
-                    follower->sub_8049000(SPRITE_ID(0, 1));
-                    leader->sub_8049000(SPRITE_ID(0, 2));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 } else {
-                    follower->sub_8049000(SPRITE_ID(0, 2));
-                    leader->sub_8049000(SPRITE_ID(0, 1));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 }
                 follower->field_20C_14 = 0;
                 if (!field_209_6) {
@@ -9936,9 +9949,9 @@ void FieldManager::sub_8039A00() {
     field_208_0 = 0;
     field_20B_7 = 1;
     leader->field_214_0 = 4;
-    leader->sub_8049000(SPRITE_ID(0, 77));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 77));
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 38));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
     leader->field_239 = leader->sprite->speed = 8;
     play_sfx_80195B4(0x157, -1);
 }
@@ -9958,9 +9971,9 @@ void FieldManager::sub_8039B5C() {
     field_208_0 = 0;
     field_20B_7 = 1;
     leader->field_214_0 = 4;
-    leader->sub_8049000(SPRITE_ID(0, 52));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 52));
     follower->field_214_0 = 4;
-    follower->sub_8049000(SPRITE_ID(0, 64));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
     play_sfx_80195B4(0x87, -1);
 }
 
@@ -10026,8 +10039,9 @@ void FieldManager::sub_8039C9C() {
             if (follower->field_36C->animation == 5 && follower->field_36C->animationComplete) {
                 leader->state++;
                 follower->state++;
-                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 53)
-                                                                         : SPRITE_ID(0, 78));
+                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                        ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 53)
+                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 78));
                 sprite_remove(follower->field_36C);
                 leader->field_239 = leader->sprite->speed = field_FA_11;
                 leader->startAirborne(0x52C, 0x75, -1);
@@ -10046,11 +10060,11 @@ void FieldManager::sub_8039C9C() {
                 follower->field_214_0 = 3;
                 leader->field_214_0 = 3;
                 if (leader->objectIndex == BROTHER_MARIO) {
-                    leader->sub_8049000(SPRITE_ID(0, 1));
-                    follower->sub_8049000(SPRITE_ID(0, 2));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 } else {
-                    leader->sub_8049000(SPRITE_ID(0, 2));
-                    follower->sub_8049000(SPRITE_ID(0, 1));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 }
                 field_26E = 8;
             }
@@ -10073,8 +10087,9 @@ void FieldManager::sub_8039C9C() {
             leader->sub_80465D8();
             leader->sub_804FB64(objects, 0, 0);
             if (leader->airFrames == -1) {
-                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 102)
-                                                                         : SPRITE_ID(0, 132));
+                leader->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                        ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 102)
+                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 132));
                 leader->state++;
                 follower->state++;
                 field_26E = 60;
@@ -10129,11 +10144,11 @@ void FieldManager::sub_8039C9C() {
     follower->field_214_0 = 3;
     leader->field_214_0 = 3;
     if (leader->objectIndex == BROTHER_MARIO) {
-        leader->sub_8049000(SPRITE_ID(0, 1));
-        follower->sub_8049000(SPRITE_ID(0, 2));
+        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     } else {
-        leader->sub_8049000(SPRITE_ID(0, 2));
-        follower->sub_8049000(SPRITE_ID(0, 1));
+        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
+        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
     }
     sprite_remove(follower->field_36C);
     leader->field_239 = leader->sprite->speed = field_FA_11;
@@ -10161,7 +10176,9 @@ void FieldManager::sub_803A438() {
     field_20A_3 = 1;
     leader->direction = follower->direction;
     follower->field_214_0 = 4;
-    follower->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 64) : SPRITE_ID(0, 38));
+    follower->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                              ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64)
+                              : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
     play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
 }
 
@@ -10199,8 +10216,9 @@ void FieldManager::sub_803A584() {
                 stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                 sprite_remove(follower->field_36C);
                 follower->field_214_0 = 3;
-                follower->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 2)
-                                                                           : SPRITE_ID(0, 1));
+                follower->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                          ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)
+                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 follower->field_20C_14 = 0;
                 follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, leader->z / 256,
                                       follower->field_23E);
@@ -10238,8 +10256,9 @@ void FieldManager::sub_803A584() {
             if (field_26E != 0 && --field_26E == 0) {
                 sprite_remove(follower->field_36C);
                 follower->field_214_0 = 3;
-                follower->sub_8049000(leader->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 2)
-                                                                           : SPRITE_ID(0, 1));
+                follower->sub_8049000(leader->objectIndex == BROTHER_MARIO
+                                          ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)
+                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, 0, follower->field_23E);
                 follower->state++;
                 leader->state++;
@@ -10281,8 +10300,8 @@ void FieldManager::sub_803AAE4() {
     follower->state = leader->state = 161;
     follower->field_358_3 = leader->field_358_3 = 1;
     follower->field_214_0 = leader->field_214_0 = 1;
-    follower->sub_8049000(SPRITE_ID(0, 55));
-    leader->sub_8049000(SPRITE_ID(0, 79));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 55));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 79));
     follower->sub_8040804(true, 1, -1);
     leader->sub_8040804(true, 2, -1);
     follower->field_20C_11 = leader->field_20C_11 = 0;
@@ -10349,8 +10368,8 @@ void FieldManager::sub_803AE38() {
     leader->field_368->field_12 = -1;
     follower->field_368->field_10[1] = follower->field_368->field_15;
     follower->field_368->field_15 = -1;
-    follower->sub_8049000(SPRITE_ID(0, 1));
-    leader->sub_8049000(SPRITE_ID(0, 2));
+    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     sub_802E4C8(1);
 }
 
@@ -10411,8 +10430,8 @@ void FieldManager::sub_803AFCC() {
                     if (!leader->sprite->animationComplete) {
                         break;
                     }
-                    follower->sub_8049000(SPRITE_ID(0, 56));
-                    leader->sub_8049000(SPRITE_ID(0, 80));
+                    follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 56));
+                    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 80));
                     follower->field_20C_13 = leader->field_20C_13 = 0;
                     follower->state = leader->state = 164;
                     // fallthrough
@@ -10584,8 +10603,8 @@ void FieldManager::sub_803AFCC() {
                     }
                     if (field_26E == 0) {
                         follower->state = leader->state = 170;
-                        follower->sub_8049000(SPRITE_ID(0, 57));
-                        leader->sub_8049000(SPRITE_ID(0, 81));
+                        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 57));
+                        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 81));
                         follower->sub_8040804(true, -1, -1);
                         leader->sub_8040804(true, -1, -1);
                         follower->sprite->animationEndAction = ANIMATION_END_STOP;
@@ -10634,7 +10653,7 @@ void FieldManager::sub_803AFCC() {
                         follower->field_210_3 = leader->field_210_3 = 1;
                         follower->field_20C_13 = leader->field_20C_13 = 0;
                         leader->field_214_0 = 3;
-                        follower->sub_8049000(SPRITE_ID(0, 1));
+                        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                         follower->sub_8045A94(2, 1, -word_8198504[leader->angle] * 24 / 0x4000,
                                               word_8198584[leader->angle] * 24 / 0x4000, 0, 25);
                         follower->sub_8047B08(1, 32);
@@ -10670,7 +10689,7 @@ void FieldManager::sub_803AFCC() {
                         follower->field_214_0 = 1;
                         leader->field_214_0 = 0;
                         follower->state = leader->state = 175;
-                        follower->sub_8049000(SPRITE_ID(0, 56));
+                        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 56));
                         follower->method7(1);
                         follower->sprite->animationEndAction = ANIMATION_END_STOP;
                     }
@@ -10698,8 +10717,8 @@ void FieldManager::sub_803AFCC() {
                         leader->field_214_0 = 3;
                         leader->direction += 4;
                         leader->angle = leader->direction << 5;
-                        follower->sub_8049000(SPRITE_ID(0, 1));
-                        leader->sub_8049000(SPRITE_ID(0, 2));
+                        follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
+                        leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                         stop_sfx_80195A8(0xD7);
                         x = leader->x;
                         y = leader->y;

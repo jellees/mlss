@@ -2066,8 +2066,8 @@ u8 Menu::sub_811B798() {
 void Menu::sub_811B9E4() {
     FieldManager* parent = (FieldManager*)parentProcess;
 
-    sub_8021574(5, PALETTE_ID(5, 0), 0, 0, 0, field_148, -1);
-    arrowSprite = sprite_create(5, SPRITE_ID(5, 0));
+    sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 0), 0, 0, 0, field_148, -1);
+    arrowSprite = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 0));
     sprite_set_animation(arrowSprite, 0);
     sprite_show(arrowSprite);
     if (field_151 != 0xFF) {
@@ -2092,7 +2092,7 @@ void Menu::sub_811B9E4() {
     arrowSprite->callbackEveryFrame = false;
     arrowSprite->field_28_13 = 0;
 
-    field_34 = sprite_create(5, SPRITE_ID(5, 0));
+    field_34 = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 0));
     if (field_151 != 0xFF && field_14F != 0) {
         sprite_set_animation(field_34, field_14F + 1);
     } else {
@@ -2115,7 +2115,7 @@ void Menu::sub_811B9E4() {
     field_34->callbackEveryFrame = false;
     field_34->field_28_13 = 0;
 
-    field_84 = sprite_create(5, SPRITE_ID(5, 0));
+    field_84 = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 0));
     sprite_set_animation(field_84, 6);
     field_84->xPosition = 108;
     field_84->yPosition = 16;
@@ -2131,9 +2131,9 @@ void Menu::sub_811B9E4() {
 
     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) && field_151 == 0xFF
         && field_1BE != 0xFF) {
-        sub_8021574(7, PALETTE_ID(7, 178), 0, 0, 0, field_148, -1);
+        sub_8021574(SPRITE_BANK_OBJECTS, PALETTE_ID(SPRITE_BANK_OBJECTS, 178), 0, 0, 0, field_148, -1);
         for (int i = 0; i < 2; i++) {
-            field_4C[i] = sprite_create(7, SPRITE_ID(7, 216));
+            field_4C[i] = sprite_create(SPRITE_BANK_OBJECTS, SPRITE_ID(SPRITE_BANK_OBJECTS, 216));
             if ((CommonEvent::getGlobalVariable(0x1BC8) == 22
                  || CommonEvent::getGlobalVariable(0x1BC8) == 25)
                 && i == 0) {
@@ -2169,13 +2169,14 @@ void Menu::sub_811B9E4() {
             field_4C[i]->field_28_13 = 0;
         }
 
-        sub_8021574(7, PALETTE_ID(7, 180), 0, 0, 0, field_148, -1);
+        sub_8021574(SPRITE_BANK_OBJECTS, PALETTE_ID(SPRITE_BANK_OBJECTS, 180), 0, 0, 0, field_148, -1);
         if (CommonEvent::getGlobalVariable(0x1B9A) & 0x80) {
             u8 mask = 1;
             for (int i = 0; i < 4; i++, mask <<= 1) {
                 int index = i + 26;
                 if ((CommonEvent::getGlobalVariable(0x1B9A) & mask) == 0) {
-                    field_58[i] = sprite_create(7, SPRITE_ID(7, 218));
+                    field_58[i] =
+                        sprite_create(SPRITE_BANK_OBJECTS, SPRITE_ID(SPRITE_BANK_OBJECTS, 218));
                     sprite_set_animation(field_58[i], i);
                     if (i == 0 && (CommonEvent::getGlobalVariable(0x1B9A) & 0x40)) {
                         field_58[0]->xPosition = stru_83BADD4[index + 4].x;
@@ -2196,7 +2197,7 @@ void Menu::sub_811B9E4() {
             }
         } else if (CommonEvent::getGlobalVariable(0x1BC8) != 0
                    && CommonEvent::getGlobalVariable(0x1BC8) != 25) {
-            field_54 = sprite_create(7, SPRITE_ID(7, 219));
+            field_54 = sprite_create(SPRITE_BANK_OBJECTS, SPRITE_ID(SPRITE_BANK_OBJECTS, 219));
             sprite_set_animation(field_54, 0);
             field_54->xPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].x;
             field_54->yPosition = stru_83BADD4[CommonEvent::getGlobalVariable(0x1BC8)].y;
@@ -2212,11 +2213,13 @@ void Menu::sub_811B9E4() {
 
         if (CommonEvent::getGlobalVariable(0x1B9E) & 0x80) {
             u8 mask = 1;
-            sub_8021574(7, PALETTE_ID(7, 179), 0, 0, 0, field_148, -1);
+            sub_8021574(SPRITE_BANK_OBJECTS, PALETTE_ID(SPRITE_BANK_OBJECTS, 179), 0, 0, 0, field_148,
+                        -1);
             for (int i = 0; i < 7; i++, mask <<= 1) {
                 int index = i + 31;
                 if ((CommonEvent::getGlobalVariable(0x1B9E) & mask) == 0) {
-                    field_68[i] = sprite_create(7, SPRITE_ID(7, 217));
+                    field_68[i] =
+                        sprite_create(SPRITE_BANK_OBJECTS, SPRITE_ID(SPRITE_BANK_OBJECTS, 217));
                     sprite_set_animation(field_68[i], i);
                     field_68[i]->xPosition = stru_83BADD4[index].x;
                     field_68[i]->yPosition = stru_83BADD4[index].y;
@@ -2233,15 +2236,15 @@ void Menu::sub_811B9E4() {
         }
     }
 
-    sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, field_148, -1);
+    sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 2), 0, 0, 0, field_148, -1);
     if (!parent->brothersTogether && !parent->field_208_6) {
         if (!parent->leadingBrother) {
-            field_3C = sprite_create(5, SPRITE_ID(5, 3));
+            field_3C = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 3));
         } else {
-            field_3C = sprite_create(5, SPRITE_ID(5, 4));
+            field_3C = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 4));
         }
     } else {
-        field_3C = sprite_create(5, SPRITE_ID(5, 2));
+        field_3C = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 2));
     }
     sprite_set_animation(field_3C, 1);
     field_3C->xPosition = 40;
@@ -2256,7 +2259,8 @@ void Menu::sub_811B9E4() {
     field_3C->field_28_13 = 0;
 
     if (itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
-        keyItemSprite = sprite_create(7, dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId);
+        keyItemSprite = sprite_create(SPRITE_BANK_OBJECTS,
+                                      dKeyItems[keyItems[itemCursors[selectedItemList]]].spriteId);
         sprite_set_animation(keyItemSprite,
                              dKeyItems[keyItems[itemCursors[selectedItemList]]].animation);
         keyItemSprite->xPosition = 200;
@@ -2274,8 +2278,8 @@ void Menu::sub_811B9E4() {
     for (int i = 0; i < 2; i++) {
         if (dword_3000FF8[i].id == 0
             || (!parent->brothersTogether && !parent->field_208_6 && parent->leadingBrother != i)) {
-            sub_8021574(5, PALETTE_ID(5, 2), 0, 0, 0, field_148, -1);
-            field_44[i] = sprite_create(5, SPRITE_ID(5, 6));
+            sub_8021574(SPRITE_BANK_MENU, PALETTE_ID(SPRITE_BANK_MENU, 2), 0, 0, 0, field_148, -1);
+            field_44[i] = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 6));
             sprite_set_animation(field_44[i], i);
             sprite_show(field_44[i]);
             field_44[i]->xPosition = 204 - i * 96;
@@ -2289,8 +2293,10 @@ void Menu::sub_811B9E4() {
             field_44[i]->callbackEveryFrame = false;
             field_44[i]->field_28_13 = 0;
         } else {
-            sub_8021574(0, sprite_get_info(0, dword_3000FF8[i].id)->palette, 0, 0, 0, field_148, -1);
-            field_44[i] = sprite_create(0, dword_3000FF8[i].id);
+            sub_8021574(SPRITE_BANK_FIELD_BROTHERS,
+                        sprite_get_info(SPRITE_BANK_FIELD_BROTHERS, dword_3000FF8[i].id)->palette, 0, 0,
+                        0, field_148, -1);
+            field_44[i] = sprite_create(SPRITE_BANK_FIELD_BROTHERS, dword_3000FF8[i].id);
             sprite_set_animation(field_44[i], dword_3000FF8[i].field_2);
             sprite_set_animation(field_44[i], dword_3000FF8[i].field_2, dword_3000FF8[i].field_3);
             sprite_show(field_44[i]);
@@ -2309,7 +2315,7 @@ void Menu::sub_811B9E4() {
         }
     }
 
-    field_38 = sprite_create(5, SPRITE_ID(5, 1));
+    field_38 = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 1));
     sprite_set_animation(field_38, 0);
     sprite_show(field_38);
     field_38->xPosition = 120;
@@ -3921,8 +3927,9 @@ inline u16* Menu::sub_8121ABC(u16* oam) {
 }
 
 void MenuRenderer::update() {
-    u16 unused[5] = { SPRITE_ID(7, 243), SPRITE_ID(7, 310), SPRITE_ID(7, 311), SPRITE_ID(7, 312),
-                      SPRITE_ID(7, 313) };
+    u16 unused[5] = { SPRITE_ID(SPRITE_BANK_OBJECTS, 243), SPRITE_ID(SPRITE_BANK_OBJECTS, 310),
+                      SPRITE_ID(SPRITE_BANK_OBJECTS, 311), SPRITE_ID(SPRITE_BANK_OBJECTS, 312),
+                      SPRITE_ID(SPRITE_BANK_OBJECTS, 313) };
     Menu* menu = (Menu*)parentProcess;
     u16* oam = gGameState.oamCursor;
     if (menu->state <= 4) {
@@ -4009,7 +4016,8 @@ void MenuRenderer::update() {
                         }
                     }
                     if (menu->field_1BE != 0xFF) {
-                        sprite_change(menu->arrowSprite, 7, SPRITE_ID(7, 243), 1, -1, -1, -1, -1);
+                        sprite_change(menu->arrowSprite, 7, SPRITE_ID(SPRITE_BANK_OBJECTS, 243), 1, -1,
+                                      -1, -1, -1);
                         sprite_set_animation(menu->arrowSprite, menu->field_1BE, -1, 0, 0);
                         sprite_show(menu->arrowSprite);
                         menu->arrowSprite->xPosition = 218;
@@ -4018,7 +4026,8 @@ void MenuRenderer::update() {
                     break;
                 case 0:
                     if (menu->arrowSprite->id == 243 && menu->field_1BE != 0xFF) {
-                        sprite_change(menu->arrowSprite, 5, SPRITE_ID(5, 0), 1, -1, -1, -1, -1);
+                        sprite_change(menu->arrowSprite, 5, SPRITE_ID(SPRITE_BANK_MENU, 0), 1, -1, -1,
+                                      -1, -1);
                     }
                     sprite_set_animation(menu->arrowSprite, 0, -1, 0, 0);
                     menu->arrowSprite->xPosition = 24;

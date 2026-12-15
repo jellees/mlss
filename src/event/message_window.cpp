@@ -1274,10 +1274,11 @@ struc_3000FC8::struc_3000FC8() {
 
     entry = entries = (struc_3000FC8Entry*)heap_alloc(1, 4 * sizeof(struc_3000FC8Entry), "ABPW");
     dword_3001034(0, entry, 4 * sizeof(struc_3000FC8Entry));
-    sub_8021574(7, PALETTE_ID(7, 1), 1, 0, 0, &mask, 15);
+    sub_8021574(SPRITE_BANK_OBJECTS, PALETTE_ID(SPRITE_BANK_OBJECTS, 1), 1, 0, 0, &mask, 15);
     for (i = 4; i > 0; i--, entry++) {
         entry->field_C = 0xFF;
-        Sprite* sprite = entry->sprite = sprite_create(0, SPRITE_ID(7, 4));
+        Sprite* sprite = entry->sprite =
+            sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 4));
         sprite->priority0 = 0;
         sprite->priority1 = 0;
         sprite->priority2 = 0;

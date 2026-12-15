@@ -87,44 +87,50 @@ char* off_839EE40[6] = {
 u8 byte_839EE58[6] = { 6, 5, 4, 4, 3, 3 };
 
 struct SpriteInfo* dSpriteInfo[11] = {
-    dSpriteBank0Info, dSpriteBank1Info, dSpriteBank2Info,  dSpriteBank3Info,
-    dSpriteBank4Info, dSpriteBank5Info, dSpriteBank6Info,  dSpriteBank7Info,
-    dSpriteBank8Info, dSpriteBank9Info, dSpriteBank10Info,
+    dFieldBrothersSpriteInfo,   dBattleBrothersSpriteInfo, dFieldCharactersSpriteInfo,
+    dBattleMonstersSpriteInfo,  dMiniGamesSpriteInfo,      dMenuSpriteInfo,
+    dBattleInterfaceSpriteInfo, dObjectsSpriteInfo,        dFieldMonstersSpriteInfo,
+    dTitleAndEndingSpriteInfo,  dBank10SpriteInfo,
 };
 
 u8** dSpriteAnimations[11] = {
-    dSpriteBank0Animations, dSpriteBank1Animations, dSpriteBank2Animations,  dSpriteBank3Animations,
-    dSpriteBank4Animations, dSpriteBank5Animations, dSpriteBank6Animations,  dSpriteBank7Animations,
-    dSpriteBank8Animations, dSpriteBank9Animations, dSpriteBank10Animations,
+    dFieldBrothersSpriteAnimations,   dBattleBrothersSpriteAnimations, dFieldCharactersSpriteAnimations,
+    dBattleMonstersSpriteAnimations,  dMiniGamesSpriteAnimations,      dMenuSpriteAnimations,
+    dBattleInterfaceSpriteAnimations, dObjectsSpriteAnimations,        dFieldMonstersSpriteAnimations,
+    dTitleAndEndingSpriteAnimations,  dBank10SpriteAnimations,
 };
 
 u32* dSpriteTiles[11] = {
-    dSpriteBank0Tiles, dSpriteBank1Tiles, dSpriteBank2Tiles,  dSpriteBank3Tiles,
-    dSpriteBank4Tiles, dSpriteBank5Tiles, dSpriteBank6Tiles,  dSpriteBank7Tiles,
-    dSpriteBank8Tiles, dSpriteBank9Tiles, dSpriteBank10Tiles,
+    dFieldBrothersSpriteTiles,   dBattleBrothersSpriteTiles, dFieldCharactersSpriteTiles,
+    dBattleMonstersSpriteTiles,  dMiniGamesSpriteTiles,      dMenuSpriteTiles,
+    dBattleInterfaceSpriteTiles, dObjectsSpriteTiles,        dFieldMonstersSpriteTiles,
+    dTitleAndEndingSpriteTiles,  dBank10SpriteTiles,
 };
 
 void** dSpritePalettes[11] = {
-    dSpriteBank0Palettes, dSpriteBank1Palettes, dSpriteBank2Palettes,  dSpriteBank3Palettes,
-    dSpriteBank4Palettes, dSpriteBank5Palettes, dSpriteBank6Palettes,  dSpriteBank7Palettes,
-    dSpriteBank8Palettes, dSpriteBank9Palettes, dSpriteBank10Palettes,
+    dFieldBrothersSpritePalettes,   dBattleBrothersSpritePalettes, dFieldCharactersSpritePalettes,
+    dBattleMonstersSpritePalettes,  dMiniGamesSpritePalettes,      dMenuSpritePalettes,
+    dBattleInterfaceSpritePalettes, dObjectsSpritePalettes,        dFieldMonstersSpritePalettes,
+    dTitleAndEndingSpritePalettes,  dBank10SpritePalettes,
 };
 
 // Alternative palettes.
 void** off_839EF10[11] = {
-    dSpriteBank0GameBoyPlayerPalettes,  dSpriteBank1GameBoyPlayerPalettes,
-    dSpriteBank2GameBoyPlayerPalettes,  dSpriteBank3GameBoyPlayerPalettes,
-    dSpriteBank4GameBoyPlayerPalettes,  dSpriteBank5GameBoyPlayerPalettes,
-    dSpriteBank6GameBoyPlayerPalettes,  dSpriteBank7GameBoyPlayerPalettes,
-    dSpriteBank8GameBoyPlayerPalettes,  dSpriteBank9GameBoyPlayerPalettes,
-    dSpriteBank10GameBoyPlayerPalettes,
+    dFieldBrothersSpriteGameBoyPlayerPalettes,   dBattleBrothersSpriteGameBoyPlayerPalettes,
+    dFieldCharactersSpriteGameBoyPlayerPalettes, dBattleMonstersSpriteGameBoyPlayerPalettes,
+    dMiniGamesSpriteGameBoyPlayerPalettes,       dMenuSpriteGameBoyPlayerPalettes,
+    dBattleInterfaceSpriteGameBoyPlayerPalettes, dObjectsSpriteGameBoyPlayerPalettes,
+    dFieldMonstersSpriteGameBoyPlayerPalettes,   dTitleAndEndingSpriteGameBoyPlayerPalettes,
+    dBank10SpriteGameBoyPlayerPalettes,
 };
 
 u8* dSpritePaletteCounts[11] = {
-    dSpriteBank0PaletteCounts, dSpriteBank1PaletteCounts,  dSpriteBank2PaletteCounts,
-    dSpriteBank3PaletteCounts, dSpriteBank4PaletteCounts,  dSpriteBank5PaletteCounts,
-    dSpriteBank6PaletteCounts, dSpriteBank7PaletteCounts,  dSpriteBank8PaletteCounts,
-    dSpriteBank9PaletteCounts, dSpriteBank10PaletteCounts,
+    dFieldBrothersSpritePaletteCounts,   dBattleBrothersSpritePaletteCounts,
+    dFieldCharactersSpritePaletteCounts, dBattleMonstersSpritePaletteCounts,
+    dMiniGamesSpritePaletteCounts,       dMenuSpritePaletteCounts,
+    dBattleInterfaceSpritePaletteCounts, dObjectsSpritePaletteCounts,
+    dFieldMonstersSpritePaletteCounts,   dTitleAndEndingSpritePaletteCounts,
+    dBank10SpritePaletteCounts,
 };
 
 // Copies the ARM routines and the sprite routines selected by flags (bit i = routine i) to IWRAM.

@@ -4,7 +4,7 @@
 	.data
 	.align 2, 0
 
-	.global dSpriteBank10Animation0
-dSpriteBank10Animation0: @ 0831B308
+	.global dBank10SpriteAnimation0
+dBank10SpriteAnimation0: @ 0831B308
 	.incbin "assets/sprites/bank10/animations/0.bin"
 	.align 2, 0

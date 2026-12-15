@@ -117,13 +117,14 @@ void Sign::update() {
             }
 
             for (i = 0; i < 4; i++) {
-                arrows[i] = sprite_create(0, SPRITE_ID(7, 254));
+                arrows[i] =
+                    sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 254));
                 sprite_set_animation(arrows[i], i);
                 arrows[i]->xPosition = dSignArrowPositions[i * 2];
                 arrows[i]->yPosition = dSignArrowPositions[i * 2 + 1];
             }
 
-            youAreHere = sprite_create(0, SPRITE_ID(7, 253));
+            youAreHere = sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 253));
             sprite_set_animation(youAreHere, 0);
             youAreHere->priority0 = 2;
             renderer->enable();

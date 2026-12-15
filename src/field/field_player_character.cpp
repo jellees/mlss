@@ -142,7 +142,7 @@ void FieldPlayerCharacter::method8(s16 cameraX, s16 cameraY, FieldObject** objec
 void FieldPlayerCharacter::createSprite(u16* arg1, u16* arg2, void* arg3) {
     FieldObject::createSprite(arg1, arg2, arg3);
     if (field_378_0) {
-        field_36C = sprite_create(0, field_370);
+        field_36C = sprite_create(SPRITE_BANK_FIELD_BROTHERS, field_370);
         sprite_set_animation(field_36C, field_37B);
         sprite_set_animation(field_36C, field_37B, field_37C);
         sprite_restore(field_36C);
@@ -158,7 +158,7 @@ void FieldPlayerCharacter::createSprite(u16* arg1, u16* arg2, void* arg3) {
         field_36C->yScale = field_384;
         field_378_0 = 0;
     } else {
-        field_36C = sprite_create(0, -1);
+        field_36C = sprite_create(SPRITE_BANK_FIELD_BROTHERS, -1);
     }
 }
 
@@ -422,8 +422,9 @@ void FieldPlayerCharacter::sub_8049000(u16 spriteId) {
             field_26C = 0xFFFF;
             field_26E = 0xFF;
         }
-        field_214_23 = field_218 == SPRITE_ID(0, 1) || field_218 == SPRITE_ID(0, 2)
-                       || field_218 == SPRITE_ID(0, 40);
+        field_214_23 = field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                       || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)
+                       || field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40);
         sprite_change(sprite, 0, field_218);
         field_21E = (sprite->paletteBank + 1) << 12 | sprite->paletteIndex;
         sub_8040804(true, -1, -1);
@@ -436,8 +437,9 @@ void FieldPlayerCharacter::sub_80490CC(bool arg) {
             if (arg != 0 && !field_2B5_0 && !field_2B5_3) {
                 state = 4;
                 sub_8049000(objectIndex == BROTHER_MARIO
-                                ? (isMini ? SPRITE_ID(0, 60) : SPRITE_ID(0, 59))
-                                : SPRITE_ID(0, 82));
+                                ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60)
+                                          : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59))
+                                : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 82));
                 if (field_214_0 != 4) {
                     field_214_0 = 5;
                 }
@@ -452,8 +454,10 @@ void FieldPlayerCharacter::sub_80490CC(bool arg) {
             state = 0;
         }
         if (arg != 0 && !field_2B5_0 && !field_2B5_3 && previousState == 4 && state != 4) {
-            sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 40) : SPRITE_ID(0, 1))
-                                                     : SPRITE_ID(0, 2));
+            sub_8049000(objectIndex == BROTHER_MARIO
+                            ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
+                                      : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1))
+                            : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             field_214_0 = 3;
         }
     }
@@ -462,8 +466,9 @@ void FieldPlayerCharacter::sub_80490CC(bool arg) {
 void FieldPlayerCharacter::sub_8049224() {
     field_214_0 = 4;
     if (state != 4) {
-        sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 60) : SPRITE_ID(0, 59))
-                                                 : SPRITE_ID(0, 82));
+        sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60)
+                                                           : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59))
+                                                 : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 82));
     } else if (sprite->paused) {
         sub_8040804(true, -1, -1);
     }
@@ -474,19 +479,21 @@ void FieldPlayerCharacter::sub_8049224() {
 }
 
 void FieldPlayerCharacter::sub_80492DC() {
-    if ((objectIndex == BROTHER_MARIO && field_218 == SPRITE_ID(0, 62))
-        || (objectIndex == BROTHER_LUIGI && field_218 == SPRITE_ID(0, 83))) {
+    if ((objectIndex == BROTHER_MARIO && field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 62))
+        || (objectIndex == BROTHER_LUIGI && field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 83))) {
         field_214_0 = 3;
-        sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 40) : SPRITE_ID(0, 1))
-                                                 : SPRITE_ID(0, 2));
+        sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
+                                                           : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1))
+                                                 : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     }
     field_35A_2 = 0;
 }
 
 void FieldPlayerCharacter::startHammer(bool arg) {
     field_214_0 = 4;
-    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 41) : SPRITE_ID(0, 37))
-                                             : SPRITE_ID(0, 63));
+    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 41)
+                                                       : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37))
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 63));
     sprite->animationEndAction = ANIMATION_END_STOP;
 
     if (arg == 0) {
@@ -503,8 +510,9 @@ void FieldPlayerCharacter::startHammer(bool arg) {
 
 void FieldPlayerCharacter::startHandPower() {
     field_214_0 = 4;
-    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 42) : SPRITE_ID(0, 38))
-                                             : SPRITE_ID(0, 64));
+    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 42)
+                                                       : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38))
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
     showHandPowerSprite(field_368->actionMode == ACTION_MODE_MINI_MARIO ? 1 : 0);
     play_sfx_80195B4(objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
     state = 10;
@@ -515,8 +523,9 @@ void FieldPlayerCharacter::startHandPower() {
 void FieldPlayerCharacter::stopHandPower() {
     field_214_0 = 3;
     sprite_remove(field_36C);
-    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 40) : SPRITE_ID(0, 1))
-                                             : SPRITE_ID(0, 2));
+    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
+                                                       : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1))
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     stop_sfx_80195A8(objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
     stop_sfx_80195A8(objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
     state = 0;
@@ -525,7 +534,8 @@ void FieldPlayerCharacter::stopHandPower() {
 void FieldPlayerCharacter::showHandPowerSprite(int type) {
     s8(*offsets)[3];
 
-    field_370 = objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 89) : SPRITE_ID(0, 90);
+    field_370 = objectIndex == BROTHER_MARIO ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 89)
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 90);
     sprite_change(field_36C, 0, field_370);
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
@@ -544,8 +554,8 @@ void FieldPlayerCharacter::showHandPowerSprite(int type) {
 }
 
 void FieldPlayerCharacter::showBarrelBreakingSprite() { // Show barrel breaking
-    field_370 = SPRITE_ID(0, 69);
-    sprite_change(field_36C, 0, SPRITE_ID(0, 69));
+    field_370 = SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69);
+    sprite_change(field_36C, 0, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69));
     sprite_set_animation(field_36C, 1);
     sprite_restore(field_36C);
     field_353_0 = 1;
@@ -562,8 +572,8 @@ void FieldPlayerCharacter::showBarrelBreakingSprite() { // Show barrel breaking
 }
 
 void FieldPlayerCharacter::sub_80497A8() { // ! balloon
-    field_370 = SPRITE_ID(0, 84);
-    sprite_change(field_36C, 0, SPRITE_ID(0, 84));
+    field_370 = SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 84);
+    sprite_change(field_36C, 0, SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 84));
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
     field_353_0 = 1;
@@ -580,7 +590,7 @@ void FieldPlayerCharacter::sub_80497A8() { // ! balloon
 }
 
 void FieldPlayerCharacter::showExclamationBalloon() {
-    field_370 = SPRITE_ID(7, 4);
+    field_370 = SPRITE_ID(SPRITE_BANK_OBJECTS, 4);
     sprite_change(field_36C, 0, field_370);
     sprite_set_animation(field_36C, 0);
     sprite_restore(field_36C);
@@ -598,7 +608,7 @@ void FieldPlayerCharacter::showExclamationBalloon() {
 }
 
 void FieldPlayerCharacter::sub_80499B8() { // show bean star pieces
-    field_370 = SPRITE_ID(7, 11);
+    field_370 = SPRITE_ID(SPRITE_BANK_OBJECTS, 11);
     sprite_change(field_36C, 2, field_370);
     sprite_set_animation(field_36C, 2);
     sprite_restore(field_36C);
@@ -618,7 +628,7 @@ void FieldPlayerCharacter::sub_80499B8() { // show bean star pieces
 void FieldPlayerCharacter::sub_8049AB4(int mode, int animation) {
     switch (mode) {
         case 0:
-            field_370 = SPRITE_ID(7, 11);
+            field_370 = SPRITE_ID(SPRITE_BANK_OBJECTS, 11);
             sprite_change(field_36C, 2, field_370);
             sprite_set_animation(field_36C, animation);
             sprite_restore(field_36C);
@@ -632,8 +642,10 @@ void FieldPlayerCharacter::sub_8049AB4(int mode, int animation) {
             FieldObject::saveSpriteState();
             field_356 = field_218;
             field_358_0 = direction;
-            sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 61) : SPRITE_ID(0, 50))
-                                                     : SPRITE_ID(0, 75));
+            sub_8049000(objectIndex == BROTHER_MARIO
+                            ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 61)
+                                      : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50))
+                            : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 75));
             break;
     }
 }
@@ -2717,14 +2729,16 @@ bool FieldPlayerCharacter::sub_804DBD0(int mode) {
 // the file in reverse definition order (0x0804FC90, 0x0804FCD4, 0x0804FD3C).
 inline void FieldPlayerCharacter::sub_804FD3C() {
     field_214_0 = 4;
-    sub_8049000(objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 62) : SPRITE_ID(0, 83));
+    sub_8049000(objectIndex == BROTHER_MARIO ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 62)
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 83));
     field_35A_2 = 1;
 }
 
 inline void FieldPlayerCharacter::sub_804FCD4() {
     field_214_0 = 3;
-    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(0, 40) : SPRITE_ID(0, 1))
-                                             : SPRITE_ID(0, 2));
+    sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
+                                                       : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1))
+                                             : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     state = 0;
     field_212_6 = 0;
 }
@@ -2806,12 +2820,13 @@ void FieldPlayerShotBullet::sub_804DFE8() {
     int flag;
 
     if (!active) {
-        sprite = sprite_create(0, -1);
+        sprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, -1);
         return;
     }
     animationSet = word_83A0C5A[type - 2];
-    sub_8021574(0, PALETTE_ID(0, 4), 0, 0, 0, &buffer, 12);
-    sprite = sprite_create(0, animationSet);
+    sub_8021574(SPRITE_BANK_FIELD_BROTHERS, PALETTE_ID(SPRITE_BANK_FIELD_BROTHERS, 4), 0, 0, 0, &buffer,
+                12);
+    sprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, animationSet);
     value = byte_83A05EC[direction + 32];
     animation = value & 0x7F;
     flag = value >> 7;

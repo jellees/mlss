@@ -23,21 +23,21 @@ u8 byte_839FC68[12] = {
 
 // (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
 u16 word_839FC74[3 * 5 * 2] = {
-    SPRITE_ID(0, 40), 256, // Pose 0
-    SPRITE_ID(0, 41), 256, // Pose 0
-    SPRITE_ID(0, 42), 256, // Pose 0
-    SPRITE_ID(0, 60), 256, // Pose 0
-    SPRITE_ID(0, 61), 256, // Pose 0
-    SPRITE_ID(0, 1),  192, // Pose 1
-    SPRITE_ID(0, 37), 192, // Pose 1
-    SPRITE_ID(0, 38), 192, // Pose 1
-    SPRITE_ID(0, 59), 192, // Pose 1
-    SPRITE_ID(0, 50), 192, // Pose 1
-    SPRITE_ID(0, 1),  256, // Pose 2
-    SPRITE_ID(0, 37), 256, // Pose 2
-    SPRITE_ID(0, 38), 256, // Pose 2
-    SPRITE_ID(0, 59), 256, // Pose 2
-    SPRITE_ID(0, 50), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 41), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 42), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 61), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 256, // Pose 2
 };
 
 // Index into word_839FCBC per 4 frames, 0x80: last step (sub_803D6D8)
@@ -47,21 +47,21 @@ u8 byte_839FCB0[12] = {
 
 // (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
 u16 word_839FCBC[3 * 5 * 2] = {
-    SPRITE_ID(0, 40), 256, // Pose 0
-    SPRITE_ID(0, 41), 256, // Pose 0
-    SPRITE_ID(0, 42), 256, // Pose 0
-    SPRITE_ID(0, 60), 256, // Pose 0
-    SPRITE_ID(0, 61), 256, // Pose 0
-    SPRITE_ID(0, 1),  192, // Pose 1
-    SPRITE_ID(0, 37), 192, // Pose 1
-    SPRITE_ID(0, 38), 192, // Pose 1
-    SPRITE_ID(0, 59), 192, // Pose 1
-    SPRITE_ID(0, 50), 192, // Pose 1
-    SPRITE_ID(0, 1),  256, // Pose 2
-    SPRITE_ID(0, 37), 256, // Pose 2
-    SPRITE_ID(0, 38), 256, // Pose 2
-    SPRITE_ID(0, 59), 256, // Pose 2
-    SPRITE_ID(0, 50), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 41), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 42), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 61), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 256, // Pose 2
 };
 
 // Index into word_839FD04 per 4 frames, 0x80: last step (sub_803DB0C)
@@ -71,26 +71,28 @@ u8 byte_839FCF8[12] = {
 
 // (sprite, yScale) per FieldPlayerCharacter::field_358_13, for each of the 3 poses
 u16 word_839FD04[3 * 5 * 2] = {
-    SPRITE_ID(0, 40), 256, // Pose 0
-    SPRITE_ID(0, 41), 256, // Pose 0
-    SPRITE_ID(0, 42), 256, // Pose 0
-    SPRITE_ID(0, 60), 256, // Pose 0
-    SPRITE_ID(0, 61), 256, // Pose 0
-    SPRITE_ID(0, 1),  192, // Pose 1
-    SPRITE_ID(0, 37), 192, // Pose 1
-    SPRITE_ID(0, 38), 192, // Pose 1
-    SPRITE_ID(0, 59), 192, // Pose 1
-    SPRITE_ID(0, 50), 192, // Pose 1
-    SPRITE_ID(0, 1),  256, // Pose 2
-    SPRITE_ID(0, 37), 256, // Pose 2
-    SPRITE_ID(0, 38), 256, // Pose 2
-    SPRITE_ID(0, 59), 256, // Pose 2
-    SPRITE_ID(0, 50), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 41), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 42), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 61), 256, // Pose 0
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 192, // Pose 1
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1),  256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 37), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 59), 256, // Pose 2
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 50), 256, // Pose 2
 };
 
 // Sprites selecting FieldPlayerCharacter::field_358_13 (sub_803DC88)
 u16 word_839FD40[5] = {
-    SPRITE_ID(0, 40), SPRITE_ID(0, 41), SPRITE_ID(0, 42), SPRITE_ID(0, 60), SPRITE_ID(0, 61),
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40), SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 41),
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 42), SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 60),
+    SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 61),
 };
 
 // Battle start star (sub_803E070): 20 vertices (x, y, z), 10 for the front and 10 for the back
@@ -201,8 +203,9 @@ void FieldManager::startBattleTransition(int unused, bool fromEncounter) {
                     player->jumpToHeight(16, -1, -1);
                     player->sub_8049AB4(0, 0);
                     player->field_36C->animationEndAction = ANIMATION_END_HIDE;
-                    if (player->field_218 == SPRITE_ID(0, 1) || player->field_218 == SPRITE_ID(0, 40)
-                        || player->field_218 == SPRITE_ID(0, 2)) {
+                    if (player->field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                        || player->field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
+                        || player->field_218 == SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2)) {
                         Sprite* sprite = player->sprite;
 
                         sprite_set_animation(sprite, (u8)(sprite->animation % 5) + 5, 0);
@@ -489,7 +492,7 @@ void FieldManager::sub_803D05C(FieldPlayerCharacter* player) {
 
         case 58:
             if (--player->field_355 == 0) {
-                player->sub_8049000(SPRITE_ID(0, 1));
+                player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                 shotBullets[0]->sub_804FAF8();
                 field_290 = 0;
                 field_246_0 = 1;
@@ -501,7 +504,7 @@ void FieldManager::sub_803D05C(FieldPlayerCharacter* player) {
                 player->field_214_0 = 2;
                 player->direction = 5;
                 player->jumpToHeight(12, 0x75 >> isUnderwater, -1);
-                player->sub_8049000(SPRITE_ID(0, 2));
+                player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
                 player->field_20C_13 = 0;
                 player->field_355 = 0;
                 player->state = 63;
@@ -714,7 +717,7 @@ void FieldManager::sub_803DBE4(FieldPlayerCharacter* player) {
     player->spriteYOffset = 0;
     player->field_352_6 = 0;
     player->field_214_0 = 4;
-    player->sub_8049000(SPRITE_ID(0, 68));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 68));
     player->sprite->animationEndAction = ANIMATION_END_STOP;
     play_sfx_80195B4(0x38, -1);
 }
@@ -752,7 +755,7 @@ void FieldManager::sub_803DD68(FieldPlayerCharacter* player) {
         player->otherBrother->field_350_14 = 1;
         player->otherBrother->spriteYOffset = 0;
     }
-    player->sub_8049000(SPRITE_ID(0, 2));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     player->jumpToHeight(24, 0x75, (s16)walkSpeed);
     player->method7(1);
     player->spriteYOffset = 0;
@@ -766,7 +769,7 @@ void FieldManager::sub_803DE2C() {
     follower->state = leader->state = 88;
     follower->field_350_14 = leader->field_350_14 = 1;
     follower->spriteYOffset = leader->spriteYOffset = 0;
-    leader->sub_8049000(SPRITE_ID(0, 2));
+    leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     leader->jumpToHeight(24, 0x75, (s16)walkSpeed);
     leader->method7(1);
     field_209_7 = 0;
@@ -781,7 +784,7 @@ void FieldManager::sub_803DF00(FieldPlayerCharacter* player) {
     player->field_350_14 = 1;
     player->spriteYOffset = 0;
     player->field_214_0 = 4;
-    player->sub_8049000(SPRITE_ID(0, 48));
+    player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 48));
     player->field_239 = player->sprite->speed = field_FA_11;
     shotBullets[0]->sub_804E0D8(4, leader, 0);
     player->field_355 = 70;
@@ -798,7 +801,9 @@ void FieldManager::sub_803DF9C(FieldPlayerCharacter* player) {
     for (i = 0; i < 8; i++) {
         shotBullets[i]->sub_804FAF8();
     }
-    player->sub_8049000(player->objectIndex == BROTHER_MARIO ? SPRITE_ID(0, 1) : SPRITE_ID(0, 2));
+    player->sub_8049000(player->objectIndex == BROTHER_MARIO
+                            ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1)
+                            : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     player->sprite->xScale = player->sprite->yScale = 0x100;
     player->spriteYOffset = 0;
     player->startFlicker(FIELD_OBJECT_FLICKER_IN);

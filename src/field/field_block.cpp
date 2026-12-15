@@ -7,13 +7,13 @@
 
 // Sprite ID and animation per blockType. Only types 0-2 are used.
 u16 dBlockSprites[7 * 2] = {
-    SPRITE_ID(7, 0), 0, // Yellow
-    SPRITE_ID(7, 0), 1, // Red
-    SPRITE_ID(7, 0), 2, // Green
-    SPRITE_ID(7, 0), 0, // Yellow
-    SPRITE_ID(7, 0), 0, // Yellow
-    SPRITE_ID(7, 8), 0, // Save block
-    SPRITE_ID(7, 0), 3, // Empty
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 0, // Yellow
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 1, // Red
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 2, // Green
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 0, // Yellow
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 0, // Yellow
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 8), 0, // Save block
+    SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 3, // Empty
 };
 
 // spriteYOffset while the block isn't bouncing, 8 frames each
@@ -104,11 +104,11 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
     if (!fromBlockTable) {
         FieldObject::createSprite(arg1, arg2, arg3);
 
-        if (field_218 == SPRITE_ID(7, 0)) {
+        if (field_218 == SPRITE_ID(SPRITE_BANK_OBJECTS, 0)) {
             return;
         }
 
-        swapSprite = sprite_create(0, SPRITE_ID(7, 0), 0);
+        swapSprite = sprite_create(SPRITE_BANK_FIELD_BROTHERS, SPRITE_ID(SPRITE_BANK_OBJECTS, 0), 0);
         sprite_set_animation(swapSprite, 3);
 
         if (!hittable) {
@@ -129,11 +129,11 @@ void FieldBlock::createSprite(u16* arg1, u16* arg2, void* arg3) {
             id = dBlockSprites[(index = blockType) * 2];
             animation = dBlockSprites[index * 2 + 1];
         } else {
-            id = SPRITE_ID(7, 0);
+            id = SPRITE_ID(SPRITE_BANK_OBJECTS, 0);
             animation = 3;
         }
 
-        sprite = sprite_create(2, id, 0);
+        sprite = sprite_create(SPRITE_BANK_FIELD_CHARACTERS, id, 0);
         field_214_18 = 0;
         field_214_20 = 0;
         sprite_set_animation(sprite, animation);
