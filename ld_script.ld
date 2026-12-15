@@ -36,6 +36,8 @@ SECTIONS
         asm/decompress.o(.text);
         asm/background_task.o(.text);
         asm/text08000850.o(.text);
+        asm/sprites/bank4_animations.o(.text);
+        asm/text080179B0.o(.text);
         src/main.o(.text);
         src/heap.o(.text);
         asm/text08018E24.o(.text);
@@ -180,6 +182,19 @@ SECTIONS
     .data :
     {
         asm/data0821DC0C.o(.data);
+        asm/sprites/bank0_animations.o(.data);
+        asm/sprites/bank2_animations.o(.data);
+        asm/sprites/bank7_animations.o(.data);
+        asm/sprites/bank8_animations.o(.data);
+        asm/data082E6200.o(.data);
+        asm/sprites/bank1_animations.o(.data);
+        asm/sprites/bank10_animations.o(.data);
+        asm/sprites/bank3_animations.o(.data);
+        asm/sprites/bank6_animations.o(.data);
+        asm/data0838EC7C.o(.data);
+        asm/sprites/bank5_animations.o(.data);
+        asm/sprites/bank9_animations.o(.data);
+        asm/data0839D618.o(.data);
         src/main.o(.data);
         asm/data0839EC7C.o(.data);
         src/sprite.o(.data);
@@ -203,6 +218,36 @@ SECTIONS
         asm/data083C0D98.o(.data);
         asm/field_object_behavior.o(.data);
         asm/data083CA090.o(.data);
+        asm/sprites/bank0_header.o(.data);
+        asm/sprites/bank2_header.o(.data);
+        asm/sprites/bank7_header.o(.data);
+        asm/sprites/bank8_header.o(.data);
+        asm/data083D6C58.o(.data);
+        asm/sprites/bank1_header.o(.data);
+        asm/sprites/bank10_header.o(.data);
+        asm/sprites/bank3_header.o(.data);
+        asm/data084FB4FC.o(.data);
+        asm/sprites/bank6_header.o(.data);
+        asm/data084FB814.o(.data);
+        asm/sprites/bank5_header.o(.data);
+        asm/sprites/bank9_header.o(.data);
+        asm/sprites/bank4_header.o(.data);
+        asm/data0851B014.o(.data);
+        asm/sprites/bank0_tiles.o(.data);
+        asm/sprites/bank2_tiles.o(.data);
+        asm/sprites/bank7_tiles.o(.data);
+        asm/sprites/bank8_tiles.o(.data);
+        asm/data086527F4.o(.data);
+        asm/sprites/bank1_tiles.o(.data);
+        asm/sprites/bank10_tiles.o(.data);
+        asm/sprites/bank3_tiles.o(.data);
+        asm/data089F2CE0.o(.data);
+        asm/sprites/bank6_tiles.o(.data);
+        asm/data089F808C.o(.data);
+        asm/sprites/bank5_tiles.o(.data);
+        asm/sprites/bank9_tiles.o(.data);
+        asm/sprites/bank4_tiles.o(.data);
+        asm/data08A80688.o(.data);
         asm/sound_samples.o(.data);
         /* Edited samples can be smaller, but the rest of the ROM can't move yet */
         . = 0x00ABDA20;

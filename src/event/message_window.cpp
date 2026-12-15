@@ -36,7 +36,7 @@ const u8 byte_8200140[8] = { 0xFF, 0x29, 0xFF, 0x0A };
 // Two 16-color window palettes: normal, and darker for the TV when running on the Game Boy Player.
 u16 word_83B8F24[] = {
 #include "assets/message_window/palette.gbapal.inc"
-#include "assets/message_window/palette_game_boy_player.gbapal.inc"
+#include "assets/message_window/palette_gbp.gbapal.inc"
 };
 
 // Message window frame tiles (struc_3000FCC's constructor).

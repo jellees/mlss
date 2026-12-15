@@ -87,41 +87,44 @@ char* off_839EE40[6] = {
 u8 byte_839EE58[6] = { 6, 5, 4, 4, 3, 3 };
 
 struct SpriteInfo* dSpriteInfo[11] = {
-    (struct SpriteInfo*)0x083CC2FC, (struct SpriteInfo*)0x084F4768, (struct SpriteInfo*)0x083CCC2C,
-    (struct SpriteInfo*)0x084F5368, (struct SpriteInfo*)0x0851A0EC, (struct SpriteInfo*)0x08518D8C,
-    (struct SpriteInfo*)0x084FB5E0, (struct SpriteInfo*)0x083D03D0, (struct SpriteInfo*)0x083D6008,
-    (struct SpriteInfo*)0x085191E8, (struct SpriteInfo*)0x084F5314,
+    dSpriteBank0Info, dSpriteBank1Info, dSpriteBank2Info,  dSpriteBank3Info,
+    dSpriteBank4Info, dSpriteBank5Info, dSpriteBank6Info,  dSpriteBank7Info,
+    dSpriteBank8Info, dSpriteBank9Info, dSpriteBank10Info,
 };
 
 u8** dSpriteAnimations[11] = {
-    (u8**)0x083CC5A0, (u8**)0x084F4A50, (u8**)0x083CD1EC, (u8**)0x084F59BC,
-    (u8**)0x0851A124, (u8**)0x08518DA8, (u8**)0x084FB638, (u8**)0x083D0938,
-    (u8**)0x083D60B0, (u8**)0x08519294, (u8**)0x084F5318,
+    dSpriteBank0Animations, dSpriteBank1Animations, dSpriteBank2Animations,  dSpriteBank3Animations,
+    dSpriteBank4Animations, dSpriteBank5Animations, dSpriteBank6Animations,  dSpriteBank7Animations,
+    dSpriteBank8Animations, dSpriteBank9Animations, dSpriteBank10Animations,
 };
 
 u32* dSpriteTiles[11] = {
-    (u32*)0x085202BC, (u32*)0x0898751C, (u32*)0x08577A7C, (u32*)0x089C3A3C,
-    (u32*)0x08A7358C, (u32*)0x08A62CE4, (u32*)0x089F4698, (u32*)0x085FC7B8,
-    (u32*)0x086420C4, (u32*)0x08A66CE0, (u32*)0x089C3638,
+    dSpriteBank0Tiles, dSpriteBank1Tiles, dSpriteBank2Tiles,  dSpriteBank3Tiles,
+    dSpriteBank4Tiles, dSpriteBank5Tiles, dSpriteBank6Tiles,  dSpriteBank7Tiles,
+    dSpriteBank8Tiles, dSpriteBank9Tiles, dSpriteBank10Tiles,
 };
 
 void** dSpritePalettes[11] = {
-    (void**)0x083CCBB4, (void**)0x084F524C, (void**)0x083CFE6C, (void**)0x084FACC8,
-    (void**)0x0851AF9C, (void**)0x085191C4, (void**)0x084FB800, (void**)0x083D56C0,
-    (void**)0x083D6AF8, (void**)0x08519FF0, (void**)0x084F535C,
+    dSpriteBank0Palettes, dSpriteBank1Palettes, dSpriteBank2Palettes,  dSpriteBank3Palettes,
+    dSpriteBank4Palettes, dSpriteBank5Palettes, dSpriteBank6Palettes,  dSpriteBank7Palettes,
+    dSpriteBank8Palettes, dSpriteBank9Palettes, dSpriteBank10Palettes,
 };
 
 // Alternative palettes.
 void** off_839EF10[11] = {
-    (void**)0x083CCBE8, (void**)0x084F52A4, (void**)0x083D00D0, (void**)0x084FB06C,
-    (void**)0x0851AFD0, (void**)0x085191D4, (void**)0x084FB808, (void**)0x083D5AE0,
-    (void**)0x083D6B94, (void**)0x0851A060, (void**)0x084F5360,
+    dSpriteBank0GameBoyPlayerPalettes,  dSpriteBank1GameBoyPlayerPalettes,
+    dSpriteBank2GameBoyPlayerPalettes,  dSpriteBank3GameBoyPlayerPalettes,
+    dSpriteBank4GameBoyPlayerPalettes,  dSpriteBank5GameBoyPlayerPalettes,
+    dSpriteBank6GameBoyPlayerPalettes,  dSpriteBank7GameBoyPlayerPalettes,
+    dSpriteBank8GameBoyPlayerPalettes,  dSpriteBank9GameBoyPlayerPalettes,
+    dSpriteBank10GameBoyPlayerPalettes,
 };
 
 u8* dSpritePaletteCounts[11] = {
-    (u8*)0x083CCC1C, (u8*)0x084F52FC, (u8*)0x083D0334, (u8*)0x084FB410,
-    (u8*)0x0851B004, (u8*)0x085191E4, (u8*)0x084FB810, (u8*)0x083D5F00,
-    (u8*)0x083D6C30, (u8*)0x0851A0D0, (u8*)0x084F5364,
+    dSpriteBank0PaletteCounts, dSpriteBank1PaletteCounts,  dSpriteBank2PaletteCounts,
+    dSpriteBank3PaletteCounts, dSpriteBank4PaletteCounts,  dSpriteBank5PaletteCounts,
+    dSpriteBank6PaletteCounts, dSpriteBank7PaletteCounts,  dSpriteBank8PaletteCounts,
+    dSpriteBank9PaletteCounts, dSpriteBank10PaletteCounts,
 };
 
 // Copies the ARM routines and the sprite routines selected by flags (bit i = routine i) to IWRAM.

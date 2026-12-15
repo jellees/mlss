@@ -158,6 +158,74 @@ struct SpriteInfo {
     u32 uncompressed : 1; // The tiles need no decompression
 };
 
+// Sprite banks, in asm/sprites (made by tools/split_sprites.py)
+extern struct SpriteInfo dSpriteBank0Info[];
+extern u8* dSpriteBank0Animations[];
+extern u32 dSpriteBank0Tiles[];
+extern void* dSpriteBank0Palettes[];
+extern void* dSpriteBank0GameBoyPlayerPalettes[];
+extern u8 dSpriteBank0PaletteCounts[];
+extern struct SpriteInfo dSpriteBank1Info[];
+extern u8* dSpriteBank1Animations[];
+extern u32 dSpriteBank1Tiles[];
+extern void* dSpriteBank1Palettes[];
+extern void* dSpriteBank1GameBoyPlayerPalettes[];
+extern u8 dSpriteBank1PaletteCounts[];
+extern struct SpriteInfo dSpriteBank2Info[];
+extern u8* dSpriteBank2Animations[];
+extern u32 dSpriteBank2Tiles[];
+extern void* dSpriteBank2Palettes[];
+extern void* dSpriteBank2GameBoyPlayerPalettes[];
+extern u8 dSpriteBank2PaletteCounts[];
+extern struct SpriteInfo dSpriteBank3Info[];
+extern u8* dSpriteBank3Animations[];
+extern u32 dSpriteBank3Tiles[];
+extern void* dSpriteBank3Palettes[];
+extern void* dSpriteBank3GameBoyPlayerPalettes[];
+extern u8 dSpriteBank3PaletteCounts[];
+extern struct SpriteInfo dSpriteBank4Info[];
+extern u8* dSpriteBank4Animations[];
+extern u32 dSpriteBank4Tiles[];
+extern void* dSpriteBank4Palettes[];
+extern void* dSpriteBank4GameBoyPlayerPalettes[];
+extern u8 dSpriteBank4PaletteCounts[];
+extern struct SpriteInfo dSpriteBank5Info[];
+extern u8* dSpriteBank5Animations[];
+extern u32 dSpriteBank5Tiles[];
+extern void* dSpriteBank5Palettes[];
+extern void* dSpriteBank5GameBoyPlayerPalettes[];
+extern u8 dSpriteBank5PaletteCounts[];
+extern struct SpriteInfo dSpriteBank6Info[];
+extern u8* dSpriteBank6Animations[];
+extern u32 dSpriteBank6Tiles[];
+extern void* dSpriteBank6Palettes[];
+extern void* dSpriteBank6GameBoyPlayerPalettes[];
+extern u8 dSpriteBank6PaletteCounts[];
+extern struct SpriteInfo dSpriteBank7Info[];
+extern u8* dSpriteBank7Animations[];
+extern u32 dSpriteBank7Tiles[];
+extern void* dSpriteBank7Palettes[];
+extern void* dSpriteBank7GameBoyPlayerPalettes[];
+extern u8 dSpriteBank7PaletteCounts[];
+extern struct SpriteInfo dSpriteBank8Info[];
+extern u8* dSpriteBank8Animations[];
+extern u32 dSpriteBank8Tiles[];
+extern void* dSpriteBank8Palettes[];
+extern void* dSpriteBank8GameBoyPlayerPalettes[];
+extern u8 dSpriteBank8PaletteCounts[];
+extern struct SpriteInfo dSpriteBank9Info[];
+extern u8* dSpriteBank9Animations[];
+extern u32 dSpriteBank9Tiles[];
+extern void* dSpriteBank9Palettes[];
+extern void* dSpriteBank9GameBoyPlayerPalettes[];
+extern u8 dSpriteBank9PaletteCounts[];
+extern struct SpriteInfo dSpriteBank10Info[];
+extern u8* dSpriteBank10Animations[];
+extern u32 dSpriteBank10Tiles[];
+extern void* dSpriteBank10Palettes[];
+extern void* dSpriteBank10GameBoyPlayerPalettes[];
+extern u8 dSpriteBank10PaletteCounts[];
+
 // Entries of stru_83A065C
 struct struc_83A065C {
     s8 x;

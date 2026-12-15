@@ -75,7 +75,7 @@ u16 dTitleScreenPalette[] ALIGNED(4) = {
 };
 
 u16 dTitleScreenPaletteGameBoyPlayer[] ALIGNED(4) = {
-#include "assets/title_screen/palette_game_boy_player.gbapal.inc"
+#include "assets/title_screen/palette_gbp.gbapal.inc"
 };
 
 // Sprite id and useTileMap of each TitleScreenSprites sprite.

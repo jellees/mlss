@@ -63,7 +63,8 @@ ASSET_INCS := $(shell grep -rhoE '^\s*\#include "$(ASSET_DIR)/[^"]+"' $(C_SUBDIR
 # Sound samples, included by asm/sound_samples.s
 SAMPLES := $(shell sed -nE 's|^\s+sample (sample_\w+).*|$(ASSET_DIR)/sound/\1.sample|p' $(ASM_SUBDIR)/sound_samples.s)
 
-ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s $(ASM_SUBDIR)/menu/*.s)
+ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s $(ASM_SUBDIR)/field/*.s $(ASM_SUBDIR)/event/*.s $(ASM_SUBDIR)/menu/*.s \
+                      $(ASM_SUBDIR)/sprites/*.s)
 ASM_OBJS := $(patsubst $(ASM_SUBDIR)/%.s,$(ASM_BUILDDIR)/%.o,$(ASM_SRCS))
 
 OBJS     := $(C_OBJS) $(CXX_OBJS) $(ASM_OBJS)
@@ -139,6 +140,13 @@ $(C_BUILDDIR)/%.o : $(C_SUBDIR)/%.cpp
 $(ASM_BUILDDIR)/sound_data.o: $(ASM_SUBDIR)/macros/sound.inc $(wildcard $(ASM_SUBDIR)/sound/song_*.inc)
 $(ASM_BUILDDIR)/sound_samples.o: $(SAMPLES)
 $(ASM_BUILDDIR)/rodata08211B28.o: $(ASM_SUBDIR)/macros/sound.inc $(ASM_SUBDIR)/sound/instruments.inc
+
+# Sprite data, made by tools/split_sprites.py: each file depends on the assets it .incbins.
+define SPRITE_ASSET_DEPS
+$(ASM_BUILDDIR)/sprites/$(notdir $(1:.s=.o)): $(ASM_SUBDIR)/macros/sprite.inc \
+    $(shell sed -nE 's|^\s*\.incbin "([^"]+)".*|\1|p' $(1))
+endef
+$(foreach src,$(wildcard $(ASM_SUBDIR)/sprites/*.s),$(eval $(call SPRITE_ASSET_DEPS,$(src))))
 
 $(ASM_BUILDDIR)/%.o: $(ASM_SUBDIR)/%.s
 	$(AS) $(ASFLAGS) -o $@ $<
