@@ -163,7 +163,7 @@ enum SpriteBank {
 
 // Entries of dSpriteInfo[][]
 struct SpriteInfo {
-    u32 palette : 9;   // dSpritePalettes/off_839EF10, dSpritePaletteCounts
+    u32 palette : 9;   // dSpritePalettes/dSpriteGameBoyPlayerPalettes, dSpritePaletteCounts
     u32 tiles : 9;     // dSpriteTiles
     u32 animation : 9; // dSpriteAnimations
     u32 field_0_27 : 1;

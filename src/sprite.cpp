@@ -114,8 +114,7 @@ void** dSpritePalettes[11] = {
     dTitleAndEndingSpritePalettes,  dBank10SpritePalettes,
 };
 
-// Alternative palettes.
-void** off_839EF10[11] = {
+void** dSpriteGameBoyPlayerPalettes[11] = {
     dFieldBrothersSpriteGameBoyPlayerPalettes,   dBattleBrothersSpriteGameBoyPlayerPalettes,
     dFieldCharactersSpriteGameBoyPlayerPalettes, dBattleMonstersSpriteGameBoyPlayerPalettes,
     dMiniGamesSpriteGameBoyPlayerPalettes,       dMenuSpriteGameBoyPlayerPalettes,
@@ -1888,7 +1887,7 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, in
 
         if (gGameState.isGameBoyPlayer == true && dSpritePalettes[paletteBank] != 0
             && !gSpriteContext.field_0_2) {
-            paletteData = off_839EF10[paletteBank][palette];
+            paletteData = dSpriteGameBoyPlayerPalettes[paletteBank][palette];
         } else {
             paletteData = dSpritePalettes[paletteBank][palette];
         }
@@ -2042,7 +2041,7 @@ void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap, int 
 
     if (gGameState.isGameBoyPlayer == true && dSpritePalettes[paletteBank] != 0
         && !gSpriteContext.field_0_2) {
-        paletteData = off_839EF10[paletteBank][palette];
+        paletteData = dSpriteGameBoyPlayerPalettes[paletteBank][palette];
     } else {
         paletteData = dSpritePalettes[paletteBank][palette];
     }
@@ -2272,7 +2271,7 @@ int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask,
 
     count = dSpritePaletteCounts[bank][palette];
     if (gGameState.isGameBoyPlayer == true && dSpritePalettes[bank] != 0 && !gSpriteContext.field_0_2) {
-        paletteTable = off_839EF10[bank];
+        paletteTable = dSpriteGameBoyPlayerPalettes[bank];
     } else {
         paletteTable = dSpritePalettes[bank];
     }
