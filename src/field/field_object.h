@@ -116,6 +116,8 @@ union FieldObjectEventA8 {
         s16 field_3A; // Largest y
         s16 field_3C; // Smallest x
         s16 field_3E; // Largest x
+        s8 field_40;
+        s8 field_41;
     } values_81370C4;
     // Used by sub_813774C
     struct Values813774C {
@@ -142,7 +144,7 @@ struct FieldObjectEvent : EventThread {
     s16 field_162;
     s16 field_164;
     s16 field_166;
-    u8 pad_168[0x4];
+    s32 field_168;
     s16 field_16C; // Start x, y and z in pixels (sub_81378CC); x and y copied to field_160 /
                    // field_162 by sub_8136EFC
     s16 field_16E;
@@ -369,7 +371,7 @@ class FieldObject {
     s32 field_2BC;
     s32 field_2C0;
     s32 field_2C4;
-    u8 pad_2C8[0x4];
+    s32 field_2C8;
     s32 field_2CC;
     s32 field_2D0;
     s32 field_2D4;

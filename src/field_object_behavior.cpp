@@ -8,7 +8,8 @@
 #include "field_object_behavior.h"
 
 // Inlined in sub_81368AC (twice), sub_8136A84, sub_8136C3C, sub_8136D00, sub_8136EFC, sub_81370C4
-// (twice), sub_813729C, sub_8137440 (three times) and sub_8137550 (three times).
+// (twice), sub_813729C, sub_8137440 (three times), sub_8137550 (three times), sub_813774C (four times)
+// and sub_81386C0.
 static inline u32 sub_81368C4(u32 max) {
     return sub_81DD77C(max, sub_8199F30());
 }
@@ -665,4 +666,310 @@ void sub_8137BB0(FieldObject* object, u8 relative, s32 x, s32 y) {
     }
     object->field_2DE = 0;
     script->flags |= 0x800;
+}
+
+void sub_8137CD8(FieldObject* object, u8 relative, s32 x, s32 y) {
+    FieldObjectEvent* script = &object->script;
+    int velocityX;
+    int velocityY;
+
+    script->field_16C = object->x / 256;
+    script->field_16E = object->y / 256;
+    script->field_170 = (object->z + object->height) / 256;
+    if (relative == 1) {
+        x += object->x;
+        y += object->y;
+    }
+    object->field_2BC = 0;
+    object->field_2C0 = 0;
+    object->field_2CC = x;
+    object->field_2D0 = y;
+    if (x > object->x) {
+        velocityX = object->field_23E;
+    } else if (x < object->x) {
+        velocityX = -object->field_23E;
+    } else {
+        object->field_2BC = 0;
+        velocityX = 0;
+    }
+    object->field_2D8 = object->velocityX = velocityX;
+    if (y > object->y) {
+        velocityY = object->field_23E;
+    } else if (y < object->y) {
+        velocityY = -object->field_23E;
+    } else {
+        object->field_2C0 = 0;
+        velocityY = 0;
+    }
+    object->field_2DA = object->velocityY = velocityY;
+    object->field_2DE = 0;
+    if (object->field_2D8 | object->field_2DA) {
+        object->angle = (sub_80E9594(object->field_2D8, object->field_2DA) + 0x10u) >> 8;
+    } else {
+        object->angle = 0xFF;
+    }
+    script->field_174 = ((int (*)(int))dword_3001038)(
+        (object->field_2CC - object->x) * (object->field_2CC - object->x)
+        + (object->field_2D0 - object->y) * (object->field_2D0 - object->y));
+    script->flags |= 0x800;
+}
+
+void sub_8137E50(FieldObject* object) {
+    switch (object->direction) {
+        case 0:
+            object->field_2D8 = 0;
+            object->field_2DA = -object->field_23E;
+            break;
+        case 1:
+            object->field_2D8 = object->field_23E;
+            object->field_2DA = -object->field_23E;
+            break;
+        case 2:
+            object->field_2D8 = object->field_23E;
+            object->field_2DA = 0;
+            break;
+        case 3:
+            object->field_2D8 = object->field_23E;
+            object->field_2DA = object->field_23E;
+            break;
+        case 4:
+            object->field_2D8 = 0;
+            object->field_2DA = object->field_23E;
+            break;
+        case 5:
+            object->field_2D8 = -object->field_23E;
+            object->field_2DA = object->field_23E;
+            break;
+        case 6:
+            object->field_2D8 = -object->field_23E;
+            object->field_2DA = 0;
+            break;
+        case 7:
+            object->field_2D8 = -object->field_23E;
+            object->field_2DA = -object->field_23E;
+            break;
+    }
+    object->velocityX = object->field_2D8;
+    object->velocityY = object->field_2DA;
+    object->field_2DE = 0;
+    object->script.flags |= 0x800;
+}
+
+void sub_8137FA4(FieldObject* object) {
+    u16 value = object->script.field_A8.parameters.field_20[object->script.field_178];
+
+    if (object->airFrames == -1) {
+        if (value != 0) {
+            object->field_2B6_7 = 0;
+            object->field_2B6_6 = 0;
+            object->script.field_166 = value;
+            object->script.field_168 = object->script.field_174;
+            object->airStartZ = object->z + object->height;
+            object->airStartHeight = object->height;
+            object->jumpVelocity = (s16)object->field_23E;
+            object->airFrames = 0;
+            object->field_2B5_3 = 1;
+        } else {
+            object->field_2B6_7 = 1;
+            object->field_2B6_6 = 1;
+        }
+    }
+}
+
+void sub_813805C(FieldObject* object) {
+    s16 velocity = object->script.field_A8.parameters.field_10[object->script.field_178];
+    s16 gravity = object->script.field_A8.parameters.field_18[object->script.field_178];
+
+    if (object->airFrames == -1) {
+        if (velocity | gravity) {
+            object->field_2B6_7 = 0;
+            object->field_2B6_6 = 0;
+            object->airStartZ = object->z + object->height;
+            object->airStartHeight = object->height;
+            object->jumpVelocity = object->velocityZ = velocity;
+            object->gravity = gravity;
+            object->airFrames = 0;
+            object->field_2B5_3 = 1;
+        } else {
+            object->field_2B6_7 = 1;
+            object->field_2B6_6 = 1;
+        }
+    }
+}
+
+void sub_8138110(FieldObject* object) {
+    if (object->airFrames == -1) {
+        if (object->script.field_174 != 0) {
+            object->field_2B6_7 = 0;
+            object->field_2B6_6 = 0;
+            object->script.field_166 = (object->z + object->height) / 256 - object->script.field_164;
+            object->script.field_168 = object->script.field_174 * 2;
+            object->airStartZ = object->script.field_164 << 8;
+            object->airStartHeight = 0;
+            object->jumpVelocity = (s16)object->field_23E / 2;
+            object->airFrames = object->script.field_168 / (object->jumpVelocity * 8);
+            object->field_2B5_3 = 1;
+        } else {
+            object->field_2B6_7 = 1;
+            object->field_2B6_6 = 1;
+        }
+    }
+}
+
+void sub_81381D4(FieldObject* object) {
+    if (!object->field_214_21) {
+        object->x += object->field_2D8;
+        object->y += object->field_2DA;
+        object->field_2DE++;
+        if ((object->field_2D8 > 0 && object->x + 0x100 > object->field_2CC)
+            || (object->field_2D8 < 0 && object->x - 0x100 < object->field_2CC)
+            || object->field_2D8 == 0) {
+            object->x = object->field_2CC;
+        }
+        if ((object->field_2DA > 0 && object->y + 0x100 > object->field_2D0)
+            || (object->field_2DA < 0 && object->y - 0x100 < object->field_2D0)
+            || object->field_2DA == 0) {
+            object->y = object->field_2D0;
+        }
+    }
+}
+
+void sub_81382A8(FieldObject* object) {
+    if (!object->field_214_21) {
+        if (++object->field_2DE >= object->field_2E0) {
+            object->x = object->field_2CC;
+            object->y = object->field_2D0;
+        } else {
+            object->x =
+                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
+                    object->field_2DE * object->field_2D8, object->field_2E0)
+                    * 4
+                + object->field_2BC;
+            object->y =
+                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
+                    object->field_2DE * object->field_2DA, object->field_2E0)
+                    * 4
+                + object->field_2C0;
+        }
+    }
+}
+
+void sub_8138364(FieldObject* object) {
+    int dx;
+    int dy;
+    int distance;
+
+    if (!object->field_214_21) {
+        object->field_2DE++;
+        dx = (object->field_2BC - object->field_2CC) / 4;
+        dy = (object->field_2C0 - object->field_2D0) / 4;
+        if (dx | dy) {
+            distance = ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
+            object->x +=
+                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
+                    dx * object->field_2D8, distance);
+            object->y +=
+                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
+                    dy * object->field_2D8, distance);
+        }
+        if ((object->field_2D8 -= object->gravity) <= 0) {
+            object->field_20C_11 = 0;
+            if (-object->field_2D8 >= (s16)object->field_23E) {
+                object->x = object->field_2CC;
+                object->y = object->field_2D0;
+            }
+        }
+    }
+}
+
+void sub_8138494(FieldObject* object) {
+    if (!object->field_214_21) {
+        object->x += object->field_2BC;
+        object->y += object->field_2C0;
+        object->velocityX = object->field_2BC;
+        object->velocityY = object->field_2C0;
+        object->field_2BC += object->field_2D8;
+        object->field_2C0 += object->field_2DA;
+        if (object->field_2BC > 0x600) {
+            object->field_2BC = 0x600;
+        }
+        if (object->field_2C0 > 0x600) {
+            object->field_2C0 = 0x600;
+        }
+        object->field_2DE++;
+        if ((object->field_2BC > 0 && object->x + 0x100 > object->field_2CC)
+            || (object->field_2BC < 0 && object->x - 0x100 < object->field_2CC)
+            || object->field_2BC == 0) {
+            object->x = object->field_2CC;
+        }
+        if ((object->field_2C0 > 0 && object->y + 0x100 > object->field_2D0)
+            || (object->field_2C0 < 0 && object->y - 0x100 < object->field_2D0)
+            || object->field_2C0 == 0) {
+            object->y = object->field_2D0;
+        }
+    }
+}
+
+void sub_81385A8(FieldObject* object) {
+    if (object->airFrames != -1) {
+        object->height = sub_8138F1C(++object->airFrames, object->script.field_168,
+                                     object->script.field_166, object->jumpVelocity)
+                         + object->airStartZ - object->z;
+        if (object->height <= 0) {
+            object->height = 0;
+            object->airFrames = -1;
+            object->field_2B5_3 = 0;
+        }
+    }
+}
+
+void sub_8138610(FieldObject* object) {
+    object->x =
+        object->field_2CC * word_8198584[object->field_2F4 & 0xFF] / 64 + (object->field_2BC << 8);
+    object->y =
+        object->field_2D0 * word_8198504[object->field_2F4 & 0xFF] / 64 + (object->field_2C0 << 8);
+    object->height = (object->field_2C8 << 8) - object->z;
+    object->field_2F4 = (object->field_2F4 + object->field_2F8) & 0xFF;
+    object->velocityX = object->x - object->previousX;
+    object->velocityY = object->y - object->previousY;
+}
+
+u16 sub_81386C0(FieldManager* fieldManager, FieldObject* object) {
+    FieldObjectEventA8* work = &object->script.field_A8;
+    FieldObject* other;
+    s32 x;
+    s32 y;
+    s16 margin;
+    s16 random;
+
+    if (work->values_81370C4.field_40 | work->values_81370C4.field_41) {
+        other = sub_8138F64(fieldManager, 0xFF);
+        x = object->x / 256;
+        y = object->y / 256;
+        margin = (work->values_81370C4.field_36 & 1) * work->values_81370C4.field_30[0];
+        if (other != NULL) {
+            random = sub_81368C4(100);
+            if (work->values_81370C4.field_40 > random) {
+                if (object->x >= other->x) {
+                    if (x - margin > work->values_81370C4.field_3C) {
+                        return 2;
+                    }
+                } else if (x + margin < work->values_81370C4.field_3E) {
+                    return 3;
+                }
+            } else {
+                random -= work->values_81370C4.field_40;
+                if (work->values_81370C4.field_41 > random) {
+                    if (object->y >= other->y) {
+                        if (y - margin > work->values_81370C4.field_38) {
+                            return 0;
+                        }
+                    } else if (y + margin < work->values_81370C4.field_3A) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0xFF;
 }
