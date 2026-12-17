@@ -218,7 +218,7 @@ nested_return:
 
 	.align 2, 0
 IntrMain_pool_nested:
-	.4byte gUnk_03000D0C
+	.4byte gMultiSioArea
 IntrMain_pool_table:
 	.4byte gIntrTable
 IntrMain_pool_table_vblank:
