@@ -1307,8 +1307,8 @@ __4BGBMUsUsUc:
 	movs r3, #0x01
 	bl __vn__FUliPcUc
 	str r0, [r5, #0x08]
-	ldr r4, _0801BE68 @ =0x08000AF0
-	ldr r0, _0801BE6C @ =0x0800098C
+	ldr r4, _0801BE68 @ =arm_800098C_end
+	ldr r0, _0801BE6C @ =arm_800098C
 	mov r8, r0
 	subs r4, r4, r0
 	ldr r2, _0801BE70 @ =0x081E255C
@@ -1327,8 +1327,8 @@ __4BGBMUsUsUc:
 	mov r0, r8
 	adds r2, r4, #0x0
 	bl CpuSet
-	ldr r4, _0801BE78 @ =0x0800098C
-	ldr r1, _0801BE7C @ =0x08000914
+	ldr r4, _0801BE78 @ =arm_8000914_end
+	ldr r1, _0801BE7C @ =arm_8000914
 	mov r8, r1
 	subs r4, r4, r1
 	ldr r2, _0801BE80 @ =0x081E2564
@@ -1372,12 +1372,12 @@ __4BGBMUsUsUc:
 	bx r1
 _0801BE60: .4byte 0x081E254C
 _0801BE64: .4byte 0x081E2554
-_0801BE68: .4byte 0x08000AF0
-_0801BE6C: .4byte 0x0800098C
+_0801BE68: .4byte arm_800098C_end
+_0801BE6C: .4byte arm_800098C
 _0801BE70: .4byte 0x081E255C
 _0801BE74: .4byte 0x001FFFFF
-_0801BE78: .4byte 0x0800098C
-_0801BE7C: .4byte 0x08000914
+_0801BE78: .4byte arm_8000914_end
+_0801BE7C: .4byte arm_8000914
 _0801BE80: .4byte 0x081E2564
 	thumb_func_start sub_801BE84
 sub_801BE84:
