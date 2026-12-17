@@ -14,6 +14,7 @@ SECTIONS
     {
         . = 0x00000C28; src/background_task.o(.bss);
         . = 0x00000C80; src/decompress.o(.bss);
+        . = 0x00000D0C; src/multi_sio.o(.bss);
         . = 0x00000D18; src/game_boy_player.o(.bss);
         . = 0x00000D48; src/sprite.o(.bss);
         . = 0x00000DA0; src/title_screen.o(.bss);
@@ -32,7 +33,7 @@ SECTIONS
     .text :
     {
         asm/crt0.o(.text);
-        asm/text080003A4.o(.text);
+        asm/multi_sio_asm.o(.text);
         asm/decompress.o(.text);
         asm/background_task.o(.text);
         asm/text08000850.o(.text);
@@ -44,7 +45,7 @@ SECTIONS
         src/background_task.o(.text);
         src/decompress.o(.text);
         src/process.o(.text);
-        src/text08019CA4.o(.text);
+        src/multi_sio.o(.text);
         src/game_boy_player.o(.text);
         src/game_mode.o(.text);
         asm/text0801B0B8.o(.text);
@@ -137,7 +138,7 @@ SECTIONS
         src/main.o(.rodata);
         src/heap.o(.rodata);
         src/decompress.o(.rodata);
-        src/text08019CA4.o(.rodata);
+        src/multi_sio.o(.rodata);
         src/game_boy_player.o(.rodata);
         asm/rodata081E1EF4.o(.rodata);
         src/game_mode.o(.rodata);

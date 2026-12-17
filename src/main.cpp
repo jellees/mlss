@@ -6,9 +6,9 @@
 #include "game_mode.h"
 #include "heap.h"
 #include "main.h"
+#include "multi_sio.h"
 #include "system_screens.h"
 #include "title_screen.h"
-#include "text08019CA4.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -176,7 +176,7 @@ void sub_8017E34(void) {
     }
 
     gGameState.field_8C1 = 0;
-    sub_08019F24();
+    MultiSioMain();
     gGameState.field_1C += 1;
     if (gGameState.playTime <= -2) {
         gGameState.playTime += gGameState.field_889_0;
@@ -202,13 +202,13 @@ void sub_8017E34(void) {
         }
     }
 
-    if ((gUnk_03000D0C == 0) && !gGameState.field_78_14) {
+    if ((gMultiSioArea == NULL) && !gGameState.field_78_14) {
         sub_8018818();
     }
 }
 
 void sub_8018080(void) {
-    sub_0801A2A0();
+    MultiSioVBlank();
     if (!gGameState.field_88C_1) {
         sub_80196BC();
     }
@@ -230,7 +230,7 @@ void sub_8018080(void) {
     gGameState.gap20 += 1;
 
     REG_IME = 0;
-    INTR_CHECK |= 1;
+    INTR_CHECK |= INTR_FLAG_VBLANK;
     REG_IME = 1;
 }
 
