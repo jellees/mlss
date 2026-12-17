@@ -5,8 +5,8 @@
 
 #define MULTI_SIO_BLOCK_SIZE 16
 
-#define MULTI_SIO_PARENT        0x0008
-#define MULTI_SIO_CHILD         0x0000
+#define MULTI_SIO_PARENT 0x0008
+#define MULTI_SIO_CHILD  0x0000
 
 struct MultiSioPacket {
     u8 frameCounter;
