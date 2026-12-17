@@ -72,7 +72,8 @@ union FieldObjectEventA8 {
         s16 field_28[4];
         s16 field_30;
         s16 field_32;
-        u8 pad_34[0xC];
+        u16 field_34;
+        u8 pad_36[0xA];
         u8 field_40;
         u8 field_41;
     } parameters;
@@ -119,6 +120,12 @@ union FieldObjectEventA8 {
         s8 field_40;
         s8 field_41;
     } values_81370C4;
+    // Used by sub_8138A78
+    struct Values8138A78 {
+        u8 pad_0[0x38];
+        s16 field_38[2];
+        s16 field_3C[2];
+    } values_8138A78;
     // Used by sub_813774C
     struct Values813774C {
         u8 pad_0[0x46];
@@ -133,14 +140,13 @@ struct FieldObjectEvent : EventThread {
     union FieldObjectEventA8 field_A8; // Size 0x94
     u8 pad_13C[0x4];
     void (*behavior)(FieldManager* fieldManager, class FieldObject* object);
-    u8 pad_144[0x4];
+    void (*field_144)(FieldManager* fieldManager, class FieldObject* object);
     struct FieldObjectBehaviorHandlers handlers;
     u8 pad_150[0x4];
     FieldObjectBehaviorHandler field_154; // Set by sub_8136C3C and sub_8139758
 
-    s32 field_158; // Set by sub_80EE4CC
-    s32 field_15C;
-    s16 field_160; // Target x, y and z in pixels (sub_81368AC)
+    s32 field_158[2]; // Set by sub_80EE4CC
+    s16 field_160;    // Target x, y and z in pixels (sub_81368AC)
     s16 field_162;
     s16 field_164;
     s16 field_166;
@@ -154,9 +160,13 @@ struct FieldObjectEvent : EventThread {
                    // distances << 8
     u16 field_178; // Index of the parameters picked by sub_81368AC
     u16 field_17A; // parameters.field_28 entry picked by sub_8136A84
-    u8 pad_17C[0x2];
+    u16 field_17C;
     u8 field_17E_0 : 1; // Cleared by sub_80EE440
     u8 field_17E_1 : 1;
+    u8 field_17E_2 : 1;
+    u8 field_17E_3 : 1;
+    u8 field_17E_4 : 1;
+    u8 field_17E_5 : 1;
     u8 pad_17F[0x15];
 };
 

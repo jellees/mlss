@@ -609,7 +609,7 @@ void stop_sfx_80195A8(int);
 void play_sfx_80195B4(int, int);
 u16 sub_81152FC(void*, u16);
 u16 ArcTan2(s16, s16);
-u16 sub_80E9594(s16, s16); // Like ArcTan2 (in the message window file)
+u16 sub_80E9594(s32, s32); // Like ArcTan2 (in the message window file)
 void sub_801B5A0(void*, int, int, int, int, int, int, int, int, int);
 void sub_801B390(void*, u8, int*, int*, int*);
 void sub_8116654(void*, u8);

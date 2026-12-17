@@ -1713,8 +1713,8 @@ s8 FieldEventScript::sub_80EE440(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Same as sub_80EE440, then sets the script's field_158 and field_15C to arguments[1] and arguments[2]
-// (copied to the object's FMCH, FieldMonster::field_344, if it has one).
+// Same as sub_80EE440, then sets the script's field_158[0] and field_158[1] to arguments[1] and
+// arguments[2] (copied to the object's FMCH, FieldMonster::field_344, if it has one).
 s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEvent* objectScript = &object->script;
     FieldObject* monster;
@@ -1737,12 +1737,12 @@ s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, 
         objectScript->flags &= ~0x400;
     }
     arguments++;
-    objectScript->field_158 = *arguments++;
-    objectScript->field_15C = *arguments;
+    objectScript->field_158[0] = *arguments++;
+    objectScript->field_158[1] = *arguments;
     monster = ((FieldMonster*)object)->field_344;
     if (monster) {
-        monster->script.field_158 = objectScript->field_158;
-        monster->script.field_15C = objectScript->field_15C;
+        monster->script.field_158[0] = objectScript->field_158[0];
+        monster->script.field_158[1] = objectScript->field_158[1];
     }
     return TRUE;
 }
