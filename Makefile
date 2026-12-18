@@ -119,6 +119,12 @@ tools:
 %.inc: %
 	$(BIN2INC) $< $@
 
+# Text tables: one csv per language, see tools/textgen.py
+TEXT_LANGUAGES := en fr de it es
+$(ASSET_DIR)/text/%.inc: $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
+    tools/textgen.py tools/text_codec.py
+	python3 tools/textgen.py $@
+
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@
 

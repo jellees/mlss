@@ -101,6 +101,54 @@
         "palette": "message_window/palette.pal"
     },
     {
+        "path": "text/item.csv",
+        "addr": {"us": "0x083BB7F4"},
+        "rows": 25,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/key_item.csv",
+        "addr": {"us": "0x083BBF60"},
+        "rows": 47,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/bean.csv",
+        "addr": {"us": "0x083BCCD4"},
+        "rows": 4,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/badge.csv",
+        "addr": {"us": "0x083BCDF4"},
+        "rows": 44,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/pants.csv",
+        "addr": {"us": "0x083BDBB4"},
+        "rows": 46,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/stru_83BEBB8.csv",
+        "addr": {"us": "0x083BEA14"},
+        "rows": 7,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/equipment_effect.csv",
+        "addr": {"us": "0x083BEBF0"},
+        "rows": 32,
+        "columns": ["name", "description"]
+    },
+    {
+        "path": "text/location.csv",
+        "addr": {"us": "0x083BF470"},
+        "rows": 99,
+        "columns": ["name"]
+    },
+    {
         "path": "field/spotlight.4bpp.png",
         "addr": {"us": "0x0839EF80"},
         "size": 163,

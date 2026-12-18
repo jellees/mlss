@@ -8,6 +8,9 @@
 #   foo.pal             GBA palette as an editable JASC palette, converted with gbagfx
 #   foo.wav             sound sample, converted with wav2sample
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
+#   foo.csv             text table, extracted as one foo.<language>.csv per language and turned
+#                       into foo.inc (dFooTexts, dFooTextPointers) by tools/textgen.py (markup:
+#                       tools/text_codec.py)
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
@@ -28,15 +31,23 @@
 #   mwidth        metatile width in tiles (passed to gbagfx both ways)
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
 #   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
+#   Text tables only (no size; the table is char* texts[language][rows][columns], or
+#   [language][rows] for one column):
+#   rows          number of rows
+#   columns       column names, written as the csv header after the key column
 
 import argparse
+import csv
 import json
 import re
 import struct
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
+
+import text_codec
 
 
 ROM_PATH = "baserom.gba"
@@ -46,6 +57,7 @@ GBAGFX_PATH = "tools/gbagfx/gbagfx"
 ROM_BASE = 0x08000000
 
 GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
+TEXT_SUFFIX = ".csv"
 PALETTE_SUFFIX = ".pal"
 SAMPLE_SUFFIX = ".wav"
 SAMPLE_FLAG_LOOP = 0x40000000
@@ -186,6 +198,52 @@ def extract_sample(entry: dict, data: bytes, output: Path) -> None:
     output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
 
 
+def text_table_pointers(rom: bytes, entry: dict, region: str) -> list:
+    """Returns the string pointers of a text table as [language][row][column]."""
+    offset = int(entry["addr"][region], 16) - ROM_BASE
+    rows = entry["rows"]
+    columns = len(entry["columns"])
+    words = struct.unpack_from(f"<{len(text_codec.LANGUAGE_CODES) * rows * columns}I", rom, offset)
+    return [[list(words[(language * rows + row) * columns:][:columns]) for row in range(rows)]
+            for language in range(len(text_codec.LANGUAGE_CODES))]
+
+
+def make_key(text: str) -> str:
+    """Makes a csv key from the English text: the singular of "plural{0}singular" names."""
+    text = text.split("{0}")[-1].replace("{NEWLINE}", " ")
+    text = re.sub(r"\{[^}]*\}|\\", "", text)
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def extract_text_table(entry: dict, rom: bytes, region: str, strings: dict, output: Path) -> None:
+    pointers = text_table_pointers(rom, entry, region)
+    keys = []
+    for row in pointers[0]:
+        key = make_key(text_codec.decode(strings[row[0]])) if row[0] else ""
+        key = key or f"row_{len(keys)}"
+        # Rows are sometimes duplicates (unused rows were never removed).
+        unique = key
+        number = 2
+        while unique in keys:
+            unique = f"{key}_{number}"
+            number += 1
+        keys.append(unique)
+
+    for language, code in enumerate(text_codec.LANGUAGE_CODES):
+        with open(text_path(output, code), "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["key"] + entry["columns"])
+            for key, row in zip(keys, pointers[language]):
+                # An empty cell is a NULL pointer.
+                writer.writerow([key] + [text_codec.decode(strings[p]) if p else "" for p in row])
+
+
+def text_path(output: Path, language: str) -> Path:
+    """foo.csv -> foo.<language>.csv"""
+    return output.with_suffix(f".{language}{TEXT_SUFFIX}")
+
+
 def make_rules(entry: dict, out_dir: Path) -> str | None:
     """Returns the gbagfx flags the Makefile needs to turn the png back into binary data."""
     flags = []
@@ -215,6 +273,15 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
             if data is not None:
                 palettes[entry["path"]] = data
 
+    # The strings of all text tables, read together: a string ends where the next one starts.
+    text_pointers = set()
+    for entry in db:
+        if entry["path"].endswith(TEXT_SUFFIX) and region in entry["addr"]:
+            for language in text_table_pointers(rom, entry, region):
+                for row in language:
+                    text_pointers.update(row)
+    strings = text_codec.read_strings(rom, text_pointers)
+
     with tempfile.TemporaryDirectory() as temp:
         for entry in db:
             path: str = entry["path"]
@@ -226,8 +293,19 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                     rules.append(rule)
 
             output = out_dir / path
-            if output.exists() and not force:
+            is_text = path.endswith(TEXT_SUFFIX)
+            if (text_path(output, "en") if is_text else output).exists() and not force:
                 skipped += 1
+                continue
+
+            if is_text:
+                if region not in entry["addr"]:
+                    continue
+                if not quiet:
+                    print(f"Extracting {path}")
+                output.parent.mkdir(parents=True, exist_ok=True)
+                extract_text_table(entry, rom, region, strings, output)
+                extracted += 1
                 continue
 
             data = read_entry(rom, entry, region)

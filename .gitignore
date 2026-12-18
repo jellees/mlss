@@ -18,6 +18,8 @@ tools/binutils
 *.py
 !score.py
 !tools/extractor.py
+!tools/text_codec.py
+!tools/textgen.py
 *.pl
 
 # graphics
