@@ -119,12 +119,14 @@ tools:
 %.inc: %
 	$(BIN2INC) $< $@
 
-# Text tables and their row structs, listed in localization.json: tools/textgen.py writes the rules
+# Text tables and their row structs, listed in localization.json: the rules are written by
+# tools/localization/textgen.py
 ifneq ($(MAKECMDGOALS),clean)
 -include $(OBJ_DIR)/text.mk
 endif
-$(OBJ_DIR)/text.mk: localization.json tools/textgen.py tools/localization.py
-	python3 tools/textgen.py --makefile $@
+TEXTGEN := PYTHONPATH=tools python3 -m localization.textgen
+$(OBJ_DIR)/text.mk: localization.json $(wildcard tools/localization/*.py)
+	$(TEXTGEN) --makefile $@
 
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@

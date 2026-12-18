@@ -9,7 +9,8 @@ Markup:
     \\{, \\\\         a literal { or backslash
 Everything else is the character itself: the font follows ASCII and Latin-1 (0xE9 = é).
 
-Run this file to check that every text in the ROM survives a decode/encode round trip.
+Run it (PYTHONPATH=tools python3 -m localization.text_codec) to check that every text in the ROM
+survives a decode/encode round trip.
 """
 
 import re
@@ -167,7 +168,7 @@ def _check(rom: bytes, address: int, header: bool, null_terminated: bool) -> Non
 
 def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json") -> None:
     import json
-    from localization import Localization
+    from .project import Localization
 
     rom = open(rom_path, "rb").read()
     localization = Localization()

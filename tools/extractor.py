@@ -9,9 +9,9 @@
 #   foo.wav             sound sample, converted with wav2sample
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
 #   foo.csv             text table, extracted as one foo.<language>.csv per language and turned
-#                       into foo.inc (dFooTexts, dFooTextPointers) by tools/textgen.py (markup:
-#                       tools/text_codec.py). Its columns, languages and kind (dialogue bank or
-#                       not) are in localization.json (see tools/localization.py).
+#                       into foo.inc (dFooTexts, dFooTextPointers) by tools/localization/textgen.py (markup:
+#                       tools/localization/text_codec.py). Its columns, languages and kind (dialogue bank or
+#                       not) are in localization.json (see tools/localization/project.py).
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
@@ -48,8 +48,8 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
-import text_codec
-from localization import Localization, Table
+from localization import text_codec
+from localization.project import Localization, Table
 
 
 ROM_PATH = "baserom.gba"
