@@ -4,6 +4,26 @@
 extern "C" {
 #endif
 
+enum Interrupt {
+    INTERRUPT_TIMER3,
+    INTERRUPT_SERIAL,
+    INTERRUPT_VBLANK,
+    INTERRUPT_VCOUNT,
+    INTERRUPT_HBLANK,
+    INTERRUPT_DMA0,
+    INTERRUPT_DMA1,
+    INTERRUPT_DMA2,
+    INTERRUPT_DMA3,
+    INTERRUPT_KEYPAD,
+    INTERRUPT_GAMEPAK,
+    // These are unused
+    INTERRUPT_TIMER0,
+    INTERRUPT_TIMER1,
+    INTERRUPT_TIMER2,
+
+    INTERRUPT_COUNT
+};
+
 // Structs
 // Defined in src/process.h.
 struct Process;
@@ -32,15 +52,15 @@ struct KeyInput {
     u8 repeatTimers[10]; // Per key countdown to the next repeat
 };
 
+// "VBCP", possibly VBlank Copy Process?
 struct GameState_4 {
-    void *field_0;
-    void *field_4;
-    u32 field_8_0:19;
-    u32 field_A_3:1;
-    u32 field_A_4:1;
+    void *src;
+    void *dest;
+    u32 size:19;
+    u32 fill:1;
+    u32 transfer32bits:1;
     u32 field_A_5:1;
-    u8 padB[0xC - 0xB];
-    u32 field_C;
+    u32 control;
 };
 
 struct GameState {
@@ -102,10 +122,10 @@ struct GameState {
     u8 field_8C0;
     u8 field_8C1; // Frame step (sub_803E070)
     u8 pad2_3[0x2];
-    void (*field_8C4)();
+    void (*vBlankFunc)();
     void (*field_8C8)();
     void (*field_8CC)();
-    void (*field_8D0)();
+    void *field_8D0;
 };
 
 // RoomHeader::flags
@@ -853,7 +873,7 @@ extern struct struc_203FFF8 stru_203FFF8;
 extern u16 word_203FFC4[];
 
 // IWRAM
-extern void (*gIntrTable[])(void);
+extern void (*gIntrTable[INTERRUPT_COUNT])(void);
 extern struct EeprStruct1* dword_3000FFC;
 extern u8 byte_3001004;
 extern u8 byte_3001006[2];
