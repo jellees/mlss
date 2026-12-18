@@ -36,7 +36,8 @@ void AgbMain(void) {
     }
 
     REG_SOUNDCNT_L = 0;
-    REG_SOUNDCNT_H &= ~(SOUND_A_LEFT_OUTPUT | SOUND_A_RIGHT_OUTPUT | SOUND_B_LEFT_OUTPUT | SOUND_B_RIGHT_OUTPUT);
+    REG_SOUNDCNT_H &=
+        ~(SOUND_A_LEFT_OUTPUT | SOUND_A_RIGHT_OUTPUT | SOUND_B_LEFT_OUTPUT | SOUND_B_RIGHT_OUTPUT);
     RegisterRamReset(RESET_ALL & ~(RESET_EWRAM | RESET_IWRAM));
     REG_WAITCNT = WAITCNT_PREFETCH_ENABLE | WAITCNT_WS0_S_1 | WAITCNT_WS0_N_3;
 
@@ -58,7 +59,8 @@ void AgbMain(void) {
     INTR_VECTOR = &gIntrMainBuf;
 
     heap_init();
-    gGameState.field_4 = (struct GameState_4*)operator new[](128 * sizeof(struct GameState_4), 1, "VBCP", 0);
+    gGameState.field_4 =
+        (struct GameState_4*)operator new[](128 * sizeof(struct GameState_4), 1, "VBCP", 0);
     CpuFill32(0, gGameState.field_4, 128 * sizeof(struct GameState_4));
 
     var_r6 = (u64*)&gGameState.oamBuffers[0][0];
@@ -90,7 +92,7 @@ void AgbMain(void) {
     copy_callarm_fill_memory(gGameState.field_8CC);
 
     if (gGameState.field_8D0 == NULL) {
-        gGameState.field_8D0 = (void*) operator new[](0x9C8, 1, "RAND", 0);
+        gGameState.field_8D0 = (void*)operator new[](0x9C8, 1, "RAND", 0);
     }
     sub_819A138(gGameState.field_8D0, 0x49895963);
 
@@ -108,7 +110,8 @@ void AgbMain(void) {
     REG_IE |= 1;
     REG_IF |= 1;
     REG_IME = 1;
-    BUFFER_REG_SOUNDCNT_L = 0x7FFF;;
+    BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    ;
     gGameState.field_884 = (u32)-1;
     gGameState.field_0 = (u16)-1;
     gGameState.field_2 = (u16)-1;
@@ -169,7 +172,8 @@ void sub_8017E34(void) {
                 gGameState.field_88A_7 = 1;
             }
         } else {
-            if ((gGameState.rawInput.held & (SELECT_BUTTON | L_BUTTON | R_BUTTON)) == (SELECT_BUTTON | L_BUTTON | R_BUTTON)) {
+            if ((gGameState.rawInput.held & (SELECT_BUTTON | L_BUTTON | R_BUTTON))
+                == (SELECT_BUTTON | L_BUTTON | R_BUTTON)) {
                 gGameState.field_88A_6 = 1;
             }
         }
@@ -555,7 +559,8 @@ void sub_8018818(void) {
     }
 
     temp_r1 &= ~DPAD_ANY;
-    temp_r1 |= ((sp0[0] * DPAD_UP) | (sp0[1] * DPAD_RIGHT) | (sp0[2] * DPAD_DOWN) | (sp0[3] * DPAD_LEFT));
+    temp_r1 |=
+        ((sp0[0] * DPAD_UP) | (sp0[1] * DPAD_RIGHT) | (sp0[2] * DPAD_DOWN) | (sp0[3] * DPAD_LEFT));
     gGameState.input.held &= ~gGameState.field_7C;
     sub_8018920(temp_r1 | gGameState.field_7A | gGameState.field_7C, 1);
     gGameState.field_7C = 0;
