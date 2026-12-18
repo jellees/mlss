@@ -124,6 +124,15 @@ TEXT_LANGUAGES := en fr de it es
 $(ASSET_DIR)/text/%.inc: $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
     tools/textgen.py tools/text_codec.py
 	python3 tools/textgen.py $@
+# Dialogue banks: the messages, and a row table that comes after the messages of all banks
+$(ASSET_DIR)/text/dialogue/%.inc: \
+    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/dialogue/%.$(language).csv) \
+    tools/textgen.py tools/text_codec.py
+	python3 tools/textgen.py --dialogue $@
+$(ASSET_DIR)/text/dialogue/%.table.inc: \
+    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/dialogue/%.$(language).csv) \
+    tools/textgen.py tools/text_codec.py
+	python3 tools/textgen.py --dialogue --table $@
 
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@

@@ -11,6 +11,8 @@
 #   foo.csv             text table, extracted as one foo.<language>.csv per language and turned
 #                       into foo.inc (dFooTexts, dFooTextPointers) by tools/textgen.py (markup:
 #                       tools/text_codec.py)
+#   dialogue/foo.csv    dialogue bank, also one csv per language, turned into foo.inc (one array
+#                       per message) and foo.table.inc (dFooTextPointers) by tools/textgen.py
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
@@ -32,7 +34,7 @@
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
 #   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
 #   Text tables only (no size; the table is char* texts[language][rows][columns], or
-#   [language][rows] for one column):
+#   [language][rows] for one column; for dialogue addr is the row table char* [rows][language]):
 #   rows          number of rows
 #   columns       column names, written as the csv header after the key column
 
@@ -58,6 +60,7 @@ ROM_BASE = 0x08000000
 
 GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
 TEXT_SUFFIX = ".csv"
+DIALOGUE_DIRECTORY = "text/dialogue/"
 PALETTE_SUFFIX = ".pal"
 SAMPLE_SUFFIX = ".wav"
 SAMPLE_FLAG_LOOP = 0x40000000
@@ -208,6 +211,29 @@ def text_table_pointers(rom: bytes, entry: dict, region: str) -> list:
             for language in range(len(text_codec.LANGUAGE_CODES))]
 
 
+def is_dialogue(entry: dict) -> bool:
+    return entry["path"].startswith(DIALOGUE_DIRECTORY)
+
+
+def dialogue_pointers(rom: bytes, entry: dict, region: str) -> list:
+    """Returns the message pointers of a dialogue bank as [language][row]."""
+    offset = int(entry["addr"][region], 16) - ROM_BASE
+    languages = len(text_codec.LANGUAGE_CODES)
+    words = struct.unpack_from(f"<{entry['rows'] * languages}I", rom, offset)
+    return [list(words[language::languages]) for language in range(languages)]
+
+
+def extract_dialogue(entry: dict, rom: bytes, region: str, output: Path) -> None:
+    """Dialogue keys are row numbers: the original names are lost."""
+    for language, code in enumerate(text_codec.LANGUAGE_CODES):
+        with open(text_path(output, code), "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["key"] + entry["columns"])
+            for row, pointer in enumerate(dialogue_pointers(rom, entry, region)[language]):
+                message = text_codec.read_message(rom, pointer)
+                writer.writerow([row, text_codec.decode(message, header=True)])
+
+
 def make_key(text: str) -> str:
     """Makes a csv key from the English text: the singular of "plural{0}singular" names."""
     text = text.split("{0}")[-1].replace("{NEWLINE}", " ")
@@ -276,7 +302,7 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
     # The strings of all text tables, read together: a string ends where the next one starts.
     text_pointers = set()
     for entry in db:
-        if entry["path"].endswith(TEXT_SUFFIX) and region in entry["addr"]:
+        if entry["path"].endswith(TEXT_SUFFIX) and region in entry["addr"] and not is_dialogue(entry):
             for language in text_table_pointers(rom, entry, region):
                 for row in language:
                     text_pointers.update(row)
@@ -304,7 +330,10 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                 if not quiet:
                     print(f"Extracting {path}")
                 output.parent.mkdir(parents=True, exist_ok=True)
-                extract_text_table(entry, rom, region, strings, output)
+                if is_dialogue(entry):
+                    extract_dialogue(entry, rom, region, output)
+                else:
+                    extract_text_table(entry, rom, region, strings, output)
                 extracted += 1
                 continue
 

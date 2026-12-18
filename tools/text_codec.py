@@ -109,18 +109,21 @@ def encode(text: str, header: bool = False) -> bytes:
 
 ROM_BASE = 0x08000000
 LANGUAGES = len(LANGUAGE_CODES)
-# Dialogue banks: row table address and row count
-BANKS = [(0x084E8898, 2434), (0x08516E98, 205), (0x08518C88, 13)]
+
+
+def command_length(data: bytes, i: int) -> int:
+    """Length of the FF command at data[i], with its argument byte (which can be 00)."""
+    return 3 if data[i + 1] in COMMANDS_WITH_ARGUMENT else 2
 
 
 def read_message(rom: bytes, address: int) -> bytes:
     """Reads a dialogue message up to its terminating 00 byte. The two header bytes can be 00, and
-    an 00 after FF belongs to the command."""
+    so can the bytes of an FF command."""
     start = address - ROM_BASE
     i = start + 2
     while True:
         if rom[i] == COMMAND:
-            i += 2
+            i += command_length(rom, i)
         elif rom[i] == 0:
             return rom[start:i]
         else:
@@ -138,7 +141,7 @@ def read_strings(rom: bytes, pointers: set) -> dict:
             # The last string: up to the first 00 that doesn't belong to an FF command.
             end = start
             while rom[end] != 0:
-                end += 2 if rom[end] == COMMAND else 1
+                end += command_length(rom, end) if rom[end] == COMMAND else 1
             data = rom[start:end]
         else:
             data = rom[start:end - ROM_BASE].rstrip(b"\0")
@@ -166,14 +169,19 @@ def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json")
     def word(address: int) -> int:
         return struct.unpack_from("<I", rom, address - ROM_BASE)[0]
 
+    entries = [entry for entry in json.load(open(database_path)) if entry["path"].endswith(".csv")]
     count = 0
-    for table, rows in BANKS:
-        for address in range(table, table + rows * LANGUAGES * 4, 4):
+
+    # Dialogue banks: a row table char* [rows][language]
+    dialogue = [entry for entry in entries if entry["path"].startswith("text/dialogue/")]
+    for entry in dialogue:
+        table = int(entry["addr"]["us"], 16)
+        for address in range(table, table + entry["rows"] * LANGUAGES * 4, 4):
             _check(rom, word(address), True, True)
             count += 1
 
-    # Text tables of assets.json
-    tables = [entry for entry in json.load(open(database_path)) if entry["path"].endswith(".csv")]
+    # Text tables
+    tables = [entry for entry in entries if entry not in dialogue]
     pointers = set()
     for entry in tables:
         start = int(entry["addr"]["us"], 16)

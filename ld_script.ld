@@ -224,12 +224,15 @@ SECTIONS
         asm/sprites/objects_header.o(.data);
         asm/sprites/field_monsters_header.o(.data);
         asm/data083D6C58.o(.data);
+        src/dialogue083D7C58.o(.data);
+        asm/data084F46C0.o(.data);
         asm/sprites/battle_brothers_header.o(.data);
         asm/sprites/bank10_header.o(.data);
         asm/sprites/battle_monsters_header.o(.data);
         asm/data084FB4FC.o(.data);
         asm/sprites/battle_interface_header.o(.data);
         asm/data084FB814.o(.data);
+        src/dialogue08505510.o(.data);
         asm/sprites/menu_header.o(.data);
         asm/sprites/title_and_ending_header.o(.data);
         asm/sprites/mini_games_header.o(.data);
