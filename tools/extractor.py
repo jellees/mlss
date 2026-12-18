@@ -37,6 +37,7 @@
 #   [language][rows] for one column):
 #   rows          number of rows
 #   columns       column names, written as the csv header after the key column
+#   keys          optional row keys; by default a key is made from the English text of the row
 #   dialogue      true for a dialogue bank: addr is its row table char* [rows][language], and every
 #                 message starts with the {BOX w h} header and ends at a 00 byte
 
@@ -245,8 +246,8 @@ def make_key(text: str) -> str:
 
 def extract_text_table(entry: dict, rom: bytes, region: str, strings: dict, output: Path) -> None:
     pointers = text_table_pointers(rom, entry, region)
-    keys = []
-    for row in pointers[0]:
+    keys = list(entry.get("keys", []))
+    for row in pointers[0][len(keys):]:
         key = make_key(text_codec.decode(strings[row[0]])) if row[0] else ""
         key = key or f"row_{len(keys)}"
         # Rows are sometimes duplicates (unused rows were never removed).

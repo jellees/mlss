@@ -131,23 +131,25 @@ def read_message(rom: bytes, address: int) -> bytes:
 
 
 def read_strings(rom: bytes, pointers: set) -> dict:
-    """Reads the C strings of a text table. A name can contain 00 ("plural{0}singular"), so a
-    string runs up to the next one, without the 00 terminator and the padding to 4 bytes."""
+    """Reads the C strings of text tables, without the 00 terminator and the padding. A name can
+    contain a single 00 ("plural{0}singular"), so a string ends at two 00 bytes in a row, or at a
+    00 just before the next string. 00 bytes that belong to an FF command (NEWLINE is FF 00) don't
+    count. Other literals can follow the last string of a table, so the string can end before the
+    next pointer."""
     pointers = sorted(pointers - {0})
     strings = {}
-    for pointer, end in zip(pointers, pointers[1:] + [None]):
+    for pointer, next_pointer in zip(pointers, pointers[1:] + [None]):
         start = pointer - ROM_BASE
-        if end is None:
-            # The last string: up to the first 00 that doesn't belong to an FF command.
-            end = start
-            while rom[end] != 0:
-                end += command_length(rom, end) if rom[end] == COMMAND else 1
-            data = rom[start:end]
-        else:
-            data = rom[start:end - ROM_BASE].rstrip(b"\0")
-            if end - pointer - len(data) > 4:
-                sys.exit(f"{pointer:#x}: more than 4 zero bytes after the text, is a text missing?")
-        strings[pointer] = data
+        end = next_pointer - ROM_BASE if next_pointer is not None else None
+        i = start
+        while i != end:
+            if rom[i] == COMMAND:
+                i += command_length(rom, i)
+            elif rom[i] == 0 and (end is None or rom[i + 1] == 0 or i + 1 == end):
+                break
+            else:
+                i += 1
+        strings[pointer] = rom[start:i]
     return strings
 
 
