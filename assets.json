@@ -152,55 +152,64 @@
         "path": "text/dialogue/field_dialogue_0.csv",
         "addr": {"us": "0x084E8898"},
         "rows": 34,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/field_dialogue_1.csv",
         "addr": {"us": "0x084E8B40"},
         "rows": 162,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/field_dialogue_2.csv",
         "addr": {"us": "0x084E97E8"},
         "rows": 1198,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/field_dialogue_3.csv",
         "addr": {"us": "0x084EF580"},
         "rows": 862,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/field_dialogue_4.csv",
         "addr": {"us": "0x084F38D8"},
         "rows": 34,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/field_dialogue_5.csv",
         "addr": {"us": "0x084F3B80"},
         "rows": 144,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/dialogue_8516E98.csv",
         "addr": {"us": "0x08516E98"},
         "rows": 140,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/dialogue_8517988.csv",
         "addr": {"us": "0x08517988"},
         "rows": 65,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "text/dialogue/dialogue_8518C88.csv",
         "addr": {"us": "0x08518C88"},
         "rows": 13,
-        "columns": ["text"]
+        "columns": ["text"],
+        "dialogue": true
     },
     {
         "path": "field/spotlight.4bpp.png",

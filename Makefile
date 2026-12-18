@@ -124,15 +124,17 @@ TEXT_LANGUAGES := en fr de it es
 $(ASSET_DIR)/text/%.inc: $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
     tools/textgen.py tools/text_codec.py
 	python3 tools/textgen.py $@
+# Text tables whose pointer arrays are handwritten in the source: only the texts are generated
+TEXT_TABLES_WITHOUT_POINTERS :=
+$(foreach table,$(TEXT_TABLES_WITHOUT_POINTERS),$(ASSET_DIR)/text/$(table).inc): $(ASSET_DIR)/text/%.inc: \
+    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
+    tools/textgen.py tools/text_codec.py
+	python3 tools/textgen.py --no-table $@
 # Dialogue banks: the messages, and a row table that comes after the messages of all banks
-$(ASSET_DIR)/text/dialogue/%.inc: \
+$(ASSET_DIR)/text/dialogue/%.inc $(ASSET_DIR)/text/dialogue/%.table.inc &: \
     $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/dialogue/%.$(language).csv) \
     tools/textgen.py tools/text_codec.py
-	python3 tools/textgen.py --dialogue $@
-$(ASSET_DIR)/text/dialogue/%.table.inc: \
-    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/dialogue/%.$(language).csv) \
-    tools/textgen.py tools/text_codec.py
-	python3 tools/textgen.py --dialogue --table $@
+	python3 tools/textgen.py --separate-table $(ASSET_DIR)/text/dialogue/$*.inc
 
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@

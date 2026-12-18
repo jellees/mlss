@@ -89,8 +89,8 @@ def encode(text: str, header: bool = False) -> bytes:
             raise ValueError(f"{text!r}: empty {{}}")
         name, args = words[0], words[1:]
         if name == "BOX":
-            if not header or out or len(args) != 2:
-                raise ValueError(f"{text!r}: {{BOX w h}} must start a message that has a header")
+            if out or len(args) != 2:
+                raise ValueError(f"{text!r}: {{BOX w h}} must start the text")
             out += bytes(int(arg) for arg in args)
         elif name in COMMAND_CODES and not args:
             out += bytes((COMMAND, COMMAND_CODES[name]))
@@ -173,7 +173,7 @@ def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json")
     count = 0
 
     # Dialogue banks: a row table char* [rows][language]
-    dialogue = [entry for entry in entries if entry["path"].startswith("text/dialogue/")]
+    dialogue = [entry for entry in entries if entry.get("dialogue", False)]
     for entry in dialogue:
         table = int(entry["addr"]["us"], 16)
         for address in range(table, table + entry["rows"] * LANGUAGES * 4, 4):

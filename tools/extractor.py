@@ -11,8 +11,8 @@
 #   foo.csv             text table, extracted as one foo.<language>.csv per language and turned
 #                       into foo.inc (dFooTexts, dFooTextPointers) by tools/textgen.py (markup:
 #                       tools/text_codec.py)
-#   dialogue/foo.csv    dialogue bank, also one csv per language, turned into foo.inc (one array
-#                       per message) and foo.table.inc (dFooTextPointers) by tools/textgen.py
+#                       A dialogue bank ("dialogue": true) is turned into foo.inc (one array
+#                       per message) and foo.table.inc (dFooTextPointers) instead.
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
@@ -34,9 +34,11 @@
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
 #   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
 #   Text tables only (no size; the table is char* texts[language][rows][columns], or
-#   [language][rows] for one column; for dialogue addr is the row table char* [rows][language]):
+#   [language][rows] for one column):
 #   rows          number of rows
 #   columns       column names, written as the csv header after the key column
+#   dialogue      true for a dialogue bank: addr is its row table char* [rows][language], and every
+#                 message starts with the {BOX w h} header and ends at a 00 byte
 
 import argparse
 import csv
@@ -60,7 +62,6 @@ ROM_BASE = 0x08000000
 
 GRAPHICS_PATTERN = re.compile(r"\.([148])bpp\.png$")
 TEXT_SUFFIX = ".csv"
-DIALOGUE_DIRECTORY = "text/dialogue/"
 PALETTE_SUFFIX = ".pal"
 SAMPLE_SUFFIX = ".wav"
 SAMPLE_FLAG_LOOP = 0x40000000
@@ -212,7 +213,7 @@ def text_table_pointers(rom: bytes, entry: dict, region: str) -> list:
 
 
 def is_dialogue(entry: dict) -> bool:
-    return entry["path"].startswith(DIALOGUE_DIRECTORY)
+    return entry.get("dialogue", False)
 
 
 def dialogue_pointers(rom: bytes, entry: dict, region: str) -> list:
