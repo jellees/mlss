@@ -19944,7 +19944,7 @@ sub_8066E5C:
 	adds r0, #0x9C
 	ldr r0, [r0, #0x00]
 	str r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r4, #0x0
 	adds r2, #0xA4
 	movs r1, #0x01
@@ -20101,7 +20101,7 @@ sub_8066F60:
 	str r0, [r4, #0x58]
 	ldr r0, _08066FF4 @ =0x08067839
 	str r0, [r4, #0x60]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x03
 	ands r0, r1
 	adds r0, #0x01
@@ -20256,7 +20256,7 @@ _080670D8:
 _08067100: .4byte 0x03001038
 _08067104: .4byte sub_8067178
 _08067108:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r4, r5, #0x0
 	adds r4, #0x84
 	ldr r1, [r5, #0x2C]
@@ -22688,7 +22688,7 @@ _0806841E:
 	adds r0, r7, #0x0
 	adds r0, #0xB0
 	strh r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r6, r7, #0x0
 	adds r6, #0x84
 	ldr r1, [r7, #0x2C]
@@ -25164,7 +25164,7 @@ _08069818:
 	negs r1, r1
 	movs r0, #0x30
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x0F
 	ands r1, r0
 	adds r7, r1, #0x0
@@ -25293,8 +25293,8 @@ _080698FC:
 	adds r1, #0x01
 	bl __divsi3
 	adds r4, r0, #0x0
-	bl sub_8199F30
-	bl sub_8199F30
+	bl genrand_int32__Fv
+	bl genrand_int32__Fv
 	movs r1, #0x0F
 	ands r1, r0
 	adds r7, r1, #0x0
@@ -25304,7 +25304,7 @@ _080698FC:
 	str r7, [r0, #0x00]
 	ldr r0, [r5, #0x38]
 	subs r6, r0, r4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x3F
 	ands r1, r0
 	adds r1, #0x50
@@ -25419,7 +25419,7 @@ _08069A1C:
 	negs r1, r1
 	movs r0, #0x30
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x0F
 	ands r1, r0
 	adds r1, #0x30
@@ -26491,7 +26491,7 @@ sub_806A24C:
 	ldr r4, [r0, #0x00]
 	ldr r0, [r6, #0x00]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r5, r7, #0x0
 	adds r5, #0xA8
 	adds r1, r4, #0x0
@@ -27206,7 +27206,7 @@ sub_806A83C:
 	movs r2, #0x00
 	movs r3, #0x00
 	bl sub_8082E1C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r5, #0x0
 	adds r1, #0x9C
 	ldr r4, [r1, #0x00]
@@ -30763,7 +30763,7 @@ sub_806C5C8:
 	adds r7, #0x7E
 	movs r5, #0x06
 _0806C5EE:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r3, r0, #0x0
 	movs r0, #0x01
 	ands r3, r0
@@ -30918,7 +30918,7 @@ _0806C708:
 	ldr r0, [r2, #0x00]
 	adds r0, r0, r1
 	str r0, [r4, #0x18]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x07
 	ands r1, r0
 	ldr r0, [r5, #0x00]
@@ -37088,7 +37088,7 @@ sub_806F84C:
 	ldr r0, [r1, #0x74]
 	adds r5, r0, #0x0
 	adds r5, #0x08
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x01
 	ands r1, r0
 	cmp r1, #0x00
@@ -37667,7 +37667,7 @@ _0806FD0C:
 	movs r1, #0x01
 	negs r1, r1
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x64
 	bl __umodsi3
 	lsls r0, r0, #0x18
@@ -37749,14 +37749,14 @@ _0806FE9A:
 	ldr r0, [sp, #0x00C]
 	cmp r0, #0x03
 	bhi _0806FED8
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r4, r0, #0x0
 	movs r0, #0x01
 	ands r4, r0
 	b _0806FEE4
 	.byte 0xB2, 0x40, 0x00, 0x00
 _0806FED8:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x01
 	ands r1, r0
 	adds r1, #0x02
@@ -38656,7 +38656,7 @@ sub_80705B4:
 	movs r2, #0x00
 	movs r3, #0x00
 	bl sub_8082E1C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r4, #0x0
 	adds r2, #0xA8
 	movs r1, #0x01
@@ -42209,7 +42209,7 @@ sub_8072294:
 	push {r4, r5, lr}
 	adds r5, r0, #0x0
 	adds r4, r1, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x64
 	bl __umodsi3
 	adds r1, r0, #0x0
@@ -47085,7 +47085,7 @@ _0807486E:
 	movs r1, #0x01
 	negs r1, r1
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x0A
 	bl __umodsi3
 	cmp r0, #0x03
@@ -48043,7 +48043,7 @@ sub_8074FB0:
 	push {r5, r6, r7}
 	add sp, #-0x00C
 	adds r5, r0, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x64
 	bl __umodsi3
 	lsls r0, r0, #0x18
@@ -48070,7 +48070,7 @@ _08074FDC:
 	lsls r1, r1, #0x01
 	adds r1, r1, r0
 	mov r8, r1
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	ands r1, r0
@@ -51119,7 +51119,7 @@ sub_8076800:
 	adds r5, r0, #0x0
 	lsls r1, r1, #0x10
 	lsrs r4, r1, #0x10
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x64
 	bl __umodsi3
 	lsls r0, r0, #0x18
@@ -51134,7 +51134,7 @@ _08076820:
 	movs r6, #0x01
 	b _08076838
 _08076828:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x06
 	bl __umodsi3
 	adds r0, #0x02
@@ -52722,7 +52722,7 @@ _08077440: .4byte sub_8076338
 sub_80774A4:
 	push {r4, lr}
 	adds r4, r0, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r4, #0x0
 	adds r2, #0x9C
 	movs r1, #0x01
@@ -55431,7 +55431,7 @@ sub_80789B4:
 _080789E4: .4byte sub_80795D4
 _080789E8:
 	movs r5, #0x00
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r0, #0x0
 	movs r0, #0x01
 	ands r2, r0
@@ -55734,7 +55734,7 @@ _08078C42:
 	str r5, [sp, #0x000]
 	ldr r0, _08078D18 @ =0x00002A6E
 	bl sub_80DF024
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r2, #0x03
 	ands r2, r0
 	ldr r1, _08078D1C @ =0x03000F60
@@ -56085,7 +56085,7 @@ _08078EA2:
 	str r0, [r5, #0x6C]
 	ldr r0, [r6, #0x2C]
 	str r0, [r5, #0x2C]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	ands r0, r4
 	ldr r1, _08078F30 @ =0x03000F6C
 	str r0, [r1, #0x00]
@@ -56981,17 +56981,17 @@ sub_80795D4:
 	movs r0, #0x07
 	mov r8, r0
 _080795EE:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x07
 	bl __umodsi3
 	adds r0, #0x01
 	lsls r5, r0, #0x0D
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	mov r1, r8
 	ands r0, r1
 	adds r0, #0x04
 	lsls r4, r0, #0x0C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r1, #0x03
 	ands r1, r0
 	adds r1, #0x02
@@ -57586,7 +57586,7 @@ _08079AD4: .4byte sub_8077ECC
 sub_8079AD8:
 	push {r4, lr}
 	adds r4, r0, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r0, #0x0
 	adds r1, r4, #0x0
 	adds r1, #0x9C
@@ -59592,7 +59592,7 @@ _0807B0F4:
 	mov r0, r8
 	adds r0, #0x25
 	ldrb r4, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -60145,7 +60145,7 @@ _0807B528:
 	adds r0, r4, #0x0
 	adds r0, #0x25
 	ldrb r5, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -60363,7 +60363,7 @@ _0807B746:
 	adds r0, r7, r6
 	b _0807B78A
 _0807B756:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -69883,7 +69883,7 @@ _08080688:
 	movs r4, #0x7F
 	ands r4, r0
 _0808068E:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -70724,7 +70724,7 @@ _08080D2E:
 	ldr r0, [r2, #0x10]
 	adds r0, #0x25
 	ldrb r4, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -70756,7 +70756,7 @@ _08080D70:
 	ldr r0, [r2, #0x10]
 	adds r0, #0x25
 	ldrb r4, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -72113,7 +72113,7 @@ sub_80818FC:
 	ldr r5, [r7, #0x08]
 	adds r0, r5, #0x0
 	bl sub_8081444
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -100872,7 +100872,7 @@ sub_8090E74:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x06
 	bl sub_81DD77C
@@ -100947,7 +100947,7 @@ sub_8090F14:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x16
 	bl sub_81DD77C
@@ -101362,7 +101362,7 @@ _0809128C:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _080912DC
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x16
 	bl sub_81DD77C
@@ -102062,7 +102062,7 @@ _08091820:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _08091870
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x06
 	bl sub_81DD77C
@@ -103093,7 +103093,7 @@ sub_8092004:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x08
 	bl sub_81DD77C
@@ -103168,7 +103168,7 @@ sub_80920A4:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x16
 	bl sub_81DD77C
@@ -103583,7 +103583,7 @@ _0809241C:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _0809246C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -104283,7 +104283,7 @@ _080929B0:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _08092A00
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -105655,7 +105655,7 @@ _08093468:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _080934B8
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -106355,7 +106355,7 @@ _080939FC:
 	ands r5, r0
 	cmp r5, #0x00
 	bne _08093A4C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -107019,7 +107019,7 @@ sub_8093F08:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -107080,7 +107080,7 @@ sub_8093F8C:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x06
 	bl sub_81DD77C
@@ -107533,7 +107533,7 @@ sub_8094320:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x06
 	bl sub_81DD77C
@@ -107608,7 +107608,7 @@ sub_80943C0:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0B
 	bl sub_81DD77C
@@ -108081,7 +108081,7 @@ sub_8094778:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x05
 	bl sub_81DD77C
@@ -108156,7 +108156,7 @@ sub_8094818:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0B
 	bl sub_81DD77C
@@ -108629,7 +108629,7 @@ sub_8094BD0:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -108704,7 +108704,7 @@ sub_8094C70:
 	adds r0, r0, r1
 	ldrh r1, [r2, #0x2A]
 	str r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0B
 	bl sub_81DD77C
@@ -109271,7 +109271,7 @@ _080950E2:
 	cmp r1, r0
 	bge _08095128
 	adds r6, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r6, #0x0
 	bl sub_81DD77C
@@ -109306,7 +109306,7 @@ _08095128:
 	cmp r1, r0
 	bge _08095170
 	adds r6, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r6, #0x0
 	bl sub_81DD77C
@@ -113790,7 +113790,7 @@ _08097722:
 	ldr r1, _0809792C @ =0x0000547C
 	adds r0, r0, r1
 	ldr r4, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -113838,7 +113838,7 @@ _08097780:
 	mov r9, r1
 	add r0, r9
 	ldr r4, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -114096,7 +114096,7 @@ _080979AC:
 	cmp r1, #0x04
 	bne _08097A62
 _080979D8:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -114120,7 +114120,7 @@ _080979D8:
 	adds r4, r4, r0
 	movs r5, #0x80
 	lsls r5, r5, #0x07
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -114207,7 +114207,7 @@ sub_8097A90:
 	str r0, [r5, #0x00]
 	cmp r0, #0x00
 	bgt _08097AE2
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -114314,7 +114314,7 @@ sub_8097B8C:
 	cmp r1, #0x04
 	bne _08097C2A
 _08097BA0:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -114338,7 +114338,7 @@ _08097BA0:
 	adds r4, r4, r0
 	movs r5, #0x80
 	lsls r5, r5, #0x07
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -114480,7 +114480,7 @@ sub_8097CB4:
 	ldr r0, [r5, #0x40]
 	adds r0, r0, r1
 	str r0, [r4, #0x0C]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0xC0
 	lsls r0, r0, #0x01
@@ -114489,14 +114489,14 @@ sub_8097CB4:
 	lsls r1, r1, #0x01
 	adds r0, r0, r1
 	strh r0, [r4, #0x10]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x99
 	bl sub_81DD77C
 	movs r1, #0x4C
 	subs r1, r1, r0
 	strh r1, [r4, #0x12]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0xC0
 	lsls r0, r0, #0x01
@@ -115331,7 +115331,7 @@ _080983A0:
 	movs r2, #0x00
 	bl sub_807E680
 _080983B2:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -115609,7 +115609,7 @@ _080985F2:
 	adds r1, #0xA0
 	movs r0, #0x00
 	str r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -115651,7 +115651,7 @@ sub_809861C:
 	str r0, [r5, #0x00]
 	cmp r0, #0x00
 	bgt _0809866E
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -120045,7 +120045,7 @@ _0809A9B0:
 	movs r1, #0x01
 	negs r1, r1
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x28
 	bl sub_81DD77C
@@ -120080,7 +120080,7 @@ _0809AA04:
 	str r5, [sp, #0x000]
 	ldr r0, _0809AA90 @ =0x00002C7D
 	bl sub_80DF024
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0A
 	bl sub_81DD77C
@@ -120222,7 +120222,7 @@ sub_809AAF4:
 	movs r1, #0x02
 	orrs r0, r1
 	strb r0, [r2, #0x12]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x00
 	bl sub_81DD77C
@@ -120419,7 +120419,7 @@ _0809AC7C:
 	ldr r7, _0809ACF4 @ =0x083B88EC
 	adds r4, r1, #0x3
 _0809ACA4:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r6, #0x0
 	bl sub_81DD77C
@@ -120823,7 +120823,7 @@ sub_809AFB4:
 	negs r0, r0
 	ands r0, r1
 	strb r0, [r2, #0x12]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x28
 	bl sub_81DD77C
@@ -120831,7 +120831,7 @@ sub_809AFB4:
 	adds r1, r4, #0x0
 	adds r1, #0xAE
 	strh r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0A
 	bl sub_81DD77C
@@ -122288,18 +122288,18 @@ sub_809BB50:
 	ands r0, r1
 	strb r0, [r2, #0x00]
 _0809BBA2:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x14
 	bl sub_81DD77C
 	adds r5, r0, #0x0
 	adds r5, #0x46
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
 	adds r4, r0, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x01
 	bl sub_81DD77C
@@ -122317,7 +122317,7 @@ _0809BBA2:
 	adds r1, r4, r0
 _0809BBE4:
 	adds r4, r1, #0x0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x01
 	bl sub_81DD77C
@@ -122326,7 +122326,7 @@ _0809BBE4:
 	subs r1, r5, r4
 	orrs r0, r1
 	strh r0, [r6, #0x1E]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0F
 	bl sub_81DD77C
@@ -122385,7 +122385,7 @@ _0809BC64:
 	ldr r1, _0809BCC4 @ =0xFFFFFF00
 	adds r0, r2, r1
 	strh r0, [r4, #0x1C]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x14
 	bl sub_81DD77C
@@ -122393,7 +122393,7 @@ _0809BC64:
 	ldrh r1, [r4, #0x1C]
 	adds r0, r0, r1
 	strh r0, [r4, #0x1C]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0F
 	bl sub_81DD77C
@@ -122432,7 +122432,7 @@ _0809BCD0:
 	ldr r1, _0809BD30 @ =0xFFFFFF00
 	adds r0, r2, r1
 	strh r0, [r4, #0x1E]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x14
 	bl sub_81DD77C
@@ -122440,7 +122440,7 @@ _0809BCD0:
 	ldrh r1, [r4, #0x1E]
 	adds r0, r0, r1
 	strh r0, [r4, #0x1E]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0F
 	bl sub_81DD77C
@@ -122477,7 +122477,7 @@ _0809BD3C:
 	ldsh r0, [r4, r1]
 	cmp r0, #0x00
 	beq _0809BD74
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x0F
 	bl sub_81DD77C
@@ -140631,7 +140631,7 @@ sub_80A4B0C:
 	ands r0, r1
 	cmp r0, #0x00
 	beq _080A4BBA
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -140656,7 +140656,7 @@ _080A4B56:
 	adds r1, r6, #0x0
 	adds r1, #0x7C
 	strh r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -140693,7 +140693,7 @@ _080A4BBA:
 	ands r0, r1
 	cmp r0, #0x00
 	beq _080A4C50
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -140718,7 +140718,7 @@ _080A4BEC:
 	adds r1, r6, #0x0
 	adds r1, #0x7C
 	strh r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -142791,7 +142791,7 @@ sub_80A5C28:
 	ands r0, r1
 	cmp r0, #0x00
 	beq _080A5CD6
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -142816,7 +142816,7 @@ _080A5C72:
 	adds r1, r6, #0x0
 	adds r1, #0x7C
 	strh r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -142853,7 +142853,7 @@ _080A5CD6:
 	ands r0, r1
 	cmp r0, #0x00
 	beq _080A5D6C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -142878,7 +142878,7 @@ _080A5D08:
 	adds r1, r6, #0x0
 	adds r1, #0x7C
 	strh r0, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -160551,7 +160551,7 @@ _080AE0D2:
 	cmp r1, r0
 	beq _080AE102
 	adds r4, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -160575,7 +160575,7 @@ _080AE102:
 	cmp r1, r0
 	beq _080AE134
 	adds r4, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -160599,7 +160599,7 @@ _080AE134:
 	cmp r1, r0
 	beq _080AE166
 	adds r4, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -170030,7 +170030,7 @@ _080B2728:
 	ldrb r4, [r4, #0x00]
 	lsls r4, r4, #0x1B
 	lsrs r4, r4, #0x1B
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	ldr r0, [sp, #0x010]
 	bl sub_81DD77C
@@ -183161,7 +183161,7 @@ _080B87D2:
 	cmp r4, r0
 	beq _080B881C
 	adds r6, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r6, #0x0
 	bl sub_81DD77C
@@ -183198,7 +183198,7 @@ _080B881C:
 	cmp r4, r0
 	beq _080B8868
 	adds r6, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r6, #0x0
 	bl sub_81DD77C
@@ -196547,7 +196547,7 @@ _080BEC00:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -196562,7 +196562,7 @@ _080BEC2C:
 	movs r0, #0x02
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -196582,7 +196582,7 @@ _080BEC46:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -196595,7 +196595,7 @@ _080BEC72:
 	movs r0, #0x03
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -198634,7 +198634,7 @@ _080BFB90:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -198649,7 +198649,7 @@ _080BFBBC:
 	movs r0, #0x02
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -198669,7 +198669,7 @@ _080BFBD6:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -198682,7 +198682,7 @@ _080BFC02:
 	movs r0, #0x03
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -210412,7 +210412,7 @@ _080C52D8:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -210427,7 +210427,7 @@ _080C5304:
 	movs r0, #0x02
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -210447,7 +210447,7 @@ _080C531E:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -210460,7 +210460,7 @@ _080C534A:
 	movs r0, #0x03
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -213070,7 +213070,7 @@ _080C6630:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -213085,7 +213085,7 @@ _080C665C:
 	movs r0, #0x02
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -213105,7 +213105,7 @@ _080C6676:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -213118,7 +213118,7 @@ _080C66A2:
 	movs r0, #0x03
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -214758,7 +214758,7 @@ _080C72AC:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -214773,7 +214773,7 @@ _080C72D8:
 	movs r0, #0x02
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -214793,7 +214793,7 @@ _080C72F2:
 	adds r4, r0, #0x0
 	adds r0, r1, #0x0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -214806,7 +214806,7 @@ _080C731E:
 	movs r0, #0x03
 	ldsb r0, [r5, r0]
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -224116,7 +224116,7 @@ _080CB8B6:
 	cmp r0, #0x00
 	bne _080CB8FA
 	adds r5, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -224150,7 +224150,7 @@ _080CB8FA:
 	cmp r0, #0x00
 	bne _080CB940
 	adds r5, #0x01
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -256959,7 +256959,7 @@ _080DB2B4:
 	movs r2, #0x00
 	movs r3, #0x00
 	bl sub_8082E1C
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x03
 	bl sub_81DD77C
@@ -258378,7 +258378,7 @@ sub_80DBE18:
 	negs r1, r1
 	movs r0, #0x82
 	bl play_sfx_80195B4
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x01
 	bl sub_81DD77C
@@ -258512,7 +258512,7 @@ _080DBF40:
 	ldr r0, [sp, #0x000]
 	movs r4, #0xF0
 	subs r4, r4, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -262477,7 +262477,7 @@ sub_80DDF50:
 	cmp r0, #0xFF
 	beq _080DDF80
 	movs r4, #0x46
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x46
 	bl sub_81DD77C
@@ -262494,7 +262494,7 @@ _080DDF80:
 	cmp r0, #0xFF
 	beq _080DDFA4
 	adds r4, #0x19
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -262511,7 +262511,7 @@ _080DDFA4:
 	cmp r0, #0xFF
 	beq _080DDFC8
 	adds r4, #0x05
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -264938,7 +264938,7 @@ sub_80DF808:
 	push {r7}
 	adds r5, r0, #0x0
 	mov r8, r1
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r4, r0, #0x0
 	movs r7, #0xFF
 	ands r0, r7
@@ -265061,7 +265061,7 @@ sub_80DF8F0:
 	str r0, [r6, #0x0C]
 	ldr r0, _080DF97C @ =0xFFFFFC00
 	str r0, [r6, #0x08]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	movs r3, #0xFF
 	adds r1, r0, #0x0
 	ands r1, r3
@@ -268253,7 +268253,7 @@ sub_80E1780:
 	movs r0, #0x00
 	mov r8, r0
 	str r0, [r4, #0x08]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r0, #0x0
 	movs r5, #0xFF
 	ands r0, r5

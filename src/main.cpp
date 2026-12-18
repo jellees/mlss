@@ -9,6 +9,7 @@
 #include "multi_sio.h"
 #include "system_screens.h"
 #include "title_screen.h"
+#include "random.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -91,10 +92,10 @@ void AgbMain(void) {
     }
     copy_callarm_fill_memory(gGameState.field_8CC);
 
-    if (gGameState.field_8D0 == NULL) {
-        gGameState.field_8D0 = (void*)operator new[](0x9C8, 1, "RAND", 0);
+    if (gGameState.random == NULL) {
+        gGameState.random = (struct Random*)operator new[](sizeof(struct Random), 1, "RAND", 0);
     }
-    sub_819A138(gGameState.field_8D0, 0x49895963);
+    init_genrand(gGameState.random, 0x49895963);
 
     gGameState.field_88A_2 = sub_81233B4();
     stru_203FFF8.field_6_7 = 0;

@@ -40,7 +40,7 @@ _08116A5C:
 	b _08116AA8
 _08116A6C: .4byte 0x08520200
 _08116A70:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C

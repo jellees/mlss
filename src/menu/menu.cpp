@@ -13,6 +13,7 @@
 #include "field/field.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
+#include "random.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 #define IWRAM_DIV(a, b)                                                                                \
@@ -1210,7 +1211,7 @@ u8 Menu::sub_8119C38() {
     if (field_198 == 0) {
         if (++field_19B % 6 == 0) {
             field_19A = field_199;
-            field_199 = sub_8199F30() % 6;
+            field_199 = genrand_int32() % 6;
             if (field_199 == field_19A && ++field_199 > 5) {
                 field_199 = 0;
             }

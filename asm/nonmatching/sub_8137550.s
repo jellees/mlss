@@ -71,7 +71,7 @@ _081375B0:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #0x01C]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x02
 	bl sub_81DD77C
@@ -155,7 +155,7 @@ _0813764C:
 _0813766A:
 	cmp r5, #0x00
 	beq _08137734
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -215,7 +215,7 @@ _081376D0:
 	bgt _081376DC
 	adds r6, r4, #0x0
 _081376DC:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
