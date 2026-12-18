@@ -2,6 +2,9 @@
 #include "common.h"
 #include "random.h"
 
+// implementation taken from
+// https://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/MT2002/CODES/MTARCOK/mt19937ar-cok.c
+
 /*
    Copyright (C) 1997 - 2002, Makoto Matsumoto and Takuji Nishimura,
    All rights reserved.
