@@ -24,37 +24,44 @@ struct Unk_0839EC6C gUnk_0839EC6C[] = {
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
-extern u8 gIntrMainBuf[];
+extern u8 gIntrMainBuf[0x300];
 
 void AgbMain(void) {
     s32 var_r7;
     u64* var_r6;
 
-    REG_WAITCNT = 0x4014;
+    REG_WAITCNT = WAITCNT_PREFETCH_ENABLE | WAITCNT_WS0_S_1 | WAITCNT_WS0_N_3;
     if (stru_203FFF8.field_7_0 == 1) {
         sub_81DD76C();
     }
+
     REG_SOUNDCNT_L = 0;
-    REG_SOUNDCNT_H &= ~0x3300;
-    RegisterRamReset(0xFC);
-    REG_WAITCNT = 0x4014;
-    CpuFill32(0, (void*)IWRAM_START, (u32)gIwramHeapEnd - 0x03000200);
-    CpuFill32(0, (void*)EWRAM_START, EWRAM_END - EWRAM_START - 8);
+    REG_SOUNDCNT_H &=
+        ~(SOUND_A_LEFT_OUTPUT | SOUND_A_RIGHT_OUTPUT | SOUND_B_LEFT_OUTPUT | SOUND_B_RIGHT_OUTPUT);
+    RegisterRamReset(RESET_ALL & ~(RESET_EWRAM | RESET_IWRAM));
+    REG_WAITCNT = WAITCNT_PREFETCH_ENABLE | WAITCNT_WS0_S_1 | WAITCNT_WS0_N_3;
+
+    CpuFill32(0, (void*)IWRAM_START, (u32)gIwramHeapEnd - 0x200 - IWRAM_START);
+    CpuFill32(0, (void*)EWRAM_START, EWRAM_END - 8 - EWRAM_START);
     gGameState.isGameBoyPlayer = stru_203FFF8.field_7_7;
     gGameState.field_88A_5 = 0;
+
     REG_IME = 0;
     REG_IE = INTR_FLAG_GAMEPAK;
     REG_IME = 1;
-    REG_DISPCNT = 0x80;
-    BUFFER_REG_DISPCNT = 0x80;
-    CpuFill32(nullsub_16, gIntrTable, 0x38);
-    CpuSet(&IntrMain, &gIntrMainBuf, 0x180);
-    gIntrTable[2] = &sub_8018080; // VBlankIntr
-    gGameState.field_8C4 = &nullsub_16;
+    REG_DISPCNT = DISPCNT_FORCED_BLANK | DISPCNT_MODE_0;
+    BUFFER_REG_DISPCNT = DISPCNT_FORCED_BLANK | DISPCNT_MODE_0;
+
+    CpuFill32(InterruptStub, gIntrTable, sizeof(gIntrTable));
+    CpuCopy16(&IntrMain, &gIntrMainBuf, sizeof(gIntrMainBuf));
+    gIntrTable[INTERRUPT_VBLANK] = &VBlankIntrMain;
+    gGameState.vBlankFunc = &InterruptStub;
     INTR_VECTOR = &gIntrMainBuf;
+
     heap_init();
-    gGameState.field_4 = (struct GameState_4*)operator new[](0x800, 1, "VBCP", 0);
-    CpuFill32(0, gGameState.field_4, 0x800);
+    gGameState.field_4 =
+        (struct GameState_4*)operator new[](128 * sizeof(struct GameState_4), 1, "VBCP", 0);
+    CpuFill32(0, gGameState.field_4, 128 * sizeof(struct GameState_4));
 
     var_r6 = (u64*)&gGameState.oamBuffers[0][0];
     for (var_r7 = 0x100; var_r7 != 0; var_r7 -= 0x1) {
@@ -62,6 +69,7 @@ void AgbMain(void) {
     }
     gGameState.field_888_3 = 0;
     gGameState.oamCursor = (u16*)&gGameState.oamBuffers;
+
     gGameState.enabledKeys = 0x3FF;
     for (var_r7 = 0; var_r7 < 4; var_r7++) {
         (&gGameState.rawInput)[var_r7].repeatDelay = 0xA;
@@ -74,20 +82,20 @@ void AgbMain(void) {
         gGameState.field_8C8 =
             (void (*)()) operator new[]((u32)&word_8198504 - (u32)&loc_8198220, 0, "MATH", 0);
     }
-
     sub_8199498(gGameState.field_8C8);
+
     if (gGameState.field_8CC == NULL) {
         // TODO: second loc_8198220 symbol create here, what did devs originally do
         gGameState.field_8CC =
             (void (*)()) operator new[]((u32)&loc_8198220_2 - (u32)&loc_81980D8, 0, "CLEA", 0);
     }
-
     copy_callarm_fill_memory(gGameState.field_8CC);
-    if (gGameState.field_8D0 == NULL) {
-        gGameState.field_8D0 = (void (*)()) operator new[](0x9C8, 1, "RAND", 0);
-    }
 
+    if (gGameState.field_8D0 == NULL) {
+        gGameState.field_8D0 = (void*)operator new[](0x9C8, 1, "RAND", 0);
+    }
     sub_819A138(gGameState.field_8D0, 0x49895963);
+
     gGameState.field_88A_2 = sub_81233B4();
     stru_203FFF8.field_6_7 = 0;
     if (gGameState.field_88A_2 && (stru_203FFF8.field_7_0 == 2)) {
@@ -103,6 +111,7 @@ void AgbMain(void) {
     REG_IF |= 1;
     REG_IME = 1;
     BUFFER_REG_SOUNDCNT_L = 0x7FFF;
+    ;
     gGameState.field_884 = (u32)-1;
     gGameState.field_0 = (u16)-1;
     gGameState.field_2 = (u16)-1;
@@ -132,18 +141,18 @@ void AgbMain(void) {
 }
 
 void sub_8017E34(void) {
-    u32 temp_r1;
-    s32 var_r5;
-    u16* var_r12;
-    u16* var_r2;
+    u32 resetInput;
+    s32 i;
+    u16* pOamCursor;
+    u16* pOamBuf;
 
     updateRumble();
     sub_8018FC4();
     if (gGameState.field_88A_3) {
-        temp_r1 = gGameState.rawInput.held & 0xF;
-        if (temp_r1 == 0xF) {
-            temp_r1 &= gGameState.rawInput.pressed;
-            if (temp_r1) {
+        resetInput = gGameState.rawInput.held & (SELECT_BUTTON | START_BUTTON | A_BUTTON | B_BUTTON);
+        if (resetInput == (SELECT_BUTTON | START_BUTTON | A_BUTTON | B_BUTTON)) {
+            resetInput &= gGameState.rawInput.pressed;
+            if (resetInput) {
                 reset_game_80189C4();
             }
         }
@@ -151,19 +160,22 @@ void sub_8017E34(void) {
 
     if (gGameState.field_88A_4 && gGameState.field_88A_5) {
         if (gGameState.field_88A_7) {
-            if (!(gGameState.rawInput.held & 0x304)) {
+            if (!(gGameState.rawInput.held & (SELECT_BUTTON | L_BUTTON | R_BUTTON))) {
                 gGameState.field_88A_7 = 0;
             }
         } else if (gGameState.field_88A_6) {
-            if (gGameState.rawInput.held & ~0x304) {
+            if (gGameState.rawInput.held & ~(SELECT_BUTTON | L_BUTTON | R_BUTTON)) {
                 gGameState.field_88A_6 = 0;
-            } else if (!(gGameState.rawInput.held & 0x304)) {
+            } else if (!(gGameState.rawInput.held & (SELECT_BUTTON | L_BUTTON | R_BUTTON))) {
                 gGameState.field_88A_6 = 0;
                 sub_8018A68();
                 gGameState.field_88A_7 = 1;
             }
-        } else if ((gGameState.rawInput.held & 0x304) == 0x304) {
-            gGameState.field_88A_6 = 1;
+        } else {
+            if ((gGameState.rawInput.held & (SELECT_BUTTON | L_BUTTON | R_BUTTON))
+                == (SELECT_BUTTON | L_BUTTON | R_BUTTON)) {
+                gGameState.field_88A_6 = 1;
+            }
         }
     }
 
@@ -172,13 +184,13 @@ void sub_8017E34(void) {
             VBlankIntrWait();
         }
     } else {
-        IntrWait(1, 0x80);
+        IntrWait(1, INTR_FLAG_SERIAL);
     }
 
     gGameState.field_8C1 = 0;
     MultiSioMain();
     gGameState.field_1C += 1;
-    if (gGameState.playTime <= -2) {
+    if (gGameState.playTime < 0xFFFFFFFF) {
         gGameState.playTime += gGameState.field_889_0;
     }
 
@@ -190,15 +202,15 @@ void sub_8017E34(void) {
     if (!gGameState.field_888_4) {
         gGameState.field_888_3 ^= gGameState.field_888_5;
         gGameState.oamCursor = (u16*)gGameState.oamBuffers[gGameState.field_888_3];
-        var_r12 = gGameState.oamCursor;
-        var_r2 = (u16*)gGameState.oamBuffers[gGameState.field_888_3 ^ gGameState.field_888_5];
-        for (var_r5 = 0x80; var_r5 != 0;) {
-            *(u32*)var_r12 = 0x200;
-            var_r12[2] = 0;
-            var_r12[3] = var_r2[3];
-            var_r5 -= 1;
-            var_r12 += 4;
-            var_r2 += 4;
+        pOamCursor = gGameState.oamCursor;
+        pOamBuf = (u16*)gGameState.oamBuffers[gGameState.field_888_3 ^ gGameState.field_888_5];
+        for (i = 0x80; i != 0;) {
+            *(u32*)pOamCursor = 0x200;
+            pOamCursor[2] = 0;
+            pOamCursor[3] = pOamBuf[3];
+            i -= 1;
+            pOamCursor += 4;
+            pOamBuf += 4;
         }
     }
 
@@ -207,7 +219,7 @@ void sub_8017E34(void) {
     }
 }
 
-void sub_8018080(void) {
+void VBlankIntrMain(void) {
     MultiSioVBlank();
     if (!gGameState.field_88C_1) {
         sub_80196BC();
@@ -224,7 +236,7 @@ void sub_8018080(void) {
 
     sub_8018170();
     sub_801859C();
-    gGameState.field_8C4();
+    gGameState.vBlankFunc();
     sub_8019694();
     gGameState.field_8C1 += 1;
     gGameState.gap20 += 1;
@@ -235,32 +247,32 @@ void sub_8018080(void) {
 }
 
 void sub_8018170(void) {
-    u8* var_r5;
-    u8* var_r6;
+    u8* dest;
+    u8* src;
     u32 var_r4;
 
     if (gGameState.field_884 != 0) {
         var_r4 = ((gGameState.field_0 << 0x10) | gGameState.field_2) & gGameState.field_884;
         if (!gGameState.field_888_6) {
-            var_r6 = (u8*)BUFFER_BG_PLTT;
-            var_r5 = (u8*)PLTT;
+            src = (u8*)BUFFER_BG_PLTT;
+            dest = (u8*)PLTT;
             while (var_r4 != 0) {
                 if (var_r4 & 1) {
-                    DmaCopy32(3, var_r6, var_r5, 0x20);
+                    DmaCopy32(3, src, dest, 0x20);
                 }
-                var_r6 += 0x20;
-                var_r5 += 0x20;
+                src += 0x20;
+                dest += 0x20;
                 var_r4 >>= 1;
             }
         } else {
-            var_r6 = (u8*)BUFFER_BG_PLTT;
-            var_r5 = (u8*)PLTT;
+            src = (u8*)BUFFER_BG_PLTT;
+            dest = (u8*)PLTT;
             while (var_r4 != 0) {
                 if (var_r4 & 1) {
-                    CpuFastSet(var_r6, var_r5, 8);
+                    CpuFastCopy(src, dest, 0x20);
                 }
-                var_r6 += 0x20;
-                var_r5 += 0x20;
+                src += 0x20;
+                dest += 0x20;
                 var_r4 >>= 1;
             }
         }
@@ -281,34 +293,36 @@ int sub_8018218(void* src, void* dest, size_t size, int bits, int mode) {
             } else {
                 DmaCopy32(3, src, dest, size);
             }
-        } else if (gGameState.field_888_6) {
-            CpuCopy16(src, dest, size);
         } else {
-            DmaCopy16(3, src, dest, size);
+            if (gGameState.field_888_6) {
+                CpuCopy16(src, dest, size);
+            } else {
+                DmaCopy16(3, src, dest, size);
+            }
         }
     } else {
         REG_IME = 0;
         entry = gGameState.field_4;
         for (count = 128; count != 0; count--, entry++) {
-            if (entry->field_4 != NULL) {
-                if (entry->field_4 != dest) {
+            if (entry->dest != NULL) {
+                if (entry->dest != dest) {
                     continue;
                 }
             } else {
                 gGameState.field_8++;
             }
-            entry->field_0 = src;
-            entry->field_4 = dest;
-            entry->field_8_0 = size;
-            entry->field_A_3 = 0;
-            entry->field_A_4 = bits == 32;
+            entry->src = src;
+            entry->dest = dest;
+            entry->size = size;
+            entry->fill = 0;
+            entry->transfer32bits = bits == 32;
             entry->field_A_5 = mode;
             if (bits == 32) {
-                entry->field_C = (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_INC | DMA_DEST_INC)
+                entry->control = (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_INC | DMA_DEST_INC)
                                      << 16
                                  | size / 4;
             } else {
-                entry->field_C = (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_INC | DMA_DEST_INC)
+                entry->control = (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_INC | DMA_DEST_INC)
                                      << 16
                                  | size / 2;
             }
@@ -328,34 +342,36 @@ int sub_80183A4(int value, void* dest, size_t size, int bits, int mode) {
     if (mode == 2) {
         if (bits == 32) {
             dword_3001034(value, dest, size);
-        } else if (gGameState.field_888_6) {
-            CpuFill16(value, dest, size);
         } else {
-            DmaFill16(3, value, dest, size);
+            if (gGameState.field_888_6) {
+                CpuFill16(value, dest, size);
+            } else {
+                DmaFill16(3, value, dest, size);
+            }
         }
     } else {
         REG_IME = 0;
         entry = gGameState.field_4;
         for (count = 128; count != 0; count--, entry++) {
-            if (entry->field_4 != NULL) {
-                if (entry->field_4 != dest) {
+            if (entry->dest != NULL) {
+                if (entry->dest != dest) {
                     continue;
                 }
             } else {
                 gGameState.field_8++;
             }
-            entry->field_0 = (void*)value;
-            entry->field_4 = dest;
-            entry->field_8_0 = size;
-            entry->field_A_3 = 1;
-            entry->field_A_4 = bits == 32;
+            entry->src = (void*)value;
+            entry->dest = dest;
+            entry->size = size;
+            entry->fill = 1;
+            entry->transfer32bits = bits == 32;
             entry->field_A_5 = mode;
             if (bits == 32) {
-                entry->field_C = (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_FIXED | DMA_DEST_INC)
+                entry->control = (DMA_ENABLE | DMA_START_NOW | DMA_32BIT | DMA_SRC_FIXED | DMA_DEST_INC)
                                      << 16
                                  | size / 4;
             } else {
-                entry->field_C = (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_FIXED | DMA_DEST_INC)
+                entry->control = (DMA_ENABLE | DMA_START_NOW | DMA_16BIT | DMA_SRC_FIXED | DMA_DEST_INC)
                                      << 16
                                  | size / 2;
             }
@@ -373,14 +389,14 @@ int sub_80184F4(void* dest) {
     s32 var_r4;
 
     for (var_r3 = 0; var_r3 < gGameState.field_8; var_r3++) {
-        if (gGameState.field_4[var_r3].field_4 == dest) {
+        if (gGameState.field_4[var_r3].dest == dest) {
             REG_IME = 0;
             for (var_r4 = var_r3 + 1; var_r3 < (gGameState.field_8 - 1); var_r4++) {
                 gGameState.field_4[var_r3] = gGameState.field_4[var_r4];
                 var_r3++;
             }
-            gGameState.field_4[var_r3].field_0 = 0;
-            gGameState.field_4[var_r3].field_4 = 0;
+            gGameState.field_4[var_r3].src = 0;
+            gGameState.field_4[var_r3].dest = 0;
             gGameState.field_8 -= 1;
             REG_IME = 1;
             return 1;
@@ -403,20 +419,22 @@ void sub_801859C(void) {
         var_r4 = gGameState.field_4;
         var_r6 = gGameState.field_8;
         while (var_r6 != 0) {
-            if (((REG_DISPSTAT ^ 1) & 1))
+            if (!(REG_DISPSTAT & DISPSTAT_VBLANK))
                 break;
 
-            if (!var_r4->field_A_3) {
-                DmaSet(3, var_r4->field_0, var_r4->field_4, var_r4->field_C);
-            } else if (var_r4->field_A_4) {
-                dword_3001034((s32)var_r4->field_0, var_r4->field_4, var_r4->field_8_0);
+            if (!var_r4->fill) {
+                DmaSet(3, var_r4->src, var_r4->dest, var_r4->control);
             } else {
-                vu16 sp0 = (vu16)var_r4->field_0;
-                DmaSet(3, &sp0, var_r4->field_4, var_r4->field_C);
+                if (var_r4->transfer32bits) {
+                    dword_3001034((s32)var_r4->src, var_r4->dest, var_r4->size);
+                } else {
+                    vu16 sp0 = (vu16)var_r4->src;
+                    DmaSet(3, &sp0, var_r4->dest, var_r4->control);
+                }
             }
 
-            if (!var_r4->field_A_5) {
-                var_r4->field_4 = 0;
+            if (var_r4->field_A_5 == 0) {
+                var_r4->dest = NULL;
             }
             var_r6 -= 1;
             var_r4 += 1;
@@ -424,24 +442,26 @@ void sub_801859C(void) {
     } else {
         var_r4 = gGameState.field_4;
         var_r5 = gGameState.field_8;
-        while ((var_r5 != 0)) {
-            if ((REG_DISPSTAT ^ 1) & 1)
+        while (var_r5 != 0) {
+            if (!(REG_DISPSTAT & DISPSTAT_VBLANK))
                 break;
 
-            if (!var_r4->field_A_3) {
-                if (var_r4->field_A_4) {
-                    IWRAM_COPY(var_r4->field_0, var_r4->field_4, var_r4->field_8_0);
+            if (!var_r4->fill) {
+                if (var_r4->transfer32bits) {
+                    IWRAM_COPY(var_r4->src, var_r4->dest, var_r4->size);
                 } else {
-                    CpuSet(var_r4->field_0, var_r4->field_4, var_r4->field_8_0 >> 1);
+                    CpuCopy16(var_r4->src, var_r4->dest, var_r4->size);
                 }
-            } else if (var_r4->field_A_4) {
-                dword_3001034((s32)var_r4->field_0, var_r4->field_4, var_r4->field_8_0);
             } else {
-                CpuFill16(var_r4->field_0, var_r4->field_4, var_r4->field_8_0);
+                if (var_r4->transfer32bits) {
+                    dword_3001034((s32)var_r4->src, var_r4->dest, var_r4->size);
+                } else {
+                    CpuFill16(var_r4->src, var_r4->dest, var_r4->size);
+                }
             }
 
-            if ((var_r4->field_A_5) == 0) {
-                var_r4->field_4 = 0;
+            if (var_r4->field_A_5 == 0) {
+                var_r4->dest = NULL;
             }
             var_r5 -= 1;
             var_r4 += 1;
@@ -451,13 +471,13 @@ void sub_801859C(void) {
     var_r9 = 0;
     var_r4 = gGameState.field_4;
     while (var_r9 < (gGameState.field_8 - 1)) {
-        if (var_r4->field_4 == NULL) {
+        if (var_r4->dest == NULL) {
             var_r3 = var_r9;
             var_r2 = var_r4;
             while (var_r3 < gGameState.field_8) {
-                if (var_r2->field_4 != NULL) {
+                if (var_r2->dest != NULL) {
                     *var_r4 = *var_r2;
-                    var_r2->field_4 = NULL;
+                    var_r2->dest = NULL;
                     break;
                 }
                 var_r3 += 1;
@@ -473,7 +493,7 @@ void sub_801859C(void) {
     }
 
     var_r2_2 = 0;
-    while (gGameState.field_4[var_r2_2].field_4 != NULL) {
+    while (gGameState.field_4[var_r2_2].dest != NULL) {
         var_r2_2 += 1;
     }
     gGameState.field_8 = var_r2_2;
@@ -513,10 +533,10 @@ void sub_8018818(void) {
     u16 temp_r1;
 
     temp_r1 = gGameState.rawInput.held & gGameState.enabledKeys;
-    sp0[0] = (temp_r1 >> 0x6) & 1;
-    sp0[1] = (temp_r1 >> 0x4) & 1;
-    sp0[2] = (temp_r1 >> 0x7) & 1;
-    sp0[3] = (temp_r1 >> 0x5) & 1;
+    sp0[0] = (temp_r1 & DPAD_UP) != 0;
+    sp0[1] = (temp_r1 & DPAD_RIGHT) != 0;
+    sp0[2] = (temp_r1 & DPAD_DOWN) != 0;
+    sp0[3] = (temp_r1 & DPAD_LEFT) != 0;
 
     for (var_r6 = 0; var_r6 < gGameState.field_78_10; var_r6++) {
         u32 tmp = sp0[0];
@@ -538,8 +558,9 @@ void sub_8018818(void) {
         sp0[3] = tmp;
     }
 
-    temp_r1 &= 0xFF0F;
-    temp_r1 |= ((sp0[0] << 6) | (sp0[1] << 4) | (sp0[2] << 7) | (sp0[3] << 5));
+    temp_r1 &= ~DPAD_ANY;
+    temp_r1 |=
+        ((sp0[0] * DPAD_UP) | (sp0[1] * DPAD_RIGHT) | (sp0[2] * DPAD_DOWN) | (sp0[3] * DPAD_LEFT));
     gGameState.input.held &= ~gGameState.field_7C;
     sub_8018920(temp_r1 | gGameState.field_7A | gGameState.field_7C, 1);
     gGameState.field_7C = 0;
@@ -618,7 +639,7 @@ void reset_game_80189C4(void) {
     DmaStop(1);
     DmaStop(2);
     DmaStop(3);
-    SoftResetRom(0xFC);
+    SoftResetRom(RESET_ALL & ~(RESET_EWRAM | RESET_IWRAM));
 }
 
 void nullsub_17(void) {
@@ -667,21 +688,21 @@ void sub_8018AEC(void) {
     }
 }
 
-void nullsub_16(void) {
+void InterruptStub(void) {
     return;
 }
 
-void runtime_install_interrupt_callback(s32 arg0, void (*arg1)(void)) {
-    if (arg1 == NULL) {
-        arg1 = nullsub_16;
+void runtime_install_interrupt_callback(s32 intrIdx, void (*intrFunc)(void)) {
+    if (intrFunc == NULL) {
+        intrFunc = InterruptStub;
     }
 
     REG_IME = 0;
 
-    if (arg0 == 2) {
-        gGameState.field_8C4 = arg1;
+    if (intrIdx == INTERRUPT_VBLANK) {
+        gGameState.vBlankFunc = intrFunc;
     } else {
-        gIntrTable[arg0] = arg1;
+        gIntrTable[intrIdx] = intrFunc;
     }
 
     REG_IME = 1;

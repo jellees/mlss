@@ -3,7 +3,7 @@
 
 void AgbMain(void);
 void sub_8017E34(void);
-void sub_8018080(void);
+void VBlankIntrMain(void);
 void sub_8018170(void);
 int sub_8018218(void* src, void* dest, size_t size, int bits, int mode);
 int sub_80183A4(int value, void* dest, size_t size, int bits, int mode);
@@ -17,7 +17,7 @@ void nullsub_17(void);
 void sub_8018A4C(u32 playTime);
 void sub_8018A68(void);
 void sub_8018AEC(void);
-void nullsub_16(void);
-void runtime_install_interrupt_callback(int, void (*)(void));
+void InterruptStub(void);
+void runtime_install_interrupt_callback(s32 intrIdx, void (*intrFunc)(void));
 
 #endif
