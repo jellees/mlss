@@ -8,7 +8,8 @@
     tables      the text tables, named after their files in the directory (key_item ->
                 <directory>/key_item.<language>.csv, built into <directory>/key_item.inc):
                     type            the row struct; or
-                    columns         the csv columns of a table of plain char*
+                    columns         [column]: the csv column of a table of plain char* (one
+                                    column; more columns need a type)
                     pointers        false when the pointer table is handwritten in the source
                     dialogue        true for a dialogue bank: one text column, each message is
                                     its own array and the row table goes to <name>.table.inc;
@@ -62,9 +63,11 @@ class Localization:
                           type=options.get("type"),
                           pointers=options.get("pointers", True),
                           dialogue=options.get("dialogue", False))
-            if table.dialogue and (table.type or len(table.columns) != 1 or "pointers" in options):
-                sys.exit(f"{path}: table {name}: a dialogue bank has one column, no type and no"
-                         " pointers option")
+            if not table.type and len(table.columns) != 1:
+                sys.exit(f"{path}: table {name}: a table without a type has one column")
+            if table.dialogue and (table.type or "pointers" in options):
+                sys.exit(f"{path}: table {name}: a dialogue bank has no type and no pointers"
+                         " option")
             self.tables[name] = table
 
     def columns(self, type_name: str) -> list:
