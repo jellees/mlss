@@ -54,12 +54,12 @@ struct KeyInput {
 
 // "VBCP", possibly VBlank Copy Process?
 struct GameState_4 {
-    void *src;
-    void *dest;
-    u32 size:19;
-    u32 fill:1;
-    u32 transfer32bits:1;
-    u32 field_A_5:1;
+    void* src;
+    void* dest;
+    u32 size : 19;
+    u32 fill : 1;
+    u32 transfer32bits : 1;
+    u32 field_A_5 : 1;
     u32 control;
 };
 
@@ -125,7 +125,7 @@ struct GameState {
     void (*vBlankFunc)();
     void (*field_8C8)();
     void (*field_8CC)();
-    void *field_8D0;
+    void* field_8D0;
 };
 
 // RoomHeader::flags
@@ -346,7 +346,7 @@ struct struc_3000FF4_0 {
     u16 field_8_0 : 6; // Bits 3-5
     u16 field_8_6 : 6; // Bits 6-8
     u8 padA[0x4];
-    u16 field_E; // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
+    u16 field_E;   // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
     u16 baseMaxHp; // The base stats are without equipment
     u16 maxHp;
     u16 field_14; // BP? (kept at 0 or more)
@@ -362,11 +362,11 @@ struct struc_3000FF4_0 {
     u16 field_28;
     u8 pad2A[6];
     u8 level;
-    u8 badge; // Index in dBadges
-    u8 pants; // Index in dPants
+    u8 badge;       // Index in dBadges
+    u8 pants;       // Index in dPants
     u8 field_33[3]; // field_33[0]: index in stru_83BEBB8 (0xFF: none)
-    u8 field_36; // dPants[pants].field_6
-    u8 field_37; // dPants[pants].field_A
+    u8 field_36;    // dPants[pants].field_6
+    u8 field_37;    // dPants[pants].field_A
     u8 field_38[4];
 };
 
@@ -396,7 +396,7 @@ struct LevelUp {
 
 // Equipment (0x083BD844 and 0x083BE67C, one entry per item)
 struct Equipment {
-    struct ItemText** texts; // One per language
+    char*** texts; // One per language
     u16 field_4;
     u8 field_6; // Stat changed by field_8 (100-103, drawStat), or another effect (struc_83BF370)
     u8 pad7;
@@ -412,8 +412,8 @@ struct Equipment {
 };
 
 struct struc_83BF370 {
-    struct ItemText** texts; // One per language
-    u8 field_4; // Sprite (drawEffectPreview, 0: none)
+    char*** texts; // One per language
+    u8 field_4;    // Sprite (drawEffectPreview, 0: none)
     u8 field_5;
     u8 pad6[2];
 };
@@ -565,12 +565,12 @@ struct struc_15 {
     u8 field_10_0 : 4; // Letter spacing
     s8 field_10_4 : 4; // Line spacing
     u8 field_11;
-    u16 field_12_0 : 1; // Double line height
-    u16 field_12_1 : 1; // Double character width
-    u16 field_12_2 : 2; // Alignment (sub_8199624)
-    u16 field_12_4 : 1; // Proportional font (widths from the font)
-    u16 field_12_5 : 1; // Clear at the start of a line (sub_8199624 moves to the next line)
-    u16 field_12_6 : 4; // Space width
+    u16 field_12_0 : 1;  // Double line height
+    u16 field_12_1 : 1;  // Double character width
+    u16 field_12_2 : 2;  // Alignment (sub_8199624)
+    u16 field_12_4 : 1;  // Proportional font (widths from the font)
+    u16 field_12_5 : 1;  // Clear at the start of a line (sub_8199624 moves to the next line)
+    u16 field_12_6 : 4;  // Space width
     u16 field_12_10 : 6; // Width in tiles (sub_8199624)
 };
 
@@ -584,25 +584,19 @@ struct Item {
     u8 pad6[2];
     u16 field_8; // Amount added to a stat (types 4-10)
     u16 field_A;
-    struct ItemText** texts; // One per language
-};
-
-// Name and description of an item in one language.
-struct ItemText {
-    char* name;
-    char* description;
+    char*** texts; // One per language
 };
 
 // Entries of dKeyItems
 struct KeyItem {
-    struct ItemText** texts; // One per language
+    char*** texts; // One per language
     u16 spriteId;
     u16 field_6;
     u32 animation;
 };
 
 struct Bean {
-    struct ItemText** texts; // One per language
+    char*** texts; // One per language
     u8 field_4;
     u8 pad5[7];
 };
@@ -898,28 +892,29 @@ extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
 extern u16 word_83BA4B4[]; // sub_80E9D50: height per index
 // Field script command tables, indexed by engine (0 field, 1 battle, 2 menu); EVTS's constructor
 // installs index 0 into CommonEvent.
-extern u8* off_83B9704[]; // CommonEvent::hasResultVariable
-extern u8* off_83B98C4[]; // CommonEvent::argumentCount
-extern u8* off_83B9D00[]; // CommonEvent::argumentSizes
-extern u8* off_83BA13C[]; // CommonEvent::argumentSigns
+extern u8* off_83B9704[];  // CommonEvent::hasResultVariable
+extern u8* off_83B98C4[];  // CommonEvent::argumentCount
+extern u8* off_83B9D00[];  // CommonEvent::argumentSizes
+extern u8* off_83BA13C[];  // CommonEvent::argumentSigns
 extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
 extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
 extern void (*dword_3000D80[2])(void);
 extern u32 dword_3000E00;
 extern u32 dword_3000E04;
 extern struct BGBM* dword_3000D88; // FieldManager::sub_803E070: "BGBM"
-extern s16* dword_3000D8C;        // FieldManager::sub_803E070: "PBUF", transformed vertices
-extern u8* dword_3000D90;         // FieldManager::sub_803E070: "SBUF", face draw order
-extern s16* dword_3000D94;        // FieldManager::sub_803E070: "SZBF", face depths
-extern u8 byte_3000D98;           // FieldManager::sub_803E070: rotation angles
+extern s16* dword_3000D8C;         // FieldManager::sub_803E070: "PBUF", transformed vertices
+extern u8* dword_3000D90;          // FieldManager::sub_803E070: "SBUF", face draw order
+extern s16* dword_3000D94;         // FieldManager::sub_803E070: "SZBF", face depths
+extern u8 byte_3000D98;            // FieldManager::sub_803E070: rotation angles
 extern u8 byte_3000D99;
 extern u8 byte_3000D9A;
-extern s16 word_3000D9C;          // FieldManager::sub_803E070: scale
+extern s16 word_3000D9C; // FieldManager::sub_803E070: scale
 extern u8 byte_3000D9E;
 void sub_801DB58(void*);
 void sub_801DC00(void*, int);
 void sub_801DC38(void*);
-void sub_801DC4C(void*, int x0, int y0, int x1, int y1, int x2, int y2, int x3, int y3, int color, bool arg10);
+void sub_801DC4C(void*, int x0, int y0, int x1, int y1, int x2, int y2, int x3, int y3, int color,
+                 bool arg10);
 void sub_801DD80(void*, int x0, int y0, int x1, int y1, int x2, int y2, int color, bool arg8);
 void sub_801DE8C(void*);
 extern struct EVTS* dword_3000D78;
@@ -944,8 +939,8 @@ extern void* dword_3000FB4;
 extern struct struc_3000FB8* dword_3000FB8;
 extern struct struc_3000FBC* dword_3000FBC;
 extern u16 word_83B9512[]; // Sound effects of the message windows (struc_3000FCCEntry::field_41_5)
-extern u8 byte_83B9530[]; // sub_80E5BCC: text y offset per window height - 4 (0-5)
-extern u8 byte_83B8F64[]; // Message window frame tiles (struc_3000FCC's constructor)
+extern u8 byte_83B9530[];  // sub_80E5BCC: text y offset per window height - 4 (0-5)
+extern u8 byte_83B8F64[];  // Message window frame tiles (struc_3000FCC's constructor)
 extern struct struc_3000FC8* dword_3000FC8;
 extern struct struc_3000FCC* dword_3000FCC;
 extern struct MapEventInfo* dword_3000FD0;
