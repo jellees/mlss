@@ -200,6 +200,42 @@ def extract_sample(entry: dict, data: bytes, output: Path) -> None:
     output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
 
 
+def terminator(rom: bytes, i: int, end: int | None = None) -> int:
+    """The first 00 from rom[i] that isn't part of an FF command (NEWLINE is FF 00), or end."""
+    while i != end and rom[i] != 0:
+        i += text_codec.length(rom, i)
+    return i
+
+
+def read_message(rom: bytes, address: int) -> bytes:
+    """Reads a dialogue message up to its terminating 00 byte. The two header bytes can be 00."""
+    start = address - ROM_BASE
+    return rom[start:terminator(rom, start + 2)]
+
+
+def read_strings(rom: bytes, pointers: set) -> dict:
+    """Reads the C strings of text tables, without the 00 terminator and the padding. A name can
+    contain a single 00 ("plural{0}singular"): such a string runs on to the next string, with only
+    zero padding in between. Otherwise a string ends at its first 00, because other literals can
+    follow it."""
+    pointers = sorted(pointers - {0})
+    strings = {}
+    for pointer, next_pointer in zip(pointers, pointers[1:] + [None]):
+        start = pointer - ROM_BASE
+        end = next_pointer - ROM_BASE if next_pointer is not None else None
+        first = terminator(rom, start, end)
+        stop = first
+        if end is not None and first + 1 < end and rom[first + 1] != 0:
+            # A single 00: does the rest end right before the next string?
+            last = terminator(rom, first + 1, end)
+            while last + 1 < end and rom[last + 1] != 0:
+                last = terminator(rom, last + 1, end)
+            if all(byte == 0 for byte in rom[last:end]):
+                stop = last
+        strings[pointer] = rom[start:stop]
+    return strings
+
+
 def text_table_pointers(rom: bytes, entry: dict, table: Table, languages: int, region: str) -> list:
     """Returns the string pointers of a text table as [language][row][column]."""
     offset = int(entry["addr"][region], 16) - ROM_BASE
@@ -226,7 +262,7 @@ def extract_dialogue(entry: dict, table: Table, codes: list, rom: bytes, region:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(["key"] + table.columns)
             for row, pointer in enumerate(pointers[language]):
-                message = text_codec.read_message(rom, pointer)
+                message = read_message(rom, pointer)
                 writer.writerow([row, text_codec.decode(message, header=True)])
 
 
@@ -308,7 +344,7 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
             for language in text_table_pointers(rom, entry, table, len(codes), region):
                 for row in language:
                     text_pointers.update(row)
-    strings = text_codec.read_strings(rom, text_pointers)
+    strings = read_strings(rom, text_pointers)
 
     with tempfile.TemporaryDirectory() as temp:
         for entry in db:
