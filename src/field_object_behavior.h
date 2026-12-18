@@ -122,6 +122,7 @@ void sub_8139A6C(FieldManager* fieldManager, FieldObject* object);
 void sub_8139AA0(FieldMonster* monster);
 void sub_8139BB0(s16* values, FieldObject* object, u16 flags, u16 offset);
 void sub_8139CAC(s16* values, FieldObject* object, u16 flags, u16 offset);
+void sub_8139D44(s16* values, FieldObject* object, u16 flags, u16 offset);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,

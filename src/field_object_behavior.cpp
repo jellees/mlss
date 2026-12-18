@@ -1735,3 +1735,41 @@ void sub_8139CAC(s16* values, FieldObject* object, u16 flags, u16 offset) {
         values[2] = data[1] * 16;
     }
 }
+
+void sub_8139D44(s16* values, FieldObject* object, u16 flags, u16 offset) {
+    u32 index = (flags & 0x10) == 0;
+
+    if (flags & 1) {
+        u8* data = (u8*)object->script.field_158[index] + offset;
+        values[0] = *data++ * 16;
+        values[3] = *data++ * 16;
+        values[5] = *data++ * 16;
+        values[1] = *data++ * 16;
+        values[2] = *data * 16;
+        values[4] = data[1] * 16;
+    } else if (flags & 2) {
+        u16* data = (u16*)((u8*)object->script.field_158[index] + offset);
+        values[0] = *data++ * 16;
+        values[3] = *data++ * 16;
+        values[5] = *data++ * 16;
+        values[1] = *data++ * 16;
+        values[2] = *data * 16;
+        values[4] = data[1] * 16;
+    } else if (flags & 4) {
+        s8* data = (s8*)object->script.field_158[index] + offset;
+        values[0] = *data++ * 16;
+        values[3] = *data++ * 16;
+        values[5] = *data++ * 16;
+        values[1] = *data++ * 16;
+        values[2] = *data * 16;
+        values[4] = data[1] * 16;
+    } else if (flags & 8) {
+        s16* data = (s16*)((u8*)object->script.field_158[index] + offset);
+        values[0] = *data++ * 16;
+        values[3] = *data++ * 16;
+        values[5] = *data++ * 16;
+        values[1] = *data++ * 16;
+        values[2] = *data * 16;
+        values[4] = data[1] * 16;
+    }
+}
