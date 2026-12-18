@@ -20,6 +20,7 @@ tools/binutils
 !tools/extractor.py
 !tools/text_codec.py
 !tools/textgen.py
+!tools/localization.py
 *.pl
 
 # graphics

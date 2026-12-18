@@ -16,10 +16,6 @@ import re
 import struct
 import sys
 
-# Language order of the text tables
-LANGUAGE_CODES = ["en", "fr", "de", "it", "es"]
-LANGUAGE_NAMES = ["English", "French", "German", "Italian", "Spanish"]
-
 COMMAND = 0xFF
 # FF commands followed by an argument byte
 COMMANDS_WITH_ARGUMENT = {0x01} | set(range(0x0B, 0x12))
@@ -108,7 +104,6 @@ def encode(text: str, header: bool = False) -> bytes:
 # Self test: all texts in the ROM.
 
 ROM_BASE = 0x08000000
-LANGUAGES = len(LANGUAGE_CODES)
 
 
 def command_length(data: bytes, i: int) -> int:
@@ -132,24 +127,31 @@ def read_message(rom: bytes, address: int) -> bytes:
 
 def read_strings(rom: bytes, pointers: set) -> dict:
     """Reads the C strings of text tables, without the 00 terminator and the padding. A name can
-    contain a single 00 ("plural{0}singular"), so a string ends at two 00 bytes in a row, or at a
-    00 just before the next string. 00 bytes that belong to an FF command (NEWLINE is FF 00) don't
-    count. Other literals can follow the last string of a table, so the string can end before the
-    next pointer."""
+    contain a single 00 ("plural{0}singular"): such a string runs on to the next string, with only
+    zero padding in between. Otherwise a string ends at its first 00, because other literals can
+    follow it. 00 bytes that belong to an FF command (NEWLINE is FF 00) don't count."""
+
+    def terminator(i: int, end: int | None) -> int:
+        """The first 00 from i that isn't part of an FF command (or end)."""
+        while i != end and rom[i] != 0:
+            i += command_length(rom, i) if rom[i] == COMMAND else 1
+        return i
+
     pointers = sorted(pointers - {0})
     strings = {}
     for pointer, next_pointer in zip(pointers, pointers[1:] + [None]):
         start = pointer - ROM_BASE
         end = next_pointer - ROM_BASE if next_pointer is not None else None
-        i = start
-        while i != end:
-            if rom[i] == COMMAND:
-                i += command_length(rom, i)
-            elif rom[i] == 0 and (end is None or rom[i + 1] == 0 or i + 1 == end):
-                break
-            else:
-                i += 1
-        strings[pointer] = rom[start:i]
+        first = terminator(start, end)
+        stop = first
+        if end is not None and first + 1 < end and rom[first + 1] != 0:
+            # A single 00: does the rest end right before the next string?
+            last = terminator(first + 1, end)
+            while last + 1 < end and rom[last + 1] != 0:
+                last = terminator(last + 1, end)
+            if all(byte == 0 for byte in rom[last:end]):
+                stop = last
+        strings[pointer] = rom[start:stop]
     return strings
 
 
@@ -165,8 +167,11 @@ def _check(rom: bytes, address: int, header: bool, null_terminated: bool) -> Non
 
 def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json") -> None:
     import json
+    from localization import Localization
 
     rom = open(rom_path, "rb").read()
+    localization = Localization()
+    languages = len(localization.language_codes)
 
     def word(address: int) -> int:
         return struct.unpack_from("<I", rom, address - ROM_BASE)[0]
@@ -175,10 +180,10 @@ def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json")
     count = 0
 
     # Dialogue banks: a row table char* [rows][language]
-    dialogue = [entry for entry in entries if entry.get("dialogue", False)]
+    dialogue = [entry for entry in entries if localization.asset_table(entry["path"]).dialogue]
     for entry in dialogue:
         table = int(entry["addr"]["us"], 16)
-        for address in range(table, table + entry["rows"] * LANGUAGES * 4, 4):
+        for address in range(table, table + entry["rows"] * languages * 4, 4):
             _check(rom, word(address), True, True)
             count += 1
 
@@ -187,7 +192,7 @@ def self_test(rom_path: str = "baserom.gba", database_path: str = "assets.json")
     pointers = set()
     for entry in tables:
         start = int(entry["addr"]["us"], 16)
-        cells = LANGUAGES * entry["rows"] * len(entry["columns"])
+        cells = languages * entry["rows"] * len(localization.asset_table(entry["path"]).columns)
         pointers |= {word(start + i * 4) for i in range(cells)}
     for data in read_strings(rom, pointers).values():
         text = decode(data)

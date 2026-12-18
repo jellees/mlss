@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "assets/localization/item_text.h"
 
 // Stat gains and experience of each brother per level
 struct LevelUp dLevelUps[2][99] = {
@@ -110,7 +111,7 @@ struct LevelUp dLevelUps[2][99] = {
 };
 
 // Texts of dItems, per language
-#include "assets/text/item.inc"
+#include "assets/localization/item.inc"
 
 struct Item dItems[25] = {
     { 1, 4, 0, 0, 3, 0, { 0, 0 }, 25, 24, dItemTextPointers[0] },
@@ -141,7 +142,7 @@ struct Item dItems[25] = {
 };
 
 // Texts of dKeyItems, per language
-#include "assets/text/key_item.inc"
+#include "assets/localization/key_item.inc"
 
 struct KeyItem dKeyItems[52] = {
     { dKeyItemTextPointers[0], 32967, 0, 0 },  { dKeyItemTextPointers[25], 32822, 0, 1 },
@@ -173,7 +174,7 @@ struct KeyItem dKeyItems[52] = {
 };
 
 // Texts of dBeans, per language
-#include "assets/text/bean.inc"
+#include "assets/localization/bean.inc"
 
 struct Bean dBeans[4] = {
     { dBeanTextPointers[0], 0 },
@@ -183,7 +184,7 @@ struct Bean dBeans[4] = {
 };
 
 // Texts of dBadges, per language
-#include "assets/text/badge.inc"
+#include "assets/localization/badge.inc"
 
 struct Equipment dBadges[44] = {
     { dBadgeTextPointers[0], 40, 102, 0, 8, 101, 0, 6, 0, 0, 1, 0 },
@@ -233,7 +234,7 @@ struct Equipment dBadges[44] = {
 };
 
 // Texts of dPants, per language
-#include "assets/text/pants.inc"
+#include "assets/localization/pants.inc"
 
 struct Equipment dPants[46] = {
     { dPantsTextPointers[0], 40, 103, 0, 4, 255, 0, 0, 0, 2, 1, 1 },
@@ -285,7 +286,7 @@ struct Equipment dPants[46] = {
 };
 
 // Texts of stru_83BEBB8, per language
-#include "assets/text/stru_83BEBB8.inc"
+#include "assets/localization/stru_83BEBB8.inc"
 
 struct struc_83BF370 stru_83BEBB8[7] = {
     { dStru83BEBB8TextPointers[0], 25, 0 }, { dStru83BEBB8TextPointers[2], 26, 0 },
@@ -295,7 +296,7 @@ struct struc_83BF370 stru_83BEBB8[7] = {
 };
 
 // Names of dEquipmentEffects, per language
-#include "assets/text/equipment_effect.inc"
+#include "assets/localization/equipment_effect.inc"
 
 struct struc_83BF370 dEquipmentEffects[32] = {
     { dEquipmentEffectTextPointers[0], 0, 20 },   { dEquipmentEffectTextPointers[1], 0, 2 },
@@ -317,7 +318,7 @@ struct struc_83BF370 dEquipmentEffects[32] = {
 };
 
 // Location names, per language
-#include "assets/text/location.inc"
+#include "assets/localization/location.inc"
 
 // Location names by nameIndex (0: none)
 char*** dLocationNameTable[100] = {

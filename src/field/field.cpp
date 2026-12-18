@@ -24,6 +24,7 @@
 #include "menu/load_menu.h"
 #include "menu/text08122BA0.h"
 #include "menu/text0812F5A4.h"
+#include "assets/localization/item_text.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -2212,7 +2213,7 @@ void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
     const u8* src;
 
     if (arg2 >= 4 && arg2 <= 11) {
-        text = dItems[arg3].texts[gGameState.field_8C0][0];
+        text = dItems[arg3].texts[gGameState.field_8C0]->name;
     } else if (arg2 > 11) {
         text = *(dBeans + arg3)->field_0[gGameState.field_8C0];
     }

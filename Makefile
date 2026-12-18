@@ -86,7 +86,7 @@ compare: $(ROM)
 clean:
 	rm -f $(ROM) $(ELF) $(MAP)
 	rm -r build/*
-	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' -o -name '*.sample' \) -delete; fi
+	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.h' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' -o -name '*.sample' \) -delete; fi
 	rm -f $(patsubst %.pal,%.gbapal,$(shell find $(ASSET_DIR) -name '*.pal' 2>/dev/null))
 
 tools:
@@ -119,22 +119,12 @@ tools:
 %.inc: %
 	$(BIN2INC) $< $@
 
-# Text tables: one csv per language, see tools/textgen.py
-TEXT_LANGUAGES := en fr de it es
-$(ASSET_DIR)/text/%.inc: $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
-    tools/textgen.py tools/text_codec.py
-	python3 tools/textgen.py $@
-# Text tables whose pointer arrays are handwritten in the source: only the texts are generated
-TEXT_TABLES_WITHOUT_POINTERS := menu shop
-$(foreach table,$(TEXT_TABLES_WITHOUT_POINTERS),$(ASSET_DIR)/text/$(table).inc): $(ASSET_DIR)/text/%.inc: \
-    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
-    tools/textgen.py tools/text_codec.py
-	python3 tools/textgen.py --no-table $@
-# Dialogue banks: the messages, and a row table that comes after the messages of all banks
-$(ASSET_DIR)/text/dialogue/%.inc $(ASSET_DIR)/text/dialogue/%.table.inc &: \
-    $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/dialogue/%.$(language).csv) \
-    tools/textgen.py tools/text_codec.py
-	python3 tools/textgen.py --separate-table $(ASSET_DIR)/text/dialogue/$*.inc
+# Text tables and their row structs, listed in localization.json: tools/textgen.py writes the rules
+ifneq ($(MAKECMDGOALS),clean)
+-include $(OBJ_DIR)/text.mk
+endif
+$(OBJ_DIR)/text.mk: localization.json tools/textgen.py tools/localization.py
+	python3 tools/textgen.py --makefile $@
 
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@

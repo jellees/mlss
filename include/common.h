@@ -36,6 +36,7 @@ struct BEVS;
 struct MapEventInfo;
 struct FieldMonster;
 struct struc_3000FC8;
+struct ItemText;
 struct struc_3000FCC;
 struct struc_3000FCCEntry;
 
@@ -396,7 +397,7 @@ struct LevelUp {
 
 // Equipment (0x083BD844 and 0x083BE67C, one entry per item)
 struct Equipment {
-    char*** texts; // One per language
+    struct ItemText** texts; // One per language
     u16 field_4;
     u8 field_6; // Stat changed by field_8 (100-103, drawStat), or another effect (struc_83BF370)
     u8 pad7;
@@ -412,7 +413,7 @@ struct Equipment {
 };
 
 struct struc_83BF370 {
-    char*** texts; // One per language
+    struct ItemText** texts; // One per language
     u8 field_4;    // Sprite (drawEffectPreview, 0: none)
     u8 field_5;
     u8 pad6[2];
@@ -584,19 +585,19 @@ struct Item {
     u8 pad6[2];
     u16 field_8; // Amount added to a stat (types 4-10)
     u16 field_A;
-    char*** texts; // One per language
+    struct ItemText** texts; // One per language
 };
 
 // Entries of dKeyItems
 struct KeyItem {
-    char*** texts; // One per language
+    struct ItemText** texts; // One per language
     u16 spriteId;
     u16 field_6;
     u32 animation;
 };
 
 struct Bean {
-    char*** texts; // One per language
+    struct ItemText** texts; // One per language
     u8 field_4;
     u8 pad5[7];
 };

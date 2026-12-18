@@ -13,6 +13,8 @@
 #include "field/field.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
+#include "assets/localization/item_text.h"
+#include "assets/localization/menu_text.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 #define IWRAM_DIV(a, b)                                                                                \
@@ -43,23 +45,21 @@ struct struc_83BA9F0 stru_83BA9F0[6] = {
 };
 
 // Texts per language and menu (suitcase, load and save menu)
-#include "assets/text/menu.inc"
+#include "assets/localization/menu.inc"
 
 // Texts of the suitcase menu per language.
-struct struc_83BAA50* off_83BAD98[5] = {
-    (struct struc_83BAA50*)dMenuTexts[0][0], (struct struc_83BAA50*)dMenuTexts[1][0],
-    (struct struc_83BAA50*)dMenuTexts[2][0], (struct struc_83BAA50*)dMenuTexts[3][0],
-    (struct struc_83BAA50*)dMenuTexts[4][0],
+struct MenuText* off_83BAD98[5] = {
+    &dMenuTexts[0][0], &dMenuTexts[1][0], &dMenuTexts[2][0], &dMenuTexts[3][0], &dMenuTexts[4][0],
 };
 
 // Texts of the load menu per language.
-char** off_83BADAC[5] = {
-    dMenuTexts[0][1], dMenuTexts[1][1], dMenuTexts[2][1], dMenuTexts[3][1], dMenuTexts[4][1],
+struct MenuText* off_83BADAC[5] = {
+    &dMenuTexts[0][1], &dMenuTexts[1][1], &dMenuTexts[2][1], &dMenuTexts[3][1], &dMenuTexts[4][1],
 };
 
 // Texts of the save menu per language. The load menu uses them too.
-char** off_83BADC0[5] = {
-    dMenuTexts[0][2], dMenuTexts[1][2], dMenuTexts[2][2], dMenuTexts[3][2], dMenuTexts[4][2],
+struct MenuText* off_83BADC0[5] = {
+    &dMenuTexts[0][2], &dMenuTexts[1][2], &dMenuTexts[2][2], &dMenuTexts[3][2], &dMenuTexts[4][2],
 };
 
 struct struc_83BADD4 stru_83BADD4[54] = {
@@ -2957,7 +2957,7 @@ void Menu::sub_811EE20() {
     switch (field_14F) {
         case 0:
             if (field_152 == 1) {
-                struct struc_83BAA50* texts = off_83BAD98[gGameState.field_8C0];
+                struct MenuText* texts = off_83BAD98[gGameState.field_8C0];
 
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
@@ -3013,20 +3013,20 @@ void Menu::sub_811EE20() {
                     if (selectedItemList == ITEM_LIST_ITEMS && itemCounts[ITEM_LIST_ITEMS] != 0) {
                         sub_8083860(field_24C, 27, 0, y,
                                     dItems[items[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
-                                        .texts[gGameState.field_8C0][1],
+                                        .texts[gGameState.field_8C0]->description,
                                     1);
                     } else if (selectedItemList == ITEM_LIST_KEY_ITEMS
                                && itemCounts[ITEM_LIST_KEY_ITEMS] != 0) {
                         sub_8083860(
                             field_24C, 27, 0, y,
                             dKeyItems[keyItems[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
-                                .texts[gGameState.field_8C0][1],
+                                .texts[gGameState.field_8C0]->description,
                             1);
                     } else if (selectedItemList == ITEM_LIST_BEANS
                                && itemCounts[ITEM_LIST_BEANS] != 0) {
                         sub_8083860(field_24C, 27, 0, y,
                                     dBeans[beans[itemCursors[selectedItemList] & ITEM_CURSOR_INDEX]]
-                                        .texts[gGameState.field_8C0][1],
+                                        .texts[gGameState.field_8C0]->description,
                                     1);
                     }
                     sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
@@ -3066,13 +3066,13 @@ void Menu::sub_811EE20() {
                         }
                         if (field_153 == 2) {
                             sub_8083860(field_250, 18, 32, i * 11,
-                                        dItems[ids[selectedItemList]].texts[gGameState.field_8C0][0],
+                                        dItems[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
                                         color);
                         }
                     } else if (selectedItemList == ITEM_LIST_KEY_ITEMS) {
                         if (field_153 == 2) {
                             sub_8083860(field_250, 18, 32, i * 11,
-                                        dKeyItems[ids[selectedItemList]].texts[gGameState.field_8C0][0],
+                                        dKeyItems[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
                                         color);
                         }
                     } else if (selectedItemList == ITEM_LIST_BEANS) {
@@ -3082,7 +3082,7 @@ void Menu::sub_811EE20() {
                         }
                         if (field_153 == 2) {
                             sub_8083860(field_250, 18, 32, i * 11,
-                                        dBeans[ids[selectedItemList]].texts[gGameState.field_8C0][0],
+                                        dBeans[ids[selectedItemList]].texts[gGameState.field_8C0]->name,
                                         color);
                         }
                     }
@@ -3162,16 +3162,16 @@ void Menu::sub_811EE20() {
                     stru_83BEBB8[dword_3000FF4->field_0[field_19F].field_33[0]].field_4,
                 };
                 char* names[3] = {
-                    dPants[dword_3000FF4->field_0[field_19F].pants].texts[gGameState.field_8C0][0],
-                    dBadges[dword_3000FF4->field_0[field_19F].badge].texts[gGameState.field_8C0][0],
+                    dPants[dword_3000FF4->field_0[field_19F].pants].texts[gGameState.field_8C0]->name,
+                    dBadges[dword_3000FF4->field_0[field_19F].badge].texts[gGameState.field_8C0]->name,
                     stru_83BEBB8[dword_3000FF4->field_0[field_19F].field_33[0]]
-                        .texts[gGameState.field_8C0][0],
+                        .texts[gGameState.field_8C0]->name,
                 };
                 char* descriptions[3] = {
-                    dPants[dword_3000FF4->field_0[field_19F].pants].texts[gGameState.field_8C0][1],
-                    dBadges[dword_3000FF4->field_0[field_19F].badge].texts[gGameState.field_8C0][1],
+                    dPants[dword_3000FF4->field_0[field_19F].pants].texts[gGameState.field_8C0]->description,
+                    dBadges[dword_3000FF4->field_0[field_19F].badge].texts[gGameState.field_8C0]->description,
                     stru_83BEBB8[dword_3000FF4->field_0[field_19F].field_33[0]]
-                        .texts[gGameState.field_8C0][1],
+                        .texts[gGameState.field_8C0]->description,
                 };
                 u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
 
@@ -3184,18 +3184,18 @@ void Menu::sub_811EE20() {
                                 & 1) {
                                 sub_8083860(field_24C, 27, 0, 6,
                                             dPants[equipmentLists[field_19E & 0x7F][field_1A4]]
-                                                .texts[gGameState.field_8C0][1],
+                                                .texts[gGameState.field_8C0]->description,
                                             1);
                             }
                         } else if ((field_19E & 0x7F) == 1) {
                             sub_8083860(field_24C, 27, 0, 6,
                                         dBadges[equipmentLists[field_19E & 0x7F][field_1A4]]
-                                            .texts[gGameState.field_8C0][1],
+                                            .texts[gGameState.field_8C0]->description,
                                         1);
                         } else if ((field_19E & 0x7F) == 2) {
                             sub_8083860(field_24C, 27, 0, 6,
                                         stru_83BEBB8[equipmentLists[field_19E & 0x7F][field_1A4]]
-                                            .texts[gGameState.field_8C0][1],
+                                            .texts[gGameState.field_8C0]->description,
                                         1);
                         }
                     } else if (!(equipped[field_19E] & 0x80)) {
@@ -3244,15 +3244,15 @@ void Menu::sub_811EE20() {
                                 sub_8083934(field_250, 17, 128, i * 11 + 24,
                                             dword_3000FF4->field_F2[item], color, 1, 0);
                                 sub_8083860(field_250, 17, 24, i * 11 + 24,
-                                            dPants[item].texts[gGameState.field_8C0][0], color);
+                                            dPants[item].texts[gGameState.field_8C0]->name, color);
                             } else if ((field_19E & 0x7F) == 1) {
                                 sub_8083934(field_250, 17, 128, i * 11 + 24,
                                             dword_3000FF4->field_BA[item], color, 1, 0);
                                 sub_8083860(field_250, 17, 24, i * 11 + 24,
-                                            dBadges[item].texts[gGameState.field_8C0][0], color);
+                                            dBadges[item].texts[gGameState.field_8C0]->name, color);
                             } else if ((field_19E & 0x7F) == 2) {
                                 sub_8083860(field_250, 17, 24, i * 11 + 24,
-                                            stru_83BEBB8[item].texts[gGameState.field_8C0][0], color);
+                                            stru_83BEBB8[item].texts[gGameState.field_8C0]->name, color);
                             }
                             index--;
                             if (index < 0) {
@@ -3270,7 +3270,7 @@ void Menu::sub_811EE20() {
                                                   CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                                                   * 8,
                                         dPants[dword_3000FF4->field_0[field_19F].pants]
-                                            .texts[gGameState.field_8C0][0],
+                                            .texts[gGameState.field_8C0]->name,
                                         5);
                         }
                         if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220)
@@ -3281,14 +3281,14 @@ void Menu::sub_811EE20() {
                                                   CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                                                   * 16,
                                         dBadges[dword_3000FF4->field_0[field_19F].badge]
-                                            .texts[gGameState.field_8C0][0],
+                                            .texts[gGameState.field_8C0]->name,
                                         5);
                         }
                         if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                             && !(dword_3000FF4->field_0[field_19F].field_33[0] & 0x80)) {
                             sub_8083860(field_250, 17, 32, 63,
                                         stru_83BEBB8[dword_3000FF4->field_0[field_19F].field_33[0]]
-                                            .texts[gGameState.field_8C0][0],
+                                            .texts[gGameState.field_8C0]->name,
                                         5);
                         }
                     }
@@ -3315,7 +3315,7 @@ void Menu::sub_811EE20() {
 
                             if (effect != effects[field_19E & 0x7F]) {
                                 sub_8083860(field_254, 26, x, 2,
-                                            dEquipmentEffects[effect].texts[gGameState.field_8C0][0],
+                                            dEquipmentEffects[effect].texts[gGameState.field_8C0]->name,
                                             5);
                             }
                         }
@@ -3325,7 +3325,7 @@ void Menu::sub_811EE20() {
 
                         sub_8083860(
                             field_254, 26, x, 2,
-                            dEquipmentEffects[effects[field_19E & 0x7F]].texts[gGameState.field_8C0][0],
+                            dEquipmentEffects[effects[field_19E & 0x7F]].texts[gGameState.field_8C0]->name,
                             5);
                     }
                     sub_8018218(field_254, field_254 - TMEV_BASE, 26 * 2 * TILE_SIZE_4BPP, 32, 0);
@@ -3387,7 +3387,7 @@ void Menu::sub_811EE20() {
                         18 - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x220) * 5
                             - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222)
                                   * 6,
-                        dPants[dword_3000FF4->field_0[field_1BC].pants].texts[gGameState.field_8C0][0],
+                        dPants[dword_3000FF4->field_0[field_1BC].pants].texts[gGameState.field_8C0]->name,
                         5);
                 }
                 if (dword_3000FF4->field_0[field_1BC].badge != 0xFF) {
@@ -3396,13 +3396,13 @@ void Menu::sub_811EE20() {
                         18
                             - sub_81208CC(CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags,
                                                                0, 0x222)),
-                        dBadges[dword_3000FF4->field_0[field_1BC].badge].texts[gGameState.field_8C0][0],
+                        dBadges[dword_3000FF4->field_0[field_1BC].badge].texts[gGameState.field_8C0]->name,
                         5);
                 }
                 if (dword_3000FF4->field_0[field_1BC].field_33[0] != 0xFF) {
                     sub_8083860(field_250, 15, 16, 29,
                                 stru_83BEBB8[dword_3000FF4->field_0[field_1BC].field_33[0]]
-                                    .texts[gGameState.field_8C0][0],
+                                    .texts[gGameState.field_8C0]->name,
                                 5);
                 }
                 sub_8018218(field_250, field_250 - TMEV_BASE, 15 * 6 * TILE_SIZE_4BPP, 32, 0);

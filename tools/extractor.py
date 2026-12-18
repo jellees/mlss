@@ -10,9 +10,8 @@
 #   foo.4bpp.png        graphics (also .1bpp.png, .8bpp.png), converted with gbagfx
 #   foo.csv             text table, extracted as one foo.<language>.csv per language and turned
 #                       into foo.inc (dFooTexts, dFooTextPointers) by tools/textgen.py (markup:
-#                       tools/text_codec.py)
-#                       A dialogue bank ("dialogue": true) is turned into foo.inc (one array
-#                       per message) and foo.table.inc (dFooTextPointers) instead.
+#                       tools/text_codec.py). Its columns, languages and kind (dialogue bank or
+#                       not) are in localization.json (see tools/localization.py).
 # Compressed data is extracted decompressed; the source file includes foo.4bpp.mlz.inc (or
 # foo.bin.mlz.inc) and the build compresses it again with gbagfx.
 #
@@ -33,13 +32,10 @@
 #   mwidth        metatile width in tiles (passed to gbagfx both ways)
 #   mheight       metatile height in tiles (passed to gbagfx both ways)
 #   num_tiles     tile count, when it isn't a multiple of the width (passed to gbagfx when building)
-#   Text tables only (no size; the table is char* texts[language][rows][columns], or
-#   [language][rows] for one column):
+#   Text tables only (no size; addr is the table texts[language][rows][columns], or for a dialogue
+#   bank its row table char* [rows][language], whose messages end at a 00 byte):
 #   rows          number of rows
-#   columns       column names, written as the csv header after the key column
 #   keys          optional row keys; by default a key is made from the English text of the row
-#   dialogue      true for a dialogue bank: addr is its row table char* [rows][language], and every
-#                 message starts with the {BOX w h} header and ends at a 00 byte
 
 import argparse
 import csv
@@ -53,6 +49,7 @@ import unicodedata
 from pathlib import Path
 
 import text_codec
+from localization import Localization, Table
 
 
 ROM_PATH = "baserom.gba"
@@ -203,35 +200,32 @@ def extract_sample(entry: dict, data: bytes, output: Path) -> None:
     output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
 
 
-def text_table_pointers(rom: bytes, entry: dict, region: str) -> list:
+def text_table_pointers(rom: bytes, entry: dict, table: Table, languages: int, region: str) -> list:
     """Returns the string pointers of a text table as [language][row][column]."""
     offset = int(entry["addr"][region], 16) - ROM_BASE
     rows = entry["rows"]
-    columns = len(entry["columns"])
-    words = struct.unpack_from(f"<{len(text_codec.LANGUAGE_CODES) * rows * columns}I", rom, offset)
+    columns = len(table.columns)
+    words = struct.unpack_from(f"<{languages * rows * columns}I", rom, offset)
     return [[list(words[(language * rows + row) * columns:][:columns]) for row in range(rows)]
-            for language in range(len(text_codec.LANGUAGE_CODES))]
+            for language in range(languages)]
 
 
-def is_dialogue(entry: dict) -> bool:
-    return entry.get("dialogue", False)
-
-
-def dialogue_pointers(rom: bytes, entry: dict, region: str) -> list:
+def dialogue_pointers(rom: bytes, entry: dict, languages: int, region: str) -> list:
     """Returns the message pointers of a dialogue bank as [language][row]."""
     offset = int(entry["addr"][region], 16) - ROM_BASE
-    languages = len(text_codec.LANGUAGE_CODES)
     words = struct.unpack_from(f"<{entry['rows'] * languages}I", rom, offset)
     return [list(words[language::languages]) for language in range(languages)]
 
 
-def extract_dialogue(entry: dict, rom: bytes, region: str, output: Path) -> None:
+def extract_dialogue(entry: dict, table: Table, codes: list, rom: bytes, region: str,
+                     output: Path) -> None:
     """Dialogue keys are row numbers: the original names are lost."""
-    for language, code in enumerate(text_codec.LANGUAGE_CODES):
+    pointers = dialogue_pointers(rom, entry, len(codes), region)
+    for language, code in enumerate(codes):
         with open(text_path(output, code), "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f, lineterminator="\n")
-            writer.writerow(["key"] + entry["columns"])
-            for row, pointer in enumerate(dialogue_pointers(rom, entry, region)[language]):
+            writer.writerow(["key"] + table.columns)
+            for row, pointer in enumerate(pointers[language]):
                 message = text_codec.read_message(rom, pointer)
                 writer.writerow([row, text_codec.decode(message, header=True)])
 
@@ -244,8 +238,9 @@ def make_key(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
-def extract_text_table(entry: dict, rom: bytes, region: str, strings: dict, output: Path) -> None:
-    pointers = text_table_pointers(rom, entry, region)
+def extract_text_table(entry: dict, table: Table, codes: list, rom: bytes, region: str,
+                       strings: dict, output: Path) -> None:
+    pointers = text_table_pointers(rom, entry, table, len(codes), region)
     keys = list(entry.get("keys", []))
     for row in pointers[0][len(keys):]:
         key = make_key(text_codec.decode(strings[row[0]])) if row[0] else ""
@@ -258,10 +253,10 @@ def extract_text_table(entry: dict, rom: bytes, region: str, strings: dict, outp
             number += 1
         keys.append(unique)
 
-    for language, code in enumerate(text_codec.LANGUAGE_CODES):
+    for language, code in enumerate(codes):
         with open(text_path(output, code), "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f, lineterminator="\n")
-            writer.writerow(["key"] + entry["columns"])
+            writer.writerow(["key"] + table.columns)
             for key, row in zip(keys, pointers[language]):
                 # An empty cell is a NULL pointer.
                 writer.writerow([key] + [text_codec.decode(strings[p]) if p else "" for p in row])
@@ -302,10 +297,15 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                 palettes[entry["path"]] = data
 
     # The strings of all text tables, read together: a string ends where the next one starts.
+    localization = Localization()
+    codes = localization.language_codes
     text_pointers = set()
     for entry in db:
-        if entry["path"].endswith(TEXT_SUFFIX) and region in entry["addr"] and not is_dialogue(entry):
-            for language in text_table_pointers(rom, entry, region):
+        if not entry["path"].endswith(TEXT_SUFFIX) or region not in entry["addr"]:
+            continue
+        table = localization.asset_table(entry["path"])
+        if not table.dialogue:
+            for language in text_table_pointers(rom, entry, table, len(codes), region):
                 for row in language:
                     text_pointers.update(row)
     strings = text_codec.read_strings(rom, text_pointers)
@@ -332,10 +332,11 @@ def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: 
                 if not quiet:
                     print(f"Extracting {path}")
                 output.parent.mkdir(parents=True, exist_ok=True)
-                if is_dialogue(entry):
-                    extract_dialogue(entry, rom, region, output)
+                table = localization.asset_table(entry["path"])
+                if table.dialogue:
+                    extract_dialogue(entry, table, codes, rom, region, output)
                 else:
-                    extract_text_table(entry, rom, region, strings, output)
+                    extract_text_table(entry, table, codes, rom, region, strings, output)
                 extracted += 1
                 continue
 
