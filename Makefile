@@ -125,7 +125,7 @@ $(ASSET_DIR)/text/%.inc: $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/
     tools/textgen.py tools/text_codec.py
 	python3 tools/textgen.py $@
 # Text tables whose pointer arrays are handwritten in the source: only the texts are generated
-TEXT_TABLES_WITHOUT_POINTERS := menu
+TEXT_TABLES_WITHOUT_POINTERS := menu shop
 $(foreach table,$(TEXT_TABLES_WITHOUT_POINTERS),$(ASSET_DIR)/text/$(table).inc): $(ASSET_DIR)/text/%.inc: \
     $(foreach language,$(TEXT_LANGUAGES),$(ASSET_DIR)/text/%.$(language).csv) \
     tools/textgen.py tools/text_codec.py

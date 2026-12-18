@@ -156,6 +156,13 @@
         "keys": ["suitcase", "load", "save"]
     },
     {
+        "path": "text/shop.csv",
+        "addr": {"us": "0x083C07A8"},
+        "rows": 4,
+        "columns": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"],
+        "keys": ["shop_0", "shop_1", "shop_2", "shop_3"]
+    },
+    {
         "path": "text/dialogue/field_dialogue_0.csv",
         "addr": {"us": "0x084E8898"},
         "rows": 34,
