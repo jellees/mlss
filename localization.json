@@ -1,0 +1,30 @@
+{
+    "directory": "assets/localization",
+    "languages": {"en": "English", "fr": "French", "de": "German", "it": "Italian", "es": "Spanish"},
+    "types": {
+        "item_text": ["name", "description"],
+        "menu_text": {"texts": 14},
+        "shop_text": {"texts": 18}
+    },
+    "tables": {
+        "item": {"type": "item_text"},
+        "key_item": {"type": "item_text"},
+        "bean": {"type": "item_text"},
+        "badge": {"type": "item_text"},
+        "pants": {"type": "item_text"},
+        "stru_83BEBB8": {"type": "item_text"},
+        "equipment_effect": {"type": "item_text"},
+        "location": {"column": "name"},
+        "menu": {"type": "menu_text", "pointers": false, "transpose": true},
+        "shop": {"type": "shop_text", "pointers": false, "transpose": true},
+        "dialogue/field_dialogue_0": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_1": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_2": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_3": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_4": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_5": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8516E98": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8517988": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8518C88": {"column": "text", "dialogue": true}
+    }
+}

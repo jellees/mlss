@@ -36,39 +36,51 @@ def nonmatching_sizes():
     return sizes
 
 
+def section_kind(section):
+    # Code: functions, including weak inline functions g++ puts in .gnu.linkonce.t.*.
+    if section == 'text' or section.startswith('gnu.linkonce.t.'):
+        return 'code'
+    # Data: everything else stored in the ROM (vtables are in .gnu.linkonce.d.*).
+    if section in ('data', 'rodata') or section.startswith('gnu.linkonce.d.'):
+        return 'data'
+    return None
+
+
+def print_line(name, src, asm):
+    total = src + asm
+    print("{}: src {:.2f}% (0x{:x} bytes), asm {:.2f}% (0x{:x} bytes)".format(
+        name, 100 * src / total, src, 100 * asm / total, asm))
+
+
 if __name__ == "__main__":
-    src = 0
-    asm = 0
+    sizes = {kind: {'src': 0, 'asm': 0} for kind in ('code', 'data')}
 
     with open("mlss.map", "r") as f:
         content = f.read()
         # Long section names (g++'s .gnu.linkonce.* for vtables and weak inline functions) wrap the
         # address and size onto the next line.
         matches = re.findall(r'^ \.([\w.]+)\s+0x[0-9a-f]+\s+(0x[0-9a-f]+) ((\w+)\/.+\.o)', content, re.MULTILINE)
-        for section, size, path, kind in matches:
+        for section, size, path, origin in matches:
             # The embedded Mario Bros. ROM is a separate game, not part of the decompilation.
             if path == 'asm/mariobros.o':
                 continue
-            if section == 'text' or section.startswith('gnu.linkonce.t.'):
-                if kind == 'src':
-                    src += int(size, 0)
-                elif kind == 'asm':
-                    asm += int(size, 0)
-            elif section == 'data' or section.startswith('gnu.linkonce.d.'):
-                if kind == 'src':
-                    src += int(size, 0)
+            kind = section_kind(section)
+            if kind is not None and origin in ('src', 'asm'):
+                sizes[kind][origin] += int(size, 0)
 
     nonmatching = nonmatching_sizes()
     nonmatching_total = sum(nonmatching.values())
-    src -= nonmatching_total
-    asm += nonmatching_total
+    sizes['code']['src'] -= nonmatching_total
+    sizes['code']['asm'] += nonmatching_total
 
-    total = src + asm
+    code = sizes['code']
+    data = sizes['data']
 
     if len(sys.argv) == 1:
-        print("src: {:.2f}%, 0x{:x} bytes".format(100 * src / total, src))
-        print("asm: {:.2f}%, 0x{:x} bytes".format(100 * asm / total, asm))
-        print("(includes {} nonmatching functions, 0x{:x} bytes, counted as asm)".format(
+        print_line("code", code['src'], code['asm'])
+        print_line("data", data['src'], data['asm'])
+        print("(code includes {} nonmatching functions, 0x{:x} bytes, counted as asm)".format(
             len(nonmatching), nonmatching_total))
     elif len(sys.argv) == 2 and sys.argv[1] == "-p":
-        print("{:.2f}".format(100 * src / total))
+        # The progress badge shows code only.
+        print("{:.2f}".format(100 * code['src'] / (code['src'] + code['asm'])))

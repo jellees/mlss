@@ -18,6 +18,7 @@ tools/binutils
 *.py
 !score.py
 !tools/extractor.py
+!tools/localization/*.py
 *.pl
 
 # graphics

@@ -101,6 +101,103 @@
         "palette": "message_window/palette.pal"
     },
     {
+        "path": "localization/item.csv",
+        "addr": {"us": "0x083BB7F4"},
+        "rows": 25
+    },
+    {
+        "path": "localization/key_item.csv",
+        "addr": {"us": "0x083BBF60"},
+        "rows": 47
+    },
+    {
+        "path": "localization/bean.csv",
+        "addr": {"us": "0x083BCCD4"},
+        "rows": 4
+    },
+    {
+        "path": "localization/badge.csv",
+        "addr": {"us": "0x083BCDF4"},
+        "rows": 44
+    },
+    {
+        "path": "localization/pants.csv",
+        "addr": {"us": "0x083BDBB4"},
+        "rows": 46
+    },
+    {
+        "path": "localization/stru_83BEBB8.csv",
+        "addr": {"us": "0x083BEA14"},
+        "rows": 7
+    },
+    {
+        "path": "localization/equipment_effect.csv",
+        "addr": {"us": "0x083BEBF0"},
+        "rows": 32
+    },
+    {
+        "path": "localization/location.csv",
+        "addr": {"us": "0x083BF470"},
+        "rows": 99
+    },
+    {
+        "path": "localization/menu.csv",
+        "addr": {"us": "0x083BAA50"},
+        "rows": 3,
+        "keys": ["suitcase", "load", "save"]
+    },
+    {
+        "path": "localization/shop.csv",
+        "addr": {"us": "0x083C07A8"},
+        "rows": 4,
+        "keys": ["shop_0", "shop_1", "shop_2", "shop_3"]
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_0.csv",
+        "addr": {"us": "0x084E8898"},
+        "rows": 34
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_1.csv",
+        "addr": {"us": "0x084E8B40"},
+        "rows": 162
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_2.csv",
+        "addr": {"us": "0x084E97E8"},
+        "rows": 1198
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_3.csv",
+        "addr": {"us": "0x084EF580"},
+        "rows": 862
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_4.csv",
+        "addr": {"us": "0x084F38D8"},
+        "rows": 34
+    },
+    {
+        "path": "localization/dialogue/field_dialogue_5.csv",
+        "addr": {"us": "0x084F3B80"},
+        "rows": 144
+    },
+    {
+        "path": "localization/dialogue/dialogue_8516E98.csv",
+        "addr": {"us": "0x08516E98"},
+        "rows": 140
+    },
+    {
+        "path": "localization/dialogue/dialogue_8517988.csv",
+        "addr": {"us": "0x08517988"},
+        "rows": 65
+    },
+    {
+        "path": "localization/dialogue/dialogue_8518C88.csv",
+        "addr": {"us": "0x08518C88"},
+        "rows": 13
+    },
+    {
         "path": "field/spotlight.4bpp.png",
         "addr": {"us": "0x0839EF80"},
         "size": 163,

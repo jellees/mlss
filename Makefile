@@ -86,7 +86,7 @@ compare: $(ROM)
 clean:
 	rm -f $(ROM) $(ELF) $(MAP)
 	rm -r build/*
-	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' -o -name '*.sample' \) -delete; fi
+	if [ -d $(ASSET_DIR) ]; then find $(ASSET_DIR) \( -name '*.inc' -o -name '*.h' -o -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' -o -name '*.mlz' -o -name '*.sample' \) -delete; fi
 	rm -f $(patsubst %.pal,%.gbapal,$(shell find $(ASSET_DIR) -name '*.pal' 2>/dev/null))
 
 tools:
@@ -118,6 +118,15 @@ tools:
 
 %.inc: %
 	$(BIN2INC) $< $@
+
+# Text tables and their row structs, listed in localization.json: the rules are written by
+# tools/localization/textgen.py
+ifneq ($(MAKECMDGOALS),clean)
+-include $(OBJ_DIR)/text.mk
+endif
+TEXTGEN := PYTHONPATH=tools python3 -m localization.textgen
+$(OBJ_DIR)/text.mk: localization.json $(wildcard tools/localization/*.py)
+	$(TEXTGEN) --makefile $@
 
 %.sample: %.wav
 	$(WAV2SAMPLE) $< $@

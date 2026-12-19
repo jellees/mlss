@@ -13,6 +13,8 @@
 #include "field/field.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
+#include "assets/localization/item_text.h"
+#include "assets/localization/menu_text.h"
 #include "random.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
@@ -20,8 +22,6 @@
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
 #define IWRAM_MOD(a, b)                                                                                \
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
-
-#define NEWLINE "\xFF\0" // Control code in the texts
 
 struct struc_83BA9F0 {
     u8* field_0; // Script
@@ -45,320 +45,22 @@ struct struc_83BA9F0 stru_83BA9F0[6] = {
     { byte_829956B, byte_829958B },
 };
 
-// Texts per language and menu, in Latin-1.
-char* off_83BAA50[5][3][14] = {
-    // English
-    {
-        // Suitcase menu
-        {
-            "Items",
-            "Equipment",
-            "Bros. Info",
-            "Beanbean Map",
-            "Sleep",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        },
-        // Load menu
-        {
-            "Start Game",
-            "Copy File",
-            "Delete",
-            "Cancel",
-            "Loading..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE "or remove" NEWLINE
-            "the Game Pak.",
-            "Game data" NEWLINE " loaded!",
-            "Where do you " NEWLINE "want to copy to?",
-            "Copying..." NEWLINE "DO NOT turn " NEWLINE "the power OFF" NEWLINE "or remove the" NEWLINE
-            "Game Pak.",
-            "No empty " NEWLINE "file(s) .",
-            "Do you REALLY " NEWLINE "want to delete " NEWLINE "the file?",
-            "Are you sure?",
-            "Deleting..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE
-            "or remove the" NEWLINE "Game Pak.",
-            "Yes",
-            "No",
-        },
-        // Save menu
-        {
-            "Save and" NEWLINE "Continue",
-            "Save and" NEWLINE "Quit",
-            "Continue",
-            "Want to save " NEWLINE "and continue " NEWLINE "current game?",
-            "Want to save " NEWLINE "and end current" NEWLINE "game?",
-            "Saving..." NEWLINE "DO NOT turn " NEWLINE "the power OFF " NEWLINE "or remove the" NEWLINE
-            "Game Pak.",
-            "Save " NEWLINE "completed!",
-            "Save failed." NEWLINE NEWLINE "Save data may" NEWLINE "be corrupted." NEWLINE
-            "Please try" NEWLINE "again." NEWLINE,
-            "Yes",
-            "No",
-            "This save data " NEWLINE "cannot be used.",
-            "",
-            "",
-            "",
-        },
-    },
-    // French
-    {
-        // Suitcase menu
-        {
-            "Objets",
-            "Equipement",
-            " Info Fr\350res",
-            "Carte de V\351g\351sia",
-            "Veille",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        },
-        // Load menu
-        {
-            "Commencer",
-            "Copier le fichier",
-            "Effacer",
-            "Annuler",
-            "Chargement..." NEWLINE "Ne pas \351teindre " NEWLINE "la console, " NEWLINE
-            "ni retirer " NEWLINE "la cartouche.",
-            "Donn\351es de jeu" NEWLINE "charg\351es!",
-            "O\371 effectuer" NEWLINE "la sauvegarde?",
-            "Copie..." NEWLINE "Ne pas \351teindre" NEWLINE "la console," NEWLINE "ni retirer" NEWLINE
-            "la cartouche.",
-            "Aucun fichier" NEWLINE "libre",
-            "Confirmer" NEWLINE "l'effacement" NEWLINE "du fichier?",
-            "Etes-vous s\373r?",
-            "Effacement..." NEWLINE "Ne pas \351teindre" NEWLINE "la console, " NEWLINE
-            "ni retirer" NEWLINE "la cartouche.",
-            "Oui",
-            "Non",
-        },
-        // Save menu
-        {
-            "Sauvegarder et " NEWLINE "continuer",
-            "Sauvegarder et" NEWLINE "arr\352ter",
-            "Reprendre la " NEWLINE "partie",
-            "Sauvegarder" NEWLINE "et continuer" NEWLINE "la partie?",
-            "Sauvegarder" NEWLINE "et arr\352ter" NEWLINE "la partie?",
-            "Sauvegarde..." NEWLINE "Ne pas \351teindre" NEWLINE "la console, " NEWLINE
-            "ni retirer" NEWLINE "la cartouche.",
-            "Sauvegarde" NEWLINE "termin\351e!",
-            "La sauvegarde a" NEWLINE "\351chou\351!" NEWLINE "Les donn\351es sont" NEWLINE
-            "corrompues" NEWLINE "R\351essayez svp.",
-            "Oui",
-            "Non",
-            "",
-            "",
-            "",
-            "",
-        },
-    },
-    // German
-    {
-        // Suitcase menu
-        {
-            "Items",
-            "Kleidung",
-            "Br\374der-Info",
-            "Landkarte",
-            "Pause",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        },
-        // Load menu
-        {
-            "Spiel beginnen",
-            "Kopieren",
-            "L\366schen",
-            "Abbruch",
-            "Ladevorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
-            "Game Pak nicht" NEWLINE "entfernen!",
-            "Spieldaten geladen.",
-            "Wohin soll" NEWLINE "kopiert werden?",
-            "Kopiervorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
-            "Game Pak nicht" NEWLINE "entfernen!",
-            "Kein freier" NEWLINE "Speicherplatz" NEWLINE "vorhanden.",
-            "Diese Datei" NEWLINE "wirklich l\366schen?",
-            "Sicher?",
-            "L\366schvorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
-            "Game Pak nicht" NEWLINE "entfernen!",
-            "Ja",
-            "Nein",
-        },
-        // Save menu
-        {
-            "Speichern" NEWLINE "und weiter",
-            "Speichern" NEWLINE "und Ende",
-            "Zur\374ck" NEWLINE "zum Spiel",
-            ">Speichern und" NEWLINE "weiterspielen?",
-            "Speichern und" NEWLINE "Spiel beenden?",
-            "Speichervorgang..." NEWLINE "Nicht aus-" NEWLINE "schalten und" NEWLINE
-            "Game Pak nicht" NEWLINE "entfernen!",
-            "Speichervorgang" NEWLINE "beendet.",
-            "Speichern" NEWLINE "fehlgeschlagen." NEWLINE "Daten" NEWLINE "eventuell" NEWLINE
-            "besch\344digt." NEWLINE "Neu speichern!" NEWLINE,
-            "Ja",
-            "Nein",
-            "Unbrauchbare Speicherdaten",
-            "",
-            "",
-            "",
-        },
-    },
-    // Italian
-    {
-        // Suitcase menu
-        {
-            "Strumenti",
-            "Dotazione",
-            "Info Fratelli",
-            "Mappa Fagiolandia",
-            "Riposo",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        },
-        // Load menu
-        {
-            "Inizio gioco",
-            "Copia dati",
-            "Cancella",
-            "Annulla",
-            "Caricamento..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
-            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
-            "Dati di gioco" NEWLINE "caricati!",
-            "Dove vuoi" NEWLINE "copiare?",
-            "Copia in corso..." NEWLINE "Non spegnere" NEWLINE "la console (OFF) o" NEWLINE
-            " estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
-            "Nessun file" NEWLINE "vuoto.",
-            "Vuoi davvero" NEWLINE "cancellare i" NEWLINE "dati di gioco?",
-            "Sei sicuro?",
-            "Cancellazione..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
-            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
-            "S\354",
-            "No",
-        },
-        // Save menu
-        {
-            "Salva e" NEWLINE "prosegui",
-            "Salva ed" NEWLINE "esci",
-            "Prosegui",
-            "Vuoi salvare" NEWLINE "e proseguire" NEWLINE "nel gioco?",
-            "Vuoi salvare" NEWLINE "e uscire" NEWLINE "dal gioco?",
-            "Salvataggio..." NEWLINE "Non spegnere" NEWLINE "la console (OFF)" NEWLINE
-            "o estrarre la" NEWLINE "cassetta" NEWLINE "di gioco.",
-            "Salvataggio" NEWLINE "completato!",
-            "Impossibile" NEWLINE "salvare! I dati" NEWLINE "potrebbero" NEWLINE
-            "essere corrotti." NEWLINE "Riprovare.",
-            "S\354",
-            "No",
-            "Impossibile usare " NEWLINE "i dati di gioco.",
-            "",
-            "",
-            "",
-        },
-    },
-    // Spanish
-    {
-        // Suitcase menu
-        {
-            "Objetos",
-            "Inventario",
-            "Estado",
-            "Mapa del " NEWLINE "Reino Jud\355a",
-            "Salvapantallas",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        },
-        // Load menu
-        {
-            "Empezar",
-            "Copiar",
-            "Borrar",
-            "Cancelar",
-            "Cargando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
-            "cartucho.",
-            "\241Cargado!",
-            "\277D\363nde" NEWLINE "quieres" NEWLINE "copiarlo?",
-            "Copiando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
-            "cartucho.",
-            "No hay ning\372n" NEWLINE " archivo vac\355o.",
-            "\277Borrar el" NEWLINE "diario anterior?",
-            "\277Seguro?",
-            "Borrando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE "ni saques el" NEWLINE
-            "cartucho.",
-            "S\355",
-            "No",
-        },
-        // Save menu
-        {
-            "Guardar" NEWLINE "y seguir.",
-            "Guardar" NEWLINE "y salir.",
-            "Volver" NEWLINE "al juego.",
-            "\277Guardar y" NEWLINE "seguir jugando?",
-            "\277Guardar y" NEWLINE "salir del juego?",
-            "Guardando..." NEWLINE "No apagues la" NEWLINE "consola (OFF)" NEWLINE
-            "ni saques el" NEWLINE "cartucho.",
-            "\241Guardado!",
-            "No se ha" NEWLINE "podido guardar." NEWLINE "Se han podido" NEWLINE
-            "da\361ar los datos." NEWLINE "Vuelve a" NEWLINE "intentarlo.",
-            "S\355",
-            "No",
-            "No pueden  usarse estos datos." NEWLINE,
-            "",
-            "",
-            "",
-        },
-    },
-};
+// Texts per language and menu (suitcase, load and save menu)
+#include "assets/localization/menu.inc"
 
 // Texts of the suitcase menu per language.
-struct struc_83BAA50* off_83BAD98[5] = {
-    (struct struc_83BAA50*)off_83BAA50[0][0], (struct struc_83BAA50*)off_83BAA50[1][0],
-    (struct struc_83BAA50*)off_83BAA50[2][0], (struct struc_83BAA50*)off_83BAA50[3][0],
-    (struct struc_83BAA50*)off_83BAA50[4][0],
+struct MenuText* off_83BAD98[5] = {
+    &dMenuTexts[0][0], &dMenuTexts[1][0], &dMenuTexts[2][0], &dMenuTexts[3][0], &dMenuTexts[4][0],
 };
 
 // Texts of the load menu per language.
-char** off_83BADAC[5] = {
-    off_83BAA50[0][1], off_83BAA50[1][1], off_83BAA50[2][1], off_83BAA50[3][1], off_83BAA50[4][1],
+struct MenuText* off_83BADAC[5] = {
+    &dMenuTexts[0][1], &dMenuTexts[1][1], &dMenuTexts[2][1], &dMenuTexts[3][1], &dMenuTexts[4][1],
 };
 
 // Texts of the save menu per language. The load menu uses them too.
-char** off_83BADC0[5] = {
-    off_83BAA50[0][2], off_83BAA50[1][2], off_83BAA50[2][2], off_83BAA50[3][2], off_83BAA50[4][2],
+struct MenuText* off_83BADC0[5] = {
+    &dMenuTexts[0][2], &dMenuTexts[1][2], &dMenuTexts[2][2], &dMenuTexts[3][2], &dMenuTexts[4][2],
 };
 
 struct struc_83BADD4 stru_83BADD4[54] = {
@@ -3256,7 +2958,7 @@ void Menu::sub_811EE20() {
     switch (field_14F) {
         case 0:
             if (field_152 == 1) {
-                struct struc_83BAA50* texts = off_83BAD98[gGameState.field_8C0];
+                struct MenuText* texts = off_83BAD98[gGameState.field_8C0];
 
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)

@@ -24,6 +24,7 @@
 #include "menu/load_menu.h"
 #include "menu/text08122BA0.h"
 #include "menu/text0812F5A4.h"
+#include "assets/localization/item_text.h"
 #include "random.h"
 
 // Text before the item name in showItemName (control codes, then a '%')

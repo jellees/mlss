@@ -174,6 +174,7 @@ SECTIONS
         src/menu/load_menu.o(.rodata);
         src/menu/text08127BC8.o(.rodata);
         src/menu/save_menu.o(.rodata);
+        src/menu/shop.o(.rodata);
         asm/menu/shop.o(.rodata);
         src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
@@ -217,7 +218,7 @@ SECTIONS
         src/menu/menu.o(.data);
         src/menu/rodata08202F80.o(.data);
         src/menu/text081233B4.o(.data);
-        asm/menu/shop.o(.data);
+        src/menu/shop.o(.data);
         asm/data083C0D98.o(.data);
         asm/field_object_behavior.o(.data);
         asm/data083CA090.o(.data);
@@ -226,12 +227,15 @@ SECTIONS
         asm/sprites/objects_header.o(.data);
         asm/sprites/field_monsters_header.o(.data);
         asm/data083D6C58.o(.data);
+        src/dialogue083D7C58.o(.data);
+        asm/data084F46C0.o(.data);
         asm/sprites/battle_brothers_header.o(.data);
         asm/sprites/bank10_header.o(.data);
         asm/sprites/battle_monsters_header.o(.data);
         asm/data084FB4FC.o(.data);
         asm/sprites/battle_interface_header.o(.data);
         asm/data084FB814.o(.data);
+        src/dialogue08505510.o(.data);
         asm/sprites/menu_header.o(.data);
         asm/sprites/title_and_ending_header.o(.data);
         asm/sprites/mini_games_header.o(.data);

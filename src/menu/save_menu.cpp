@@ -8,6 +8,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "menu/menu.h"
+#include "assets/localization/menu_text.h"
 #include "menu/save_menu.h"
 #include "asm_processes.h"
 #include "field/field.h"
@@ -73,12 +74,12 @@ SaveMenu::~SaveMenu() {
     }
 }
 
-static inline char* get_text(char** texts, int index) {
-    return texts[index];
+static inline char* get_text(struct MenuText* texts, int index) {
+    return texts->texts[index];
 }
 
-static inline char* get_text_indexed(char** texts, int index) {
-    char** text = texts + index;
+static inline char* get_text_indexed(struct MenuText* texts, int index) {
+    char** text = texts->texts + index;
     return *text;
 }
 
@@ -96,7 +97,7 @@ void SaveMenu::update() {
 
     switch (this->state) {
         case 0: {
-            char** texts = off_83BADC0[gGameState.field_8C0];
+            struct MenuText* texts = off_83BADC0[gGameState.field_8C0];
             char* name;
             int n;
 
@@ -113,7 +114,7 @@ void SaveMenu::update() {
                 u32** font = sub_81980C8(3);
 
                 if (this->save->slots[stru_3000D40.slot].field_0 == 0xFF) {
-                    char** texts2 = off_83BADC0[gGameState.field_8C0];
+                    struct MenuText* texts2 = off_83BADC0[gGameState.field_8C0];
 
                     this->field_B0 = 1;
                     dword_3001034(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
@@ -948,7 +949,7 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
 
 void SaveMenu::sub_8129C98() {
     char* name;
-    char** texts;
+    struct MenuText* texts;
 
     if (this->field_67 == 1) {
         name = NULL;
@@ -1005,8 +1006,8 @@ void SaveMenu::sub_8129C98() {
                      n++) {
                     sub_8199624(&this->field_CC);
                 }
-                sub_8083860(this->field_120, 11, 0, 0x32, texts[8], 5);
-                sub_8083860(this->field_120, 11, 0, 0x3F, texts[9], 5);
+                sub_8083860(this->field_120, 11, 0, 0x32, texts->texts[8], 5);
+                sub_8083860(this->field_120, 11, 0, 0x3F, texts->texts[9], 5);
             } else {
                 int lines = 0;
                 int n;

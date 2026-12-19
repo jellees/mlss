@@ -9,6 +9,7 @@
 #include "heap.h"
 #include "game_mode.h"
 #include "menu/menu.h"
+#include "assets/localization/menu_text.h"
 #include "menu/load_menu.h"
 #include "menu/text08122BFC.h"
 #include "asm_processes.h"
@@ -867,7 +868,7 @@ u16* LoadMenu::sub_81270E4(u16* oam) {
 #define TMEV_BASE(menu) (*(u32*)((menu)->field_160->field_28->field_4 + 0x194))
 
 void LoadMenu::sub_8127238() {
-    char** texts;
+    struct MenuText* texts;
     int i;
 
     if (this->field_EE == 1) {
@@ -878,59 +879,59 @@ void LoadMenu::sub_8127238() {
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 5, 4);
-            sub_8199D5C(&this->field_64, 0, 4, (int)texts[index]);
-            for (n = 0; texts[index][n] != 0 || texts[index][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 4, (int)texts->texts[index]);
+            for (n = 0; texts->texts[index][n] != 0 || texts->texts[index][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
         } else if (this->field_EA != 0) {
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 9, 4);
-            sub_8199D5C(&this->field_64, 0, 4, (int)texts[8]);
-            for (n = 0; texts[8][n] != 0 || texts[8][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 4, (int)texts->texts[8]);
+            for (n = 0; texts->texts[8][n] != 0 || texts->texts[8][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
         } else if (this->field_E8 == 0xFFFF) {
-            char** texts2 = off_83BADC0[gGameState.field_8C0];
+            struct MenuText* texts2 = off_83BADC0[gGameState.field_8C0];
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 9, 4);
-            sub_8199D5C(&this->field_64, 0, 11, (int)texts2[7]);
-            for (n = 0; texts[7][n] != 0 || texts2[7][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 11, (int)texts2->texts[7]);
+            for (n = 0; texts->texts[7][n] != 0 || texts2->texts[7][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
         } else if (this->field_FB & 0x20) {
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 9, 4);
-            sub_8199D5C(&this->field_64, 0, 4, (int)texts[10]);
-            for (n = 0; texts[10][n] != 0 || texts[10][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 4, (int)texts->texts[10]);
+            for (n = 0; texts->texts[10][n] != 0 || texts->texts[10][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
-            sub_8083860(this->field_58, 11, 12, 0x30, texts[12], 5);
-            sub_8083860(this->field_58, 11, 12, 0x3C, texts[13], 5);
+            sub_8083860(this->field_58, 11, 12, 0x30, texts->texts[12], 5);
+            sub_8083860(this->field_58, 11, 12, 0x3C, texts->texts[13], 5);
         } else if (this->field_FB & 0x10) {
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 5, 4);
-            sub_8199D5C(&this->field_64, 0, 4, (int)texts[9]);
-            for (n = 0; texts[9][n] != 0 || texts[9][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 4, (int)texts->texts[9]);
+            for (n = 0; texts->texts[9][n] != 0 || texts->texts[9][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
-            sub_8083860(this->field_58, 11, 12, 0x30, texts[12], 5);
-            sub_8083860(this->field_58, 11, 12, 0x3C, texts[13], 5);
+            sub_8083860(this->field_58, 11, 12, 0x30, texts->texts[12], 5);
+            sub_8083860(this->field_58, 11, 12, 0x3C, texts->texts[13], 5);
         } else if (this->field_FB != 0) {
             int n;
 
             sub_8199D78(&this->field_64, this->field_58, 11, 0, 0, 0, 0, 2, 5, 4);
-            sub_8199D5C(&this->field_64, 0, 4, (int)texts[6]);
-            for (n = 0; texts[6][n] != 0 || texts[6][n - 1] == 0xFF; n++) {
+            sub_8199D5C(&this->field_64, 0, 4, (int)texts->texts[6]);
+            for (n = 0; texts->texts[6][n] != 0 || texts->texts[6][n - 1] == 0xFF; n++) {
                 sub_8199624(&this->field_64);
             }
         } else {
             for (i = 0; i < 4; i++) {
                 if (((this->field_F1 >> this->field_FA) & 1) || i == 0 || i == 3) {
-                    sub_8083860(this->field_58, 11, 0, i * 12 + 4, texts[i], 5);
+                    sub_8083860(this->field_58, 11, 0, i * 12 + 4, texts->texts[i], 5);
                 }
             }
         }
@@ -938,10 +939,10 @@ void LoadMenu::sub_8127238() {
 
         dword_3001034(0, this->field_5C, 0x8A0);
         if (this->entries[this->field_FA].field_12 == 0xFFFF) {
-            char** texts2 = off_83BADC0[gGameState.field_8C0];
+            struct MenuText* texts2 = off_83BADC0[gGameState.field_8C0];
 
             sub_8199D78(&this->field_B4, this->field_5C, 0x17, 0, 0, 0, 0, 2, 11, 4);
-            sub_8199D5C(&this->field_B4, 0, 8, (int)texts2[10]);
+            sub_8199D5C(&this->field_B4, 0, 8, (int)texts2->texts[10]);
             do {
                 if (this->field_B4.field_8[0] == 0xFF && this->field_B4.field_8[1] == 0) {
                     this->field_B4.field_8 += 2;
