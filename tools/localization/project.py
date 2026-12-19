@@ -8,12 +8,11 @@
     tables      the text tables, named after their files in the directory (key_item ->
                 <directory>/key_item.<language>.csv, built into <directory>/key_item.inc):
                     type            the row struct; or
-                    columns         [column]: the csv column of a table of plain char* (one
-                                    column; more columns need a type)
+                    column          the csv column of a table of plain char*
                     pointers        false when the pointer table is handwritten in the source
-                    dialogue        true for a dialogue bank: one text column, each message is
-                                    its own array and the row table goes to <name>.table.inc;
-                                    every message starts with the {BOX w h} header
+                    dialogue        true for a dialogue bank (with a column): each message is its
+                                    own array and the row table goes to <name>.table.inc; every
+                                    message starts with the {BOX w h} header
 """
 
 import json
@@ -25,65 +24,67 @@ PATH = Path("localization.json")
 # The folder that the paths in assets.json are relative to
 ASSET_DIRECTORY = Path("assets")
 
-TABLE_OPTIONS = {"type", "columns", "pointers", "dialogue"}
+
+@dataclass
+class Type:
+    name: str
+    columns: list
+    members: list  # C declarations
+    array: bool    # one char* array member
 
 
 @dataclass
 class Table:
     name: str
     columns: list
-    type: str | None
+    type: Type | None
     pointers: bool
     dialogue: bool
 
 
+def read_type(name: str, members) -> Type:
+    if isinstance(members, list):
+        return Type(name, members, [f"char* {member};" for member in members], False)
+    if len(members) != 1:
+        sys.exit(f"{PATH}: type {name}: an array type has one member")
+    (member, count), = members.items()
+    return Type(name, [str(number) for number in range(count)], [f"char* {member}[{count}];"],
+                True)
+
+
+def read_table(name: str, options: dict, types: dict) -> Table:
+    def error(message: str):
+        sys.exit(f"{PATH}: table {name}: {message}")
+
+    unknown = set(options) - {"type", "column", "pointers", "dialogue"}
+    if unknown:
+        error(f"unknown options {sorted(unknown)}")
+    if ("type" in options) == ("column" in options):
+        error("give either a type or a column")
+    if "type" in options and options["type"] not in types:
+        error(f"unknown type {options['type']}")
+    if options.get("dialogue") and ("type" in options or "pointers" in options):
+        error("a dialogue bank has no type and no pointers option")
+    row_type = types.get(options.get("type"))
+    return Table(name, row_type.columns if row_type else [options["column"]], row_type,
+                 options.get("pointers", True), options.get("dialogue", False))
+
+
 class Localization:
-    def __init__(self, path: Path = PATH):
-        with open(path, encoding="utf-8") as f:
+    def __init__(self):
+        with open(PATH, encoding="utf-8") as f:
             data = json.load(f)
         self.directory = Path(data["directory"])
         self.language_codes = list(data["languages"])
         self.language_names = list(data["languages"].values())
-        self.types = data["types"]
-        for name, members in self.types.items():
-            if isinstance(members, dict) and len(members) != 1:
-                sys.exit(f"{path}: type {name}: an array type has one member")
-        self.tables = {}
-        for name, options in data["tables"].items():
-            unknown = set(options) - TABLE_OPTIONS
-            if unknown:
-                sys.exit(f"{path}: table {name}: unknown options {sorted(unknown)}")
-            if ("type" in options) == ("columns" in options):
-                sys.exit(f"{path}: table {name}: give either a type or columns")
-            if "type" in options and options["type"] not in self.types:
-                sys.exit(f"{path}: table {name}: unknown type {options['type']}")
-            table = Table(name=name,
-                          columns=(self.columns(options["type"]) if "type" in options
-                                   else options["columns"]),
-                          type=options.get("type"),
-                          pointers=options.get("pointers", True),
-                          dialogue=options.get("dialogue", False))
-            if not table.type and len(table.columns) != 1:
-                sys.exit(f"{path}: table {name}: a table without a type has one column")
-            if table.dialogue and (table.type or "pointers" in options):
-                sys.exit(f"{path}: table {name}: a dialogue bank has no type and no pointers"
-                         " option")
-            self.tables[name] = table
+        self.types = {name: read_type(name, members) for name, members in data["types"].items()}
+        self.tables = {name: read_table(name, options, self.types)
+                       for name, options in data["tables"].items()}
 
-    def columns(self, type_name: str) -> list:
-        """The csv columns of a type."""
-        members = self.types[type_name]
-        if isinstance(members, dict):
-            return [str(number) for number in range(next(iter(members.values())))]
-        return list(members)
-
-    def members(self, type_name: str) -> list:
-        """The struct members of a type, as C declarations."""
-        members = self.types[type_name]
-        if isinstance(members, dict):
-            name, count = next(iter(members.items()))
-            return [f"char* {name}[{count}];"]
-        return [f"char* {member};" for member in members]
+    def table(self, name: str) -> Table:
+        if name not in self.tables:
+            sys.exit(f"{PATH}: no table {name}")
+        return self.tables[name]
 
     def asset_table(self, asset_path: str) -> Table:
         """The table of a text entry of assets.json: localization/key_item.csv -> key_item."""
@@ -92,8 +93,3 @@ class Localization:
         except ValueError:
             sys.exit(f"{asset_path}: not in the localization directory {self.directory}")
         return self.table(name.as_posix())
-
-    def table(self, name: str) -> Table:
-        if name not in self.tables:
-            sys.exit(f"{PATH}: no table {name}")
-        return self.tables[name]

@@ -124,8 +124,7 @@ def write_dialogue(localization: Localization, name: str, keys: list, languages:
 def write_table(localization: Localization, table: Table, name: str, keys: list, languages: list,
                 output: Path) -> None:
     texts = f"d{name}Texts"
-    element = f"struct {pascal_case(table.type)}" if table.type else "char*"
-    array_member = table.type and isinstance(localization.types[table.type], dict)
+    element = f"struct {pascal_case(table.type.name)}" if table.type else "char*"
     lines = ["// " + GENERATED.format(f"{output.stem}.<language>.csv"), "",
              f"{element} {texts}[{len(languages)}][{len(keys)}] = {{"]
     for language_name, rows in zip(localization.language_names, languages):
@@ -135,7 +134,7 @@ def write_table(localization: Localization, table: Table, name: str, keys: list,
         lines += [f"    // {language_name}", "    {"]
         for row in rows:
             cells = ", ".join("NULL" if empty else cell for empty, cell in zip(unused, row[1:]))
-            if array_member:
+            if table.type and table.type.array:
                 cells = f"{{ {cells} }}"
             lines.append(f"        {f'{{ {cells} }}' if table.type else cells}, // {row[0]}")
         lines.append("    },")
@@ -153,11 +152,12 @@ def write_table(localization: Localization, table: Table, name: str, keys: list,
 def write_header(localization: Localization, type_name: str, output: Path) -> None:
     if type_name not in localization.types:
         sys.exit(f"{output}: no type {type_name} in localization.json")
+    row_type = localization.types[type_name]
     guard = "_".join([*localization.directory.parts, type_name, "h"]).upper()
     write(output, ["// " + GENERATED.format("localization.json"), "",
                    f"#ifndef {guard}", f"#define {guard}", "",
                    f"struct {pascal_case(type_name)} {{",
-                   *(f"    {member}" for member in localization.members(type_name)),
+                   *(f"    {member}" for member in row_type.members),
                    "};", "", "#endif"])
 
 

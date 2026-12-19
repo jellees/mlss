@@ -14,17 +14,17 @@
         "pants": {"type": "item_text"},
         "stru_83BEBB8": {"type": "item_text"},
         "equipment_effect": {"type": "item_text"},
-        "location": {"columns": ["name"]},
+        "location": {"column": "name"},
         "menu": {"type": "menu_text", "pointers": false},
         "shop": {"type": "shop_text", "pointers": false},
-        "dialogue/field_dialogue_0": {"columns": ["text"], "dialogue": true},
-        "dialogue/field_dialogue_1": {"columns": ["text"], "dialogue": true},
-        "dialogue/field_dialogue_2": {"columns": ["text"], "dialogue": true},
-        "dialogue/field_dialogue_3": {"columns": ["text"], "dialogue": true},
-        "dialogue/field_dialogue_4": {"columns": ["text"], "dialogue": true},
-        "dialogue/field_dialogue_5": {"columns": ["text"], "dialogue": true},
-        "dialogue/dialogue_8516E98": {"columns": ["text"], "dialogue": true},
-        "dialogue/dialogue_8517988": {"columns": ["text"], "dialogue": true},
-        "dialogue/dialogue_8518C88": {"columns": ["text"], "dialogue": true}
+        "dialogue/field_dialogue_0": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_1": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_2": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_3": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_4": {"column": "text", "dialogue": true},
+        "dialogue/field_dialogue_5": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8516E98": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8517988": {"column": "text", "dialogue": true},
+        "dialogue/dialogue_8518C88": {"column": "text", "dialogue": true}
     }
 }
