@@ -5229,13 +5229,13 @@ sub_8133DC0:
 	movs r0, #0x80
 	lsls r0, r0, #0x02
 	str r0, [r4, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r6, #0x0
 	adds r2, #0xA0
 	movs r1, #0x03
 	ands r1, r0
 	str r1, [r2, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r2, r6, #0x0
 	adds r2, #0xA4
 	movs r1, #0x01

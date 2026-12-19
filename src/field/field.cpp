@@ -25,6 +25,7 @@
 #include "menu/text08122BA0.h"
 #include "menu/text0812F5A4.h"
 #include "assets/localization/item_text.h"
+#include "random.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -511,7 +512,7 @@ FieldManager::FieldManager(u8 priority, char* label, int roomId, bool arg4, bool
     evts->parentProcess = this;
     evts->disable();
 
-    sub_819A138(gGameState.field_8D0, gGameState.field_1C);
+    init_genrand(gGameState.random, gGameState.randomSeed);
     dword_3000D7C = this;
     dword_3000D78 = evts;
     BUFFER_REG_DISPCNT = 0;

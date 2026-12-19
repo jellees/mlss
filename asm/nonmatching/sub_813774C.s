@@ -39,7 +39,7 @@ _08137776:
 	cmp r0, #0x00
 	bgt _08137776
 	movs r6, #0x00
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -67,7 +67,7 @@ _081377AE:
 	cmp r5, r0
 	bgt _081377AE
 _081377C4:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x20
 	bl sub_81DD77C
@@ -81,7 +81,7 @@ _081377C4:
 	subs r1, #0x10
 	lsls r1, r1, #0x18
 	lsrs r5, r1, #0x18
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -151,7 +151,7 @@ _08137860:
 	lsls r0, r0, #0x01
 	add r0, r9
 	strh r1, [r0, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C

@@ -5272,7 +5272,7 @@ _080F55EC:
 	lsrs r3, r4, #0x10
 	mov r8, r3
 	asrs r4, r4, #0x10
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C
@@ -5535,7 +5535,7 @@ _080F57F4:
 	lsrs r3, r4, #0x10
 	mov r8, r3
 	asrs r4, r4, #0x10
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r4, #0x0
 	bl sub_81DD77C

@@ -95,6 +95,8 @@ SECTIONS
         src/field_object_behavior.o(.text);
         asm/field_object_behavior.o(.text);
         asm/text0815085C.o(.text);
+        src/random.o(.text);
+        asm/text0819A204.o(.text);
         asm/sound_data.o(.text);
         /* Edited songs can be smaller, but the rest of the ROM can't move yet */
         . = 0x001DA690;

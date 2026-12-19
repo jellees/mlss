@@ -9,6 +9,7 @@
 #include "event/text080E9D50.h"
 #include "event/field_event_script.h"
 #include "event/message_window.h"
+#include "random.h"
 
 struc_3000FC8* dword_3000FC8;
 struc_3000FCC* dword_3000FCC;
@@ -1446,7 +1447,7 @@ s8 FieldEventScript::sub_80EDEB4(FieldObject* object, FieldObjectEvent* script, 
             break;
         }
         case 3:
-            direction = sub_81DD77C(8, sub_8199F30());
+            direction = sub_81DD77C(8, genrand_int32());
             break;
     }
     object->sub_80478AC(direction);

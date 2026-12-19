@@ -9,6 +9,7 @@
 #include "event/text080E9D50.h"
 #include "event/field_event_script.h"
 #include "event/message_window.h"
+#include "random.h"
 
 // Opens a window (sub_80E5BCC) for arguments[5] (texts per language). arguments[1] is the y position,
 // arguments[2] the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own
@@ -713,7 +714,7 @@ s8 EventBase::sub_80EA928(EventThread* thread, s32* arguments) {
 
 // Jumps to one of the arguments[0] positions after it, chosen at random (0 = don't jump).
 s8 EventBase::sub_80EA940(EventThread* thread, s32* arguments) {
-    u8* position = (u8*)arguments[sub_81DD77C(arguments[0], sub_8199F30()) + 1];
+    u8* position = (u8*)arguments[sub_81DD77C(arguments[0], genrand_int32()) + 1];
 
     if (position != NULL) {
         thread->position = position;
@@ -724,7 +725,7 @@ s8 EventBase::sub_80EA940(EventThread* thread, s32* arguments) {
 // Stores a random value below arguments[1] in the script value arguments[0].
 s8 EventBase::sub_80EA968(EventThread* thread, s32* arguments, u32* engineRegisters) {
     CommonEvent::setVariable(engineRegisters, thread->registers, 0, 0, arguments[0],
-                             sub_81DD77C(arguments[1], sub_8199F30()));
+                             sub_81DD77C(arguments[1], genrand_int32()));
     return true;
 }
 

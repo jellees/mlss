@@ -35,7 +35,7 @@ _081370EC:
 	adds r0, #0xFF
 _081370F8:
 	asrs r7, r0, #0x08
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x02
 	bl sub_81DD77C
@@ -116,7 +116,7 @@ _0813717A:
 _08137194:
 	cmp r5, #0x00
 	beq _08137282
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	adds r0, r5, #0x0
 	bl sub_81DD77C
@@ -191,7 +191,7 @@ _0813720E:
 	bgt _08137222
 	adds r6, r2, #0x0
 _08137222:
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
