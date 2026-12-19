@@ -190,7 +190,7 @@ void sub_8017E34(void) {
 
     gGameState.field_8C1 = 0;
     MultiSioMain();
-    gGameState.field_1C += 1;
+    gGameState.randomSeed += 1;
     if (gGameState.playTime < 0xFFFFFFFF) {
         gGameState.playTime += gGameState.field_889_0;
     }

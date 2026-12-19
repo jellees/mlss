@@ -45,16 +45,16 @@ unsigned long genrand_int32(void) {
         unsigned long* p = gRandom->state;
         int j;
 
-        gRandom->left = N;
+        gRandom->left = RANDOM_N;
         gRandom->next = gRandom->state;
 
-        for (j = N - M + 1; --j; p++)
-            *p = p[M] ^ TWIST(p[0], p[1]);
+        for (j = RANDOM_N - RANDOM_M + 1; --j; p++)
+            *p = p[RANDOM_M] ^ RANDOM_TWIST(p[0], p[1]);
 
-        for (j = M; --j; p++)
-            *p = p[M - N] ^ TWIST(p[0], p[1]);
+        for (j = RANDOM_M; --j; p++)
+            *p = p[RANDOM_M - RANDOM_N] ^ RANDOM_TWIST(p[0], p[1]);
 
-        *p = p[M - N] ^ TWIST(p[0], gRandom->state[0]);
+        *p = p[RANDOM_M - RANDOM_N] ^ RANDOM_TWIST(p[0], gRandom->state[0]);
     }
     y = *gRandom->next++;
 
@@ -68,11 +68,11 @@ unsigned long genrand_int32(void) {
 }
 
 /* initializes state[N] with a seed */
-void init_genrand(struct Random* random, unsigned long s) {
+void init_genrand(struct Random* random, unsigned long seed) {
     int j;
     gRandom = random;
-    gRandom->state[0] = s & 0xffffffffUL;
-    for (j = 1; j < N; j++) {
+    gRandom->state[0] = seed & 0xffffffffUL;
+    for (j = 1; j < RANDOM_N; j++) {
         gRandom->state[j] =
             (1812433253UL * (gRandom->state[j - 1] ^ (gRandom->state[j - 1] >> 30)) + j);
         /* See Knuth TAOCP Vol2. 3rd Ed. P.106 for multiplier. */

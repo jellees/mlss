@@ -511,7 +511,7 @@ FieldManager::FieldManager(u8 priority, char* label, int roomId, bool arg4, bool
     evts->parentProcess = this;
     evts->disable();
 
-    init_genrand(gGameState.random, gGameState.field_1C);
+    init_genrand(gGameState.random, gGameState.randomSeed);
     dword_3000D7C = this;
     dword_3000D78 = evts;
     BUFFER_REG_DISPCNT = 0;

@@ -76,7 +76,7 @@ struct GameState {
     struct Process* nextProcess;
     struct Process* currentProcess;
     u8 processCount;
-    u32 field_1C;
+    u32 randomSeed;
     u32 gap20;
     u32 playTime;
     struct KeyInput rawInput;
