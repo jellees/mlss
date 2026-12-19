@@ -70,6 +70,8 @@ class MarioBrosSaveError : public Process {
     void showPopup();
 };
 
+extern u16 dOptionsSaveErrorPopupSize[];
+
 extern "C" {
 #endif
 

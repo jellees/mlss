@@ -233,6 +233,51 @@
         "size": 32
     },
     {
+        "path": "system_screens/background.4bpp.png",
+        "addr": {"us": "0x083A0E94"},
+        "size": 1291,
+        "compressed": true,
+        "width": 16,
+        "num_tiles": 124,
+        "palette": "system_screens/background.pal"
+    },
+    {
+        "path": "system_screens/options_menu_tilemap.bin",
+        "addr": {"us": "0x083A13A0"},
+        "size": 2048
+    },
+    {
+        "path": "system_screens/background.pal",
+        "addr": {"us": "0x083A1BA0"},
+        "size": 480
+    },
+    {
+        "path": "system_screens/background_gbp.pal",
+        "addr": {"us": "0x083A1D80"},
+        "size": 480
+    },
+    {
+        "path": "system_screens/options_menu_sprites.4bpp.png",
+        "addr": {"us": "0x083A1F60"},
+        "size": 2333,
+        "compressed": true,
+        "width": 12,
+        "mwidth": 4,
+        "mheight": 2,
+        "palette": "system_screens/options_menu_sprites.pal",
+        "palette_banks": [[0, 0], [128, 1], [144, 0]]
+    },
+    {
+        "path": "system_screens/options_menu_sprites.pal",
+        "addr": {"us": "0x083A2880"},
+        "size": 64
+    },
+    {
+        "path": "system_screens/options_menu_sprites_gbp.pal",
+        "addr": {"us": "0x083A28C0"},
+        "size": 64
+    },
+    {
         "path": "game_boy_player/logo.gbapal",
         "addr": {"us": "0x081DD7F4"},
         "size": 512

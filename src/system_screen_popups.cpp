@@ -29,8 +29,8 @@ void SaveClearScreen::showPopup(int width, int height) {
 }
 
 void OptionsMenu::showSaveErrorPopup() {
-    u8 width = word_83A2918[0];
-    u8 height = word_83A2918[1];
+    u8 width = dOptionsSaveErrorPopupSize[0];
+    u8 height = dOptionsSaveErrorPopupSize[1];
     u8 left = 15 - width / 2;
     u8 top = 10 - height / 2;
 

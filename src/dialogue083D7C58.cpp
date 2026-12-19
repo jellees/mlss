@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dialogue083D7C58.h"
 
 // Field dialogue: the messages of each bank, all English ones first, then French, German,
 // Italian and Spanish

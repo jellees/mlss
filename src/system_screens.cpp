@@ -12,6 +12,75 @@
 #include "system_screens.h"
 #include "system_screen_popups.h"
 #include "options_menu.h"
+#include "dialogue083D7C58.h"
+
+u8 dSystemScreenBackgroundTiles[] ALIGNED(4) = {
+#include "assets/system_screens/background.4bpp.mlz.inc"
+};
+
+u8 dOptionsMenuTilemap[] ALIGNED(4) = {
+#include "assets/system_screens/options_menu_tilemap.bin.inc"
+};
+
+u16 dSystemScreenPalette[] ALIGNED(4) = {
+#include "assets/system_screens/background.gbapal.inc"
+};
+
+u16 dSystemScreenPaletteGameBoyPlayer[] ALIGNED(4) = {
+#include "assets/system_screens/background_gbp.gbapal.inc"
+};
+
+u8 dOptionsMenuSpriteTiles[] ALIGNED(4) = {
+#include "assets/system_screens/options_menu_sprites.4bpp.mlz.inc"
+};
+
+u16 dOptionsMenuSpritePalette[] ALIGNED(4) = {
+#include "assets/system_screens/options_menu_sprites.gbapal.inc"
+};
+
+u16 dOptionsMenuSpritePaletteGameBoyPlayer[] ALIGNED(4) = {
+#include "assets/system_screens/options_menu_sprites_gbp.gbapal.inc"
+};
+
+// Width and height of the info popups (Easy Sleep, Rumble Feature, Auto Sleep).
+u16 dOptionsInfoPopupSizes[] = { 20, 10, 18, 13, 20, 10 };
+
+// Text y of the two texts of each info popup.
+u16 dOptionsInfoTextY[] = { 11, 30, 13, 44, 11, 30 };
+
+u16 dOptionsSaveErrorPopupSize[] = { 16, 4 };
+
+u16 dOptionsSaveErrorTextPosition[] = { 14, 73 };
+
+char** dOptionsLabelTexts[] = {
+    dFieldDialogue0TextPointers[11], // Easy Sleep
+    dFieldDialogue0TextPointers[12], // Rumble Feature
+    dFieldDialogue0TextPointers[13], // Auto Sleep
+};
+
+// Pairs of texts of each info popup.
+char** dOptionsInfoTexts[] = {
+    dFieldDialogue0TextPointers[14], // Sleep Mode
+    dFieldDialogue0TextPointers[15], // Press SELECT + L + R to exit Easy Sleep.
+    dFieldDialogue0TextPointers[16], // Info about the Rumble Feature:
+    dFieldDialogue0TextPointers[17], // The Rumble Feature functions only with Controller Socket 1.
+    dFieldDialogue0TextPointers[18], // Auto Sleep (1 min.)
+    dFieldDialogue0TextPointers[19], // Press SELECT + L + R to exit Auto Sleep.
+};
+
+u16 dSaveClearPopupSizes[] = { 16, 5, 16, 8, 26, 6, 26, 6, 26, 6 };
+
+u16 dSaveClearTextY[] = { 72, 54, 68, 68, 68 };
+
+char** dSaveClearTexts[] = {
+    dFieldDialogue0TextPointers[8],  // Format save files?
+    dFieldDialogue0TextPointers[9],  // Erase Mario & Luigi and Mario Bros. save data?
+    dFieldDialogue0TextPointers[29], // Formatting save files...
+    dFieldDialogue0TextPointers[30], // Files have been formatted.
+    dFieldDialogue0TextPointers[33], // Formatting Error
+};
+
+u16 dMarioBrosSaveErrorPopupSize[] = { 18, 5 };
 
 // Sprite renderer of the save clear screen. Its inline update is only emitted for the vtable, as
 // weak code (linked right after this file's .text).
@@ -277,13 +346,14 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
 
     dword_3001034(0, (void*)&this->popup, 8);
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    gDecompress(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
-    gDecompress(dword_83A1F60, cgdw);
-    CpuFastSet(cgdw, (void*)0x6010000, (getDecompressedSize(dword_83A1F60) >> 2) & 0x1FFFFF);
+    gDecompress(dSystemScreenBackgroundTiles, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000,
+               (getDecompressedSize(dSystemScreenBackgroundTiles) >> 2) & 0x1FFFFF);
+    gDecompress(dOptionsMenuSpriteTiles, cgdw);
+    CpuFastSet(cgdw, (void*)0x6010000, (getDecompressedSize(dOptionsMenuSpriteTiles) >> 2) & 0x1FFFFF);
 
     // Set background map.
-    CpuFastSet(dword_83A13A0, cgdw, 512);
+    CpuFastSet(dOptionsMenuTilemap, cgdw, 512);
     v10 = &cgdw[192];
     v11 = 3;
     while (v11 != 0) {
@@ -323,11 +393,11 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
     this->sprite->yPosition = 55;
 
     if (gGameState.isGameBoyPlayer == false) {
-        CpuFastSet(off_83A2880, (void*)0x2000280, 16);
-        CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
+        CpuFastSet(dOptionsMenuSpritePalette, (void*)0x2000280, 16);
+        CpuFastSet(dSystemScreenPalette, (void*)0x2000080, 120);
     } else {
-        CpuFastSet(off_83A28C0, (void*)0x2000280, 16);
-        CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);
+        CpuFastSet(dOptionsMenuSpritePaletteGameBoyPlayer, (void*)0x2000280, 16);
+        CpuFastSet(dSystemScreenPaletteGameBoyPlayer, (void*)0x2000080, 120);
     }
 
     gGameState.field_0 = 0xFFFF;
@@ -441,7 +511,7 @@ void OptionsMenu::update() {
                     if ((this->options_4 ^ OPTION_FLAGS_EASY_SLEEP) & OPTION_FLAGS_EASY_SLEEP) {
                         if (gGameState.rawInput.pressed & DPAD_LEFT) {
                             this->options_4 |= OPTION_FLAGS_EASY_SLEEP;
-                            showInfoPopup(word_83A2900[0], word_83A2900[1]);
+                            showInfoPopup(dOptionsInfoPopupSizes[0], dOptionsInfoPopupSizes[1]);
                             play_sfx_80195B4(95, -1);
                             this->state = OPTS_STATE_EASY_SLEEP_CONFIRMATION;
                         }
@@ -458,7 +528,7 @@ void OptionsMenu::update() {
                         if (!(this->options_4 & OPTION_FLAGS_RUMBLE_FEATURE)) {
                             if (gGameState.rawInput.pressed & DPAD_LEFT) {
                                 this->options_4 |= OPTION_FLAGS_RUMBLE_FEATURE;
-                                showInfoPopup(word_83A2900[2], word_83A2900[3]);
+                                showInfoPopup(dOptionsInfoPopupSizes[2], dOptionsInfoPopupSizes[3]);
                                 play_sfx_80195B4(95, -1);
                                 this->state = OPTS_STATE_RUMBLE_FEATURE_CONFIRMATION;
                             }
@@ -476,7 +546,7 @@ void OptionsMenu::update() {
                     if (!(this->options_4 & OPTION_FLAGS_AUTO_FEATURE)) {
                         if (gGameState.rawInput.pressed & DPAD_LEFT) {
                             this->options_4 |= OPTION_FLAGS_AUTO_FEATURE;
-                            showInfoPopup(word_83A2900[4], word_83A2900[5]);
+                            showInfoPopup(dOptionsInfoPopupSizes[4], dOptionsInfoPopupSizes[5]);
                             play_sfx_80195B4(95, -1);
                             this->state = OPTS_STATE_AUTO_SLEEP_CONFIRMATION;
                         }
@@ -636,7 +706,7 @@ void OptionsMenu::drawLabels(int a2) {
         } else {
             sub_8199D78(this->bbwi, this->field_28, 32, 4, 0, 0, 1, 2, 5, 0);
         }
-        sub_8199D5C(this->bbwi, 0, 16 * i + 2, *off_83A2920[i] + 2);
+        sub_8199D5C(this->bbwi, 0, 16 * i + 2, (int)*dOptionsLabelTexts[i] + 2);
         do {
             u8* v5 = this->bbwi->field_8;
             if (v5[0] == 255 && v5[1] == 11 && v5[2] == 1) {
@@ -683,13 +753,13 @@ void OptionsMenu::drawInfoMessages(int a1) {
 
         j = i / 2;
         zero = 0;
-        text0 = *off_83A292C[j * 2];
+        text0 = (int)*dOptionsInfoTexts[j * 2];
         k = j * 2 + 1;
-        text1 = *off_83A292C[k];
-        width = word_83A2900[j * 2] - 4;
-        hp = &word_83A2900[k];
-        y0 = word_83A290C[j * 2];
-        y1 = word_83A290C[k];
+        text1 = (int)*dOptionsInfoTexts[k];
+        width = dOptionsInfoPopupSizes[j * 2] - 4;
+        hp = &dOptionsInfoPopupSizes[k];
+        y0 = dOptionsInfoTextY[j * 2];
+        y1 = dOptionsInfoTextY[k];
         yOff = 80 - (s16)*hp * 4;
         odd = ((s16)width & 1) ? 4 : 0;
         even = (u16)(i ^ 1) & 1;
@@ -748,10 +818,11 @@ void OptionsMenu::drawSaveError() {
     dword_3001034(0, (void*)this->bwsw, 0x500);
 
     zero = 0;
-    width = word_83A2918[0];
-    yPos = word_83A291C[1];
-    text = dword_84E8B18;
-    sub_8199D78(this->bbwi, this->field_2C, (s16)width, (u8)word_83A291C[0], zero, zero, 1, 2, 5, 3);
+    width = dOptionsSaveErrorPopupSize[0];
+    yPos = dOptionsSaveErrorTextPosition[1];
+    text = (int)*dFieldDialogue0TextPointers[32];
+    sub_8199D78(this->bbwi, this->field_2C, (s16)width, (u8)dOptionsSaveErrorTextPosition[0], zero,
+                zero, 1, 2, 5, 3);
     sub_8199D5C(this->bbwi, 0, yPos + 1, text + 2);
     do {
         u8* v5 = this->bbwi->field_8;
@@ -878,8 +949,9 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
     this->winw = (int*)operator new[](0x800, 1, "WINW", 0);
 
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    gDecompress(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
+    gDecompress(dSystemScreenBackgroundTiles, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000,
+               (getDecompressedSize(dSystemScreenBackgroundTiles) >> 2) & 0x1FFFFF);
     if (cgdw) {
         operator delete[](cgdw);
     }
@@ -903,9 +975,9 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
     this->sprite->yPosition = 90;
 
     if (gGameState.isGameBoyPlayer == false) {
-        CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
+        CpuFastSet(dSystemScreenPalette, (void*)0x2000080, 120);
     } else {
-        CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);
+        CpuFastSet(dSystemScreenPaletteGameBoyPlayer, (void*)0x2000080, 120);
     }
     BUFFER_REG_SOUNDCNT_L = 0x7FFF;
     gGameState.field_2 = 0xFFFF;
@@ -930,9 +1002,9 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
         int row;
         int column;
 
-        textY = word_83A2958[k];
-        width = word_83A2944[k * 2];
-        text = *off_83A2964[k];
+        textY = dSaveClearTextY[k];
+        width = dSaveClearPopupSizes[k * 2];
+        text = (int)*dSaveClearTexts[k];
         strw[0] = 0xFF;
         strw[1] = 0x35;
         CpuSet((void*)(text + 2), strw + 2, 0x7F);
@@ -971,7 +1043,7 @@ SaveClearScreen::SaveClearScreen(u8 priority, char* label) : Process(priority, l
     BUFFER_REG_BG2HOFS = 0;
     BUFFER_REG_BG2VOFS = 0;
 
-    showPopup(word_83A2944[0], word_83A2944[1]);
+    showPopup(dSaveClearPopupSizes[0], dSaveClearPopupSizes[1]);
 
     BUFFER_REG_BLDCNT = 191;
     BUFFER_REG_BLDY = 0;
@@ -1017,7 +1089,7 @@ void SaveClearScreen::update() {
                         sub_8018218(this->field_24 + 0x3C00, (void*)0x6004020, 0x3C00, 0, 32);
                         sub_8018218(this->bwsw + 0x400, (void*)0x6002000, 0x800, 0, 32);
                         this->field_1C_0 = 1;
-                        showPopup(word_83A2944[2], word_83A2944[3]);
+                        showPopup(dSaveClearPopupSizes[2], dSaveClearPopupSizes[3]);
                         this->sprite->yPosition = 98;
                         this->state = 1;
                     }
@@ -1048,7 +1120,7 @@ void SaveClearScreen::update() {
                 }
                 if (this->popup.zoomFrame == 0) {
                     if (this->popup.isClosing) {
-                        showPopup(word_83A2944[4], word_83A2944[5]);
+                        showPopup(dSaveClearPopupSizes[4], dSaveClearPopupSizes[5]);
                         off_839EC80[0x4A] |= 0x10;
                         sprite_hide(this->sprite);
                         this->state = 2;
@@ -1180,16 +1252,17 @@ MarioBrosSaveError::MarioBrosSaveError(u8 priority, char* label) : Process(prior
     this->winw = (int*)operator new[](0x800, 1, "WINW", 0);
 
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
-    gDecompress(dword_83A0E94, cgdw);
-    CpuFastSet(cgdw, (void*)0x6000000, (getDecompressedSize(dword_83A0E94) >> 2) & 0x1FFFFF);
+    gDecompress(dSystemScreenBackgroundTiles, cgdw);
+    CpuFastSet(cgdw, (void*)0x6000000,
+               (getDecompressedSize(dSystemScreenBackgroundTiles) >> 2) & 0x1FFFFF);
     if (cgdw) {
         operator delete[](cgdw);
     }
 
     if (gGameState.isGameBoyPlayer == false) {
-        CpuFastSet(dword_83A1BA0, (void*)0x2000080, 120);
+        CpuFastSet(dSystemScreenPalette, (void*)0x2000080, 120);
     } else {
-        CpuFastSet(dword_83A1D80, (void*)0x2000080, 120);
+        CpuFastSet(dSystemScreenPaletteGameBoyPlayer, (void*)0x2000080, 120);
     }
 
     BUFFER_REG_SOUNDCNT_L = 0x7FFF;
@@ -1205,8 +1278,8 @@ MarioBrosSaveError::MarioBrosSaveError(u8 priority, char* label) : Process(prior
     zero = 0;
     CpuFastSet((void*)&zero, (void*)0x6004000, 0x1000008);
 
-    text = dword_84E8A28;
-    width = word_83A2978[0];
+    text = (int)*dFieldDialogue0TextPointers[20];
+    width = dMarioBrosSaveErrorPopupSize[0];
     sub_8199D78(this->bbwi, this->field_24, width, 0, 0, 0, 1, 2, 5, 0);
     sub_8199D5C(this->bbwi, 0, 72, text + 2);
     do {
@@ -1267,8 +1340,8 @@ void MarioBrosSaveError::update() {
 }
 
 void MarioBrosSaveError::showPopup() {
-    u8 width = word_83A2978[0];
-    u8 height = word_83A2978[1];
+    u8 width = dMarioBrosSaveErrorPopupSize[0];
+    u8 height = dMarioBrosSaveErrorPopupSize[1];
     u8 left = 15 - width / 2;
     u8 top = 10 - height / 2;
 
