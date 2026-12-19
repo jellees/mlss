@@ -1,7 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "heap.h"
-#include "game_mode.h" 
+#include "game_mode.h"
 #include "text08018E24.h"
 
 extern "C" {
