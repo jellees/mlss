@@ -826,6 +826,8 @@ u8 sub_80FB6D4(u16 roomId, u8* arg1, void* object);
 void sub_80FB448(u8 arg0, void* owner, void* object);
 // Writes a brother index (enum Brother) to brother; returns 0 without writing it.
 u8 sub_80FBD44(struct FieldManager* fieldManager, u8* brother);
+u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, u16 arg3, u16 arg4);
+u8 sub_80FBDE0(s16* bounds, struct FieldObject* object, s16 maxZ, s16 minZ);
 void sub_80FC1F8(void);
 void sub_801BD30(void);
 void sub_801BC40(struct struc_3000D44*, u16, u8);

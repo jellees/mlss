@@ -1767,3 +1767,65 @@ void sub_8139D44(s16* values, FieldObject* object, u16 flags, u16 offset) {
         values[4] = data[1] * 16;
     }
 }
+
+s8 sub_8139E88(FieldManager* fieldManager, FieldObject* object, int margin) {
+    s16 bounds[8];
+    s16* data = (s16*)object->script.field_158[1];
+    s8 result = -1;
+
+    bounds[0] = *data++ * 16 - margin;
+    bounds[3] = *data++ * 16 - margin;
+    bounds[1] = *data * 16 + margin;
+    bounds[2] = data[1] * 16 + margin;
+
+    if (sub_80FBDE0(bounds, fieldManager->objects[0], 0x7FFF, 0)) {
+        result = 0;
+    }
+    if (sub_80FBDE0(bounds, fieldManager->objects[1], 0x7FFF, 0)) {
+        if (result == 0) {
+            result = 2;
+        } else {
+            result = 1;
+        }
+    }
+    return result;
+}
+
+s8 sub_8139F08(FieldManager* fieldManager, FieldObject* object, int margin) {
+    s16 bounds[8];
+    s8 result = sub_8139E88(fieldManager, object, margin);
+
+    if (result == -1) {
+        return -1;
+    }
+    if (result == 0) {
+        if (object->z != fieldManager->objects[0]->z) {
+            return -1;
+        }
+    } else if (result == 1) {
+        if (object->z != fieldManager->objects[1]->z) {
+            return -1;
+        }
+    } else if (result == 2) {
+        if (object->z != fieldManager->objects[0]->z && object->z != fieldManager->objects[1]->z) {
+            return -1;
+        }
+    }
+
+    result = -1;
+    sub_8139BB0(bounds, object, 0x28, 8);
+    bounds[0] = -bounds[0];
+    bounds[3] = -bounds[3];
+
+    if (sub_80FBB50(bounds, object, fieldManager->objects[0], 0, 0)) {
+        result = 0;
+    }
+    if (sub_80FBB50(bounds, object, fieldManager->objects[1], 0, 0)) {
+        if (result == 0) {
+            result = 2;
+        } else {
+            result = 1;
+        }
+    }
+    return result;
+}

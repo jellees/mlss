@@ -123,7 +123,8 @@ void sub_8139AA0(FieldMonster* monster);
 void sub_8139BB0(s16* values, FieldObject* object, u16 flags, u16 offset);
 void sub_8139CAC(s16* values, FieldObject* object, u16 flags, u16 offset);
 void sub_8139D44(s16* values, FieldObject* object, u16 flags, u16 offset);
-s8 sub_8139F08(FieldManager* fieldManager, FieldObject* object, u8 arg2);
+s8 sub_8139E88(FieldManager* fieldManager, FieldObject* object, int margin);
+s8 sub_8139F08(FieldManager* fieldManager, FieldObject* object, int margin);
 u8 sub_813A5C8(FieldObject* object, u16 distance, s16 arg2);
 u8 sub_813B564(FieldObject* object);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
