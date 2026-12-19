@@ -278,13 +278,6 @@ u8 S_MP::sub_8057C9C(s16 x, s16 y) {
     return edges;
 }
 
-// https://decomp.me/scratch/TODO
-// Only differs in case -5: agbcp expands `field_579 = 1` as (x & 0) | 1 and CSE reuses that 0 for
-// the job's status/field_C, so it lives across the sub_8059F80 call in r5. The original
-// rematerializes it (movs r3, #0) after the call.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/update__4S_MP.s\"");
-#else
 void S_MP::update() {
     u8* archive = (u8*)dword_86527F4;
     u32* offsets = dword_86527F4;
@@ -293,10 +286,15 @@ void S_MP::update() {
     field_599 = 0;
 
     switch (field_1C) {
-        case -5:
-            field_579 = 1;
+        case -5: {
+            //! Possible fake match: a plain `field_579 = 1` is a read-modify-write whose 0 mask CSE
+            //! keeps for the job status across the call, and without the status local the zero is
+            //! loaded after the job address.
+            u8* flag = &field_579;
+            *flag = 1;
             sub_8059F80();
-            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            DecompressJobStatus status = DECOMPRESS_JOB_DONE;
+            stru_3000DC0.status = status;
             if (byte_83AAA6C[index * 4] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4]];
                 stru_3000DC0.dest = cmpw;
@@ -305,6 +303,7 @@ void S_MP::update() {
             }
             field_1C++;
             break;
+        }
 
         case -4:
             if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
@@ -377,4 +376,3 @@ void S_MP::update() {
         field_579 = 0;
     }
 }
-#endif
