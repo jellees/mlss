@@ -159,7 +159,7 @@ sub_80514C4:
 	movs r0, #0x80
 	lsls r0, r0, #0x01
 	adds r5, r6, r0
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x02
 	bl sub_81DD77C
@@ -169,7 +169,7 @@ sub_80514C4:
 	adds r1, r6, r2
 	adds r1, r1, r0
 	ldrh r4, [r1, #0x00]
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C
@@ -254,7 +254,7 @@ sub_805155C:
 _08051594:
 	cmp r6, #0x00
 	bne _080515CC
-	bl sub_8199F30
+	bl genrand_int32__Fv
 	adds r1, r0, #0x0
 	movs r0, #0x04
 	bl sub_81DD77C

@@ -39,6 +39,9 @@ struct struc_3000FC8;
 struct struc_3000FCC;
 struct struc_3000FCCEntry;
 
+// Defined in src/random.h
+struct Random;
+
 // Button input state, updated each frame by sub_8018920. GameState has the raw keys (rawInput) and the
 // keys the game sees (input: rawInput with disabled keys masked out and script-forced keys added,
 // sub_8018818).
@@ -73,7 +76,7 @@ struct GameState {
     struct Process* nextProcess;
     struct Process* currentProcess;
     u8 processCount;
-    u32 field_1C;
+    u32 randomSeed;
     u32 gap20;
     u32 playTime;
     struct KeyInput rawInput;
@@ -125,7 +128,7 @@ struct GameState {
     void (*vBlankFunc)();
     void (*field_8C8)();
     void (*field_8CC)();
-    void *field_8D0;
+    struct Random *random;
 };
 
 // RoomHeader::flags
@@ -734,7 +737,6 @@ void sub_80F0000(struct EVTS*);
 u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-u32 sub_8199F30(void);     // Random number
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
 s8 script_enable_flag_2(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
@@ -817,7 +819,6 @@ s8 sub_80F1C0C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C34(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1CF8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C7C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*, u8, u8);
-void sub_819A138(void*, u32);
 void sub_805A0EC(struct Process*, int, u16*, u16*);
 void sub_805C73C(struct Process*, u32);
 void sub_805CCC0(void*, u32);
