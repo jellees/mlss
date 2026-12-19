@@ -12,6 +12,7 @@
 #include "multiplayer_serial.h"
 #include "title_screen.h"
 #include "options_menu.h"
+#include "text08018E24.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5

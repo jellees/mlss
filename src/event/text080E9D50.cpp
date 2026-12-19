@@ -10,6 +10,7 @@
 #include "event/field_event_script.h"
 #include "event/message_window.h"
 #include "random.h"
+#include "text08018E24.h"
 
 // Opens a window (sub_80E5BCC) for arguments[5] (texts per language). arguments[1] is the y position,
 // arguments[2] the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own

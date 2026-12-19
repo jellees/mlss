@@ -16,6 +16,7 @@
 #include "assets/localization/item_text.h"
 #include "assets/localization/menu_text.h"
 #include "random.h"
+#include "text08018E24.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 #define IWRAM_DIV(a, b)                                                                                \

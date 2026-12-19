@@ -8,6 +8,7 @@
 #include "process.h"
 #include "sign.h"
 #include "text080575C8.h"
+#include "text08018E24.h"
 
 // Rooms with a sign and the map it shows, ended by room 0xFFFF
 struct SignMapEntry dSignMaps[] = {

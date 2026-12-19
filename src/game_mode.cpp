@@ -7,6 +7,7 @@
 #include "game_mode.h"
 #include "system_screens.h"
 #include "title_screen.h"
+#include "text08018E24.h"
 
 inline void GameMode::setBuzzerKeys(u16 mask) {
     gBuzzerKeys = mask;
