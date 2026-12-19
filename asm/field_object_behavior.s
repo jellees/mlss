@@ -43395,4 +43395,4 @@ off_83C9FC0:
 	.4byte sub_813C3C8
 	.4byte sub_813C394
 	.4byte sub_813C368
-	.4byte sub_8051608
+	.4byte sub_8051608__FP12FieldManagerP11FieldObject

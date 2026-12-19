@@ -117,3 +117,4 @@ stru_83A78D4 = 0x083A78D4;
 dword_821F808 = 0x0821F808;
 _vt.4FMDR = 0x08CDBDD8;
 _vt.10FieldBlock = 0x08CDC068;
+_vt.17FieldSpriteLayout = 0x08CDC108;

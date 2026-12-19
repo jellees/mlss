@@ -20,4 +20,12 @@ extern struct Random* gRandom;
 unsigned long genrand_int32(void);
 void init_genrand(struct Random* random, unsigned long seed);
 
+// Random value below max. Inlined in sub_80514C4 (twice) and sub_805155C (field_sprite_layout.cpp),
+// sub_81368AC (twice), sub_8136A84, sub_8136C3C, sub_8136D00, sub_8136EFC, sub_81370C4 (twice),
+// sub_813729C, sub_8137440 (three times), sub_8137550 (three times), sub_813774C (four times),
+// sub_81386C0, sub_81390AC, sub_8139614, sub_8139758 and sub_813980C.
+static inline u32 sub_81368C4(u32 max) {
+    return sub_81DD77C(max, genrand_int32());
+}
+
 #endif

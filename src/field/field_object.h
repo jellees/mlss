@@ -54,6 +54,8 @@ typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class Fie
 struct FieldObjectBehaviorHandlers {
     FieldObjectBehaviorHandler field_0; // Called each frame
     FieldObjectBehaviorHandler field_4;
+    u8 pad_8[0x4];
+    FieldObjectBehaviorHandler field_C; // Set by sub_8136C3C, sub_8139758 and sub_805155C
 };
 
 // Behavior parameters and work area of an object's script (FieldObjectEvent::field_A8). The callbacks
@@ -142,8 +144,6 @@ struct FieldObjectEvent : EventThread {
     void (*behavior)(FieldManager* fieldManager, class FieldObject* object);
     void (*field_144)(FieldManager* fieldManager, class FieldObject* object);
     struct FieldObjectBehaviorHandlers handlers;
-    u8 pad_150[0x4];
-    FieldObjectBehaviorHandler field_154; // Set by sub_8136C3C and sub_8139758
 
     s32 field_158[2]; // Set by sub_80EE4CC
     s16 field_160;    // Target x, y and z in pixels (sub_81368AC)

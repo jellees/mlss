@@ -9,13 +9,6 @@
 #include "field_object_behavior.h"
 #include "random.h"
 
-// Inlined in sub_81368AC (twice), sub_8136A84, sub_8136C3C, sub_8136D00, sub_8136EFC, sub_81370C4
-// (twice), sub_813729C, sub_8137440 (three times), sub_8137550 (three times), sub_813774C (four times),
-// sub_81386C0, sub_81390AC, sub_8139614, sub_8139758 and sub_813980C.
-static inline u32 sub_81368C4(u32 max) {
-    return sub_81DD77C(max, genrand_int32());
-}
-
 void sub_81368AC(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEvent* script = &object->script;
@@ -147,7 +140,7 @@ void sub_8136C3C(FieldManager* fieldManager, FieldObject* object,
     object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
     if (object->script.field_17A) {
         handlers->field_0 = sub_813B1A4;
-        object->script.field_154 = sub_81392CC;
+        object->script.handlers.field_C = sub_81392CC;
         object->script.field_17E_1 = 1;
         object->script.field_17E_0 = 0;
     } else {
@@ -165,7 +158,7 @@ void sub_8136D00(FieldManager* fieldManager, FieldObject* object,
     object->script.field_17E_0 = 0;
     if (object->script.field_17A) {
         handlers->field_0 = sub_813B1E8;
-        object->script.field_154 = handlers->field_4;
+        object->script.handlers.field_C = handlers->field_4;
     } else {
         object->script.field_17E_1 = 0;
         object->script.field_17E_0 = 1;
@@ -1292,7 +1285,7 @@ void sub_8139104(FieldManager* fieldManager, FieldObject* object,
     if (script->field_17A == 0) {
         script->field_17E_0 = 1;
         script->field_17E_1 = 0;
-        handlers->field_0 = other->script.field_154;
+        handlers->field_0 = other->script.handlers.field_C;
         handlers->field_0(fieldManager, object, handlers);
     }
 }
@@ -1304,7 +1297,7 @@ void sub_813915C(FieldManager* fieldManager, FieldObject* object,
     if (--other->script.field_17A == 0) {
         object->script.field_17E_0 = 1;
         object->script.field_17E_1 = 0;
-        handlers->field_0 = other->script.field_154;
+        handlers->field_0 = other->script.handlers.field_C;
     }
 }
 
@@ -1528,7 +1521,7 @@ void sub_8139758(FieldManager* fieldManager, FieldObject* object,
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         if (object->script.field_17A) {
             handlers->field_0 = sub_813B1E8;
-            object->script.field_154 = handlers->field_4;
+            object->script.handlers.field_C = handlers->field_4;
         } else {
             handlers->field_0 = handlers->field_4;
             object->script.field_17E_1 = 0;
@@ -1553,7 +1546,7 @@ void sub_813980C(FieldManager* fieldManager, FieldObject* object,
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         if (object->script.field_17A) {
             handlers->field_0 = sub_813B1E8;
-            object->script.field_154 = handlers->field_4;
+            object->script.handlers.field_C = handlers->field_4;
         } else {
             handlers->field_0 = handlers->field_4;
             object->script.field_17E_1 = 0;
@@ -1585,7 +1578,7 @@ void sub_81398FC(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
     object->script.handlers.field_0 = sub_8139508;
     object->script.handlers.field_4 = sub_8139508;
-    object->script.field_154 = sub_81396D8;
+    object->script.handlers.field_C = sub_81396D8;
     object->script.behavior(fieldManager, object);
 }
 
@@ -1605,7 +1598,7 @@ void sub_8139988(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_81396A8;
     object->script.handlers.field_0 = sub_813967C;
     object->script.handlers.field_4 = sub_813967C;
-    object->script.field_154 = sub_813967C;
+    object->script.handlers.field_C = sub_813967C;
     object->script.behavior(fieldManager, object);
 }
 
@@ -1613,7 +1606,7 @@ void sub_81399C4(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
     object->script.handlers.field_0 = sub_8139708;
     object->script.handlers.field_4 = sub_8139708;
-    object->script.field_154 = sub_81396D8;
+    object->script.handlers.field_C = sub_81396D8;
     object->script.behavior(fieldManager, object);
 }
 
