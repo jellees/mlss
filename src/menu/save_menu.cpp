@@ -1100,9 +1100,6 @@ void SaveMenu::sub_8129C98() {
     IWRAM_COPY(this->field_C8, (void*)0x600D000, 0x800);
 }
 
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_812A42C.s\"");
-#else
 void SaveMenu::sub_812A42C() {
     switch (this->field_B8) {
         case 1:
@@ -1179,21 +1176,30 @@ void SaveMenu::sub_812A42C() {
             this->field_40->yPosition = 0x88;
             this->field_40->paused = false;
             break;
-        case 6:
-            if (this->field_40->animationTicks)
-                ;
-            if (this->field_B0 & 2) {
-                if (this->field_B6 + 0x20 < this->field_40->xPosition) {
-                    this->field_40->xPosition--;
+        case 6: {
+            Sprite* sprite = this->field_40;
+            //! Possible fake match: a one-element array keeps flags a byte register (QImode), not a
+            //! promoted int, so regmove leaves `flags[0] & 4` alone.
+            u8 flags[1];
+            // Identical branches: cross-jumping merges them after reload and leaves the dead
+            // animationTicks load in the original.
+            if (sprite->animationTicks) {
+                flags[0] = this->field_B0;
+            } else {
+                flags[0] = this->field_B0;
+            }
+            if (flags[0] & 2) {
+                if (this->field_B6 + 0x20 < sprite->xPosition) {
+                    sprite->xPosition--;
                     BUFFER_REG_WIN0H = (this->field_40->xPosition << 8) | (this->field_B4 + 0x20);
-                } else if (this->field_40->xPosition <= this->field_B6 + 0x20) {
+                } else if (sprite->xPosition <= this->field_B6 + 0x20) {
                     this->field_B8 = 7;
                     this->field_40->xPosition = this->field_B6 + 0x20;
                     this->field_40->paused = true;
                 }
-            } else if (this->field_B0 & 4) {
-                if (this->field_40->xPosition > 0x20) {
-                    this->field_40->xPosition--;
+            } else if (flags[0] & 4) {
+                if (sprite->xPosition > 0x20) {
+                    sprite->xPosition--;
                     BUFFER_REG_WIN0H = (this->field_40->xPosition << 8) | (this->field_B4 + 0x20);
                 } else {
                     this->field_B8 = 7;
@@ -1202,6 +1208,7 @@ void SaveMenu::sub_812A42C() {
                 }
             }
             break;
+        }
         case 7:
             if (this->field_40->yPosition < 0xC0) {
                 this->field_40->yPosition += 4;
@@ -1236,7 +1243,6 @@ void SaveMenu::sub_812A42C() {
             break;
     }
 }
-#endif
 
 void SaveMenuRenderer::update() {
     SaveMenu* menu = (SaveMenu*)parentProcess;
