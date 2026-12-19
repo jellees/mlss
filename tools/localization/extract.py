@@ -122,5 +122,5 @@ class TextExtractor:
         for code, rows in zip(self.localization.language_codes, texts):
             with open(self.csv_path(output, code), "w", newline="", encoding="utf-8") as f:
                 writer = csv.writer(f, lineterminator="\n")
-                writer.writerow(["key"] + table.columns)
-                writer.writerows([key] + row for key, row in zip(keys, rows))
+                lines = [["key"] + table.columns] + [[key] + row for key, row in zip(keys, rows)]
+                writer.writerows(zip(*lines) if table.transpose else lines)

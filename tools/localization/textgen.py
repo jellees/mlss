@@ -63,8 +63,13 @@ def read_table(localization: Localization, table: Table) -> tuple:
         path = csv_path(localization, table, code)
         with open(path, newline="", encoding="utf-8") as f:
             rows = list(csv.reader(f))
+        if table.transpose:
+            if len({len(row) for row in rows}) > 1:
+                sys.exit(f"{path}: every line must have the same number of cells")
+            rows = [list(row) for row in zip(*rows)]
         if not rows or rows[0] != header:
-            sys.exit(f"{path}: the header must be {header}")
+            sys.exit(f"{path}: the {'first column' if table.transpose else 'header'} must be"
+                     f" {header}")
         rows = rows[1:]
         for number, row in enumerate(rows, 2):
             if len(row) != len(header):

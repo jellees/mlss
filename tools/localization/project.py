@@ -13,6 +13,8 @@
                     dialogue        true for a dialogue bank (with a column): each message is its
                                     own array and the row table goes to <name>.table.inc; every
                                     message starts with the {BOX w h} header
+                    transpose       true to store the table with a line per column and the keys
+                                    in the header, for tables with few rows and many columns
 """
 
 import json
@@ -40,6 +42,7 @@ class Table:
     type: Type | None
     pointers: bool
     dialogue: bool
+    transpose: bool
 
 
 def read_type(name: str, members) -> Type:
@@ -56,7 +59,7 @@ def read_table(name: str, options: dict, types: dict) -> Table:
     def error(message: str):
         sys.exit(f"{PATH}: table {name}: {message}")
 
-    unknown = set(options) - {"type", "column", "pointers", "dialogue"}
+    unknown = set(options) - {"type", "column", "pointers", "dialogue", "transpose"}
     if unknown:
         error(f"unknown options {sorted(unknown)}")
     if ("type" in options) == ("column" in options):
@@ -67,7 +70,8 @@ def read_table(name: str, options: dict, types: dict) -> Table:
         error("a dialogue bank has no type and no pointers option")
     row_type = types.get(options.get("type"))
     return Table(name, row_type.columns if row_type else [options["column"]], row_type,
-                 options.get("pointers", True), options.get("dialogue", False))
+                 options.get("pointers", True), options.get("dialogue", False),
+                 options.get("transpose", False))
 
 
 class Localization:
