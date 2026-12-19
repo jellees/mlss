@@ -15,17 +15,19 @@ import re
 COMMAND = 0xFF
 # FF commands followed by an argument byte
 COMMANDS_WITH_ARGUMENT = {0x01} | set(range(0x0B, 0x12))
-# Named FF commands
-COMMAND_NAMES = {0x00: "NEWLINE"}
-COMMAND_CODES = {name: code for code, name in COMMAND_NAMES.items()}
+NAMES = {b"\xff\x00": "NEWLINE"}
+CODES = {name: code for code, name in NAMES.items()}
 
-TOKEN = re.compile(r"\\(.)|\{([^}]*)\}|([^\\{])", re.S)
+TOKEN = re.compile(r"\\(?P<escaped>.)|\{(?P<markup>[^}]*)\}|(?P<char>[^\\{])|(?P<error>.)", re.S)
 HEX_BYTE = re.compile(r"[0-9A-Fa-f]{1,2}$")
 
 
-def is_plain(byte: int) -> bool:
-    """Bytes written as the character itself."""
-    return 0x20 <= byte <= 0x7E and byte not in (0x5C, 0x7B) or byte >= 0xA0
+def length(data: bytes, i: int) -> int:
+    """Length of the character at data[i]: an FF command is 2 bytes, or 3 with its argument byte
+    (which can be 00)."""
+    if data[i] != COMMAND or i + 1 == len(data):
+        return 1
+    return 3 if data[i + 1] in COMMANDS_WITH_ARGUMENT else 2
 
 
 def decode(data: bytes, header: bool = False) -> str:
@@ -38,23 +40,18 @@ def decode(data: bytes, header: bool = False) -> str:
         out.append(f"{{BOX {data[0]} {data[1]}}}")
         i = 2
     while i < len(data):
-        byte = data[i]
-        i += 1
-        if byte == COMMAND and i < len(data):
-            code = data[i]
-            i += 1
-            if code in COMMAND_NAMES:
-                out.append(f"{{{COMMAND_NAMES[code]}}}")
-            elif code in COMMANDS_WITH_ARGUMENT and i < len(data):
-                out.append(f"{{FF {code:02X} {data[i]:02X}}}")
-                i += 1
-            else:
-                out.append(f"{{FF {code:02X}}}")
+        character = data[i:i + length(data, i)]
+        i += len(character)
+        byte = character[0]
+        if character in NAMES:
+            out.append(f"{{{NAMES[character]}}}")
+        elif len(character) > 1:
+            out.append(f"{{{' '.join(f'{part:02X}' for part in character)}}}")
         elif byte == 0:
             out.append("{0}")
-        elif byte in (0x5C, 0x7B):
+        elif byte in b"\\{":
             out.append("\\" + chr(byte))
-        elif is_plain(byte):
+        elif 0x20 <= byte <= 0x7E or byte >= 0xA0:
             out.append(chr(byte))
         else:
             out.append(f"{{{byte:02X}}}")
@@ -64,40 +61,24 @@ def decode(data: bytes, header: bool = False) -> str:
 def encode(text: str) -> bytes:
     """Encodes one text, without adding a terminating 00 byte."""
     out = bytearray()
-    position = 0
     for match in TOKEN.finditer(text):
-        if match.start() != position:
-            raise ValueError(f"can't parse {text!r} at {position}")
-        position = match.end()
-        escaped, markup, char = match.groups()
-        if escaped is not None or char is not None:
-            code = ord(escaped if escaped is not None else char)
-            if code > 0xFF:
-                raise ValueError(f"{text!r}: character {chr(code)!r} is not in the font")
-            out.append(code)
+        kind, value = match.lastgroup, match[match.lastgroup]
+        if kind == "error":
+            raise ValueError(f"{text!r}: unexpected {value!r} at {match.start()}")
+        if kind != "markup":
+            if ord(value) > 0xFF:
+                raise ValueError(f"{text!r}: character {value!r} is not in the font")
+            out.append(ord(value))
             continue
-        words = markup.split()
-        if not words:
-            raise ValueError(f"{text!r}: empty {{}}")
-        name, args = words[0], words[1:]
-        if name == "BOX":
-            if out or len(args) != 2:
+        words = value.split()
+        if words[:1] == ["BOX"]:
+            if out or len(words) != 3:
                 raise ValueError(f"{text!r}: {{BOX w h}} must start the text")
-            out += bytes(int(arg) for arg in args)
-        elif name in COMMAND_CODES and not args:
-            out += bytes((COMMAND, COMMAND_CODES[name]))
-        elif all(HEX_BYTE.match(word) for word in words):
+            out += bytes(int(word) for word in words[1:])
+        elif len(words) == 1 and words[0] in CODES:
+            out += CODES[words[0]]
+        elif words and all(HEX_BYTE.match(word) for word in words):
             out += bytes(int(word, 16) for word in words)
         else:
-            raise ValueError(f"{text!r}: unknown markup {{{markup}}}")
-    if position != len(text):
-        raise ValueError(f"can't parse {text!r} at {position}")
+            raise ValueError(f"{text!r}: unknown markup {{{value}}}")
     return bytes(out)
-
-
-def length(data: bytes, i: int) -> int:
-    """Length of the character at data[i]: an FF command is 2 bytes, or 3 with its argument byte
-    (which can be 00)."""
-    if data[i] != COMMAND:
-        return 1
-    return 3 if data[i + 1] in COMMANDS_WITH_ARGUMENT else 2

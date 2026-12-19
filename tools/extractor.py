@@ -60,26 +60,6 @@ SAMPLE_SUFFIX = ".wav"
 SAMPLE_FLAG_LOOP = 0x40000000
 
 
-def read_entry(rom: bytes, entry: dict, region: str) -> bytes | None:
-    addr = entry["addr"].get(region)
-    if addr is None:
-        return None
-
-    count = entry.get("count", 1)
-    if isinstance(count, dict):
-        count = count[region]
-
-    offset = int(addr, 16)
-    if offset >= ROM_BASE:
-        offset -= ROM_BASE
-
-    size = entry["size"] * count
-    data = rom[offset:offset + size]
-    if len(data) != size:
-        sys.exit(f"{entry['path']}: {addr} + {size:#x} is outside of the ROM")
-    return data
-
-
 def gbagfx(*args: str) -> None:
     if not Path(GBAGFX_PATH).exists():
         sys.exit(f"{GBAGFX_PATH} not found, run `make tools` first")
@@ -88,192 +68,205 @@ def gbagfx(*args: str) -> None:
         sys.exit(f"gbagfx {' '.join(args)} failed:\n{result.stderr}")
 
 
-def decompress(entry: dict, data: bytes, temp_dir: Path) -> bytes:
-    compressed = temp_dir / "data.mlz"
-    compressed.write_bytes(data)
-    gbagfx(str(compressed), str(temp_dir / "data.bin"))
-    decompressed = (temp_dir / "data.bin").read_bytes()
+class Extractor:
+    """Extracts the assets of one region; every asset type has its own extract_ method."""
 
-    # Check that the build can recreate the original bytes.
-    gbagfx(str(temp_dir / "data.bin"), str(temp_dir / "check.mlz"))
-    if (temp_dir / "check.mlz").read_bytes() != data:
-        sys.exit(f"{entry['path']}: recompressing doesn't give the original data"
-                 " (wrong size or address?)")
-    return decompressed
+    def __init__(self, rom: bytes, db: list, region: str, temp: Path):
+        self.rom = rom
+        self.region = region
+        self.temp = temp
+        # Graphics are colored with the palettes from the ROM, so an edited palette file doesn't
+        # matter.
+        self.palettes = {entry["path"]: self.read(entry) for entry in db
+                         if entry["path"].endswith((PALETTE_SUFFIX, ".gbapal"))
+                         and region in entry["addr"]}
+        self.texts = TextExtractor(rom, [entry for entry in db if is_text(entry)], region)
 
+    def output_file(self, entry: dict, output: Path) -> Path:
+        """The file that shows that an asset was extracted."""
+        return self.texts.csv_path(output) if is_text(entry) else output
 
-def extract_palette(entry: dict, data: bytes, output: Path, temp_dir: Path) -> None:
-    if len(data) % 2 != 0:
-        sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of 2")
-    # A JASC palette can't store bit 15 of a color, so the build couldn't recreate it.
-    for i in range(0, len(data), 2):
-        if data[i + 1] & 0x80:
-            sys.exit(f"{entry['path']}: color {i // 2} has bit 15 set,"
-                     " extract it as .gbapal instead")
+    def extract(self, entry: dict, output: Path) -> None:
+        path = entry["path"]
+        if is_text(entry):
+            self.texts.extract(entry, output)
+        elif GRAPHICS_PATTERN.search(path):
+            self.extract_graphics(entry, output)
+        elif path.endswith(PALETTE_SUFFIX):
+            self.extract_palette(entry, output)
+        elif path.endswith(SAMPLE_SUFFIX):
+            self.extract_sample(entry, output)
+        else:
+            output.write_bytes(self.read(entry))
 
-    raw = temp_dir / "palette.gbapal"
-    raw.write_bytes(data)
-    gbagfx(str(raw), str(output))
+    def read(self, entry: dict) -> bytes:
+        """The data of an entry, decompressed."""
+        count = entry.get("count", 1)
+        if isinstance(count, dict):
+            count = count[self.region]
+        addr = entry["addr"][self.region]
+        offset = int(addr, 16)
+        if offset >= ROM_BASE:
+            offset -= ROM_BASE
+        size = entry["size"] * count
+        data = self.rom[offset:offset + size]
+        if len(data) != size:
+            sys.exit(f"{entry['path']}: {addr} + {size:#x} is outside of the ROM")
+        return self.decompress(entry, data) if entry.get("compressed", False) else data
 
+    def decompress(self, entry: dict, data: bytes) -> bytes:
+        compressed = self.temp / "data.mlz"
+        compressed.write_bytes(data)
+        gbagfx(str(compressed), str(self.temp / "data.bin"))
+        decompressed = (self.temp / "data.bin").read_bytes()
 
-def extract_graphics(entry: dict, data: bytes, output: Path, palettes: dict,
-                     temp_dir: Path) -> None:
-    bit_depth = int(GRAPHICS_PATTERN.search(entry["path"]).group(1))
-    tile_size = bit_depth * 8
-    if len(data) % tile_size != 0:
-        sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of the tile size"
-                 f" ({tile_size})")
+        # Check that the build can recreate the original bytes.
+        gbagfx(str(self.temp / "data.bin"), str(self.temp / "check.mlz"))
+        if (self.temp / "check.mlz").read_bytes() != data:
+            sys.exit(f"{entry['path']}: recompressing doesn't give the original data"
+                     " (wrong size or address?)")
+        return decompressed
 
-    tiles = len(data) // tile_size
-    width = entry.get("width", 1)
-    if tiles % width != 0 and "num_tiles" not in entry:
-        sys.exit(f"{entry['path']}: {tiles} tiles don't fill rows of {width};"
-                 " change width or set num_tiles")
+    def extract_palette(self, entry: dict, output: Path) -> None:
+        data = self.read(entry)
+        if len(data) % 2 != 0:
+            sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of 2")
+        # A JASC palette can't store bit 15 of a color, so the build couldn't recreate it.
+        for i in range(0, len(data), 2):
+            if data[i + 1] & 0x80:
+                sys.exit(f"{entry['path']}: color {i // 2} has bit 15 set,"
+                         " extract it as .gbapal instead")
 
-    raw = temp_dir / f"graphics.{bit_depth}bpp"
-    if "palette_banks" in entry:
-        if bit_depth != 4 or "palette" not in entry:
-            sys.exit(f"{entry['path']}: palette_banks needs 4bpp graphics and a palette")
-        # Each tile in its own bank: write 8bpp tiles with the bank in the high bits.
-        banks = sorted(entry["palette_banks"])
-        expanded = bytearray()
-        bank = 0
-        for tile in range(tiles):
-            while banks and banks[0][0] <= tile:
-                bank = banks.pop(0)[1]
-            for byte in data[tile * 32:(tile + 1) * 32]:
-                expanded += bytes((bank << 4 | byte & 0xF, bank << 4 | byte >> 4))
-        data = bytes(expanded)
-        bit_depth = 8
-        raw = temp_dir / "graphics.8bpp"
+        raw = self.temp / "palette.gbapal"
+        raw.write_bytes(data)
+        gbagfx(str(raw), str(output))
 
-    raw.write_bytes(data)
-    args = [str(raw), str(output), "-width", str(width)]
+    def extract_graphics(self, entry: dict, output: Path) -> None:
+        data = self.read(entry)
+        bit_depth = int(GRAPHICS_PATTERN.search(entry["path"]).group(1))
+        tile_size = bit_depth * 8
+        if len(data) % tile_size != 0:
+            sys.exit(f"{entry['path']}: size {len(data)} is not a multiple of the tile size"
+                     f" ({tile_size})")
 
-    if "palette" in entry:
-        palette = palettes.get(entry["palette"])
-        if palette is None:
-            sys.exit(f"{entry['path']}: palette {entry['palette']} is not in the database"
-                     " for this region")
+        tiles = len(data) // tile_size
+        width = entry.get("width", 1)
+        if tiles % width != 0 and "num_tiles" not in entry:
+            sys.exit(f"{entry['path']}: {tiles} tiles don't fill rows of {width};"
+                     " change width or set num_tiles")
+
+        raw = self.temp / f"graphics.{bit_depth}bpp"
         if "palette_banks" in entry:
-            highest = max(bank for _, bank in entry["palette_banks"])
-            if len(palette) < (highest + 1) * 32:
-                sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {highest}")
-            # Color 0 is transparent: give every bank the same one, so the background is even.
-            palette = b"".join(palette[0:2] + palette[i + 2:i + 32]
-                               for i in range(0, len(palette), 32))
-        elif bit_depth == 4:
-            bank = entry.get("palette_bank", 0)
-            palette = palette[bank * 32:(bank + 1) * 32]
-            if len(palette) != 32:
-                sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {bank}")
-        palette_path = temp_dir / "palette.gbapal"
-        palette_path.write_bytes(palette)
-        args += ["-palette", str(palette_path)]
+            if bit_depth != 4 or "palette" not in entry:
+                sys.exit(f"{entry['path']}: palette_banks needs 4bpp graphics and a palette")
+            # Each tile in its own bank: write 8bpp tiles with the bank in the high bits.
+            banks = sorted(entry["palette_banks"])
+            expanded = bytearray()
+            bank = 0
+            for tile in range(tiles):
+                while banks and banks[0][0] <= tile:
+                    bank = banks.pop(0)[1]
+                for byte in data[tile * 32:(tile + 1) * 32]:
+                    expanded += bytes((bank << 4 | byte & 0xF, bank << 4 | byte >> 4))
+            data = bytes(expanded)
+            bit_depth = 8
+            raw = self.temp / "graphics.8bpp"
 
-    for option in ("mwidth", "mheight"):
-        if option in entry:
-            args += [f"-{option}", str(entry[option])]
+        raw.write_bytes(data)
+        args = [str(raw), str(output), "-width", str(width)]
 
-    gbagfx(*args)
+        if "palette" in entry:
+            palette = self.palettes.get(entry["palette"])
+            if palette is None:
+                sys.exit(f"{entry['path']}: palette {entry['palette']} is not in the database"
+                         " for this region")
+            if "palette_banks" in entry:
+                highest = max(bank for _, bank in entry["palette_banks"])
+                if len(palette) < (highest + 1) * 32:
+                    sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {highest}")
+                # Color 0 is transparent: give every bank the same one, so the background is even.
+                palette = b"".join(palette[0:2] + palette[i + 2:i + 32]
+                                   for i in range(0, len(palette), 32))
+            elif bit_depth == 4:
+                bank = entry.get("palette_bank", 0)
+                palette = palette[bank * 32:(bank + 1) * 32]
+                if len(palette) != 32:
+                    sys.exit(f"{entry['path']}: palette {entry['palette']} has no bank {bank}")
+            palette_path = self.temp / "palette.gbapal"
+            palette_path.write_bytes(palette)
+            args += ["-palette", str(palette_path)]
+
+        for option in ("mwidth", "mheight"):
+            if option in entry:
+                args += [f"-{option}", str(entry[option])]
+
+        gbagfx(*args)
+
+    def extract_sample(self, entry: dict, output: Path) -> None:
+        """The sample format is described in tools/wav2sample/wav2sample.c."""
+        data = self.read(entry)
+        flags, rate, loop_start, length = struct.unpack_from("<4I", data)
+        samples = data[16:]
+        if length != len(samples):
+            sys.exit(f"{entry['path']}: size is {len(data)},"
+                     f" but the sample has {length} bytes of data")
+        # The build couldn't recreate these.
+        if (flags not in (0, SAMPLE_FLAG_LOOP) or rate % 1024 != 0
+                or (flags == 0 and loop_start != 0)):
+            sys.exit(f"{entry['path']}: unexpected sample header")
+        rate //= 1024
+
+        def chunk(name: bytes, content: bytes) -> bytes:
+            return name + struct.pack("<I", len(content)) + content + b"\0" * (len(content) % 2)
+
+        wav = b"WAVE" + chunk(b"fmt ", struct.pack("<HHIIHH", 1, 1, rate, rate, 1, 8))
+        wav += chunk(b"data", samples)
+        if flags & SAMPLE_FLAG_LOOP:
+            # Sampler chunk: the sample period in nanoseconds, the key that plays the sample at its
+            # own pitch (60) and one forward loop. The end of the loop is the last sample that is
+            # played.
+            sampler = struct.pack("<9I", 0, 0, round(1_000_000_000 / rate), 60, 0, 0, 0, 1, 0)
+            wav += chunk(b"smpl", sampler + struct.pack("<6I", 0, 0, loop_start, length - 1, 0, 0))
+        output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
 
 
-def extract_sample(entry: dict, data: bytes, output: Path) -> None:
-    """The sample format is described in tools/wav2sample/wav2sample.c."""
-    flags, rate, loop_start, length = struct.unpack_from("<4I", data)
-    samples = data[16:]
-    if length != len(samples):
-        sys.exit(f"{entry['path']}: size is {len(data)}, but the sample has {length} bytes of data")
-    # The build couldn't recreate these.
-    if flags not in (0, SAMPLE_FLAG_LOOP) or rate % 1024 != 0 or (flags == 0 and loop_start != 0):
-        sys.exit(f"{entry['path']}: unexpected sample header")
-    rate //= 1024
 
-    def chunk(name: bytes, content: bytes) -> bytes:
-        return name + struct.pack("<I", len(content)) + content + b"\0" * (len(content) % 2)
-
-    wav = b"WAVE" + chunk(b"fmt ", struct.pack("<HHIIHH", 1, 1, rate, rate, 1, 8))
-    wav += chunk(b"data", samples)
-    if flags & SAMPLE_FLAG_LOOP:
-        # Sampler chunk: the sample period in nanoseconds, the key that plays the sample at its own
-        # pitch (60) and one forward loop. The end of the loop is the last sample that is played.
-        sampler = struct.pack("<9I", 0, 0, round(1_000_000_000 / rate), 60, 0, 0, 0, 1, 0)
-        wav += chunk(b"smpl", sampler + struct.pack("<6I", 0, 0, loop_start, length - 1, 0, 0))
-    output.write_bytes(b"RIFF" + struct.pack("<I", len(wav)) + wav)
+def is_text(entry: dict) -> bool:
+    return entry["path"].endswith(TEXT_SUFFIX)
 
 
-def make_rules(entry: dict, out_dir: Path) -> str | None:
-    """Returns the gbagfx flags the Makefile needs to turn the png back into binary data."""
-    flags = []
-    for option in ("num_tiles", "mwidth", "mheight"):
-        if option in entry:
-            flags.append(f"-{option} {entry[option]}")
-    if not flags:
-        return None
-    target = out_dir / GRAPHICS_PATTERN.sub(lambda m: f".{m.group(1)}bpp", entry["path"])
-    return f"{target.as_posix()}: GFX_FLAGS := {' '.join(flags)}\n"
-
-
-def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: bool) -> None:
-    rom = Path(rom_path).read_bytes()
-    with open(DATABASE_PATH, "r") as f:
-        db = json.load(f)
-
-    out_dir = Path(out_path)
+def write_rules(db: list, out_dir: Path) -> None:
+    """Writes assets.mk: the gbagfx flags the Makefile needs to turn pngs back into binary data."""
     rules = []
-    extracted = skipped = 0
-
-    # Graphics are colored with the palettes from the ROM, so an edited palette file doesn't matter.
-    palettes = {}
     for entry in db:
-        if entry["path"].endswith((PALETTE_SUFFIX, ".gbapal")):
-            data = read_entry(rom, entry, region)
-            if data is not None:
-                palettes[entry["path"]] = data
-
-    texts = TextExtractor(rom, [entry for entry in db if entry["path"].endswith(TEXT_SUFFIX)],
-                          region)
-
-    with tempfile.TemporaryDirectory() as temp:
-        for entry in db:
-            path: str = entry["path"]
-            is_graphics = GRAPHICS_PATTERN.search(path) is not None
-            if is_graphics:
-                rule = make_rules(entry, out_dir)
-                if rule is not None:
-                    rules.append(rule)
-
-            output = out_dir / path
-            is_text = path.endswith(TEXT_SUFFIX)
-            if (texts.csv_path(output) if is_text else output).exists() and not force:
-                skipped += 1
-                continue
-            if region not in entry["addr"]:
-                continue
-            if not quiet:
-                print(f"Extracting {path}")
-            output.parent.mkdir(parents=True, exist_ok=True)
-
-            if is_text:
-                texts.extract(entry, output)
-            else:
-                data = read_entry(rom, entry, region)
-                if entry.get("compressed", False):
-                    data = decompress(entry, data, Path(temp))
-                if is_graphics:
-                    extract_graphics(entry, data, output, palettes, Path(temp))
-                elif path.endswith(PALETTE_SUFFIX):
-                    extract_palette(entry, data, output, Path(temp))
-                elif path.endswith(SAMPLE_SUFFIX):
-                    extract_sample(entry, data, output)
-                else:
-                    output.write_bytes(data)
-            extracted += 1
-
+        flags = [f"-{option} {entry[option]}" for option in ("num_tiles", "mwidth", "mheight")
+                 if option in entry]
+        if GRAPHICS_PATTERN.search(entry["path"]) and flags:
+            target = out_dir / GRAPHICS_PATTERN.sub(lambda m: f".{m.group(1)}bpp", entry["path"])
+            rules.append(f"{target.as_posix()}: GFX_FLAGS := {' '.join(flags)}\n")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "assets.mk").write_text("# Generated by tools/extractor.py from assets.json\n"
                                        + "".join(rules))
 
+
+def extract_data(rom_path: str, out_path: str, region: str, force: bool, quiet: bool) -> None:
+    with open(DATABASE_PATH, "r") as f:
+        db = json.load(f)
+    out_dir = Path(out_path)
+    extracted = skipped = 0
+    with tempfile.TemporaryDirectory() as temp:
+        extractor = Extractor(Path(rom_path).read_bytes(), db, region, Path(temp))
+        for entry in db:
+            output = out_dir / entry["path"]
+            if extractor.output_file(entry, output).exists() and not force:
+                skipped += 1
+            elif region in entry["addr"]:
+                if not quiet:
+                    print(f"Extracting {entry['path']}")
+                output.parent.mkdir(parents=True, exist_ok=True)
+                extractor.extract(entry, output)
+                extracted += 1
+    write_rules(db, out_dir)
     if not quiet:
         print(f"Extracted {extracted} assets, skipped {skipped} existing ones"
               " (use --force to overwrite)")
