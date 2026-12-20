@@ -115,32 +115,33 @@ struct GameState {
     s32 field_88A_7 : 1;
     u32 rumbleEnabled : 1;
     u32 field_88B_1 : 7;
-    u8 field_88C_0 : 1;
+    u8 soundEnabled : 1;
     u8 field_88C_1 : 2;
     u16 vCount : 7;
-    u8 field_88D_2 : 1;
-    u8 field_88D_3 : 1;
-    u8 field_88D_4 : 1;
+    u8 sfxFadeActive : 1;
+    u8 bgm0FadeActive : 1;
+    u8 bgm1FadeActive : 1;
     u8 field_88D_5 : 1;
     u8 field_88D_6 : 1;
     u8 pad2[0x2];
-    u16 field_890;
-    u8 field_892;
-    u8 field_893;
-    u16 field_894;
-    u16 field_896;
-    u16 field_898[2];
-    u16 field_89C[2];
-    u16 field_8A0[2];
+    u16 sfxVol;
+    u8 sfxVolFadeDuration;
+    u8 sfxVolFadeElapsed;
+    u16 sfxVolFadeTarget;
+    s16 sfxVolFadeStep;
+    u16 bgmSongId[2];
+    u16 bgmVol[2]; // Q8.8
+    u16 bgmSavedVol[2]; // Q8.8
     u16 field_8A4[2];
-    u8 field_8A8[2];
-    u8 field_8AA[2];
-    u16 field_8AC[2];
-    u16 field_8B0[2];
+    u8 bgmVolFadeDuration[2];
+    u8 bgmVolFadeElapsed[2];
+    u16 bgmVolFadeTarget[2];
+    s16 bgmVolFadeStep[2];
+    // TODO: what sound type is this associated with?
     u8 field_8B4[2];
     u8 field_8B6[2];
     u16 field_8B8[2];
-    u16 field_8BC[2];
+    s16 field_8BC[2];
     u8 field_8C0;
     u8 field_8C1; // Frame step (sub_803E070)
     u8 pad2_3[0x2];

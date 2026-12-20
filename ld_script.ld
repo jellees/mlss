@@ -41,7 +41,7 @@ SECTIONS
         asm/text080179B0.o(.text);
         src/main.o(.text);
         src/heap.o(.text);
-        src/text08018E24.o(.text);
+        src/music_player.o(.text);
         src/text08019778.o(.text);
         src/background_task.o(.text);
         src/decompress.o(.text);

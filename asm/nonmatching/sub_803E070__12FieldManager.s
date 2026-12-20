@@ -368,7 +368,7 @@ _0803E384:
 	ldrh r0, [r0, #0x00]
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0803E3C4
 _0803E390: .4byte 0x00000291
 _0803E394: .4byte dBattleStartSounds
@@ -392,7 +392,7 @@ _0803E39C:
 	ldrh r0, [r1, #0x00]
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0803E3C4:
 	movs r4, #0xA4
 	lsls r4, r4, #0x02

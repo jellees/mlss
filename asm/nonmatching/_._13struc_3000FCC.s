@@ -50,7 +50,7 @@ _080E5980:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _080E59C8:
 	movs r2, #0x01
 	add r8, r2
@@ -88,7 +88,7 @@ _080E59D4:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _080E5A14:
 	mov r1, r8
 	adds r1, #0x01
@@ -120,7 +120,7 @@ _080E5A14:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _080E5A56:
 	movs r0, #0x02
 	add r8, r0

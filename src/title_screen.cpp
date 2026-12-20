@@ -12,7 +12,7 @@
 #include "multiplayer_serial.h"
 #include "title_screen.h"
 #include "options_menu.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5
@@ -226,7 +226,7 @@ void CompanyIntro::update() {
                 brightness = 16;
                 verticalOffset = 0;
                 velocity = -1324;
-                play_sfx_80195B4(134, -1);
+                MusicPlayerPlaySfx(134, -1);
                 state = 1;
             }
             break;
@@ -247,7 +247,7 @@ void CompanyIntro::update() {
 
         case 2:
             if (brightness == 80) {
-                play_sfx_80195B4(221, -1);
+                MusicPlayerPlaySfx(221, -1);
             }
             brightness--;
             if (brightness == 0) {
@@ -450,7 +450,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     gGameState.field_2 = 0xFFFF;
     gGameState.field_0 = 0xFFFF;
     runtime_install_interrupt_callback(2, title_screen_scroll_sky_vblank);
-    sub_8019308(0, 41, -1);
+    MusicPlayerPlayBgm(0, 41, -1);
 
     if (selection == 0) {
         entryStateIdx = 0;
@@ -943,7 +943,7 @@ void TitleScreen::update() {
                 states[TS_ITEM_PRESS_START_TEXT] = 2;
                 xVelocitySuitcase = 0;
                 states[TS_ITEM_SUITCASE] = TS_ITEM_SC_STATE_MOVE_LEFT;
-                play_sfx_80195B4(96, -1);
+                MusicPlayerPlaySfx(96, -1);
                 state = TS_STATE_SUITCASE_OPENS;
             }
             break;
@@ -1088,8 +1088,8 @@ void TitleScreen::update() {
                 BUFFER_REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
                 BUFFER_REG_BLDY = 0;
                 brightness = 16;
-                play_sfx_80195B4(96, -1);
-                sub_80193B4(0, 0, 16);
+                MusicPlayerPlaySfx(96, -1);
+                MusicPlayerSetBgmVolume(0, 0, 16);
                 state = TS_STATE_FADE_OUT;
             } else {
                 s8 selection = this->selection;
@@ -1098,13 +1098,13 @@ void TitleScreen::update() {
                     if (this->selection < 0) {
                         this->selection = 2;
                     }
-                    play_sfx_80195B4(95, -1);
+                    MusicPlayerPlaySfx(95, -1);
                 } else if (gGameState.rawInput.repeated & DPAD_DOWN) {
                     this->selection++;
                     if (this->selection > 2) {
                         this->selection = 0;
                     }
-                    play_sfx_80195B4(95, -1);
+                    MusicPlayerPlaySfx(95, -1);
                 }
 
                 if (this->selection != selection) {
