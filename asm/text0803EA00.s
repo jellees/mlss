@@ -914,7 +914,7 @@ _0803F0F0:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x95
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0803F390
 _0803F110:
 	ldrh r0, [r5, #0x24]

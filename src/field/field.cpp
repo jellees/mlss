@@ -1557,12 +1557,12 @@ void FieldManager::update_field_8023DD4() {
             if (field_208_0) {
                 if (brothersTogether) {
                     if (!leader->sub_8047C18(follower)) {
-                        play_sfx_80195B4(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
+                        MusicPlayerPlaySfx(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
                         sub_802E854(0);
                     }
                 } else {
                     if (field_2D8_0 == 0x1F) {
-                        play_sfx_80195B4(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
+                        MusicPlayerPlaySfx(leadingBrother == BROTHER_MARIO ? 0x1B : 9, -1);
                     } else if (follower->field_368->field_14 != -1) {
                         follower->field_368->field_10[0] = follower->field_368->field_14;
                         follower->field_368->field_14 = 0xFF;
@@ -1581,7 +1581,7 @@ void FieldManager::update_field_8023DD4() {
         if (sub_8025D24(5) && CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x224)) {
             if (!field_20B_7) {
                 sub_8027030(2, 8, 0, 0xFFFF, 0xFFFF);
-                play_sfx_80195B4(0x54, -1);
+                MusicPlayerPlaySfx(0x54, -1);
                 fieldMode = FIELD_MODE_MENU;
             } else {
                 sub_8029878();
@@ -2200,7 +2200,7 @@ void FieldManager::showItemPopOut(int x, int y, int z, int height, int type, boo
         entry->x = x;
         entry->y = y;
         if (playSound) {
-            play_sfx_80195B4(dItemPopOutSounds[type], -1);
+            MusicPlayerPlaySfx(dItemPopOutSounds[type], -1);
         }
     }
 }
@@ -2768,7 +2768,7 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
     FieldStruct2* fmex;
     int i;
 
-    stop_all_sfx_801959C();
+    MusicPlayerStopAllSfx();
     sub_80F032C(evts);
     fmex = field_1C;
     for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
@@ -2796,7 +2796,7 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
         monster->field_344->field_214_0 = 0;
     }
     field_2AA = monster->field_22C_0;
-    play_sfx_80195B4(dEncounterSounds[field_2A9_2 * 2 + player->objectIndex], -1);
+    MusicPlayerPlaySfx(dEncounterSounds[field_2A9_2 * 2 + player->objectIndex], -1);
     field_2A9_6 = arg4;
     field_2A9_7 = arg4;
     startBattleTransition(0, 1);
@@ -3707,7 +3707,7 @@ void FieldManager::sub_8029830() {
 }
 
 void FieldManager::sub_8029878() {
-    play_sfx_80195B4(0x50, -1);
+    MusicPlayerPlaySfx(0x50, -1);
 }
 
 void sub_8029888(void (*callback)(void), int index) {
@@ -4483,7 +4483,7 @@ inline void FieldManager::sub_803C7D8(FieldPlayerCharacter* player) {
     if (index >= 0 && !(field_FA_0 & (1 << index))) {
         sub_805C908(field_304, index);
         field_FA_0 |= 1 << index;
-        play_sfx_80195B4(0x53, -1);
+        MusicPlayerPlaySfx(0x53, -1);
     }
 }
 
@@ -4961,7 +4961,7 @@ void FieldManager::sub_802C588(FieldPlayerCharacter* player) {
                 } else {
                     sound = 0x2B;
                 }
-                play_sfx_80195B4(sound, -1);
+                MusicPlayerPlaySfx(sound, -1);
             }
             break;
 
@@ -5044,7 +5044,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
                                 startTimedRumble(0, 15, 0);
-                                play_sfx_80195B4(0x46, -1);
+                                MusicPlayerPlaySfx(0x46, -1);
                             }
                         } else {
                             player->state = player->sprite->frame == 3 ? 8 : 9;
@@ -5066,7 +5066,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
                                 startTimedRumble(0, 15, 0);
-                                play_sfx_80195B4(0x46, -1);
+                                MusicPlayerPlaySfx(0x46, -1);
                             }
                         } else {
                             player->state = player->sprite->frame == 3 ? 8 : 9;
@@ -5126,8 +5126,8 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                     if (entry[0] == player->field_355) {
                         sprite_set_animation(player->field_36C, entry[1], 0);
                         if (player->field_355 == 59) {
-                            stop_sfx_80195A8(player->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-                            play_sfx_80195B4(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156, -1);
+                            MusicPlayerStopSfx(player->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                            MusicPlayerPlaySfx(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156, -1);
                         }
                     }
                 }
@@ -5139,11 +5139,11 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                     player->stopHandPower();
                     player->otherBrother->field_350_14 = 0;
                 } else {
-                    stop_sfx_80195A8(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
+                    MusicPlayerStopSfx(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
                     player->state = 11;
                     player->method7(1);
                     player->sprite->animationEndAction = ANIMATION_END_STOP;
-                    play_sfx_80195B4(player->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
+                    MusicPlayerPlaySfx(player->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
                 }
             }
             break;
@@ -5384,7 +5384,7 @@ void FieldManager::sub_802D544(struct KeyInput* arg) {
                     } else {
                         sound = 0x2B;
                     }
-                    play_sfx_80195B4(sound, -1);
+                    MusicPlayerPlaySfx(sound, -1);
                 }
             } else if ((u16)leader->state <= 1) {
                 switch (data->selectedAction) {
@@ -5608,7 +5608,7 @@ void FieldManager::sub_802DDB4(FieldPlayerCharacter* player, int index, struct K
                 dActionSwitchSounds[player->objectIndex * 28 + index * 14 + data->selectedAction];
 
             if (sound != 0) {
-                play_sfx_80195B4(sound, -1);
+                MusicPlayerPlaySfx(sound, -1);
             }
         }
     } else if (changed) {
@@ -6288,11 +6288,11 @@ inline void FieldManager::sub_803C638() {
 }
 
 inline void FieldManager::sub_803C610() {
-    stop_sfx_80195A8(0x157);
-    stop_sfx_80195A8(0x87);
-    stop_sfx_80195A8(0xDB);
-    stop_sfx_80195A8(0xDA);
-    stop_sfx_80195A8(0xDA);
+    MusicPlayerStopSfx(0x157);
+    MusicPlayerStopSfx(0x87);
+    MusicPlayerStopSfx(0xDB);
+    MusicPlayerStopSfx(0xDA);
+    MusicPlayerStopSfx(0xDA);
 }
 
 inline void FieldManager::sub_803C5F4(int arg) {
@@ -6523,11 +6523,11 @@ void FieldManager::sub_802FAE4(int mode, int arg2) {
             break;
         case 5:
         case 6:
-            stop_sfx_80195A8(0x157);
-            stop_sfx_80195A8(0x87);
-            stop_sfx_80195A8(0xDB);
-            stop_sfx_80195A8(0xDA);
-            stop_sfx_80195A8(0xDA);
+            MusicPlayerStopSfx(0x157);
+            MusicPlayerStopSfx(0x87);
+            MusicPlayerStopSfx(0xDB);
+            MusicPlayerStopSfx(0xDA);
+            MusicPlayerStopSfx(0xDA);
             break;
     }
 }
@@ -6729,7 +6729,7 @@ void FieldManager::sub_8030484() {
     follower->jumpToHeight(jumpHeight, 0xEE >> isUnderwater, (s16)walkSpeed);
     follower->sub_8045A94(2, 0, leader->x / 256, leader->y / 256, 0, isUnderwater ? 14 : 8);
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_80306A0() {
@@ -6856,7 +6856,7 @@ void FieldManager::sub_80306A0() {
                     leader->field_27A = leader->field_27A + follower->field_27A - 0x800;
                     leader->sprite->xScale = 0x100;
                     follower->state = leader->state = 25;
-                    play_sfx_80195B4(0xAC, -1);
+                    MusicPlayerPlaySfx(0xAC, -1);
                 } else {
                     follower->state = leader->state = 21;
                 }
@@ -6882,7 +6882,7 @@ void FieldManager::sub_80306A0() {
                 }
                 follower->state = leader->state = 23;
             }
-            play_sfx_80195B4(0x2B, -1);
+            MusicPlayerPlaySfx(0x2B, -1);
             break;
         case 23:
             if (follower->velocityZ > 0) {
@@ -6933,7 +6933,7 @@ void FieldManager::sub_80306A0() {
             leader->field_27A = leader->field_27A - follower->field_27A + 0x800;
             follower->field_238 = leader->field_238;
             follower->state = leader->state = 27;
-            play_sfx_80195B4(0x2B, -1);
+            MusicPlayerPlaySfx(0x2B, -1);
             break;
         case 18:
             if (follower->velocityZ < 0) {
@@ -6997,7 +6997,7 @@ void FieldManager::sub_8031234() {
     leader->field_239 = leader->sprite->speed = follower->field_239 = follower->sprite->speed =
         field_FA_11;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1); // Jump sound.
+    MusicPlayerPlaySfx(0x2B, -1); // Jump sound.
 }
 
 void FieldManager::sub_80313C0() {
@@ -7016,7 +7016,7 @@ void FieldManager::sub_80313C0() {
         field_FA_11;
     follower->sprite->animationEndAction = ANIMATION_END_STOP;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x3C, -1); // Hammer sound.
+    MusicPlayerPlaySfx(0x3C, -1); // Hammer sound.
 }
 
 void FieldManager::sub_8031518() {
@@ -7034,7 +7034,7 @@ void FieldManager::sub_8031518() {
     shotBullets[0]->sub_804E0D8(4, leader, 0);
     field_26E = 70;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x56, -1);
+    MusicPlayerPlaySfx(0x56, -1);
 }
 
 void FieldManager::sub_8031650(FieldPlayerCharacter* player) {
@@ -7048,7 +7048,7 @@ void FieldManager::sub_8031650(FieldPlayerCharacter* player) {
     shotBullets[0]->sub_804E0D8(4, leader, 0);
     player->field_355 = 70;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x56, -1);
+    MusicPlayerPlaySfx(0x56, -1);
 }
 
 u32 FieldManager::sub_80316FC() {
@@ -7143,7 +7143,7 @@ void FieldManager::sub_8031768() {
                     if (follower->sprite->frame == 4) {
                         shotBulletIndex--;
                         shotBullets[shotBulletIndex]->sub_804E0D8(3, leader, 0);
-                        play_sfx_80195B4(0x57, -1);
+                        MusicPlayerPlaySfx(0x57, -1);
                     }
                 }
                 if (!follower->sprite->animationComplete) {
@@ -7287,7 +7287,7 @@ void FieldManager::sub_8031768() {
             break;
         case 50:
             if (--field_272 == 0) {
-                play_sfx_80195B4(0x56, -1);
+                MusicPlayerPlaySfx(0x56, -1);
             }
             if ((s8)field_250 >= 0) {
                 break;
@@ -7409,7 +7409,7 @@ void FieldManager::sub_8032514() {
     follower->jumpToHeight(jumpHeight, 0xEE >> isUnderwater, (s16)walkSpeed);
     follower->sub_8045A94(2, 0, leader->x / 256, leader->y / 256, 0, isUnderwater ? 14 : 8);
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_80326F4() {
@@ -7439,8 +7439,8 @@ void FieldManager::sub_80326F4() {
     follower->field_20C_12 = 0;
     follower->sprite->priority0 = follower->sprite->priority1 =
         objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->priority0;
-    stop_sfx_80195A8(0x5D);
-    play_sfx_80195B4(0x8E, -1);
+    MusicPlayerStopSfx(0x5D);
+    MusicPlayerPlaySfx(0x8E, -1);
 }
 
 void FieldManager::sub_80328B4() {
@@ -7620,7 +7620,7 @@ void FieldManager::sub_8032A90() {
                 leader->field_214_0 = 3;
                 follower->field_238 = leader->field_238;
                 follower->state = leader->state = 37;
-                play_sfx_80195B4(0x2B, -1);
+                MusicPlayerPlaySfx(0x2B, -1);
             } else if (sub_8025D24(1)) {
                 field_252 = 2 << isUnderwater;
                 field_254 = leader->z + leader->height + 0xC00;
@@ -7629,7 +7629,7 @@ void FieldManager::sub_8032A90() {
                 follower->field_353_4 = leader->field_353_4 = 0;
                 follower->field_214_0 = leader->field_214_0 = 2;
                 follower->state = leader->state = 34;
-                play_sfx_80195B4(0x5D, -1);
+                MusicPlayerPlaySfx(0x5D, -1);
             }
             break;
         case 34:
@@ -7688,7 +7688,7 @@ void FieldManager::sub_8032A90() {
             leader->field_214_0 = 3;
             follower->field_238 = leader->field_238;
             follower->state = leader->state = 37;
-            play_sfx_80195B4(0x2B, -1);
+            MusicPlayerPlaySfx(0x2B, -1);
             break;
         case 31:
             if (follower->velocityZ < 0) {
@@ -7749,8 +7749,8 @@ void FieldManager::sub_8032A90() {
             follower->state = leader->state = 41;
             leader->field_23E = 0x300 >> isUnderwater;
             field_251 = 64;
-            stop_sfx_80195A8(0x8E);
-            play_sfx_80195B4(0x5D, -1);
+            MusicPlayerStopSfx(0x8E);
+            MusicPlayerPlaySfx(0x5D, -1);
             break;
         case 42:
             if (leader->sub_8047B78()) {
@@ -7809,7 +7809,7 @@ void FieldManager::hammerIntoGround() {
     leader->field_368->field_12 = leader->field_368->field_10[0];
     leader->field_368->field_10[0] = 0;
     brothersForm = BROTHERS_FORM_MOLE_LUIGI;
-    play_sfx_80195B4(0x3C, -1);
+    MusicPlayerPlaySfx(0x3C, -1);
     field_272 = !isUnderwater ? 10 : 20;
 }
 
@@ -7844,7 +7844,7 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
     player->sprite->animationEndAction = ANIMATION_END_STOP;
     player->sprite->speed = field_FA_11 << field_20A_1;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x38, -1);
+    MusicPlayerPlaySfx(0x38, -1);
     if (field_20A_1) {
         return;
     }
@@ -7893,7 +7893,7 @@ void FieldManager::sub_8033E30() {
                            (s16)walkSpeed);
     follower->sub_8045A94(2, 0, leader->x / 256, leader->y / 256, 0, isUnderwater ? 18 : 12);
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_8033F5C() {
@@ -8062,7 +8062,7 @@ void FieldManager::sub_8033F5C() {
 
     if (leader->state >= 59 && leader->state <= 60) {
         if (--field_272 == 0) {
-            play_sfx_80195B4(0x38, -1);
+            MusicPlayerPlaySfx(0x38, -1);
         }
     }
 }
@@ -8093,7 +8093,7 @@ void FieldManager::enterBarrel(FieldPlayerCharacter* player) {
     player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 69));
     brothersForm = BROTHERS_FORM_BARREL_LUIGI;
     sub_802DF80(0);
-    play_sfx_80195B4(0x38, -1);
+    MusicPlayerPlaySfx(0x38, -1);
 }
 
 void FieldManager::breakOutOfBarrel(FieldPlayerCharacter* player) {
@@ -8111,7 +8111,7 @@ void FieldManager::breakOutOfBarrel(FieldPlayerCharacter* player) {
     player->showBarrelBreakingSprite();
     player->field_36C->speed = field_FA_11 << field_20A_1;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x46, -1);
+    MusicPlayerPlaySfx(0x46, -1);
 }
 
 void FieldManager::hammerBarrel() {
@@ -8126,7 +8126,7 @@ void FieldManager::hammerBarrel() {
     follower->field_212_6 = 1;
     follower->sprite->speed = field_FA_11 << field_20A_1;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x3C, -1);
+    MusicPlayerPlaySfx(0x3C, -1);
 }
 
 void FieldManager::jumpOntoBarrel() {
@@ -8145,7 +8145,7 @@ void FieldManager::jumpOntoBarrel() {
                            (s16)walkSpeed);
     follower->sub_8045A94(2, 0, leader->x / 256, leader->y / 256, 0, isUnderwater ? 16 : 10);
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_8034BF4() {
@@ -8240,7 +8240,7 @@ void FieldManager::sub_8034FE8() {
     follower->state = leader->state = 86;
     field_209_7 = 0;
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_80350B4() {
@@ -8315,8 +8315,8 @@ void FieldManager::sub_80350B4() {
                     if (entry[0] == follower->field_355) {
                         sprite_set_animation(follower->field_36C, entry[1], 0);
                         if (follower->field_355 == 59) {
-                            stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-                            play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
+                            MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                            MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
                                              -1);
                         }
                     }
@@ -8328,11 +8328,11 @@ void FieldManager::sub_80350B4() {
                     follower->state = 85;
                     leader->field_350_14 = 0;
                 } else {
-                    stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
+                    MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
                     follower->state = 11;
                     follower->method7(1);
                     follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                    play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
+                    MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
                 }
             }
             break;
@@ -8504,7 +8504,7 @@ void FieldManager::sub_8035974() {
     luigi->sprite->animationEndAction = ANIMATION_END_STOP;
     luigi->sprite->speed = field_FA_11 << field_20A_1;
     brothersForm = BROTHERS_FORM_MINI_MARIO;
-    play_sfx_80195B4(0x3C, -1);
+    MusicPlayerPlaySfx(0x3C, -1);
 }
 
 void FieldManager::sub_8035B98() {
@@ -8540,7 +8540,7 @@ void FieldManager::sub_8035B98() {
     follower->jumpToHeight(height, isUnderwater ? 0x35 : 0x6B, (s16)walkSpeed);
     follower->sub_8045A94(2, 0, leader->x / 256, leader->y / 256, 0, isUnderwater ? 16 : 10);
     field_20B_7 = 1;
-    play_sfx_80195B4(0x2B, -1);
+    MusicPlayerPlaySfx(0x2B, -1);
 }
 
 void FieldManager::sub_8035DB0() {
@@ -8591,7 +8591,7 @@ void FieldManager::sub_8035DB0() {
                 }
                 if (!field_20A_1 && leader->airFrames == -1 && sub_8025D24(0)) {
                     leader->jumpToHeight(32, 0x75, (s16)walkSpeed);
-                    play_sfx_80195B4(0x2F, -1);
+                    MusicPlayerPlaySfx(0x2F, -1);
                 }
                 if (follower->state != 101) {
                     break;
@@ -8611,9 +8611,9 @@ void FieldManager::sub_8035DB0() {
                         }
                         dword_3000FF4->field_0[1].field_E--;
                         showItemPopOutAbove(leader, 1, true, 0, false);
-                        play_sfx_80195B4(0x2C, -1);
+                        MusicPlayerPlaySfx(0x2C, -1);
                     } else {
-                        play_sfx_80195B4(0x104, -1);
+                        MusicPlayerPlaySfx(0x104, -1);
                     }
                 }
                 leader->method7(1);
@@ -8900,11 +8900,11 @@ void FieldManager::sub_8035DB0() {
 
         if (follower->state >= 89 && follower->state <= 90) {
             if (--field_272 == 0) {
-                play_sfx_80195B4(0, -1);
+                MusicPlayerPlaySfx(0, -1);
             }
         } else if (follower->state >= 92 && follower->state <= 95) {
             if (--field_272 == 0) {
-                play_sfx_80195B4(0xD6, -1);
+                MusicPlayerPlaySfx(0xD6, -1);
             }
         }
     }
@@ -8928,7 +8928,7 @@ void FieldManager::sub_8036E14() {
     follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
     leader->field_239 = leader->sprite->speed = 8;
     brothersForm = BROTHERS_FORM_FIRE_DASH;
-    play_sfx_80195B4(0x157, -1);
+    MusicPlayerPlaySfx(0x157, -1);
 }
 
 void FieldManager::sub_8036F84() {
@@ -9035,8 +9035,8 @@ void FieldManager::sub_8036F84() {
                         sprite_set_animation(follower->field_36C, entry[1], 0);
                         leader->field_239 = leader->sprite->speed = entry[2];
                         if (field_26E == 59) {
-                            stop_sfx_80195A8(0x157);
-                            play_sfx_80195B4(0x158, -1);
+                            MusicPlayerStopSfx(0x157);
+                            MusicPlayerPlaySfx(0x158, -1);
                         }
                     }
                 }
@@ -9049,14 +9049,14 @@ void FieldManager::sub_8036F84() {
                 break;
             }
             if (field_26E < 60) {
-                stop_sfx_80195A8(0x157);
+                MusicPlayerStopSfx(0x157);
                 action = 3;
             } else {
-                stop_sfx_80195A8(0x158);
+                MusicPlayerStopSfx(0x158);
                 follower->state = leader->state = 109;
                 follower->method7(1);
                 follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                play_sfx_80195B4(0x9C, -1);
+                MusicPlayerPlaySfx(0x9C, -1);
             }
             break;
 
@@ -9091,7 +9091,7 @@ void FieldManager::sub_8036F84() {
             follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 51));
             field_20A_3 = 0;
             leader->field_239 = leader->sprite->speed = field_FA_11;
-            play_sfx_80195B4(0xDB, -1);
+            MusicPlayerPlaySfx(0xDB, -1);
             break;
 
         case 111:
@@ -9157,7 +9157,7 @@ void FieldManager::sub_8036F84() {
                 && (leader->field_24_3 || leader->field_24_11)
                 && ((leader->velocityX != 0 && leader->velocityY != 0)
                     || (leader->x == leader->previousX && leader->y == leader->previousY))) {
-                stop_sfx_80195A8(0xDB);
+                MusicPlayerStopSfx(0xDB);
                 if (leader->state == 112) {
                     u8 stopped = false;
 
@@ -9247,7 +9247,7 @@ void FieldManager::sub_8036F84() {
 
         case 114:
             if (--field_272 == 0) {
-                play_sfx_80195B4(0x43, -1);
+                MusicPlayerPlaySfx(0x43, -1);
             }
             if (--field_26E != 0) {
                 break;
@@ -9338,8 +9338,8 @@ void FieldManager::sub_8036F84() {
             leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
             sprite_remove(follower->field_36C);
             leader->field_239 = leader->sprite->speed = field_FA_11;
-            stop_sfx_80195A8(0x158);
-            stop_sfx_80195A8(0xDB);
+            MusicPlayerStopSfx(0x158);
+            MusicPlayerStopSfx(0xDB);
             if (!field_2B8_4 && action == 2) {
                 follower->field_20C_14 = 0;
                 follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, leader->z / 256,
@@ -9400,7 +9400,7 @@ void FieldManager::sub_8038140() {
     follower->field_214_0 = 4;
     follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
     brothersForm = BROTHERS_FORM_THUNDER_TICKLE;
-    play_sfx_80195B4(0x87, -1);
+    MusicPlayerPlaySfx(0x87, -1);
 }
 #endif
 
@@ -9533,8 +9533,8 @@ void FieldManager::sub_80382CC() {
                         if (entry[0] == field_26E) {
                             sprite_set_animation(follower->field_36C, entry[1], 0);
                             if (field_26E == 59) {
-                                stop_sfx_80195A8(0x87);
-                                play_sfx_80195B4(0x156, -1);
+                                MusicPlayerStopSfx(0x87);
+                                MusicPlayerPlaySfx(0x156, -1);
                             }
                         }
                     }
@@ -9547,14 +9547,14 @@ void FieldManager::sub_80382CC() {
                     break;
                 }
                 if (field_26E < 60) {
-                    stop_sfx_80195A8(0x87);
+                    MusicPlayerStopSfx(0x87);
                     action = 2;
                 } else {
-                    stop_sfx_80195A8(0x156);
+                    MusicPlayerStopSfx(0x156);
                     follower->state = leader->state = 120;
                     follower->method7(1);
                     follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                    play_sfx_80195B4(0xDA, -1);
+                    MusicPlayerPlaySfx(0xDA, -1);
                 }
                 break;
 
@@ -9661,7 +9661,7 @@ void FieldManager::sub_80382CC() {
                         f->velocityX = f->velocityY = 0;
                         l->velocityX = l->velocityY = 0;
                     }
-                    stop_sfx_80195A8(0xDA);
+                    MusicPlayerStopSfx(0xDA);
                 } else {
                     if (!field_26A_6) {
                         field_26E--;
@@ -9707,8 +9707,8 @@ void FieldManager::sub_80382CC() {
     follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
     leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
     sprite_remove(follower->field_36C);
-    stop_sfx_80195A8(0x156);
-    stop_sfx_80195A8(0xDA);
+    MusicPlayerStopSfx(0x156);
+    MusicPlayerStopSfx(0xDA);
     if (action == 1) {
         follower->field_20C_14 = 0;
         leader->velocityX = follower->velocityX = 0;
@@ -9759,7 +9759,7 @@ void FieldManager::sub_8039078() {
     follower->sprite->animationEndAction = ANIMATION_END_STOP;
     field_26E = 0;
     field_272 = 30;
-    play_sfx_80195B4(0x3C, -1);
+    MusicPlayerPlaySfx(0x3C, -1);
 }
 
 void FieldManager::sub_8039250() {
@@ -9876,7 +9876,7 @@ void FieldManager::sub_8039250() {
                                         ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 102)
                                         : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 132));
                 field_26E = 60;
-                play_sfx_80195B4(leader->objectIndex == BROTHER_MARIO ? 0xF0 : 0xFE, -1);
+                MusicPlayerPlaySfx(leader->objectIndex == BROTHER_MARIO ? 0xF0 : 0xFE, -1);
             }
             break;
 
@@ -9935,7 +9935,7 @@ void FieldManager::sub_8039250() {
     }
 
     if (--field_272 == 0) {
-        play_sfx_80195B4(0xD6, -1);
+        MusicPlayerPlaySfx(0xD6, -1);
     }
 }
 
@@ -9957,7 +9957,7 @@ void FieldManager::sub_8039A00() {
     follower->field_214_0 = 4;
     follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
     leader->field_239 = leader->sprite->speed = 8;
-    play_sfx_80195B4(0x157, -1);
+    MusicPlayerPlaySfx(0x157, -1);
 }
 
 void FieldManager::sub_8039B5C() {
@@ -9978,7 +9978,7 @@ void FieldManager::sub_8039B5C() {
     leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 52));
     follower->field_214_0 = 4;
     follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
-    play_sfx_80195B4(0x87, -1);
+    MusicPlayerPlaySfx(0x87, -1);
 }
 
 void FieldManager::sub_8039C9C() {
@@ -10004,8 +10004,8 @@ void FieldManager::sub_8039C9C() {
                         sprite_set_animation(follower->field_36C, entry[1], 0);
                         leader->field_239 = leader->sprite->speed = entry[2];
                         if (field_26E == 59) {
-                            stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-                            play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
+                            MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                            MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
                                              -1);
                         }
                     }
@@ -10015,15 +10015,15 @@ void FieldManager::sub_8039C9C() {
                 break;
             }
             if (field_26E < 60) {
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                 action = 1;
             } else {
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
                 follower->state++;
                 leader->state++;
                 follower->method7(1);
                 follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
+                MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
             }
             break;
 
@@ -10049,7 +10049,7 @@ void FieldManager::sub_8039C9C() {
                 sprite_remove(follower->field_36C);
                 leader->field_239 = leader->sprite->speed = field_FA_11;
                 leader->startAirborne(0x52C, 0x75, -1);
-                play_sfx_80195B4(leader->objectIndex == BROTHER_MARIO ? 0x11 : 0x23, -1);
+                MusicPlayerPlaySfx(leader->objectIndex == BROTHER_MARIO ? 0x11 : 0x23, -1);
             }
             break;
 
@@ -10097,8 +10097,8 @@ void FieldManager::sub_8039C9C() {
                 leader->state++;
                 follower->state++;
                 field_26E = 60;
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A);
-                play_sfx_80195B4(leader->objectIndex == BROTHER_MARIO ? 0xF0 : 0xFE, -1);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A);
+                MusicPlayerPlaySfx(leader->objectIndex == BROTHER_MARIO ? 0xF0 : 0xFE, -1);
             }
             break;
 
@@ -10183,7 +10183,7 @@ void FieldManager::sub_803A438() {
     follower->sub_8049000(leader->objectIndex == BROTHER_MARIO
                               ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64)
                               : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38));
-    play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
+    MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
 }
 
 void FieldManager::sub_803A584() {
@@ -10206,8 +10206,8 @@ void FieldManager::sub_803A584() {
                         sprite_set_animation(follower->field_36C, entry[1], 0);
                         leader->field_239 = leader->sprite->speed = entry[2];
                         if (field_26E == 59) {
-                            stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-                            play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
+                            MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                            MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
                                              -1);
                         }
                     }
@@ -10217,7 +10217,7 @@ void FieldManager::sub_803A584() {
                 break;
             }
             if (field_26E < 60) {
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                 sprite_remove(follower->field_36C);
                 follower->field_214_0 = 3;
                 follower->sub_8049000(leader->objectIndex == BROTHER_MARIO
@@ -10229,12 +10229,12 @@ void FieldManager::sub_803A584() {
                 follower->state += 3;
                 leader->state += 3;
             } else {
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
                 follower->state++;
                 leader->state++;
                 follower->method7(1);
                 follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                play_sfx_80195B4(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
+                MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x9C : 0x9A, -1);
             }
             break;
 
@@ -10266,7 +10266,7 @@ void FieldManager::sub_803A584() {
                 follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, 0, follower->field_23E);
                 follower->state++;
                 leader->state++;
-                stop_sfx_80195A8(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+                MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
             }
             break;
         }
@@ -10320,7 +10320,7 @@ void FieldManager::sub_803AAE4() {
     field_26A_2 = 0;
     field_209_7 = 2;
     brothersForm = BROTHERS_FORM_SURFBOARD_LUIGI;
-    play_sfx_80195B4(0x59, -1);
+    MusicPlayerPlaySfx(0x59, -1);
 }
 
 void FieldManager::sub_803AC8C() {
@@ -10426,7 +10426,7 @@ void FieldManager::sub_803AFCC() {
                         follower->state = leader->state = 163;
                         follower->method7(1);
                         follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                        play_sfx_80195B4(0x58, -1);
+                        MusicPlayerPlaySfx(0x58, -1);
                     }
                     break;
 
@@ -10449,7 +10449,7 @@ void FieldManager::sub_803AFCC() {
                                 leader->startAirborne(0x3F8, 0x3F, (s16)leader->field_23E);
                                 field_26A_3 = 0;
                             }
-                            play_sfx_80195B4(0x2B, -1);
+                            MusicPlayerPlaySfx(0x2B, -1);
                         }
                         if (sub_8025D24(4) || sub_8025D24(1)) {
                             sub_8029878();
@@ -10566,7 +10566,7 @@ void FieldManager::sub_803AFCC() {
                         case 166:
                             if (leader->airFrames == -1) {
                                 follower->state = leader->state = 167;
-                                play_sfx_80195B4(0x57, -1);
+                                MusicPlayerPlaySfx(0x57, -1);
                             } else if (leader->velocityZ > 0) {
                                 follower->state = leader->state = 165;
                             }
@@ -10663,7 +10663,7 @@ void FieldManager::sub_803AFCC() {
                         follower->sub_8047B08(1, 32);
                         follower->state = leader->state = 172;
                         follower->method7(1);
-                        play_sfx_80195B4(0x2B, -1);
+                        MusicPlayerPlaySfx(0x2B, -1);
                     }
                     break;
 
@@ -10707,7 +10707,7 @@ void FieldManager::sub_803AFCC() {
                         follower->method7(1);
                         leader->method7(1);
                         leader->sprite->animationEndAction = ANIMATION_END_STOP;
-                        play_sfx_80195B4(0xD7, -1);
+                        MusicPlayerPlaySfx(0xD7, -1);
                     }
                     break;
 
@@ -10723,7 +10723,7 @@ void FieldManager::sub_803AFCC() {
                         leader->angle = leader->direction << 5;
                         follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
                         leader->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
-                        stop_sfx_80195A8(0xD7);
+                        MusicPlayerStopSfx(0xD7);
                         x = leader->x;
                         y = leader->y;
                         angle = (leader->direction ^ 4) << 5;
@@ -10819,7 +10819,7 @@ void FieldManager::sub_803AFCC() {
                         follower->state = leader->state = 171;
                         follower->method7(1);
                         leader->method7(1);
-                        play_sfx_80195B4(0x8A, -1);
+                        MusicPlayerPlaySfx(0x8A, -1);
                     } else {
                         leader->field_23E = 25;
                     }

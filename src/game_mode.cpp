@@ -15,7 +15,7 @@ inline void GameMode::setBuzzerKeys(u16 mask) {
 
 inline void GameMode::playBuzzerForKeys() {
     if (gGameState.rawInput.pressed & gBuzzerKeys) {
-        play_sfx_80195B4(0x50, -1);
+        MusicPlayerPlaySfx(0x50, -1);
     }
 }
 

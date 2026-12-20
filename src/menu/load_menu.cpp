@@ -515,13 +515,13 @@ u8 LoadMenu::sub_8126520() {
             if (this->field_FB != 0) {
                 if (this->field_FB & 0x10) {
                     if (this->field_FB & 0xF) {
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         this->field_EE = 1;
                         this->field_FB = 0x20;
                         this->cursor->xPosition = 0x2E;
                         this->cursor->yPosition = 0x60;
                     } else {
-                        play_sfx_80195B4(0x61, -1);
+                        MusicPlayerPlaySfx(0x61, -1);
                         this->field_FB = 0;
                         this->cursor->xPosition = 0x22;
                         this->cursor->yPosition = (this->field_F9 - 1) * 12 + 0x28;
@@ -534,13 +534,13 @@ u8 LoadMenu::sub_8126520() {
                             this->field_F0 = 3;
                             this->field_EE = 1;
                             this->field_EC = 0;
-                            play_sfx_80195B4(0x60, -1);
+                            MusicPlayerPlaySfx(0x60, -1);
                             sprite_hide(this->cursor);
                             gGameState.field_88A_5 = 0;
                             gGameState.field_88A_3 = 0;
                             return 1;
                         } else {
-                            play_sfx_80195B4(0x61, -1);
+                            MusicPlayerPlaySfx(0x61, -1);
                             this->field_FB = 0;
                             this->cursor->xPosition = 0x22;
                             this->cursor->yPosition = (this->field_F9 - 1) * 12 + 0x28;
@@ -551,7 +551,7 @@ u8 LoadMenu::sub_8126520() {
                         this->field_F0 = 2;
                         this->field_EE = 1;
                         this->field_EC = 0;
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         sprite_hide(this->cursor);
                         gGameState.field_88A_5 = 0;
                         gGameState.field_88A_3 = 0;
@@ -563,14 +563,14 @@ u8 LoadMenu::sub_8126520() {
                 option = this->field_F9;
                 switch (option - 1) {
                     case 0:
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         return 2;
                     case 1:
                         if (this->field_154[3] == 0) {
                             this->field_EA = 1;
                             sprite_hide(this->cursor);
                         } else {
-                            play_sfx_80195B4(0x60, -1);
+                            MusicPlayerPlaySfx(0x60, -1);
                             this->field_FB = 1;
                             this->cursor->xPosition = this->field_154[option - 2] * 32 + 32;
                             this->cursor->yPosition = 22;
@@ -578,14 +578,14 @@ u8 LoadMenu::sub_8126520() {
                         this->field_EE = 1;
                         break;
                     case 2:
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         this->field_EE = 1;
                         this->field_FB = 0x10;
                         this->cursor->xPosition = 0x2E;
                         this->cursor->yPosition = 0x60;
                         break;
                     case 3:
-                        play_sfx_80195B4(0x61, -1);
+                        MusicPlayerPlaySfx(0x61, -1);
                         this->cursor->xPosition = this->field_FA * 32 + 32;
                         this->cursor->yPosition = 22;
                         this->field_F9 = 0;
@@ -594,7 +594,7 @@ u8 LoadMenu::sub_8126520() {
                 }
             }
         } else {
-            play_sfx_80195B4(0x60, -1);
+            MusicPlayerPlaySfx(0x60, -1);
             this->field_EE = 1;
             this->field_F9 = 1;
             this->cursor->xPosition = 0x22;
@@ -602,7 +602,7 @@ u8 LoadMenu::sub_8126520() {
         }
     } else if (this->input->pressed & B_BUTTON) {
         if (this->field_F9 != 0) {
-            play_sfx_80195B4(0x61, -1);
+            MusicPlayerPlaySfx(0x61, -1);
             if (this->field_FB != 0) {
                 this->field_FB = 0;
                 this->cursor->xPosition = 0x22;
@@ -614,7 +614,7 @@ u8 LoadMenu::sub_8126520() {
             }
             this->field_EE = 1;
         } else {
-            play_sfx_80195B4(0x61, -1);
+            MusicPlayerPlaySfx(0x61, -1);
             this->field_F0 = 1;
             return 2;
         }
@@ -625,7 +625,7 @@ u8 LoadMenu::sub_8126520() {
             } else {
                 this->field_FB = (this->field_FB & ~0xF) + 1;
             }
-            play_sfx_80195B4(0x5F, -1);
+            MusicPlayerPlaySfx(0x5F, -1);
             this->cursor->xPosition = 0x2E;
             this->cursor->yPosition = 0x60 - (this->field_FB & 0xF) * 13;
         } else if (this->input->pressed & DPAD_UP) {
@@ -634,14 +634,14 @@ u8 LoadMenu::sub_8126520() {
             } else {
                 this->field_FB = (this->field_FB & ~0xF) + 1;
             }
-            play_sfx_80195B4(0x5F, -1);
+            MusicPlayerPlaySfx(0x5F, -1);
             this->cursor->xPosition = 0x2E;
             this->cursor->yPosition = 0x60 - (this->field_FB & 0xF) * 13;
         }
     } else {
         if (this->input->repeated & DPAD_LEFT) {
             if (this->field_F9 == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     this->sprites[this->field_FA * 2]->yPosition = 0xB4;
                     this->sprites[this->field_FA * 2 + 1]->yPosition = 0xB4;
@@ -658,7 +658,7 @@ u8 LoadMenu::sub_8126520() {
                 this->field_F2 = 1;
             } else if (this->field_FB != 0) {
                 if (this->field_154[3] == 2) {
-                    play_sfx_80195B4(0x5F, -1);
+                    MusicPlayerPlaySfx(0x5F, -1);
                 }
                 if (--this->field_FB <= 0) {
                     this->field_FB = this->field_154[3];
@@ -668,7 +668,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_RIGHT) {
             if (this->field_F9 == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     this->sprites[this->field_FA * 2]->yPosition = 0xB4;
                     this->sprites[this->field_FA * 2 + 1]->yPosition = 0xB4;
@@ -687,7 +687,7 @@ u8 LoadMenu::sub_8126520() {
                 this->field_F2 = 1;
             } else if (this->field_FB != 0) {
                 if (this->field_154[3] == 2) {
-                    play_sfx_80195B4(0x5F, -1);
+                    MusicPlayerPlaySfx(0x5F, -1);
                 }
                 if (++this->field_FB >= this->field_154[3] + 1) {
                     this->field_FB = 1;
@@ -697,7 +697,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_UP) {
             if (this->field_F9 != 0 && this->field_FB == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     if (--this->field_F9 <= 0) {
                         this->field_F9 = 4;
@@ -712,7 +712,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_DOWN) {
             if (this->field_F9 != 0 && this->field_FB == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     if (++this->field_F9 > 4) {
                         this->field_F9 = 1;

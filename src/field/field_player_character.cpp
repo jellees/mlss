@@ -477,7 +477,7 @@ void FieldPlayerCharacter::sub_8049224() {
     startAirborne(defaultJumpVelocity, defaultGravity, -1);
     field_355 = 1;
     state = 4;
-    play_sfx_80195B4(0xD7, -1);
+    MusicPlayerPlaySfx(0xD7, -1);
 }
 
 void FieldPlayerCharacter::sub_80492DC() {
@@ -499,9 +499,9 @@ void FieldPlayerCharacter::startHammer(bool arg) {
     sprite->animationEndAction = ANIMATION_END_STOP;
 
     if (arg == 0) {
-        play_sfx_80195B4(0x3C, -1);
+        MusicPlayerPlaySfx(0x3C, -1);
     } else {
-        play_sfx_80195B4(0x3C, -1);
+        MusicPlayerPlaySfx(0x3C, -1);
     }
 
     state = 5;
@@ -516,7 +516,7 @@ void FieldPlayerCharacter::startHandPower() {
                                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 38))
                                              : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 64));
     showHandPowerSprite(field_368->actionMode == ACTION_MODE_MINI_MARIO ? 1 : 0);
-    play_sfx_80195B4(objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
+    MusicPlayerPlaySfx(objectIndex == BROTHER_MARIO ? 0x157 : 0x87, -1);
     state = 10;
     field_355 = 0;
     field_358_12 = 0;
@@ -528,8 +528,8 @@ void FieldPlayerCharacter::stopHandPower() {
     sub_8049000(objectIndex == BROTHER_MARIO ? (isMini ? SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 40)
                                                        : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1))
                                              : SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 2));
-    stop_sfx_80195A8(objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-    stop_sfx_80195A8(objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
+    MusicPlayerStopSfx(objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
+    MusicPlayerStopSfx(objectIndex == BROTHER_MARIO ? 0x158 : 0x156);
     state = 0;
 }
 

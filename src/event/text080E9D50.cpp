@@ -1107,14 +1107,14 @@ s8 EventBase::sub_80EAEE0(EventThread* thread, s32* arguments) {
 s8 EventBase::commandSoundEffect(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
-            play_sfx_80195B4(arguments[0], -1);
+            MusicPlayerPlaySfx(arguments[0], -1);
             break;
 
         case 1:
             if (arguments[0]) {
-                stop_sfx_80195A8(arguments[0]);
+                MusicPlayerStopSfx(arguments[0]);
             } else {
-                stop_all_sfx_801959C();
+                MusicPlayerStopAllSfx();
             }
             break;
 

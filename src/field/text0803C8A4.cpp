@@ -720,7 +720,7 @@ void FieldManager::sub_803DBE4(FieldPlayerCharacter* player) {
     player->field_214_0 = 4;
     player->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 68));
     player->sprite->animationEndAction = ANIMATION_END_STOP;
-    play_sfx_80195B4(0x38, -1);
+    MusicPlayerPlaySfx(0x38, -1);
 }
 
 void FieldManager::sub_803DC88(FieldPlayerCharacter* player) {
@@ -743,7 +743,7 @@ void FieldManager::sub_803DC88(FieldPlayerCharacter* player) {
         player->otherBrother->spriteYOffset = 0;
     }
     player->field_355 = 0;
-    play_sfx_80195B4(0x4A, -1);
+    MusicPlayerPlaySfx(0x4A, -1);
 }
 
 void FieldManager::sub_803DD68(FieldPlayerCharacter* player) {
@@ -762,7 +762,7 @@ void FieldManager::sub_803DD68(FieldPlayerCharacter* player) {
     player->spriteYOffset = 0;
     player->showBarrelBreakingSprite();
     player->field_36C->speed = field_FA_11;
-    play_sfx_80195B4(0x46, -1);
+    MusicPlayerPlaySfx(0x46, -1);
 }
 
 void FieldManager::sub_803DE2C() {
@@ -776,7 +776,7 @@ void FieldManager::sub_803DE2C() {
     field_209_7 = 0;
     leader->showBarrelBreakingSprite();
     leader->field_36C->speed = field_FA_11;
-    play_sfx_80195B4(0x46, -1);
+    MusicPlayerPlaySfx(0x46, -1);
 }
 
 void FieldManager::sub_803DF00(FieldPlayerCharacter* player) {
@@ -789,7 +789,7 @@ void FieldManager::sub_803DF00(FieldPlayerCharacter* player) {
     player->field_239 = player->sprite->speed = field_FA_11;
     shotBullets[0]->sub_804E0D8(4, leader, 0);
     player->field_355 = 70;
-    play_sfx_80195B4(0x56, -1);
+    MusicPlayerPlaySfx(0x56, -1);
 }
 
 void FieldManager::sub_803DF9C(FieldPlayerCharacter* player) {
@@ -808,7 +808,7 @@ void FieldManager::sub_803DF9C(FieldPlayerCharacter* player) {
     player->sprite->xScale = player->sprite->yScale = 0x100;
     player->spriteYOffset = 0;
     player->startFlicker(FIELD_OBJECT_FLICKER_IN);
-    play_sfx_80195B4(0x49, -1);
+    MusicPlayerPlaySfx(0x49, -1);
 }
 
 // https://decomp.me/scratch/TODO
@@ -880,11 +880,11 @@ void FieldManager::sub_803E070() {
             gGameState.field_2 |= 0x8000;
             ((struct struc_839EC80*)off_839EC80)->field_1_0 = 1;
             if (brothersTogether || field_208_6) {
-                play_sfx_80195B4(dBattleStartSounds[field_2A9_2], -1);
+                MusicPlayerPlaySfx(dBattleStartSounds[field_2A9_2], -1);
             } else if (battleTransitionFromEncounter) {
-                play_sfx_80195B4(dBattleStartSounds[(field_2A9_5 + 1) * 6 + field_2A9_2], -1);
+                MusicPlayerPlaySfx(dBattleStartSounds[(field_2A9_5 + 1) * 6 + field_2A9_2], -1);
             } else {
-                play_sfx_80195B4(dBattleStartSounds[(leadingBrother + 1) * 6 + field_2A9_2], -1);
+                MusicPlayerPlaySfx(dBattleStartSounds[(leadingBrother + 1) * 6 + field_2A9_2], -1);
             }
             field_290++;
             break;

@@ -202,15 +202,15 @@ bool sub_8019588(s32 arg0) {
     return sub_819BABC(arg0) != 0;
 }
 
-void stop_all_sfx_801959C(void) {
+void MusicPlayerStopAllSfx(void) {
     sub_819BA00();
 }
 
-void stop_sfx_80195A8(s32 arg0) {
+void MusicPlayerStopSfx(s32 arg0) {
     sub_819B9E8(arg0);
 }
 
-void play_sfx_80195B4(s32 arg0, s32 volume) {
+void MusicPlayerPlaySfx(s32 arg0, s32 volume) {
     sub_819B9D0(arg0);
     if ((volume != -1) || (gGameState.sfxVol == 0)) {
         if (gGameState.sfxVol == 0) {

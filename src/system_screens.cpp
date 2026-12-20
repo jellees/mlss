@@ -498,13 +498,13 @@ void OptionsMenu::update() {
                 if (this->selection < 0) {
                     this->selection = 2;
                 }
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
             } else if (gGameState.rawInput.repeated & DPAD_DOWN) {
                 this->selection++;
                 if (this->selection > 2) {
                     this->selection = 0;
                 }
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
             }
             this->sprite->yPosition = 24 * this->selection + 55;
             switch (this->selection) {
@@ -513,13 +513,13 @@ void OptionsMenu::update() {
                         if (gGameState.rawInput.pressed & DPAD_LEFT) {
                             this->options_4 |= OPTION_FLAGS_EASY_SLEEP;
                             showInfoPopup(dOptionsInfoPopupSizes[0], dOptionsInfoPopupSizes[1]);
-                            play_sfx_80195B4(95, -1);
+                            MusicPlayerPlaySfx(95, -1);
                             this->state = OPTS_STATE_EASY_SLEEP_CONFIRMATION;
                         }
                     } else {
                         if (gGameState.rawInput.pressed & DPAD_RIGHT) {
                             this->options_4 &= ~OPTION_FLAGS_EASY_SLEEP;
-                            play_sfx_80195B4(95, -1);
+                            MusicPlayerPlaySfx(95, -1);
                         }
                     }
                     break;
@@ -530,14 +530,14 @@ void OptionsMenu::update() {
                             if (gGameState.rawInput.pressed & DPAD_LEFT) {
                                 this->options_4 |= OPTION_FLAGS_RUMBLE_FEATURE;
                                 showInfoPopup(dOptionsInfoPopupSizes[2], dOptionsInfoPopupSizes[3]);
-                                play_sfx_80195B4(95, -1);
+                                MusicPlayerPlaySfx(95, -1);
                                 this->state = OPTS_STATE_RUMBLE_FEATURE_CONFIRMATION;
                             }
                         } else {
                             if (gGameState.rawInput.pressed & DPAD_RIGHT) {
                                 this->options_4 &= ~OPTION_FLAGS_RUMBLE_FEATURE;
                                 gGameState.rumbleEnabled = 0;
-                                play_sfx_80195B4(95, -1);
+                                MusicPlayerPlaySfx(95, -1);
                             }
                         }
                     }
@@ -548,13 +548,13 @@ void OptionsMenu::update() {
                         if (gGameState.rawInput.pressed & DPAD_LEFT) {
                             this->options_4 |= OPTION_FLAGS_AUTO_FEATURE;
                             showInfoPopup(dOptionsInfoPopupSizes[4], dOptionsInfoPopupSizes[5]);
-                            play_sfx_80195B4(95, -1);
+                            MusicPlayerPlaySfx(95, -1);
                             this->state = OPTS_STATE_AUTO_SLEEP_CONFIRMATION;
                         }
                     } else {
                         if (gGameState.rawInput.pressed & DPAD_RIGHT) {
                             this->options_4 &= ~OPTION_FLAGS_AUTO_FEATURE;
-                            play_sfx_80195B4(95, -1);
+                            MusicPlayerPlaySfx(95, -1);
                         }
                     }
                     break;
@@ -570,7 +570,7 @@ void OptionsMenu::update() {
                     this->popup.isClosing = 1;
                     this->popup.zoomFrame = 7;
                     BUFFER_REG_DISPCNT &= ~DISPCNT_BG0_ON;
-                    play_sfx_80195B4(96, -1);
+                    MusicPlayerPlaySfx(96, -1);
                     this->state = OPTS_STATE_SELECT_OPTION;
                 }
             } else {
@@ -600,7 +600,7 @@ void OptionsMenu::update() {
                     gGameState.rumbleEnabled = 1;
                     this->field_1D = 16;
                     startTimedRumble(0, 16, 0);
-                    play_sfx_80195B4(96, -1);
+                    MusicPlayerPlaySfx(96, -1);
                     this->state = OPTS_STATE_SELECT_OPTION;
                 }
             } else {
@@ -626,7 +626,7 @@ void OptionsMenu::update() {
                     this->popup.isClosing = 1;
                     this->popup.zoomFrame = 7;
                     BUFFER_REG_DISPCNT &= ~DISPCNT_BG0_ON;
-                    play_sfx_80195B4(96, -1);
+                    MusicPlayerPlaySfx(96, -1);
                     this->state = OPTS_STATE_SELECT_OPTION;
                 }
             } else {
@@ -1099,13 +1099,13 @@ void SaveClearScreen::update() {
                 off_839EC80[REG_OFFSET_DISPCNT + 1] |= 0x20;
                 this->popup.isClosing = 1;
                 this->popup.zoomFrame = 7;
-                play_sfx_80195B4(96, -1);
+                MusicPlayerPlaySfx(96, -1);
                 if (this->field_1C_0) {
                     this->state = 5;
                 }
             } else if (gGameState.rawInput.pressed & (DPAD_RIGHT | DPAD_LEFT)) {
                 this->field_1C_0 ^= 1;
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
             }
             this->sprite->xPosition = !this->field_1C_0 ? 100 : 140;
             break;
@@ -1131,13 +1131,13 @@ void SaveClearScreen::update() {
                 off_839EC80[REG_OFFSET_DISPCNT + 1] |= 0x20;
                 this->popup.isClosing = 1;
                 this->popup.zoomFrame = 7;
-                play_sfx_80195B4(96, -1);
+                MusicPlayerPlaySfx(96, -1);
                 if (this->field_1C_0) {
                     this->state = 5;
                 }
             } else if (gGameState.rawInput.pressed & (DPAD_RIGHT | DPAD_LEFT)) {
                 this->field_1C_0 ^= 1;
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
             }
             this->sprite->xPosition = !this->field_1C_0 ? 100 : 140;
             break;

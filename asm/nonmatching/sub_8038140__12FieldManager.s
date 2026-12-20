@@ -171,7 +171,7 @@ sub_8038140__12FieldManager:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x87
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov r9, r4

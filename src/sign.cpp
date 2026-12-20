@@ -168,7 +168,7 @@ void Sign::update() {
         case 4:
             if (gGameState.rawInput.pressed & B_BUTTON) {
                 sub_81151E4(panm, 4, 0, 16, 0xFFFF, 0xFFFF, 0, 0);
-                play_sfx_80195B4(0x61, -1);
+                MusicPlayerPlaySfx(0x61, -1);
                 state = 5;
             } else {
                 int direction = (gGameState.rawInput.held & DPAD_ANY) >> 4;
