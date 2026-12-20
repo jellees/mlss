@@ -14,6 +14,7 @@
 #include "field/field.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
+#include "text08018E24.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {

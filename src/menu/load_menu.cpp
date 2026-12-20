@@ -16,6 +16,7 @@
 #include "title_screen.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
+#include "text08018E24.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;

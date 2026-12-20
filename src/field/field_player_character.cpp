@@ -5,6 +5,7 @@
 #include "field/field_player_character.h"
 #include "field/field.h"
 #include "field/field_monster.h"
+#include "text08018E24.h"
 
 FieldPlayerCharacter::FieldPlayerCharacter(int roomId, int index) : FieldObject(roomId, index) {
     field_355 = 0;

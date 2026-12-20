@@ -13,6 +13,7 @@
 #include "system_screen_popups.h"
 #include "options_menu.h"
 #include "dialogue083D7C58.h"
+#include "text08018E24.h"
 
 u8 dSystemScreenBackgroundTiles[] ALIGNED(4) = {
 #include "assets/system_screens/background.4bpp.mlz.inc"

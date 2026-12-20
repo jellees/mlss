@@ -2,6 +2,7 @@
 #include "common.h"
 #include "heap.h"
 #include "game_mode.h"
+#include "text08018E24.h"
 
 extern "C" {
 #include "gba/eeprom.h"
@@ -138,12 +139,12 @@ static inline u8 sub_81237B0(u8* arg0) {
     if (sub_80195F8(0) == 1) {
         flags = 1;
     }
-    arg0[0] = gGameState.field_898;
+    arg0[0] = gGameState.field_898[0];
     sub_8019628(0);
     if (sub_80195F8(1) == 1) {
         flags |= 2;
     }
-    arg0[1] = gGameState.field_89A;
+    arg0[1] = gGameState.field_898[1];
     sub_8019628(1);
     sub_80196E0();
     return flags;
