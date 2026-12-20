@@ -19,7 +19,7 @@ startEncounter__12FieldManageriP20FieldPlayerCharacterP12FieldMonsterb:
 	add r0, sp, #0x028
 	ldrb r0, [r0, #0x00]
 	str r0, [sp, #0x000]
-	bl stop_all_sfx_801959C
+	bl MusicPlayerStopAllSfx
 	movs r1, #0xC7
 	lsls r1, r1, #0x02
 	adds r0, r6, r1
@@ -255,7 +255,7 @@ _08027984:
 	ldrh r0, [r0, #0x00]
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x01
 	ldr r2, [sp, #0x000]
 	ands r2, r0

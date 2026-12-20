@@ -345,7 +345,7 @@ _08031986:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x57
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _08031A0C:
 	movs r6, #0x81
 	lsls r6, r6, #0x02

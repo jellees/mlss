@@ -744,7 +744,7 @@ _0812BBB6:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x67
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r2, [sp, #0x010]
 	cmp r2, #0x00
 	beq _0812BC4E
@@ -924,7 +924,7 @@ _0812BCDE:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812BFA0
 _0812BD2A:
 	ldrh r1, [r2, #0x06]
@@ -970,7 +970,7 @@ _0812BD74:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812BFA0
 _0812BD80:
 	ldr r3, [r5, #0x3C]
@@ -982,7 +982,7 @@ _0812BD80:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x02
 	b _0812BFA2
 _0812BD9A:
@@ -1144,7 +1144,7 @@ _0812BEA0:
 	strb r1, [r0, #0x00]
 	subs r1, #0x02
 	movs r0, #0x60
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812BFA0
 _0812BED0: .4byte 0x03000FF4
 _0812BED4:
@@ -1249,7 +1249,7 @@ _0812BF78:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r0, r5, #0x0
 	bl sub_812F1E4
 	adds r0, r5, #0x0
@@ -1346,7 +1346,7 @@ _0812BFD2:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x60
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r0, [r5, #0x2C]
 	bl sprite_hide__FP6Sprite
 _0812C052:
@@ -1383,7 +1383,7 @@ _0812C052:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812C33A
 _0812C09A:
 	ldrh r1, [r2, #0x06]
@@ -1440,7 +1440,7 @@ _0812C0EA:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x02
 	b _0812C33C
 _0812C104:
@@ -1547,7 +1547,7 @@ _0812C198:
 	strb r1, [r0, #0x00]
 	subs r1, #0x02
 	movs r0, #0x60
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812C33A
 	.byte 0x00, 0x00
 _0812C1D8: .4byte 0x03001038
@@ -1558,7 +1558,7 @@ _0812C1E8:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x50
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812C33A
 _0812C1F4:
 	ldrh r1, [r3, #0x06]
@@ -1647,7 +1647,7 @@ _0812C292:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812C33A
 	.byte 0x00, 0x00
 _0812C2A0: .4byte 0x083BBDD0
@@ -1728,7 +1728,7 @@ _0812C2EE:
 	strb r1, [r0, #0x00]
 	subs r1, #0x02
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0812C33A:
 	movs r0, #0x00
 _0812C33C:
@@ -1952,7 +1952,7 @@ _0812C476:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x60
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812C524
 _0812C4E8: .4byte 0x03001038
 _0812C4EC: .4byte 0x0819832C
@@ -1980,7 +1980,7 @@ _0812C4F4:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0812C524:
 	ldr r0, [r5, #0x28]
 	movs r3, #0xA0
@@ -2312,7 +2312,7 @@ _0812C79C:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812CD32
 _0812C7A8: .4byte 0x0200000A
 _0812C7AC:
@@ -2454,7 +2454,7 @@ _0812C8B4:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812CD32
 _0812C8C0:
 	ldr r0, [r5, #0x3C]
@@ -2511,7 +2511,7 @@ _0812C8C0:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x61
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0812C930:
 	ldr r2, [r5, #0x3C]
 	ldrh r1, [r2, #0x02]
@@ -2594,7 +2594,7 @@ _0812C9D0:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x50
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812CD32
 _0812C9DC:
 	ldrh r1, [r2, #0x06]
@@ -2653,7 +2653,7 @@ _0812CA32:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r0, r5, #0x0
 	adds r0, #0xC0
 	ldrb r1, [r0, #0x00]
@@ -2714,7 +2714,7 @@ _0812CAA2:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5F
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r0, r5, #0x0
 	adds r0, #0xC0
 	ldrb r1, [r0, #0x00]
@@ -2832,7 +2832,7 @@ _0812CCBC:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x60
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0812CD32
 	.byte 0x7C, 0xE6, 0x3B, 0x08, 0xD9, 0x88, 0x40, 0x20, 0x08, 0x40, 0x00, 0x28, 0x15, 0xD0, 0x20, 0x06
 	.byte 0x00, 0x0E, 0x01, 0x28, 0x09, 0xD1, 0x51, 0x46, 0x0A, 0x70, 0xE8, 0x6A, 0x2B, 0x21, 0x41, 0x80
@@ -2842,7 +2842,7 @@ _0812CCF2:
 	negs r1, r1
 	movs r0, #0x5F
 _0812CCF8:
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r7, r5, #0x0
 	adds r7, #0xC4
 	b _0812CD32

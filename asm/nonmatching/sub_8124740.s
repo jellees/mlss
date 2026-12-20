@@ -20,7 +20,7 @@ sub_8124740:
 	add r5, sp, #0x004
 	movs r4, #0x00
 	movs r0, #0x00
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -33,9 +33,9 @@ _0812476C:
 	ldrh r0, [r0, #0x00]
 	strb r0, [r5, #0x00]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x01
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -48,8 +48,8 @@ _0812478E:
 	ldrh r0, [r0, #0x00]
 	strb r0, [r5, #0x01]
 	movs r0, #0x01
-	bl sub_8019628
-	bl sub_80196E0
+	bl MusicPlayerStopBgm
+	bl MusicPlayerDisableAudio
 	mov r9, r4
 _081247A2:
 	mov r1, sp
@@ -251,7 +251,7 @@ _081248F6:
 	movs r0, #0x00
 	movs r1, #0xFF
 	movs r2, #0x1E
-	bl sub_8019650
+	bl MusicPlayerResumeBgm
 _0812493A:
 	movs r0, #0x02
 	mov r2, r9
@@ -261,7 +261,7 @@ _0812493A:
 	movs r0, #0x01
 	movs r1, #0xFF
 	movs r2, #0x1E
-	bl sub_8019650
+	bl MusicPlayerResumeBgm
 _0812494E:
 	cmp r6, #0x05
 	beq _08124964

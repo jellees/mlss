@@ -1574,7 +1574,7 @@ sub_8151650:
 	ldr r0, _08151724 @ =0x08CDC4B0
 	str r0, [r4, #0x18]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x02
 	movs r1, #0x00
 	bl runtime_install_interrupt_callback__FiPFv_v
@@ -5262,7 +5262,7 @@ _08154478:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0xAC
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r1, r5, #0x0
 	adds r1, #0x24
 	movs r0, #0x03
@@ -6211,7 +6211,7 @@ _08154CDA:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x4B
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x00
 	strh r0, [r4, #0x00]
 	ldrh r0, [r4, #0x08]
@@ -6335,7 +6335,7 @@ sub_8154D38:
 	movs r0, #0x00
 	movs r1, #0x16
 	mov r2, r9
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	ldr r2, _08154EF0 @ =0x04000208
 	mov r9, r2
 	movs r3, #0x00
@@ -9632,7 +9632,7 @@ sub_8158F88:
 	strh r1, [r0, #0x00]
 	subs r1, #0x5B
 	adds r0, r2, #0x0
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _08158FAC:
 	pop {r4}
 	pop {r0}
@@ -11227,7 +11227,7 @@ sub_815A288:
 	ldr r0, _0815A35C @ =0x08CDCA50
 	str r0, [r4, #0x18]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x02
 	movs r1, #0x00
 	bl runtime_install_interrupt_callback__FiPFv_v
@@ -14831,7 +14831,7 @@ _0815CDCA:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x59
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r1, r5, #0x0
 	adds r1, #0x24
 	movs r0, #0x03
@@ -16556,7 +16556,7 @@ sub_815DC94:
 	movs r0, #0x00
 	movs r1, #0x01
 	mov r2, r9
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	ldr r2, _0815DE08 @ =0x04000208
 	mov r9, r2
 	movs r0, #0x00
@@ -17293,7 +17293,7 @@ _0815E58C:
 	adds r0, r7, #0x0
 	bl sub_815A5D0
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	ldr r0, _0815E5E8 @ =0x00001EA2
 	adds r1, r7, r0
 	ldrb r0, [r1, #0x00]
@@ -29510,7 +29510,7 @@ _0816643A:
 	movs r0, #0x50
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x5A
 	strh r0, [r6, #0x00]
 	adds r2, r4, #0x0
@@ -30029,7 +30029,7 @@ _0816755E:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x76
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r1, _081675A8 @ =0x082146E6
 	ldr r4, _081675AC @ =0x082146F6
 	ldr r0, [r6, #0x28]
@@ -31560,7 +31560,7 @@ sub_8168CAC:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x50
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x3C
 	mov r1, r8
 	strh r0, [r1, #0x00]
@@ -31580,7 +31580,7 @@ _08168D20:
 	movs r0, #0x4C
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r1, r5, #0x0
 	adds r1, #0x80
 	movs r0, #0x78
@@ -34130,7 +34130,7 @@ sub_816B230:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x37
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldrh r1, [r4, #0x00]
 	adds r0, r6, #0x0
 	orrs r0, r1
@@ -34163,7 +34163,7 @@ sub_816B288:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x4C
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	adds r1, r5, #0x0
 	adds r1, #0x80
 	movs r0, #0x78
@@ -36648,7 +36648,7 @@ _0816C8A0:
 	movs r0, #0x2E
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r1, [r5, #0x38]
 	ldr r0, [r1, #0x18]
 	adds r0, r0, r4
@@ -36714,7 +36714,7 @@ _0816C90C:
 	movs r0, #0x40
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0816C956
 	.byte 0x00, 0x00
 _0816C934: .4byte 0x000003E7
@@ -36732,7 +36732,7 @@ _0816C938:
 	movs r0, #0x40
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0816C956:
 	adds r4, r6, #0x0
 	cmp r4, #0x00
@@ -36774,12 +36774,12 @@ sub_816C970:
 	movs r0, #0x00
 	str r0, [r1, #0x00]
 	movs r0, #0x97
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _0816C9A6:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x37
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x02
 	str r0, [r7, #0x58]
 	movs r0, #0x05
@@ -36937,12 +36937,12 @@ sub_816CDA4:
 	movs r0, #0x00
 	str r0, [r1, #0x00]
 	movs r0, #0x97
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _0816CDD4:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x37
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r0, #0x03
 	str r0, [r6, #0x58]
 	movs r0, #0x05
@@ -37095,7 +37095,7 @@ _0816CF34:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5C
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0816CF7E
 	.byte 0x00, 0x00
 _0816CF54: .4byte 0x08216B2C
@@ -37112,7 +37112,7 @@ _0816CF6C:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x5C
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0816CF7E:
 	ldr r4, [r6, #0x3C]
 	ldr r0, [r4, #0x18]
@@ -37434,7 +37434,7 @@ _0816D4E4:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x37
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r0, [r5, #0x40]
 	ldr r2, _0816D514 @ =0xFFFF6000
 	movs r1, #0x00
@@ -37602,7 +37602,7 @@ sub_816D6D4:
 	movs r0, #0x00
 	str r0, [r1, #0x00]
 	movs r0, #0x97
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _0816D6EA:
 	pop {r0}
 	bx r0
@@ -37620,7 +37620,7 @@ sub_816D6F0:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x97
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0816D70A:
 	pop {r0}
 	bx r0
@@ -39255,7 +39255,7 @@ _0816E534:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0xA7
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	movs r1, #0x00
 	ldr r0, [sp, #0x02C]
 	str r1, [r0, #0x00]
@@ -39677,7 +39677,7 @@ _0816E886:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0xA7
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r4, [sp, #0x010]
 	ldr r0, [r4, #0x00]
 	ldr r0, [r0, #0x10]
@@ -40025,7 +40025,7 @@ _0816EB72:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0xA7
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	ldr r2, [sp, #0x010]
 	ldr r0, [r2, #0x00]
 	ldr r0, [r0, #0x10]
@@ -40733,7 +40733,7 @@ _0816F152:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x7A
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _0816F178
 	.byte 0x28, 0xAC, 0x21, 0x08
 _0816F168:
@@ -40743,7 +40743,7 @@ _0816F168:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x7B
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _0816F178:
 	ldr r6, [sp, #0x030]
 	ldr r0, [r6, #0x00]
@@ -44031,7 +44031,7 @@ sub_8171DD4:
 	movs r0, #0x00
 	strh r0, [r1, #0x00]
 	movs r0, #0x97
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 _08171DEA:
 	pop {r0}
 	bx r0
@@ -44049,7 +44049,7 @@ sub_8171DF0:
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x97
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _08171E0A:
 	pop {r0}
 	bx r0

@@ -16,7 +16,7 @@
 #include "assets/localization/item_text.h"
 #include "assets/localization/menu_text.h"
 #include "random.h"
-#include "text08018E24.h"
+#include "music_player.h"
 #include "text080575C8.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
@@ -540,7 +540,7 @@ void Menu::update() {
 
         case 14:
             if (field_38->paused) {
-                play_sfx_80195B4(100, -1);
+                MusicPlayerPlaySfx(100, -1);
                 sub_8121A20();
                 field_38->paused = false;
                 field_188 = 1;
@@ -658,7 +658,7 @@ u8 Menu::sub_8118FEC() {
                         field_1A6 = 2;
                         field_152 = 1;
                         field_153 = 1;
-                        play_sfx_80195B4(103, -1);
+                        MusicPlayerPlaySfx(103, -1);
                     }
                 } else if (field_1A6 == 2) {
                     if (field_84->animationComplete) {
@@ -691,7 +691,7 @@ u8 Menu::sub_81191F4() {
         } else {
             selectedPage--;
         }
-        play_sfx_80195B4(95, -1);
+        MusicPlayerPlaySfx(95, -1);
         field_152 = 1;
         arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
         field_34->yPosition = 70 - pageCount * 8 + selectedPage * 24;
@@ -708,7 +708,7 @@ u8 Menu::sub_81191F4() {
         } else {
             selectedPage++;
         }
-        play_sfx_80195B4(95, -1);
+        MusicPlayerPlaySfx(95, -1);
         field_152 = 1;
         arrowSprite->yPosition = 70 - pageCount * 8 + selectedPage * 24;
         field_34->yPosition = 70 - pageCount * 8 + selectedPage * 24;
@@ -752,7 +752,7 @@ u8 Menu::sub_81191F4() {
             field_167 = 0;
             sprite_set_animation(field_34, selectedPage + 1, 0);
             field_34->paused = true;
-            play_sfx_80195B4(96, -1);
+            MusicPlayerPlaySfx(96, -1);
             field_14A = field_34->yPosition;
             field_14B = (field_34->yPosition + 16) / 16;
             field_14C = 240;
@@ -791,7 +791,7 @@ u8 Menu::sub_81191F4() {
             field_167 = 0;
             sprite_set_animation(field_34, selectedPage + 1, 0);
             field_34->paused = true;
-            play_sfx_80195B4(96, -1);
+            MusicPlayerPlaySfx(96, -1);
             field_14A = field_34->yPosition;
             field_14B = (field_34->yPosition + 16) / 16;
             field_14C = 240;
@@ -830,7 +830,7 @@ u8 Menu::sub_81191F4() {
             field_167 = 0;
             sprite_set_animation(field_34, selectedPage + 1, 0);
             field_34->paused = true;
-            play_sfx_80195B4(96, -1);
+            MusicPlayerPlaySfx(96, -1);
             field_14A = field_34->yPosition;
             field_14B = (field_34->yPosition + 16) / 16;
             field_14C = 240;
@@ -881,18 +881,18 @@ u8 Menu::sub_81191F4() {
             field_167 = 0;
             sprite_set_animation(field_34, selectedPage + 1, 0);
             field_34->paused = true;
-            play_sfx_80195B4(96, -1);
+            MusicPlayerPlaySfx(96, -1);
             field_14A = field_34->yPosition;
             field_14B = (field_34->yPosition + 16) / 16;
             field_14C = 240;
         } else {
-            play_sfx_80195B4(80, -1);
+            MusicPlayerPlaySfx(80, -1);
         }
     } else if (input->pressed & B_BUTTON) {
-        play_sfx_80195B4(97, -1);
+        MusicPlayerPlaySfx(97, -1);
         return 2;
     } else if (input->held == SELECT_BUTTON && input->pressed == SELECT_BUTTON) {
-        play_sfx_80195B4(97, -1);
+        MusicPlayerPlaySfx(97, -1);
         return 2;
     }
     return 0;
@@ -951,7 +951,7 @@ u8 Menu::sub_8119C38() {
             arrowSprite->xPosition = ITEM_LIST_ARROW_X;
             arrowSprite->yPosition =
                 itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
-            play_sfx_80195B4(103, -1);
+            MusicPlayerPlaySfx(103, -1);
             field_152 = 1;
             field_153 = 1;
             field_198 = 1;
@@ -975,7 +975,7 @@ u8 Menu::sub_8119C38() {
                 return 0;
             }
             itemTarget = 1;
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
             arrowSprite->xPosition = xs[itemTarget];
             arrowSprite->yPosition = 93;
             return 0;
@@ -986,7 +986,7 @@ u8 Menu::sub_8119C38() {
                 return 0;
             }
             itemTarget = 0;
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
             arrowSprite->xPosition = xs[itemTarget];
             arrowSprite->yPosition = 93;
             return 0;
@@ -1024,12 +1024,12 @@ u8 Menu::sub_8119C38() {
                 }
 
                 if (field_199 != 0xFF) {
-                    play_sfx_80195B4(103, -1);
+                    MusicPlayerPlaySfx(103, -1);
                     sprite_hide(arrowSprite);
                     field_198 = 2;
                     field_19B = 0;
                 } else {
-                    play_sfx_80195B4(80, -1);
+                    MusicPlayerPlaySfx(80, -1);
                 }
             } else {
                 field_199 = 0xFF;
@@ -1081,17 +1081,17 @@ u8 Menu::sub_8119C38() {
                     arrowSprite->xPosition = ITEM_LIST_ARROW_X;
                     arrowSprite->yPosition =
                         itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
-                    play_sfx_80195B4(103, -1);
+                    MusicPlayerPlaySfx(103, -1);
                     field_152 = 1;
                     field_153 = 1;
                 } else {
-                    play_sfx_80195B4(80, -1);
+                    MusicPlayerPlaySfx(80, -1);
                 }
             }
         } else if (input->pressed & B_BUTTON) {
             itemCursors[selectedItemList] &= ITEM_CURSOR_INDEX;
             itemTarget = 0;
-            play_sfx_80195B4(97, -1);
+            MusicPlayerPlaySfx(97, -1);
             sprite_set_animation(arrowSprite, 0, 0);
             arrowSprite->xPosition = ITEM_LIST_ARROW_X;
             arrowSprite->yPosition =
@@ -1123,7 +1123,7 @@ u8 Menu::sub_8119C38() {
         }
 
         if (itemCounts[selectedItemList] != 1) {
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
         }
 
         arrowSprite->xPosition = ITEM_LIST_ARROW_X;
@@ -1171,7 +1171,7 @@ u8 Menu::sub_8119C38() {
         }
 
         if (itemCounts[selectedItemList] != 1) {
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
         }
 
         arrowSprite->xPosition = ITEM_LIST_ARROW_X;
@@ -1218,7 +1218,7 @@ u8 Menu::sub_8119C38() {
         }
 
         if (itemTarget == ITEM_TARGET_NONE) {
-            play_sfx_80195B4(80, -1);
+            MusicPlayerPlaySfx(80, -1);
             return 0;
         }
 
@@ -1234,7 +1234,7 @@ u8 Menu::sub_8119C38() {
             }
 
             itemCursors[selectedItemList] |= ITEM_CURSOR_PICKED;
-            play_sfx_80195B4(96, -1);
+            MusicPlayerPlaySfx(96, -1);
             field_152 = 1;
             field_153 = 1;
 
@@ -1242,7 +1242,7 @@ u8 Menu::sub_8119C38() {
         }
 
         itemCursors[selectedItemList] |= ITEM_CURSOR_PICKED;
-        play_sfx_80195B4(96, -1);
+        MusicPlayerPlaySfx(96, -1);
         field_152 = 1;
         field_153 = 1;
         field_198 = 0;
@@ -1259,7 +1259,7 @@ u8 Menu::sub_8119C38() {
         field_14F = 6;
         field_17E = 0x3E40;
         field_154 = 1;
-        play_sfx_80195B4(97, -1);
+        MusicPlayerPlaySfx(97, -1);
         field_88[0].field_C = 3;
         field_88[1].field_4 = field_1C8[1];
         field_88[1].field_C = 1;
@@ -1309,7 +1309,7 @@ u8 Menu::sub_8119C38() {
             BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
 
-        play_sfx_80195B4(95, -1);
+        MusicPlayerPlaySfx(95, -1);
         arrowSprite->xPosition = ITEM_LIST_ARROW_X;
         arrowSprite->yPosition =
             itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
@@ -1344,7 +1344,7 @@ u8 Menu::sub_8119C38() {
             BUFFER_REG_BG2CNT = BGCNT_SCREENBASE(field_17C / 0x800) | BGCNT_PRIORITY(2);
         }
 
-        play_sfx_80195B4(95, -1);
+        MusicPlayerPlaySfx(95, -1);
         arrowSprite->xPosition = ITEM_LIST_ARROW_X;
         arrowSprite->yPosition =
             itemCursorRows[selectedItemList] * ITEM_LIST_ROW_HEIGHT + ITEM_LIST_ARROW_Y;
@@ -1372,7 +1372,7 @@ u8 Menu::sub_811AB8C() {
             BUFFER_REG_WININ = 0x19;
             BUFFER_REG_WINOUT = 0x1F;
             field_154 = 1;
-            play_sfx_80195B4(97, -1);
+            MusicPlayerPlaySfx(97, -1);
             field_88[0].field_C = 3;
             field_88[1].field_4 = field_1C8[1];
             field_88[1].field_C = 1;
@@ -1412,7 +1412,7 @@ u8 Menu::sub_811AB8C() {
             u8* equipmentLists[3] = { field_DE, field_10C, field_138 };
 
             if (!parent->brothersTogether && parent->leadingBrother != field_19F) {
-                play_sfx_80195B4(80, -1);
+                MusicPlayerPlaySfx(80, -1);
             } else if (sub_8117778(field_19E & 0x7F, equipmentLists[field_19E & 0x7F][field_1A4],
                                    field_19F, 1)) {
                 field_1A6 = 1;
@@ -1425,9 +1425,9 @@ u8 Menu::sub_811AB8C() {
                 sub_801B748(field_2C, field_1B0, 3, 0x1000);
                 field_1A8 = 100 << 8;
                 field_1AC = (field_1A5 * 11 + 24) << 8;
-                play_sfx_80195B4(96, -1);
+                MusicPlayerPlaySfx(96, -1);
             } else {
-                play_sfx_80195B4(80, -1);
+                MusicPlayerPlaySfx(80, -1);
             }
         } else if (input->pressed & B_BUTTON) {
             field_19E &= 0x7F;
@@ -1440,7 +1440,7 @@ u8 Menu::sub_811AB8C() {
                          - CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x222) * 8);
             field_152 = 1;
             field_153 = 1;
-            play_sfx_80195B4(97, -1);
+            MusicPlayerPlaySfx(97, -1);
         } else if (input->repeated & DPAD_UP) {
             if (field_1A4 == field_1A1[field_19E & 0x7F] - 1) {
                 field_1A4 = 0;
@@ -1454,7 +1454,7 @@ u8 Menu::sub_811AB8C() {
                 field_1A5--;
             }
 
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
             arrowSprite->yPosition = field_1A5 * 11 + 28;
             field_152 = 1;
             field_153 = 1;
@@ -1471,7 +1471,7 @@ u8 Menu::sub_811AB8C() {
                 field_1A5++;
             }
 
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
             arrowSprite->yPosition = field_1A5 * 11 + 28;
             field_152 = 1;
             field_153 = 1;
@@ -1485,7 +1485,7 @@ u8 Menu::sub_811AB8C() {
             BUFFER_REG_BG1CNT = BGCNT_SCREENBASE(field_1C8[5] >> 11) | BGCNT_PRIORITY(2);
             field_152 = 1;
             field_153 = 1;
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
         } else if (input->pressed & B_BUTTON) {
             field_1A0 = 2;
             sprite_hide(field_3C);
@@ -1504,7 +1504,7 @@ u8 Menu::sub_811AB8C() {
             }
 
             if (old != field_19E) {
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
                 field_152 = 1;
                 field_153 = 1;
                 arrowSprite->yPosition =
@@ -1537,7 +1537,7 @@ u8 Menu::sub_811AB8C() {
             }
 
             if (old != field_19E) {
-                play_sfx_80195B4(95, -1);
+                MusicPlayerPlaySfx(95, -1);
                 field_152 = 1;
                 field_153 = 1;
                 arrowSprite->yPosition =
@@ -1554,12 +1554,12 @@ u8 Menu::sub_811AB8C() {
     if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_19F == 1) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
-                play_sfx_80195B4(6, -1);
+                MusicPlayerPlaySfx(6, -1);
             } else {
-                play_sfx_80195B4(21, -1);
+                MusicPlayerPlaySfx(21, -1);
             }
         } else {
-            play_sfx_80195B4(6, -1);
+            MusicPlayerPlaySfx(6, -1);
         }
 
         field_1A0 = 1;
@@ -1572,12 +1572,12 @@ u8 Menu::sub_811AB8C() {
     if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_19F == 0) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
-                play_sfx_80195B4(3, -1);
+                MusicPlayerPlaySfx(3, -1);
             } else {
-                play_sfx_80195B4(25, -1);
+                MusicPlayerPlaySfx(25, -1);
             }
         } else {
-            play_sfx_80195B4(25, -1);
+            MusicPlayerPlaySfx(25, -1);
         }
         field_1A0 = 1;
         sprite_set_animation(field_3C, 0, 0);
@@ -1605,7 +1605,7 @@ u8 Menu::sub_811B478() {
             BUFFER_REG_WININ = 0x19;
             BUFFER_REG_WINOUT = 0x1F;
             field_154 = 1;
-            play_sfx_80195B4(97, -1);
+            MusicPlayerPlaySfx(97, -1);
             field_88[0].field_C = 3;
             field_88[1].field_4 = field_1C8[1];
             field_88[1].field_C = 1;
@@ -1648,12 +1648,12 @@ u8 Menu::sub_811B478() {
     if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_1BC == 0) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
-                play_sfx_80195B4(3, -1);
+                MusicPlayerPlaySfx(3, -1);
             } else {
-                play_sfx_80195B4(25, -1);
+                MusicPlayerPlaySfx(25, -1);
             }
         } else {
-            play_sfx_80195B4(25, -1);
+            MusicPlayerPlaySfx(25, -1);
         }
         field_1BD = 1;
         sprite_set_animation(field_3C, 0, 0);
@@ -1664,12 +1664,12 @@ u8 Menu::sub_811B478() {
     if ((input->pressed & (L_BUTTON | R_BUTTON)) && field_1BC == 1) {
         if (!parent->brothersTogether && !parent->field_208_6) {
             if (!parent->leadingBrother) {
-                play_sfx_80195B4(6, -1);
+                MusicPlayerPlaySfx(6, -1);
             } else {
-                play_sfx_80195B4(21, -1);
+                MusicPlayerPlaySfx(21, -1);
             }
         } else {
-            play_sfx_80195B4(6, -1);
+            MusicPlayerPlaySfx(6, -1);
         }
         field_1BD = 1;
         sprite_set_animation(field_3C, 0, 5);
@@ -1712,7 +1712,7 @@ u8 Menu::sub_811B798() {
             field_17E = 0x3E40;
         }
         field_154 = 1;
-        play_sfx_80195B4(97, -1);
+        MusicPlayerPlaySfx(97, -1);
         field_88[0].field_C = 3;
         field_88[1].field_4 = field_1C8[1];
         field_88[1].field_C = 1;
@@ -1741,7 +1741,7 @@ u8 Menu::sub_811B798() {
         field_167 = 0;
     } else if (input->pressed & A_BUTTON) {
         if (field_1BE != 0xFF) {
-            play_sfx_80195B4(95, -1);
+            MusicPlayerPlaySfx(95, -1);
             field_1BE ^= 1;
             sprite_set_animation(arrowSprite, field_1BE);
             sprite_show(arrowSprite);

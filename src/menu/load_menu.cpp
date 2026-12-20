@@ -16,7 +16,7 @@
 #include "title_screen.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;
@@ -243,7 +243,7 @@ void LoadMenu::update() {
         case 13:
             if (this->field_F0) {
                 if (this->field_EC == 0) {
-                    gGameState.field_88C_0 = 1;
+                    gGameState.soundEnabled = 1;
                 }
                 if (++this->field_EC > 20) {
                     sub_8125220(this->field_F4, &this->field_F5, 0xFF);
@@ -391,7 +391,7 @@ void LoadMenu::update() {
                     stru_3000D40.slot = this->field_FA;
                     sub_8123BA8(1);
                     this->field_E8 = 0;
-                    sub_80196E0();
+                    MusicPlayerDisableAudio();
                 } else if (this->field_F0 == 2) {
                     this->field_EC |= 0xFFFF;
                     stru_3000D40.slot = this->field_154[this->field_FB - 1];
@@ -400,16 +400,16 @@ void LoadMenu::update() {
                               sizeof(struct SaveSlotData));
                     sub_8123BA8(2);
                     this->field_E8 = 0;
-                    sub_80196E0();
+                    MusicPlayerDisableAudio();
                 }
-                gGameState.field_88C_0 = 0;
+                gGameState.soundEnabled = 0;
             }
             break;
 
         case 15:
             if (this->field_F0 == 0) {
                 this->field_F0 = 1;
-                gGameState.field_88C_0 = 1;
+                gGameState.soundEnabled = 1;
             } else if (this->field_EC == 20) {
                 sub_8125220(this->field_F4, &this->field_F5, 0xFF);
             }
@@ -515,13 +515,13 @@ u8 LoadMenu::sub_8126520() {
             if (this->field_FB != 0) {
                 if (this->field_FB & 0x10) {
                     if (this->field_FB & 0xF) {
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         this->field_EE = 1;
                         this->field_FB = 0x20;
                         this->cursor->xPosition = 0x2E;
                         this->cursor->yPosition = 0x60;
                     } else {
-                        play_sfx_80195B4(0x61, -1);
+                        MusicPlayerPlaySfx(0x61, -1);
                         this->field_FB = 0;
                         this->cursor->xPosition = 0x22;
                         this->cursor->yPosition = (this->field_F9 - 1) * 12 + 0x28;
@@ -534,13 +534,13 @@ u8 LoadMenu::sub_8126520() {
                             this->field_F0 = 3;
                             this->field_EE = 1;
                             this->field_EC = 0;
-                            play_sfx_80195B4(0x60, -1);
+                            MusicPlayerPlaySfx(0x60, -1);
                             sprite_hide(this->cursor);
                             gGameState.field_88A_5 = 0;
                             gGameState.field_88A_3 = 0;
                             return 1;
                         } else {
-                            play_sfx_80195B4(0x61, -1);
+                            MusicPlayerPlaySfx(0x61, -1);
                             this->field_FB = 0;
                             this->cursor->xPosition = 0x22;
                             this->cursor->yPosition = (this->field_F9 - 1) * 12 + 0x28;
@@ -551,7 +551,7 @@ u8 LoadMenu::sub_8126520() {
                         this->field_F0 = 2;
                         this->field_EE = 1;
                         this->field_EC = 0;
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         sprite_hide(this->cursor);
                         gGameState.field_88A_5 = 0;
                         gGameState.field_88A_3 = 0;
@@ -563,14 +563,14 @@ u8 LoadMenu::sub_8126520() {
                 option = this->field_F9;
                 switch (option - 1) {
                     case 0:
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         return 2;
                     case 1:
                         if (this->field_154[3] == 0) {
                             this->field_EA = 1;
                             sprite_hide(this->cursor);
                         } else {
-                            play_sfx_80195B4(0x60, -1);
+                            MusicPlayerPlaySfx(0x60, -1);
                             this->field_FB = 1;
                             this->cursor->xPosition = this->field_154[option - 2] * 32 + 32;
                             this->cursor->yPosition = 22;
@@ -578,14 +578,14 @@ u8 LoadMenu::sub_8126520() {
                         this->field_EE = 1;
                         break;
                     case 2:
-                        play_sfx_80195B4(0x60, -1);
+                        MusicPlayerPlaySfx(0x60, -1);
                         this->field_EE = 1;
                         this->field_FB = 0x10;
                         this->cursor->xPosition = 0x2E;
                         this->cursor->yPosition = 0x60;
                         break;
                     case 3:
-                        play_sfx_80195B4(0x61, -1);
+                        MusicPlayerPlaySfx(0x61, -1);
                         this->cursor->xPosition = this->field_FA * 32 + 32;
                         this->cursor->yPosition = 22;
                         this->field_F9 = 0;
@@ -594,7 +594,7 @@ u8 LoadMenu::sub_8126520() {
                 }
             }
         } else {
-            play_sfx_80195B4(0x60, -1);
+            MusicPlayerPlaySfx(0x60, -1);
             this->field_EE = 1;
             this->field_F9 = 1;
             this->cursor->xPosition = 0x22;
@@ -602,7 +602,7 @@ u8 LoadMenu::sub_8126520() {
         }
     } else if (this->input->pressed & B_BUTTON) {
         if (this->field_F9 != 0) {
-            play_sfx_80195B4(0x61, -1);
+            MusicPlayerPlaySfx(0x61, -1);
             if (this->field_FB != 0) {
                 this->field_FB = 0;
                 this->cursor->xPosition = 0x22;
@@ -614,7 +614,7 @@ u8 LoadMenu::sub_8126520() {
             }
             this->field_EE = 1;
         } else {
-            play_sfx_80195B4(0x61, -1);
+            MusicPlayerPlaySfx(0x61, -1);
             this->field_F0 = 1;
             return 2;
         }
@@ -625,7 +625,7 @@ u8 LoadMenu::sub_8126520() {
             } else {
                 this->field_FB = (this->field_FB & ~0xF) + 1;
             }
-            play_sfx_80195B4(0x5F, -1);
+            MusicPlayerPlaySfx(0x5F, -1);
             this->cursor->xPosition = 0x2E;
             this->cursor->yPosition = 0x60 - (this->field_FB & 0xF) * 13;
         } else if (this->input->pressed & DPAD_UP) {
@@ -634,14 +634,14 @@ u8 LoadMenu::sub_8126520() {
             } else {
                 this->field_FB = (this->field_FB & ~0xF) + 1;
             }
-            play_sfx_80195B4(0x5F, -1);
+            MusicPlayerPlaySfx(0x5F, -1);
             this->cursor->xPosition = 0x2E;
             this->cursor->yPosition = 0x60 - (this->field_FB & 0xF) * 13;
         }
     } else {
         if (this->input->repeated & DPAD_LEFT) {
             if (this->field_F9 == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     this->sprites[this->field_FA * 2]->yPosition = 0xB4;
                     this->sprites[this->field_FA * 2 + 1]->yPosition = 0xB4;
@@ -658,7 +658,7 @@ u8 LoadMenu::sub_8126520() {
                 this->field_F2 = 1;
             } else if (this->field_FB != 0) {
                 if (this->field_154[3] == 2) {
-                    play_sfx_80195B4(0x5F, -1);
+                    MusicPlayerPlaySfx(0x5F, -1);
                 }
                 if (--this->field_FB <= 0) {
                     this->field_FB = this->field_154[3];
@@ -668,7 +668,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_RIGHT) {
             if (this->field_F9 == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     this->sprites[this->field_FA * 2]->yPosition = 0xB4;
                     this->sprites[this->field_FA * 2 + 1]->yPosition = 0xB4;
@@ -687,7 +687,7 @@ u8 LoadMenu::sub_8126520() {
                 this->field_F2 = 1;
             } else if (this->field_FB != 0) {
                 if (this->field_154[3] == 2) {
-                    play_sfx_80195B4(0x5F, -1);
+                    MusicPlayerPlaySfx(0x5F, -1);
                 }
                 if (++this->field_FB >= this->field_154[3] + 1) {
                     this->field_FB = 1;
@@ -697,7 +697,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_UP) {
             if (this->field_F9 != 0 && this->field_FB == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     if (--this->field_F9 <= 0) {
                         this->field_F9 = 4;
@@ -712,7 +712,7 @@ u8 LoadMenu::sub_8126520() {
             }
         } else if (this->input->repeated & DPAD_DOWN) {
             if (this->field_F9 != 0 && this->field_FB == 0) {
-                play_sfx_80195B4(0x5F, -1);
+                MusicPlayerPlaySfx(0x5F, -1);
                 if ((this->field_F1 >> this->field_FA) & 1) {
                     if (++this->field_F9 > 4) {
                         this->field_F9 = 1;
@@ -1053,15 +1053,15 @@ u8 LoadMenu::sub_8127AB0() {
 
 void LoadMenu::sub_8127ADC(u16 color) {
     sub_81151E4(this->fade, 4, color, 0x10, 0xFFFF, 0xFFFF, 0, 0);
-    sub_80193B4(0, 0, 0x10);
+    MusicPlayerSetBgmVolume(0, 0, 0x10);
     this->field_EF = 1;
 }
 
 void LoadMenu::sub_8127B20() {
     gGameState.field_884 = 0xFFFFFFFF;
     sub_81151E4(this->fade, 0, this->field_E4, 0x10, 0xFFFF, 0xFFFF, 0, 0);
-    sub_8019308(0, 0x1E, 0);
-    sub_80193B4(0, 0xFF, 0x10);
+    MusicPlayerPlayBgm(0, 0x1E, 0);
+    MusicPlayerSetBgmVolume(0, 0xFF, 0x10);
     BUFFER_REG_DISPCNT = this->field_E6;
     this->field_EF = 1;
 }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "heap.h"
 #include "game_mode.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 extern "C" {
 #include "gba/eeprom.h"
@@ -136,27 +136,27 @@ u8 sub_81233B4(void) {
 static inline u8 sub_81237B0(u8* arg0) {
     u8 flags = 0;
 
-    if (sub_80195F8(0) == 1) {
+    if (MusicPlayerBgmPlaying(0) == 1) {
         flags = 1;
     }
-    arg0[0] = gGameState.field_898[0];
-    sub_8019628(0);
-    if (sub_80195F8(1) == 1) {
+    arg0[0] = gGameState.bgmSongId[0];
+    MusicPlayerStopBgm(0);
+    if (MusicPlayerBgmPlaying(1) == 1) {
         flags |= 2;
     }
-    arg0[1] = gGameState.field_898[1];
-    sub_8019628(1);
-    sub_80196E0();
+    arg0[1] = gGameState.bgmSongId[1];
+    MusicPlayerStopBgm(1);
+    MusicPlayerDisableAudio();
     return flags;
 }
 
 static inline void sub_8123A7E(u8 flags) {
     if (flags != 0) {
         if (flags & 1) {
-            sub_8019650(0, 0xFF, 30);
+            MusicPlayerResumeBgm(0, 0xFF, 30);
         }
         if (flags & 2) {
-            sub_8019650(1, 0xFF, 30);
+            MusicPlayerResumeBgm(1, 0xFF, 30);
         }
     }
 }
@@ -418,8 +418,8 @@ void sub_812418C(void) {
     *(u32*)&score->field_4 = 3;
     ((u8*)score)[7] = calcChecksum((u8*)score, 7);
 
-    sub_8019628(0);
-    sub_8019628(1);
+    MusicPlayerStopBgm(0);
+    MusicPlayerStopBgm(1);
     DmaStop(1);
     DmaStop(2);
 }
@@ -973,10 +973,10 @@ u8 sub_81251F0(void) {
 void sub_8125220(u8 flags, u8* unused, u8 volume) {
     if (flags != 0) {
         if (flags & 1) {
-            sub_8019650(0, volume, 30);
+            MusicPlayerResumeBgm(0, volume, 30);
         }
         if (flags & 2) {
-            sub_8019650(1, volume, 30);
+            MusicPlayerResumeBgm(1, volume, 30);
         }
     }
 }

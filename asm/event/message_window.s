@@ -514,7 +514,7 @@ _080E8F58:
 	lsls r1, r5, #0x01
 	adds r1, r1, r0
 	ldrh r0, [r1, #0x00]
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 	b _080E8FAC
 	.byte 0x00, 0x00
 _080E8F6C: .4byte 0x083B9512
@@ -527,7 +527,7 @@ _080E8F70:
 	ldrh r0, [r0, #0x00]
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 	b _080E8FAC
 	.byte 0x00, 0x00
 _080E8F88: .4byte 0x083B9512
@@ -538,14 +538,14 @@ _080E8F8C:
 	lsls r0, r5, #0x01
 	adds r0, r0, r4
 	ldrh r0, [r0, #0x00]
-	bl stop_sfx_80195A8
+	bl MusicPlayerStopSfx
 	adds r0, r5, #0x7
 	lsls r0, r0, #0x01
 	adds r0, r0, r4
 	ldrh r0, [r0, #0x00]
 	movs r1, #0x01
 	negs r1, r1
-	bl play_sfx_80195B4
+	bl MusicPlayerPlaySfx
 _080E8FAC:
 	pop {r4, r5}
 	pop {r0}

@@ -4,7 +4,7 @@
 #include "heap.h"
 #include "sprite.h"
 #include "event/message_window.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 void* dword_3000FB4; // "AMSF" buffer (sub_80E5810)
 struc_3000FB8* dword_3000FB8;
@@ -98,7 +98,7 @@ struc_3000FCC::~struc_3000FCC() {
                 continue;
             }
             if (sub_8019588(word_83B9512[entry->field_41_5])) {
-                stop_sfx_80195A8(word_83B9512[entry->field_41_5]);
+                MusicPlayerStopSfx(word_83B9512[entry->field_41_5]);
             }
         }
         if (field_4->field_17C) {
@@ -343,7 +343,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     } else {
                         cursor->field_30 = cursor->field_31 - 1;
                     }
-                    play_sfx_80195B4(0x4E, -1);
+                    MusicPlayerPlaySfx(0x4E, -1);
                 }
             } else if (gGameState.rawInput.held & 0x20) {
                 if (gGameState.rawInput.repeated & 0x20) {
@@ -352,7 +352,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     } else {
                         cursor->field_30 = cursor->field_31 - 1;
                     }
-                    play_sfx_80195B4(0x4E, -1);
+                    MusicPlayerPlaySfx(0x4E, -1);
                 }
             } else if (gGameState.rawInput.held & 0x80) {
                 if (gGameState.rawInput.repeated & 0x80) {
@@ -361,7 +361,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     } else {
                         cursor->field_30 = 0;
                     }
-                    play_sfx_80195B4(0x4E, -1);
+                    MusicPlayerPlaySfx(0x4E, -1);
                 }
             } else if (gGameState.rawInput.held & 0x10) {
                 if (gGameState.rawInput.repeated & 0x10) {
@@ -370,7 +370,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     } else {
                         cursor->field_30 = 0;
                     }
-                    play_sfx_80195B4(0x4E, -1);
+                    MusicPlayerPlaySfx(0x4E, -1);
                 }
             }
             cursor->field_0 = dword_3000FB8->field_8[dword_3000FB8->field_30];
@@ -389,14 +389,14 @@ u16 struc_3000FCC::sub_80E635C() {
             field_4->field_1B6_0 = 0;
         } else if (dword_3000FB8->field_31 > 1) {
             if (dword_3000FB8->field_2A & gGameState.rawInput.pressed) {
-                play_sfx_80195B4(0x60, -1);
+                MusicPlayerPlaySfx(0x60, -1);
                 field_4->field_1B6_6 = 0;
                 field_4->field_1B6_4 = 1;
                 dword_3000FB8->field_32 = 1;
                 dword_3000FB8->field_31 = 0;
             } else if (dword_3000FB8->field_32 < dword_3000FB8->field_31
                        && (dword_3000FB8->field_2C & gGameState.rawInput.pressed)) {
-                play_sfx_80195B4(0x61, -1);
+                MusicPlayerPlaySfx(0x61, -1);
                 field_4->field_1B6_6 = 0;
                 field_4->field_1B6_4 = 1;
                 dword_3000FB8->field_30 = dword_3000FB8->field_32;
@@ -490,7 +490,7 @@ u16 struc_3000FCC::sub_80E635C() {
                     entry->field_42_0 = 0;
                     state = 0;
                     if (entry->field_41_5 > 4) {
-                        stop_sfx_80195A8(word_83B9512[entry->field_41_5]);
+                        MusicPlayerStopSfx(word_83B9512[entry->field_41_5]);
                         entry->field_41_5 = 1;
                     }
                     goto loop;
