@@ -5127,7 +5127,8 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                         sprite_set_animation(player->field_36C, entry[1], 0);
                         if (player->field_355 == 59) {
                             MusicPlayerStopSfx(player->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
-                            MusicPlayerPlaySfx(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156, -1);
+                            MusicPlayerPlaySfx(player->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
+                                               -1);
                         }
                     }
                 }
@@ -8317,7 +8318,7 @@ void FieldManager::sub_80350B4() {
                         if (follower->field_355 == 59) {
                             MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                             MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
-                                             -1);
+                                               -1);
                         }
                     }
                 }
@@ -10006,7 +10007,7 @@ void FieldManager::sub_8039C9C() {
                         if (field_26E == 59) {
                             MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                             MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
-                                             -1);
+                                               -1);
                         }
                     }
                 }
@@ -10208,7 +10209,7 @@ void FieldManager::sub_803A584() {
                         if (field_26E == 59) {
                             MusicPlayerStopSfx(follower->objectIndex == BROTHER_MARIO ? 0x157 : 0x87);
                             MusicPlayerPlaySfx(follower->objectIndex == BROTHER_MARIO ? 0x158 : 0x156,
-                                             -1);
+                                               -1);
                         }
                     }
                 }
