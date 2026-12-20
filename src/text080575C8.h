@@ -3,8 +3,8 @@
 
 #include "process.h"
 
-// Map file at 0x080575C8 (name unknown). Only S_MP's constructor is C so far; the rest of the file
-// is in asm/text080575C8.s. Interface-only: the vtables are still asm data.
+// Map file at 0x080575C8 (name unknown), partly still in asm/text080575C8.s. Interface-only: the
+// vtables (S_MP, Tmap) are still asm data.
 #pragma interface
 
 // "S_MP": a three-layer scrollable map (made by the sign). Layer 2 follows the scroll position;
@@ -65,6 +65,11 @@ class S_MP : public Process {
     void sub_8059FE4();
     void sub_805A00C();
     void load_col_set_to_dest();
+    void sub_805A0EC(u16 layer, u16* layerWidth, u16* layerHeight);
+    struct Coldef* get_coldef_ptr_by_idx(u8 index);
+    struct Coldef* get_coldef_ptr_by_xz(s16 x, s16 z);
+    u8 sub_805A16C(s16 x, s16 z);
+    void sub_805A188(u16 layer, s16* x, s16* y);
     void sub_805B154();
     void sub_805B31C();
     void sub_805B590();
@@ -79,6 +84,8 @@ class S_MP : public Process {
     void sub_805905C(u16 layer, s16 x, s16 y);
     void sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY);
     void sub_80592C8(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY);
+    void sub_80593FC(u8 field, u16 value);
+    void sub_805952C(u16 x, u16 y);
     void sub_8058278();
     void sub_80582DC();
     void sub_80584F8();
@@ -87,5 +94,49 @@ class S_MP : public Process {
     u8 sub_8057C9C(s16 x, s16 y);
     void sub_805C6B8();
 };
+
+// "TMAP": map of the suitcase menu, laid out like S_MP up to the layer positions.
+class Tmap : public Process {
+  public:
+    s16 field_1C;
+    u16 roomId;
+    u16 field_20;
+    s16 scrollX;
+    s16 scrollY;
+    u16 field_26;
+    u16 field_28;
+    u16 field_2A[3];
+    u16 field_30[3];
+    u16 width[3];
+    u16 height[3];
+    u16 field_42[3];
+    u16 field_48[3];
+    s16 layerX[3];
+    s16 layerY[3];
+    s16 field_5A[3];
+    s16 field_60[3];
+    u8 pad66[2];
+    u8* mmmw; // "MMMW"
+    u8* mmpd; // "MMPD", only while sub_8059DDC runs
+    u8* mmcp; // "MMCP"
+    u8* mmcl; // "MMCL", only while sub_8059DDC runs
+    u8* mmpl; // "MMPL"
+    u16 field_7C;
+
+    Tmap(u8 priority, char* label, u16 roomId, u16 arg4);
+    ~Tmap();
+    virtual void update();
+    void sub_8059D8C();
+    void sub_8059DDC();
+    void sub_8059924();
+    void sub_8059AF4();
+    void sub_8059D04(int arg1);
+    void sub_8059A8C(u16 layer, s16 x, s16 y, u16 tile);
+    u8 sub_8059E98(u16 roomId);
+    u8 sub_8059EB0(u16 roomId);
+};
+
+struct Warp* sub_8059EF0(u16 roomId); // The room's warp list
+u16 sub_8059F00();
 
 #endif

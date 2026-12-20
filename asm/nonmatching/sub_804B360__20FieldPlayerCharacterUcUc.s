@@ -645,7 +645,7 @@ _0804B842:
 	asrs r2, r2, #0x10
 	adds r0, r6, #0x0
 	adds r1, r3, #0x0
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	mov r8, r0
 	movs r1, #0x00
 	str r1, [sp, #0x07C]

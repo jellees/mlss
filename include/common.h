@@ -169,7 +169,7 @@ struct RoomHeader {
     u8 imageIndex;            // Index into byte_83AAA6C (compressed graphics)
     u8 tilesetIndex;          // Index into 0x083AAC4C
     u8 paletteIndex;          // Index into 0x083AAD68
-    u8 field_6;               // Index into 0x083AADD0 (tile properties/solidity?)
+    u8 field_6;               // Index into dword_83AADD0 (collision set)
     u8 tileAnimationIndex;    // Index into 0x083B283C
     u8 paletteAnimationIndex; // Index into 0x083B79C4
     u8 blendingIndex;         // Index into 0x083B78AC
@@ -184,6 +184,11 @@ struct RoomHeader {
     u16 itemBlocksIndex;
 };
 
+// Map files of each room (word_83AAE08)
+struct struc_83AAE08 {
+    u16 layers[3]; // dword_8754D74 files of layers 2-0 (0xFFFF: layer follows layer 2)
+    u16 field_6;   // dword_88E08E0 file (MIDS data)
+};
 // Tileset table (stru_83AAC4C): dword_86FFC20 files of the two MPCL halves
 struct struc_83AAC4C {
     u16 field_0;
@@ -656,7 +661,6 @@ u16 sub_80E9594(s32, s32); // Like ArcTan2 (in the message window file)
 void sub_801B5A0(void*, int, int, int, int, int, int, int, int, int);
 void sub_801B390(void*, u8, int*, int*, int*);
 void sub_8116654(void*, u8);
-struct Coldef* get_coldef_ptr_by_xz(void* map, s16 x, s16 z);
 u16 sub_8116A2C(u16, u8, u8);
 void sub_805C8A4(void*, int);
 void sub_805C908(void*, u16);
@@ -689,7 +693,6 @@ void sub_812418C(void);
 u16 sub_8124270(u16, u16);
 void sub_805A1A8(struct Process*);
 void* sub_801B75C(void*);
-void sub_8059E5C(struct Process*, int);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);
 void popup_animate(struct Popup*);
@@ -713,7 +716,6 @@ u8 sub_811795C(u8, u8*, u8);
 int sub_8116E84(u8);
 void sub_801B748(void*, s16*, int, int);
 u8 sub_8117270(u8, u8, u8);
-void* sub_8059704(void*, u8, char*, u16, u16);
 u8 sub_80FAEEC(void*);
 void sub_80FAF28(void*);
 void sub_80FAF8C(void*, u8*);
@@ -845,7 +847,6 @@ s8 sub_80F1C0C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C34(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1CF8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C7C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*, u8, u8);
-void sub_805A0EC(struct Process*, int, u16*, u16*);
 void sub_805C73C(struct Process*, u32);
 void sub_805CCC0(void*, u32);
 void sub_80F0184(struct EVTS*);
@@ -869,9 +870,7 @@ void sub_8123340(void);
 u8 sub_81251F0(void);
 u8* sub_80FB7E0(u16);
 u8* sub_80FB7F0(u16);
-struct Warp* sub_8059EF0(u16); // The room's warp list
 void sub_80F01D4(struct EVTS*, int, int);
-void sub_805952C(struct Process*, u16, u16);
 void sub_80298B0(void);
 void init_btl_process_80FC25C(void*, u8, char*, void*);
 void sub_8029888(void (*)(void), int);
@@ -911,6 +910,7 @@ extern struct struc_83BF370 stru_83BEBB8[]; // Equipment of the third list, fiel
 extern struct LoadMenuItem* dword_3000FF8;
 extern struct struc_3000FF4_0 dStartingStats[2]; // Initial stats of each brother
 extern struct RoomHeader stru_3000DD0;
+extern struct RoomHeader stru_3000DE8;
 extern struct DecompressJob stru_3000DC0;
 extern struct struc_3000D40 stru_3000D40;
 extern struct FieldManager* dword_3000D7C;
@@ -986,16 +986,23 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 
 // ROM
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
+extern struct Warp* dword_83AF418[];     // Warp list of each room
 extern char*** dLocationNameTable[100]; // [RoomHeader::nameIndex][language] points to the location name
 extern u8 dword_821F808[];
 extern s16 word_83A75DC[]; // Indexed by S_MP::layerFlags & 0xF
 extern s16 word_83A75EC[];
-extern u16 word_83AAE08[][4]; // Per S_MP::roomId, layers 2-0 (0xFFFF: layer follows layer 2)
-extern u8 byte_83AAA6C[];     // 3 archive entries per room (0xFF: none) + 1 unused?
-extern u32 dword_86527F4[];   // Archive: offsets from its start
-extern u32 dword_8754D74[];   // Archive of map layer data (S_MP::sub_80582DC)
-extern u32 dword_86FFC20[];   // Archive (S_MP::sub_80587BC, tileset halves)
-extern u32 dword_89744D0[];   // Archive (S_MP::sub_80587BC, tile mods)
+extern struct struc_83AAE08 word_83AAE08[]; // Per S_MP::roomId
+extern u8 byte_83AAA6C[];                   // 3 archive entries per room (0xFF: none) + 1 unused?
+extern u32 dword_86527F4[];                 // Archive: offsets from its start
+extern u32 dword_8754D74[];                 // Archive of map layer data (S_MP::sub_80582DC)
+extern u32 dword_86FFC20[];                 // Archive (S_MP::sub_80587BC, tileset halves)
+extern u32 dword_88E08E0[];                 // Archive (S_MP::sub_805A00C, MIDS data)
+extern u32 dword_88C8730[];                 // Archive of the room palettes
+extern u32 dword_88D4808[];                 // Archive of the room palettes for the Game Boy Player
+extern u8 byte_83AAD68[];                   // Per RoomHeader::paletteIndex: palette archive file
+extern struct Coldef stru_83A75D8;          // Collision cell outside the map
+extern struct Coldef* dword_83AADD0[];      // Per RoomHeader::field_6: collision set (256 cells)
+extern u32 dword_89744D0[];                 // Archive (S_MP::sub_80587BC, tile mods)
 extern struct struc_83AAC4C stru_83AAC4C[]; // Per RoomHeader::tilesetIndex: dword_86FFC20 files
 extern struct struc_83B7108 stru_83B7108[]; // Per RoomHeader::tileModsIndex
 extern u32 dword_8A57994[];                 // Archive of menu graphics: offsets from its start

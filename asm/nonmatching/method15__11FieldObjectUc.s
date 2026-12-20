@@ -636,7 +636,7 @@ _08044AF4:
 	asrs r2, r2, #0x10
 	mov r0, r8
 	adds r1, r3, #0x0
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	str r0, [sp, #0x05C]
 	movs r1, #0x00
 	str r1, [sp, #0x064]

@@ -6,6 +6,7 @@
 #include "field/field.h"
 #include "field/field_monster.h"
 #include "text08018E24.h"
+#include "text080575C8.h"
 
 FieldPlayerCharacter::FieldPlayerCharacter(int roomId, int index) : FieldObject(roomId, index) {
     field_355 = 0;
@@ -1683,8 +1684,8 @@ void FieldPlayerCharacter::sub_804B360(u8 force, u8 arg2) {
         }
 
         // Probes 3 and 4: the back corners.
-        below = get_coldef_ptr_by_xz(field_290, (x & ~0xFFF) / 0x1000,
-                                     (((y + edgeOffset) - field_280) & ~0xFFF) / 0x1000);
+        below = field_290->get_coldef_ptr_by_xz((x & ~0xFFF) / 0x1000,
+                                                (((y + edgeOffset) - field_280) & ~0xFFF) / 0x1000);
         flagsLeft = 0;
         probeX = x - field_27E / 2;
         probeY = (y + edgeOffset) - field_280;
@@ -2353,10 +2354,10 @@ settle:
 
 bool FieldPlayerCharacter::sub_804D0EC() {
     if (objectIndex == BROTHER_MARIO && isMini) {
-        if (get_coldef_ptr_by_xz(field_290, previousX / 4096, previousY / 4096)->floorType == 3) {
+        if (field_290->get_coldef_ptr_by_xz(previousX / 4096, previousY / 4096)->floorType == 3) {
             return true;
         }
-        if (get_coldef_ptr_by_xz(field_290, previousX / 4096, (previousY - field_27C) / 4096)->floorType
+        if (field_290->get_coldef_ptr_by_xz(previousX / 4096, (previousY - field_27C) / 4096)->floorType
             == 3) {
             return true;
         }
@@ -2939,7 +2940,7 @@ void FieldPlayerShotBullet::sub_804E33C(FieldObject** objects, int count) {
 void FieldPlayerShotBullet::sub_804E450() {
     int cellX = x / 4096;
     int cellY = y / 4096;
-    struct Coldef* coldef = get_coldef_ptr_by_xz(map, cellX, cellY);
+    struct Coldef* coldef = map->get_coldef_ptr_by_xz(cellX, cellY);
     u32 priority;
 
     if (onTop) {
@@ -2953,7 +2954,7 @@ void FieldPlayerShotBullet::sub_804E450() {
         i = (x - 0x800) / 4096;
         end = (x + 0x700) / 4096;
         for (; i <= end; i++) {
-            coldef = get_coldef_ptr_by_xz(map, i, cellY);
+            coldef = map->get_coldef_ptr_by_xz(i, cellY);
             if (coldef->secondaryHeight == 0 && coldef->primaryPriority > priority) {
                 priority = coldef->primaryPriority;
                 cellX = i;
@@ -2966,7 +2967,7 @@ void FieldPlayerShotBullet::sub_804E450() {
         last = (y - height) / 4096 - 1;
         while (true) {
             cellY--;
-            coldef = get_coldef_ptr_by_xz(map, cellX, cellY);
+            coldef = map->get_coldef_ptr_by_xz(cellX, cellY);
             if ((int)priority > (int)coldef->primaryPriority) {
                 priority = coldef->primaryPriority;
             }
@@ -3778,7 +3779,7 @@ void FieldPlayerShotBullet::sub_804F904() {
 
 struct Coldef* FieldPlayerShotBullet::sub_804FA30(int cellX, int cellY, int* floor, int* ceiling,
                                                   int* top) {
-    struct Coldef* coldef = get_coldef_ptr_by_xz(map, cellX, cellY);
+    struct Coldef* coldef = map->get_coldef_ptr_by_xz(cellX, cellY);
 
     *floor = (coldef->primaryHeight << 11) << coldef->heightScale;
     if (coldef->secondaryHeight != 0) {

@@ -17,6 +17,7 @@
 #include "assets/localization/menu_text.h"
 #include "random.h"
 #include "text08018E24.h"
+#include "text080575C8.h"
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 #define IWRAM_DIV(a, b)                                                                                \
@@ -116,7 +117,7 @@ Menu::~Menu() {
 
     if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225) && field_151 == 0xFF
         && field_28) {
-        sub_8059E5C(field_28, 3);
+        delete field_28;
     }
 
     if (tmev) {
@@ -434,7 +435,7 @@ void Menu::update() {
             break;
 
         case 6:
-            field_28 = (Tmap*)sub_8059704(operator new(0x80, 0, "TMAP", 1), 8, "TMAP", 0x200, 7);
+            field_28 = new (0, "TMAP", 1) Tmap(8, "TMAP", 0x200, 7);
             state = 7;
             break;
 
@@ -524,7 +525,7 @@ void Menu::update() {
                     if (field_28->field_1C != 0) {
                         break;
                     }
-                    CpuCopy32(field_28->field_78, (void*)(BUFFER_PLTT + 0xE0), 0xA0);
+                    CpuCopy32(field_28->mmpl, (void*)(BUFFER_PLTT + 0xE0), 0xA0);
                     gGameState.field_2 = 0xFFFF;
                 }
                 gBackgroundTask = runDecompressJobs;
@@ -838,8 +839,8 @@ u8 Menu::sub_81191F4() {
             sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
             field_156 = 1;
             field_14F = 12;
-            sub_8018218(field_28->field_70, (void*)(VRAM + 0x8000), 0x6000, 32, 0);
-            sub_8018218(field_28->field_68, (void*)(VRAM + 0xE000), 0x1800, 32, 0);
+            sub_8018218(field_28->mmcp, (void*)(VRAM + 0x8000), 0x6000, 32, 0);
+            sub_8018218(field_28->mmmw, (void*)(VRAM + 0xE000), 0x1800, 32, 0);
             if (field_258[0]) {
                 CpuFastCopy((void*)(((u32)field_258[0] + 31) & ~31),
                             (void*)(OBJ_VRAM0 + 0x8000 - field_1C1[0] * 8), field_1C1[0] * 8);

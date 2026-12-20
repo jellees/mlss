@@ -6,6 +6,7 @@
 #include "field/field_object.h"
 #include "field/field_player_character.h"
 #include "field/field_block.h"
+#include "text080575C8.h"
 
 FieldObject::FieldObject(int roomId, int index) {
     field_1 = 0xFF;
@@ -495,7 +496,7 @@ void FieldObject::method9() {
 
         for (row = cellY / 16; row >= top; row--) {
             for (col = (cellX - (width >> 1)) / 16; col <= right; col++) {
-                coldef = get_coldef_ptr_by_xz(field_290, col, row);
+                coldef = field_290->get_coldef_ptr_by_xz(col, row);
                 if (coldef->priorityOverride) {
                     sprite->priority0 = sprite->priority1 = field_23C =
                         field_26_1 ? coldef->secondaryPriority : coldef->primaryPriority;
@@ -513,7 +514,7 @@ void FieldObject::method9() {
     }
     col /= 4096;
     row /= 4096;
-    coldef = get_coldef_ptr_by_xz(field_290, col, row);
+    coldef = field_290->get_coldef_ptr_by_xz(col, row);
     if (field_26_1) {
         layer1 = layer0 = coldef->secondaryPriority;
         field_23C = layer1;
@@ -527,7 +528,7 @@ void FieldObject::method9() {
         column = (x - half * 256) / 4096;
         end = (x + (half - 1) * 256) / 4096;
         for (; column <= end; column++) {
-            coldef = get_coldef_ptr_by_xz(field_290, column, row);
+            coldef = field_290->get_coldef_ptr_by_xz(column, row);
             if (coldef->secondaryHeight == 0 && coldef->primaryPriority > layer0) {
                 layer1 = layer0 = coldef->primaryPriority;
                 col = column;
@@ -543,7 +544,7 @@ void FieldObject::method9() {
             int layer;
 
             row--;
-            layer = get_coldef_ptr_by_xz(field_290, col, row)->primaryPriority;
+            layer = field_290->get_coldef_ptr_by_xz(col, row)->primaryPriority;
             if (layer0 > layer) {
                 layer0 = layer;
             }
@@ -2298,8 +2299,8 @@ void FieldObject::method15(u8 force) {
         }
 
         // Probes 3 and 4: the back corners.
-        below = get_coldef_ptr_by_xz(field_290, (x & ~0xFFF) / 0x1000,
-                                     ((yToFrontEdge(y) - field_280) & ~0xFFF) / 0x1000);
+        below = field_290->get_coldef_ptr_by_xz((x & ~0xFFF) / 0x1000,
+                                                ((yToFrontEdge(y) - field_280) & ~0xFFF) / 0x1000);
         flagsLeft = 0;
         probeX = x - field_27E / 2;
         probeY = yToFrontEdge(y) - field_280;
@@ -2652,7 +2653,7 @@ void FieldObject::method15(u8 force) {
 #endif
 
 struct Coldef* FieldObject::sub_80457E8(int cellX, int cellY, int* floor, int* ceiling, int* top) {
-    struct Coldef* coldef = get_coldef_ptr_by_xz(field_290, cellX, cellY);
+    struct Coldef* coldef = field_290->get_coldef_ptr_by_xz(cellX, cellY);
     int level;
 
     if (coldef->floorType != 15) {

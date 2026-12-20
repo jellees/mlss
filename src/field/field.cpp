@@ -849,7 +849,7 @@ void FieldManager::update() {
                 break;
             }
             field_1FC = new (0, "S_FX", 0) S_FX;
-            sub_805A0EC(field_304, 2, &field_286, &field_288);
+            field_304->sub_805A0EC(2, &field_286, &field_288);
             state = 5;
             break;
 
@@ -999,7 +999,7 @@ void FieldManager::update() {
             if ((field_2B8_0 || field_F8_1) && field_F8_6) {
                 sub_80284B0(field_FA_5, 1);
             } else {
-                sub_805952C(field_304, field_27A, field_27C);
+                field_304->sub_805952C(field_27A, field_27C);
             }
 
             field_242 = 0xAE;
@@ -3115,13 +3115,13 @@ void FieldManager::sub_80284B0(int index, int arg2) {
         sub_80286AC(-1);
 
         if (arg2) {
-            sub_805952C(field_304, field_27A, field_27C);
+            field_304->sub_805952C(field_27A, field_27C);
         } else if ((s16)oldX != (s16)field_27A || (s16)oldY != (s16)field_27C) {
             u16 dx = oldX - field_27A;
             u16 dy = oldY - field_27C;
 
             if ((s16)dx < -0x1F || (s16)dx > 0x1F || (s16)dy < -0x1F || (s16)dy > 0x1F) {
-                sub_805952C(field_304, field_27A, field_27C);
+                field_304->sub_805952C(field_27A, field_27C);
             } else {
                 field_304->sub_8057C9C(field_27A, field_27C);
             }
@@ -5832,7 +5832,7 @@ u8 FieldManager::sub_802E688(bool32 isMole) {
                 break;
         }
 
-        coldef = get_coldef_ptr_by_xz(field_304, x / 4096, y / 4096);
+        coldef = field_304->get_coldef_ptr_by_xz(x / 4096, y / 4096);
 
         if (!isMole) {
             if (coldef->floorType == 3) {
@@ -7864,7 +7864,7 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
         if (flag) {
             CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x1360 + spot->index, 1);
             if (!spot->hidden) {
-                coldef = get_coldef_ptr_by_xz(field_304, spot->tileX, spot->tileY);
+                coldef = field_304->get_coldef_ptr_by_xz(spot->tileX, spot->tileY);
                 sub_805C8A4(field_304, coldef->tileFlags);
             }
         }
@@ -10790,7 +10790,7 @@ void FieldManager::sub_803AFCC() {
                         y = (y + 0xFF) & ~0xFF;
                         for (i = 0; i < 2; i++) {
                             struct Coldef* cell =
-                                get_coldef_ptr_by_xz(field_304, x / 0x1000, y / 0x1000);
+                                field_304->get_coldef_ptr_by_xz(x / 0x1000, y / 0x1000);
 
                             if (cell->floorType != 2
                                 || (leader->direction == 0 && cell->primaryShape != 6)

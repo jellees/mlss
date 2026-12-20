@@ -155,7 +155,7 @@ SECTIONS
         asm/rodata081E273C.o(.rodata);
         src/title_screen.o(.rodata);
         src/text080575C8.o(.rodata);
-        asm/rodata081E2794.o(.rodata);
+        asm/rodata081E27EC.o(.rodata);
         asm/rodata081E2840.o(.rodata);
         src/event/message_window.o(.rodata);
         asm/event/message_window.o(.rodata);

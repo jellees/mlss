@@ -2302,7 +2302,7 @@ _0803FBE2:
 	lsls r2, r2, #0x04
 	asrs r2, r2, #0x10
 	adds r0, r5, #0x0
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r5, r0, #0x0
 	ldr r1, [r5, #0x00]
 	lsls r0, r1, #0x14

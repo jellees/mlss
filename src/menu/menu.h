@@ -108,7 +108,7 @@ class Menu : public Process {
     Process* tmdr; // Renderer
     PANM* fade;
     Tmev* tmev;
-    Tmap* field_28; // Made by sub_8059704, only if flag 0x225 is set
+    Tmap* field_28; // Only made if flag 0x225 is set
     void* field_2C; // "BSPL", made by sub_801B75C
     struct Sprite* arrowSprite;
     struct Sprite* field_34;

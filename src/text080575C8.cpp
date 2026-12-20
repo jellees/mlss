@@ -398,7 +398,7 @@ void S_MP::sub_8057FCC() {
     s16 i;
 
     for (i = 2; i >= 0; i--) {
-        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
             if (i != 2) {
                 if (!(layerFlags[i] & 0x80)) {
                     s16 x = offsetX[i] + (field_5A[2] * rateX[i] >> 2);
@@ -433,7 +433,7 @@ void S_MP::sub_8058148() {
     u16 i;
 
     for (i = 0; i < 2; i++) {
-        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
             if (layerFlags[i] & 0x80) {
                 field_8D[i] += field_90[i];
                 field_66[i] = word_83A75DC[layerFlags[i] & 0xF] * (field_8D[i] >> 2);
@@ -468,8 +468,8 @@ void S_MP::sub_80582DC() {
     u8* archive = (u8*)dword_8754D74;
 
     for (i = 0; i < 3; i++) {
-        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
-            u8* data = archive + dword_8754D74[word_83AAE08[roomId][2 - i]];
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
+            u8* data = archive + dword_8754D74[word_83AAE08[roomId].layers[2 - i]];
             int size = data[0] * 15;
             u8 tileWidth;
             u8 tileHeight;
@@ -507,7 +507,7 @@ void S_MP::sub_80582DC() {
     }
 
     for (i = 0; i < 2; i++) {
-        if (word_83AAE08[roomId][2 - i] == 0xFFFF) {
+        if (word_83AAE08[roomId].layers[2 - i] == 0xFFFF) {
             field_2A[i] = field_2A[2];
             field_30[i] = field_30[2];
             width[i] = width[2];
@@ -523,7 +523,7 @@ void S_MP::sub_80584F8() {
 
     field_579 = 1;
     for (i = 0; i < 3; i++) {
-        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
             u16 stride;
             u16 columns;
             u16 rows;
@@ -786,7 +786,7 @@ void S_MP::sub_8058ED0(u16 layer, s16 x, s16 y) {
     top2 = layer * 0x800 + row * 2 * 32 + 0x400;
     bottom2 = layer * 0x800 + (row * 2 + 1) * 32 + 0x400;
 
-    if (word_83AAE08[roomId][2 - layer] == 0xFFFF) {
+    if (word_83AAE08[roomId].layers[2 - layer] == 0xFFFF) {
         return;
     }
 
@@ -841,7 +841,7 @@ void S_MP::sub_805905C(u16 layer, s16 x, s16 y) {
     left = layer * 0x800 + column * 2;
     right = layer * 0x800 + column * 2 + 0x400;
 
-    if (word_83AAE08[roomId][2 - layer] != 0xFFFF) {
+    if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
         if (y < 0) {
             start = 0;
         }
@@ -867,3 +867,531 @@ void S_MP::sub_805905C(u16 layer, s16 x, s16 y) {
     }
 }
 #endif
+
+void S_MP::sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
+    u16 stride;
+    u16 i;
+    s16 row;
+
+    field_579 = 1;
+
+    if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
+        stride = field_2A[layer];
+        if (y < 0) {
+            y += field_48[layer];
+        } else if (y >= field_48[layer]) {
+            y -= field_48[layer];
+        }
+        //! Possible fake match: copy of y after the wrap (gets the hoisted sign extension of y after
+        //! the one of screenY).
+        row = y;
+        if (x < 0) {
+            x += field_42[layer];
+        } else if (x >= field_42[layer]) {
+            x -= field_42[layer];
+        }
+        for (i = 0; i < 18; i++) {
+            s16 column = (s16)(i + x) % field_42[layer];
+
+            sub_8058898(layer, screenX + i, screenY,
+                        ((u16*)mpdw)[layer * 0x800 + row * stride + column]);
+        }
+    }
+}
+
+void S_MP::sub_80592C8(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
+    u16 stride;
+    u16 i;
+
+    field_579 = 1;
+
+    if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
+        stride = field_2A[layer];
+        if (y < 0) {
+            y += field_48[layer];
+        } else if (y >= field_48[layer]) {
+            y -= field_48[layer];
+        }
+        if (x < 0) {
+            x += field_42[layer];
+        } else if (x >= field_42[layer]) {
+            x -= field_42[layer];
+        }
+        for (i = 0; i < 13; i++) {
+            s16 row = (s16)(i + y) % field_48[layer];
+            //! Possible fake match: copy of x (gets the hoisted sign extension of x after the MPDW
+            //! address).
+            s16 column = x;
+
+            sub_8058898(layer, screenX, screenY + i,
+                        ((u16*)mpdw)[layer * 0x800 + row * stride + column]);
+        }
+    }
+}
+
+void S_MP::sub_80593FC(u8 field, u16 value) {
+    switch (field) {
+        case 0:
+            stru_3000DD0.nameIndex = value;
+            break;
+        case 1:
+            stru_3000DD0.flags = value;
+            break;
+        case 2:
+            stru_3000DD0.imageIndex = value;
+            break;
+        case 3:
+            stru_3000DD0.tilesetIndex = value;
+            break;
+        case 4:
+            stru_3000DD0.paletteIndex = value;
+            break;
+        case 5:
+            stru_3000DD0.field_6 = value;
+            break;
+        case 6:
+            stru_3000DD0.tileAnimationIndex = value;
+            break;
+        case 7:
+            stru_3000DD0.paletteAnimationIndex = value;
+            break;
+        case 8:
+            stru_3000DD0.blendingIndex = value;
+            break;
+        case 9:
+            stru_3000DD0.tileModsIndex = value;
+            break;
+        case 10:
+            stru_3000DD0.field_B = value;
+            break;
+        case 11:
+            stru_3000DD0.layerScroll = value;
+            break;
+        case 12:
+            stru_3000DD0.mapScriptsIndex = value;
+            break;
+        case 13:
+            stru_3000DD0.objectsIndex = value;
+            break;
+        case 14:
+            stru_3000DD0.layerOffsets = value;
+            break;
+        case 15:
+            stru_3000DD0.songId = value;
+            break;
+        case 16:
+            stru_3000DD0.mapIconIndex = value;
+            break;
+    }
+}
+
+void S_MP::sub_805952C(u16 x, u16 y) {
+    s16 i;
+
+    scrollX = x;
+    scrollY = y;
+    for (i = 2; i >= 0; i--) {
+        if (i != 2 && !(layerFlags[i] & 0x80)) {
+            layerX[i] = offsetX[i] + (field_5A[2] * rateX[i] >> 2);
+            layerY[i] = offsetY[i] + (field_60[2] * rateY[i] >> 2);
+            if (layerX[i] < 0) {
+                layerX[i] = 0;
+            } else if (layerX[i] > width[i] - 240) {
+                layerX[i] = width[i] - 240;
+            }
+            if (layerY[i] < 0) {
+                layerY[i] = 0;
+            } else if (layerY[i] > height[i] - 160) {
+                layerY[i] = height[i] - 160;
+            }
+            field_5A[i] = layerX[i];
+            field_60[i] = layerY[i];
+        } else {
+            layerX[i] = scrollX;
+            layerY[i] = scrollY;
+            field_5A[i] = scrollX;
+            field_60[i] = scrollY;
+        }
+        field_66[i] = 0;
+        field_6C[i] = 0;
+    }
+
+    BUFFER_REG_BG1HOFS = field_5A[0] & 0x1FF;
+    BUFFER_REG_BG2HOFS = field_5A[1] & 0x1FF;
+    BUFFER_REG_BG3HOFS = field_5A[2] & 0x1FF;
+    BUFFER_REG_BG1VOFS = (u8)field_60[0];
+    BUFFER_REG_BG2VOFS = (u8)field_60[1];
+    BUFFER_REG_BG3VOFS = (u8)field_60[2];
+    sub_80584F8();
+    field_579 = 1;
+}
+
+Tmap::Tmap(u8 priority, char* label, u16 roomId, u16 arg4) : Process(priority, label) {
+    field_1C = -5;
+    this->roomId = roomId;
+    scrollX = 0;
+    scrollY = 0;
+    field_7C = arg4;
+
+    mmmw = new (1, "MMMW", 0) u8[0x3000];
+    mmcp = new (1, "MMCP", 0) u8[0x6000];
+    mmpl = new (1, "MMPL", 0) u8[0x200];
+
+    CpuFastFill(0, mmmw, 0x3000);
+    CpuFastFill(0, mmcp, 0x6000);
+    CpuFastFill(0, mmpl, 0x200);
+
+    stru_3000DE8 = stru_83A78D4[this->roomId & 0x7FFF];
+
+    layerX[2] = 0;
+    layerX[1] = 0;
+    layerX[0] = 0;
+    layerY[2] = 0;
+    layerY[1] = 0;
+    layerY[0] = 0;
+    field_5A[2] = 0;
+    field_5A[1] = 0;
+    field_5A[0] = 0;
+    field_60[2] = 0;
+    field_60[1] = 0;
+    field_60[0] = 0;
+}
+
+void Tmap::update() {
+    u8* archive = (u8*)dword_86527F4;
+    u32* offsets = dword_86527F4;
+    u8 index = stru_3000DE8.imageIndex;
+
+    switch (field_1C) {
+        case -5: {
+            sub_8059D8C();
+            //! Possible fake match: without the status local the zero is loaded after the job
+            //! address (as in S_MP::update).
+            DecompressJobStatus status = DECOMPRESS_JOB_DONE;
+            stru_3000DC0.status = status;
+            if (byte_83AAA6C[index * 4] != 0xFF) {
+                stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4]];
+                stru_3000DC0.dest = mmcp;
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
+            }
+            field_1C++;
+            break;
+        }
+
+        case -4:
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
+                break;
+            }
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            if (byte_83AAA6C[index * 4 + 1] != 0xFF) {
+                stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 1]];
+                stru_3000DC0.dest = mmcp + 0x2000;
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
+            }
+            field_1C++;
+            break;
+
+        case -3:
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
+                break;
+            }
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            if (byte_83AAA6C[index * 4 + 2] != 0xFF) {
+                stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 2]];
+                stru_3000DC0.dest = mmcp + 0x4000;
+                stru_3000DC0.onFinished = NULL;
+                queueDecompressJob(&stru_3000DC0);
+            }
+            field_1C++;
+            break;
+
+        case -2:
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
+                break;
+            }
+            field_1C++;
+            break;
+
+        case -1:
+            sub_8059DDC();
+            field_1C++;
+            break;
+    }
+}
+
+void Tmap::sub_8059924() {
+    u16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
+            u16 stride;
+            u16 columns;
+            u16 rows;
+            s16 startX;
+            s16 startY;
+            s16 x;
+            s16 y;
+            s16 tile;
+
+            stride = field_2A[i];
+            startX = (tile = layerX[i] >> 4) - 1;
+            startY = (layerY[i] >> 4) - 1;
+            columns = 17;
+            rows = 13;
+            if (tile == 0) {
+                columns = 16;
+                startX++;
+            }
+            if (tile + 15 > field_42[i]) {
+                columns--;
+            }
+            tile = layerY[i] >> 4;
+            if (tile == 0) {
+                rows = 12;
+                startY++;
+            }
+            //! \bug decrements columns instead of rows
+            if (tile + 10 > field_48[i]) {
+                columns--;
+            }
+            for (y = 0; y < rows; y++) {
+                for (x = 0; x < columns; x++) {
+                    sub_8059A8C(i, x + startX, y + startY,
+                                ((u16*)mmpd)[i * 0x800 + (y + startY) * stride + x + startX]);
+                }
+            }
+        }
+    }
+}
+
+void Tmap::sub_8059A8C(u16 layer, s16 x, s16 y, u16 tile) {
+    u16* cells = (u16*)mmcl;
+    u16 top;
+    u16 bottom;
+    u16 palette;
+
+    y &= 15;
+    x &= 15;
+    top = layer * 0x400 + y * 2 * 32 + x * 2;
+    bottom = layer * 0x400 + (y * 2 + 1) * 32 + x * 2;
+    palette = field_7C << 12;
+    ((u16*)mmmw)[top] = palette + cells[tile * 4];
+    ((u16*)mmmw)[top + 1] = palette + cells[tile * 4 + 1];
+    ((u16*)mmmw)[bottom] = palette + cells[tile * 4 + 2];
+    ((u16*)mmmw)[bottom + 1] = palette + cells[tile * 4 + 3];
+}
+
+void Tmap::sub_8059AF4() {
+    u16 i;
+    u8* archive = (u8*)dword_8754D74;
+
+    for (i = 0; i < 3; i++) {
+        if (word_83AAE08[roomId].layers[2 - i] != 0xFFFF) {
+            u8* data = archive + dword_8754D74[word_83AAE08[roomId].layers[2 - i]];
+            int size = data[0] * 15;
+            u8 tileWidth;
+            u8 tileHeight;
+            u16 index;
+            u16 out;
+            u16 y;
+            u16 x;
+            u16 k;
+
+            if ((size & 3) == 0) {
+                field_2A[i] = tileWidth = (size >> 2) << 2;
+            } else {
+                field_2A[i] = tileWidth = ((size >> 2) + 1) << 2;
+            }
+            field_30[i] = tileHeight = data[1] * 10;
+            field_26 = field_42[i] = data[0] * 15;
+            field_28 = field_48[i] = data[1] * 10;
+            width[i] = data[0] * 15 * 16;
+            height[i] = data[1] * 10 * 16;
+
+            index = 2;
+            out = 0;
+            for (y = 0; y < tileHeight; y++) {
+                for (x = 0; x < tileWidth; x += 4) {
+                    u8 bits = data[index++];
+                    for (k = 0; k < 4; k++) {
+                        u16 tile = ((bits & 0xC0) << 2) | data[index++];
+                        ((u16*)mmpd)[i * 0x800 + out] = tile;
+                        bits <<= 2;
+                        out++;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (word_83AAE08[roomId].layers[2 - i] == 0xFFFF) {
+            field_2A[i] = field_2A[2];
+            field_30[i] = field_30[2];
+            width[i] = width[2];
+            height[i] = height[2];
+            field_42[i] = field_42[2];
+            field_48[i] = field_48[2];
+        }
+    }
+}
+
+void Tmap::sub_8059D04(int arg1) {
+    u8* archive = (u8*)dword_86FFC20;
+    u32* offsets = dword_86FFC20;
+    u8 tileset = stru_3000DE8.tilesetIndex;
+    u16* src = (u16*)(archive + offsets[stru_83AAC4C[tileset].field_0]);
+    u16 i;
+
+    for (i = 0; i < 0x800; i++) {
+        ((u16*)mmcl)[i] = src[i];
+    }
+
+    src = (u16*)(archive + offsets[stru_83AAC4C[tileset].field_2]);
+    for (i = 0; i < 0x800; i++) {
+        ((u16*)mmcl)[0x800 + i] = src[i];
+    }
+}
+
+void Tmap::sub_8059D8C() {
+    u8* archive;
+    u32* offsets;
+
+    if (gGameState.isGameBoyPlayer == 1) {
+        archive = (u8*)dword_88D4808;
+        offsets = dword_88D4808;
+    } else {
+        archive = (u8*)dword_88C8730;
+        offsets = dword_88C8730;
+    }
+    CpuFastSet(archive + offsets[byte_83AAD68[stru_3000DE8.paletteIndex]], mmpl, 0x78);
+}
+
+void Tmap::sub_8059DDC() {
+    mmpd = new (1, "MMPD", 0) u8[0x3000];
+    mmcl = new (1, "MMCL", 0) u8[0x2800];
+
+    CpuFastFill(0, mmpd, 0x3000);
+    CpuFastFill(0, mmcl, 0x2800);
+
+    sub_8059AF4();
+    sub_8059D04(0);
+    sub_8059924();
+
+    delete[] mmcl;
+    delete[] mmpd;
+}
+
+Tmap::~Tmap() {
+    delete[] mmpl;
+    delete[] mmcp;
+    delete[] mmmw;
+}
+
+u8 Tmap::sub_8059E98(u16 roomId) {
+    return stru_83A78D4[roomId].mapIconIndex;
+}
+
+u8 Tmap::sub_8059EB0(u16 roomId) {
+    return stru_83A78D4[roomId].nameIndex;
+}
+
+void S_MP::sub_8059EC8(u16 roomId) {
+    stru_3000DD0 = stru_83A78D4[roomId];
+}
+
+struct Warp* sub_8059EF0(u16 roomId) {
+    return dword_83AF418[roomId];
+}
+
+u16 sub_8059F00() {
+    int count = 0;
+    struct RoomHeader* header = stru_83A78D4;
+
+    while (header->nameIndex != 0xFF && header->mapIconIndex != 0xFF) {
+        header++;
+        count++;
+    }
+    return count;
+}
+
+void S_MP::sub_8059F24() {
+    BUFFER_REG_BG1HOFS = field_5A[0] & 0x1FF;
+    BUFFER_REG_BG2HOFS = field_5A[1] & 0x1FF;
+    BUFFER_REG_BG3HOFS = field_5A[2] & 0x1FF;
+    BUFFER_REG_BG1VOFS = (u8)field_60[0];
+    BUFFER_REG_BG2VOFS = (u8)field_60[1];
+    BUFFER_REG_BG3VOFS = (u8)field_60[2];
+}
+
+void S_MP::sub_8059F80() {
+    u8* archive;
+    u32* offsets;
+
+    if (gGameState.isGameBoyPlayer == 1) {
+        archive = (u8*)dword_88D4808;
+        offsets = dword_88D4808;
+    } else {
+        archive = (u8*)dword_88C8730;
+        offsets = dword_88C8730;
+    }
+    CpuFastSet(archive + offsets[byte_83AAD68[stru_3000DD0.paletteIndex]], (void*)BUFFER_BG_PLTT, 0x78);
+    gGameState.field_2 = 0x7FFF;
+}
+
+void S_MP::sub_8059FE4() {
+    sub_8059F24();
+    sub_80582DC();
+    sub_80587BC(0);
+    sub_8058278();
+    sub_80584F8();
+}
+
+void S_MP::sub_805A00C() {
+    u8* data = (u8*)dword_88E08E0 + dword_88E08E0[word_83AAE08[roomId].field_6];
+    int y;
+    int x;
+
+    for (y = 0; y < field_28; y++) {
+        for (x = 0; x < field_26; x++) {
+            mids[field_26 * y + x] = data[field_26 * y + x];
+        }
+    }
+}
+
+void S_MP::load_col_set_to_dest() {
+    u8 index = stru_3000DD0.field_6;
+    struct Coldef* set = dword_83AADD0[index];
+    int i;
+
+    for (i = 0; i < 256; i++) {
+        ((struct Coldef*)midt)[i] = set[i];
+    }
+}
+
+void S_MP::sub_805A0EC(u16 layer, u16* layerWidth, u16* layerHeight) {
+    *layerWidth = width[layer];
+    *layerHeight = height[layer];
+}
+
+struct Coldef* S_MP::get_coldef_ptr_by_idx(u8 index) {
+    return &((struct Coldef*)midt)[index];
+}
+
+struct Coldef* S_MP::get_coldef_ptr_by_xz(s16 x, s16 z) {
+    if (x < 0 || x >= field_42[2] || z < 0 || z >= field_48[2]) {
+        return &stru_83A75D8;
+    }
+    return get_coldef_ptr_by_idx(mids[(u16)(x + field_26 * z)]);
+}
+
+u8 S_MP::sub_805A16C(s16 x, s16 z) {
+    return mids[(u16)(x + z * field_26)];
+}
+
+void S_MP::sub_805A188(u16 layer, s16* x, s16* y) {
+    *x = layerX[layer];
+    *y = layerY[layer];
+}

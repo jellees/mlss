@@ -34,7 +34,7 @@ _0804E472:
 	mov r2, r9
 	asrs r2, r2, #0x10
 	mov r10, r2
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r2, r0, #0x0
 	ldrb r1, [r6, #0x01]
 	movs r0, #0x40
@@ -95,7 +95,7 @@ _0804E4F4:
 	asrs r1, r1, #0x10
 	mov r3, r9
 	asrs r2, r3, #0x10
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r2, r0, #0x0
 	ldrb r1, [r2, #0x02]
 	movs r0, #0xF0
@@ -122,7 +122,7 @@ _0804E526:
 	mov r3, r9
 	asrs r2, r3, #0x10
 _0804E532:
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r2, r0, #0x0
 	ldrb r1, [r2, #0x02]
 	movs r0, #0xF0
@@ -171,7 +171,7 @@ _0804E582:
 	lsls r2, r4, #0x10
 	asrs r2, r2, #0x10
 	asrs r1, r7, #0x10
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r2, r0, #0x0
 	ldr r0, [r2, #0x00]
 	lsls r0, r0, #0x06

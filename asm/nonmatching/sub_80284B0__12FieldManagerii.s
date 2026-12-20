@@ -174,7 +174,7 @@ _080285DE:
 _080285EE:
 	adds r2, r4, r3
 	ldrh r2, [r2, #0x00]
-	bl sub_805952C
+	bl sub_805952C__4S_MPUsUs
 	b _08028610
 _080285F8: .4byte 0x0000027A
 _080285FC:

@@ -16,21 +16,6 @@ class Tmev : public Process {
     Tmev(u8 priority, char* label);
 };
 
-// "TMAP": process of the suitcase map, implemented in asm (created by sub_8059704).
-class Tmap : public Process {
-  public:
-    s16 field_1C;
-    u8 pad1E[0x4A];
-    void* field_68;
-    u8 pad6C[4];
-    void* field_70;
-    u8 pad74[4];
-    void* field_78;
-    u16 field_7C;
-
-    Tmap(u8 priority, char* label, u16 arg3, u16 arg4);
-};
-
 // Process at FieldManager::field_310, implemented in asm (update at 0x0803EA00; its vtable
 // 0x08CDBDC8 belongs to that file).
 class FieldProcess803EA00 : public Process {

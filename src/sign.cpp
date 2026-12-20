@@ -129,7 +129,7 @@ void Sign::update() {
             sprite_set_animation(youAreHere, 0);
             youAreHere->priority0 = 2;
             renderer->enable();
-            sub_805A0EC(map, 2, &width, &height);
+            map->sub_805A0EC(2, &width, &height);
             state = 1;
             break;
 

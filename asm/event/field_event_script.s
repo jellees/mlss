@@ -1282,7 +1282,7 @@ _080F0636:
 	ldsh r1, [r4, r2]
 	movs r3, #0x0C
 	ldsh r2, [r4, r3]
-	bl get_coldef_ptr_by_xz
+	bl get_coldef_ptr_by_xz__4S_MPss
 	adds r1, r6, #0x0
 	adds r1, #0x18
 	ldr r2, _080F0674 @ =0x03000FC0
