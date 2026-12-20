@@ -1130,8 +1130,8 @@ s8 EventBase::commandSoundEffect(EventThread* thread, s32* arguments) {
 }
 
 // Music: arguments[0] 0 calls MusicPlayerPlayBgm(arguments[1], arguments[2], arguments[3]), 1
-// MusicPlayerResumeBgm(arguments[1], arguments[3], arguments[2]) (arguments[3] 2 becomes -1 for both), 2 and 3
-// MusicPlayerSetBgmVolume and sub_8019460 with (arguments[1], arguments[3], arguments[2]).
+// MusicPlayerResumeBgm(arguments[1], arguments[3], arguments[2]) (arguments[3] 2 becomes -1 for both),
+// 2 and 3 MusicPlayerSetBgmVolume and sub_8019460 with (arguments[1], arguments[3], arguments[2]).
 s8 EventBase::sub_80EAF4C(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
@@ -1160,8 +1160,9 @@ s8 EventBase::sub_80EAF4C(EventThread* thread, s32* arguments) {
 }
 
 // Music: arguments[0] 0-1 call MusicPlayerPlayBgm(arguments[1], arguments[2], -1 or 0xFF), 2-3
-// MusicPlayerSetBgmVolume(arguments[1], 0xFF or 0, arguments[2]), 4 calls MusicPlayerStopBgm(arguments[2])
-// (arguments[1] = 0 or 1) or waits while MusicPlayerBgmPlaying(arguments[2]) (2).
+// MusicPlayerSetBgmVolume(arguments[1], 0xFF or 0, arguments[2]), 4 calls
+// MusicPlayerStopBgm(arguments[2]) (arguments[1] = 0 or 1) or waits while
+// MusicPlayerBgmPlaying(arguments[2]) (2).
 s8 EventBase::sub_80EAFB4(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:

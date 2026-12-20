@@ -1146,7 +1146,8 @@ void FieldManager::update() {
                         MusicPlayerStopBgm(0);
                         break;
                     case -3:
-                        if (MusicPlayerBgmPlaying(0) && field_D4->songId == MusicPlayerGetBgmSongId(0)) {
+                        if (MusicPlayerBgmPlaying(0)
+                            && field_D4->songId == MusicPlayerGetBgmSongId(0)) {
                             break;
                         }
                     case -1:
