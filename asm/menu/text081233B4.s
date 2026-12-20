@@ -9,7 +9,7 @@ sub_812525C:
 	adds r5, r0, #0x0
 	movs r4, #0x00
 	movs r0, #0x00
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -22,9 +22,9 @@ _08125272:
 	ldrh r0, [r0, #0x00]
 	strb r0, [r5, #0x00]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x01
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -37,8 +37,8 @@ _08125294:
 	ldrh r0, [r0, #0x00]
 	strb r0, [r5, #0x01]
 	movs r0, #0x01
-	bl sub_8019628
-	bl sub_80196E0
+	bl MusicPlayerStopBgm
+	bl MusicPlayerDisableAudio
 	adds r0, r4, #0x0
 	pop {r4, r5, r6}
 	pop {r1}
@@ -54,7 +54,7 @@ sub_81252BC:
 	adds r4, r1, #0x0
 	movs r5, #0x00
 	movs r0, #0x00
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -71,9 +71,9 @@ _081252D4:
 	movs r0, #0x00
 	movs r1, #0x00
 	adds r2, r4, #0x0
-	bl sub_80193B4
+	bl MusicPlayerSetBgmVolume
 	movs r0, #0x01
-	bl sub_80195F8
+	bl MusicPlayerBgmPlaying
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, #0x01
@@ -88,7 +88,7 @@ _081252FE:
 	movs r0, #0x01
 	movs r1, #0x00
 	adds r2, r4, #0x0
-	bl sub_80193B4
+	bl MusicPlayerSetBgmVolume
 	adds r0, r5, #0x0
 	pop {r4, r5, r6, r7}
 	pop {r1}

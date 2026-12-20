@@ -12,7 +12,7 @@
 #include "multiplayer_serial.h"
 #include "title_screen.h"
 #include "options_menu.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5
@@ -450,7 +450,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     gGameState.field_2 = 0xFFFF;
     gGameState.field_0 = 0xFFFF;
     runtime_install_interrupt_callback(2, title_screen_scroll_sky_vblank);
-    sub_8019308(0, 41, -1);
+    MusicPlayerPlayBgm(0, 41, -1);
 
     if (selection == 0) {
         entryStateIdx = 0;
@@ -1089,7 +1089,7 @@ void TitleScreen::update() {
                 BUFFER_REG_BLDY = 0;
                 brightness = 16;
                 play_sfx_80195B4(96, -1);
-                sub_80193B4(0, 0, 16);
+                MusicPlayerSetBgmVolume(0, 0, 16);
                 state = TS_STATE_FADE_OUT;
             } else {
                 s8 selection = this->selection;

@@ -8,6 +8,9 @@
 #define BUFFER_BG_PLTT  BUFFER_PLTT
 #define BUFFER_OBJ_PLTT (BUFFER_PLTT + BG_PLTT_SIZE)
 
+// The palette buffer is followed by sound info
+#define BUFFER_SOUND_INFO (BUFFER_OBJ_PLTT + BG_PLTT_SIZE)
+
 // BG color 0, shown wherever no BG or sprite is drawn.
 #define BUFFER_BACKDROP_COLOR (*(vu16 *)BUFFER_BG_PLTT)
 

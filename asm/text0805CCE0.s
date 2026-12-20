@@ -53229,7 +53229,7 @@ _08077870:
 	movs r0, #0x01
 	movs r1, #0x00
 	movs r2, #0x00
-	bl sub_80193B4
+	bl MusicPlayerSetBgmVolume
 	movs r1, #0x01
 	negs r1, r1
 	movs r0, #0x54
@@ -54034,7 +54034,7 @@ _08077EF4:
 	movs r0, #0x01
 	movs r1, #0xFF
 	movs r2, #0x00
-	bl sub_80193B4
+	bl MusicPlayerSetBgmVolume
 	ldr r1, _08077FE0 @ =0x03000FD8
 	ldr r0, [r1, #0x00]
 	movs r2, #0x93

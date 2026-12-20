@@ -1574,7 +1574,7 @@ sub_8151650:
 	ldr r0, _08151724 @ =0x08CDC4B0
 	str r0, [r4, #0x18]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x02
 	movs r1, #0x00
 	bl runtime_install_interrupt_callback__FiPFv_v
@@ -6335,7 +6335,7 @@ sub_8154D38:
 	movs r0, #0x00
 	movs r1, #0x16
 	mov r2, r9
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	ldr r2, _08154EF0 @ =0x04000208
 	mov r9, r2
 	movs r3, #0x00
@@ -11227,7 +11227,7 @@ sub_815A288:
 	ldr r0, _0815A35C @ =0x08CDCA50
 	str r0, [r4, #0x18]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	movs r0, #0x02
 	movs r1, #0x00
 	bl runtime_install_interrupt_callback__FiPFv_v
@@ -16556,7 +16556,7 @@ sub_815DC94:
 	movs r0, #0x00
 	movs r1, #0x01
 	mov r2, r9
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	ldr r2, _0815DE08 @ =0x04000208
 	mov r9, r2
 	movs r0, #0x00
@@ -17293,7 +17293,7 @@ _0815E58C:
 	adds r0, r7, #0x0
 	bl sub_815A5D0
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	ldr r0, _0815E5E8 @ =0x00001EA2
 	adds r1, r7, r0
 	ldrb r0, [r1, #0x00]

@@ -14,7 +14,7 @@
 #include "field/field.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {
@@ -378,7 +378,7 @@ void SaveMenu::update() {
                 if (this->arrows[0]->paused) {
                     int i;
 
-                    gGameState.field_88C_0 = 1;
+                    gGameState.soundEnabled = 1;
                     gGameState.field_88A_5 = 1;
                     gGameState.field_88A_3 = 1;
                     for (i = 0; i < 5; i++) {
@@ -410,8 +410,8 @@ void SaveMenu::update() {
                 }
             } else if (++this->field_A4 > 42) {
                 this->field_A4 = 0xFF;
-                sub_80196E0();
-                gGameState.field_88C_0 = 0;
+                MusicPlayerDisableAudio();
+                gGameState.soundEnabled = 0;
             }
             break;
         case 15:
@@ -425,7 +425,7 @@ void SaveMenu::update() {
                 this->field_44->yPosition += 4;
             }
             if (this->field_A4 == 0) {
-                gGameState.field_88C_0 = 1;
+                gGameState.soundEnabled = 1;
             } else if (this->field_A4 == 10) {
                 sub_8125220(this->field_62, &this->field_63, 0x7F);
             }

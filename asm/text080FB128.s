@@ -3059,7 +3059,7 @@ sub_80FC91C:
 	movs r2, #0x01
 	negs r2, r2
 	movs r0, #0x01
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	b _080FC994
 _080FC94C: .4byte 0x03000FD8
 _080FC950:
@@ -3073,14 +3073,14 @@ _080FC950:
 	cmp r0, #0x01
 	bhi _080FC978
 	movs r0, #0x01
-	bl sub_8019610
+	bl MusicPlayerGetBgmSongId
 	cmp r0, #0x0A
 	beq _080FC978
 _080FC96C:
 	movs r0, #0x01
 	movs r1, #0x0A
 	adds r2, r4, #0x0
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	b _080FC994
 _080FC978:
 	ldr r0, _080FC9A0 @ =0x03000FD8
@@ -3095,7 +3095,7 @@ _080FC978:
 	cmp r0, #0x00
 	bne _080FC994
 	movs r0, #0x01
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 _080FC994:
 	movs r0, #0x00
 	str r0, [r5, #0x04]
@@ -20138,7 +20138,7 @@ _081056DC:
 	cmp r0, #0x00
 	bne _0810577C
 	movs r0, #0x01
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	ldr r2, [r5, #0x00]
 	adds r0, r2, #0x0
 	adds r0, #0x80
@@ -22989,7 +22989,7 @@ sub_8106D54:
 	negs r2, r2
 	movs r0, #0x01
 	movs r1, #0x0B
-	bl sub_8019308
+	bl MusicPlayerPlayBgm
 	ldr r0, _08106D98 @ =0x081015E5
 	str r0, [r4, #0x04]
 	movs r0, #0x80

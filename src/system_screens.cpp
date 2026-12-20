@@ -13,7 +13,7 @@
 #include "system_screen_popups.h"
 #include "options_menu.h"
 #include "dialogue083D7C58.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 u8 dSystemScreenBackgroundTiles[] ALIGNED(4) = {
 #include "assets/system_screens/background.4bpp.mlz.inc"
@@ -458,8 +458,8 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
     BUFFER_REG_BG3VOFS = 0;
     BUFFER_REG_DISPCNT = 0x1C40;
 
-    sub_8019308(0, 30, -1);
-    sub_80193B4(0, 0xFFu, 0x10u);
+    MusicPlayerPlayBgm(0, 30, -1);
+    MusicPlayerSetBgmVolume(0, 0xFFu, 0x10u);
 }
 
 void OptionsMenu::update() {
@@ -486,7 +486,7 @@ void OptionsMenu::update() {
             if (gGameState.rawInput.pressed & B_BUTTON) {
                 if ((bool8)save()) {
                     this->brightness = 16;
-                    sub_80193B4(0, 0, 16);
+                    MusicPlayerSetBgmVolume(0, 0, 16);
                     this->state = OPTS_STATE_LEAVE;
                 } else {
                     this->state = OPTS_STATE_SAVE_ERROR;
@@ -656,7 +656,7 @@ void OptionsMenu::update() {
                 if (this->brightness == 0
                     || gGameState.rawInput.pressed & (A_BUTTON | B_BUTTON | START_BUTTON)) {
                     this->brightness = 16;
-                    sub_80193B4(0, 0, 16);
+                    MusicPlayerSetBgmVolume(0, 0, 16);
                     this->state = OPTS_STATE_LEAVE;
                 }
             } else {
@@ -1168,11 +1168,11 @@ void SaveClearScreen::update() {
                 ((s8*)off_839EC80)[0x4A] &= ~0x20;
                 BUFFER_REG_DISPCNT |= 0x400;
                 gGameState.field_88A_3 = 0;
-                gGameState.field_88C_0 = 0;
+                gGameState.soundEnabled = 0;
             } else {
                 progress = sub_8124270(this->field_3C, 8);
                 if (progress == 0xFFFF) {
-                    gGameState.field_88C_0 = 1;
+                    gGameState.soundEnabled = 1;
                     gGameState.field_8C0 = 0;
                     gGameState.field_88A_4 = 0;
                     gGameState.rumbleEnabled = 0;
@@ -1192,7 +1192,7 @@ void SaveClearScreen::update() {
                         *ptr = value;
                     }
                     if (this->field_3C == 0x400) {
-                        gGameState.field_88C_0 = 1;
+                        gGameState.soundEnabled = 1;
                         gGameState.field_8C0 = 0;
                         gGameState.field_88A_4 = 0;
                         gGameState.rumbleEnabled = 0;

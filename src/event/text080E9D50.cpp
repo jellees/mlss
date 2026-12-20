@@ -10,7 +10,7 @@
 #include "event/field_event_script.h"
 #include "event/message_window.h"
 #include "random.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 // Opens a window (sub_80E5BCC) for arguments[5] (texts per language). arguments[1] is the y position,
 // arguments[2] the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own
@@ -1087,10 +1087,10 @@ s8 EventBase::sub_80EAEBC(struc_3000FCC* windows, EventThread* thread, s32* argu
     return true;
 }
 
-// Calls sub_8019508(arguments[2], arguments[1]) if arguments[0] is 0.
+// Calls MusicPlayerSetSfxVolume(arguments[2], arguments[1]) if arguments[0] is 0.
 s8 EventBase::sub_80EAEE0(EventThread* thread, s32* arguments) {
     if (*arguments++ == 0) {
-        sub_8019508(arguments[1], arguments[0]);
+        MusicPlayerSetSfxVolume(arguments[1], arguments[0]);
     }
     return true;
 }
@@ -1129,27 +1129,27 @@ s8 EventBase::commandSoundEffect(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Music: arguments[0] 0 calls sub_8019308(arguments[1], arguments[2], arguments[3]), 1
-// sub_8019650(arguments[1], arguments[3], arguments[2]) (arguments[3] 2 becomes -1 for both), 2 and 3
-// sub_80193B4 and sub_8019460 with (arguments[1], arguments[3], arguments[2]).
+// Music: arguments[0] 0 calls MusicPlayerPlayBgm(arguments[1], arguments[2], arguments[3]), 1
+// MusicPlayerResumeBgm(arguments[1], arguments[3], arguments[2]) (arguments[3] 2 becomes -1 for both), 2 and 3
+// MusicPlayerSetBgmVolume and sub_8019460 with (arguments[1], arguments[3], arguments[2]).
 s8 EventBase::sub_80EAF4C(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
             if (arguments[2] == 2) {
                 arguments[2] = -1;
             }
-            sub_8019308(arguments[0], arguments[1], arguments[2]);
+            MusicPlayerPlayBgm(arguments[0], arguments[1], arguments[2]);
             break;
 
         case 1:
             if (arguments[2] == 2) {
                 arguments[2] = -1;
             }
-            sub_8019650(arguments[0], arguments[2], arguments[1]);
+            MusicPlayerResumeBgm(arguments[0], arguments[2], arguments[1]);
             break;
 
         case 2:
-            sub_80193B4(arguments[0], arguments[2], arguments[1]);
+            MusicPlayerSetBgmVolume(arguments[0], arguments[2], arguments[1]);
             break;
 
         case 3:
@@ -1159,36 +1159,36 @@ s8 EventBase::sub_80EAF4C(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Music: arguments[0] 0-1 call sub_8019308(arguments[1], arguments[2], -1 or 0xFF), 2-3
-// sub_80193B4(arguments[1], 0xFF or 0, arguments[2]), 4 calls sub_8019628(arguments[2])
-// (arguments[1] = 0 or 1) or waits while sub_80195F8(arguments[2]) (2).
+// Music: arguments[0] 0-1 call MusicPlayerPlayBgm(arguments[1], arguments[2], -1 or 0xFF), 2-3
+// MusicPlayerSetBgmVolume(arguments[1], 0xFF or 0, arguments[2]), 4 calls MusicPlayerStopBgm(arguments[2])
+// (arguments[1] = 0 or 1) or waits while MusicPlayerBgmPlaying(arguments[2]) (2).
 s8 EventBase::sub_80EAFB4(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
-            sub_8019308(arguments[0], arguments[1], -1);
+            MusicPlayerPlayBgm(arguments[0], arguments[1], -1);
             break;
 
         case 1:
-            sub_8019308(arguments[0], arguments[1], 0xFF);
+            MusicPlayerPlayBgm(arguments[0], arguments[1], 0xFF);
             break;
 
         case 2:
-            sub_80193B4(arguments[0], 0xFF, arguments[1]);
+            MusicPlayerSetBgmVolume(arguments[0], 0xFF, arguments[1]);
             break;
 
         case 3:
-            sub_80193B4(arguments[0], 0, arguments[1]);
+            MusicPlayerSetBgmVolume(arguments[0], 0, arguments[1]);
             break;
 
         case 4:
             switch (*arguments++) {
                 case 0:
                 case 1:
-                    sub_8019628(arguments[0]);
+                    MusicPlayerStopBgm(arguments[0]);
                     break;
 
                 case 2:
-                    if (sub_80195F8(arguments[0])) {
+                    if (MusicPlayerBgmPlaying(arguments[0])) {
                         thread->position = thread->commandPosition;
                         return false;
                     }

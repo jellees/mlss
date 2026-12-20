@@ -16,7 +16,7 @@
 #include "title_screen.h"
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;
@@ -243,7 +243,7 @@ void LoadMenu::update() {
         case 13:
             if (this->field_F0) {
                 if (this->field_EC == 0) {
-                    gGameState.field_88C_0 = 1;
+                    gGameState.soundEnabled = 1;
                 }
                 if (++this->field_EC > 20) {
                     sub_8125220(this->field_F4, &this->field_F5, 0xFF);
@@ -391,7 +391,7 @@ void LoadMenu::update() {
                     stru_3000D40.slot = this->field_FA;
                     sub_8123BA8(1);
                     this->field_E8 = 0;
-                    sub_80196E0();
+                    MusicPlayerDisableAudio();
                 } else if (this->field_F0 == 2) {
                     this->field_EC |= 0xFFFF;
                     stru_3000D40.slot = this->field_154[this->field_FB - 1];
@@ -400,16 +400,16 @@ void LoadMenu::update() {
                               sizeof(struct SaveSlotData));
                     sub_8123BA8(2);
                     this->field_E8 = 0;
-                    sub_80196E0();
+                    MusicPlayerDisableAudio();
                 }
-                gGameState.field_88C_0 = 0;
+                gGameState.soundEnabled = 0;
             }
             break;
 
         case 15:
             if (this->field_F0 == 0) {
                 this->field_F0 = 1;
-                gGameState.field_88C_0 = 1;
+                gGameState.soundEnabled = 1;
             } else if (this->field_EC == 20) {
                 sub_8125220(this->field_F4, &this->field_F5, 0xFF);
             }
@@ -1053,15 +1053,15 @@ u8 LoadMenu::sub_8127AB0() {
 
 void LoadMenu::sub_8127ADC(u16 color) {
     sub_81151E4(this->fade, 4, color, 0x10, 0xFFFF, 0xFFFF, 0, 0);
-    sub_80193B4(0, 0, 0x10);
+    MusicPlayerSetBgmVolume(0, 0, 0x10);
     this->field_EF = 1;
 }
 
 void LoadMenu::sub_8127B20() {
     gGameState.field_884 = 0xFFFFFFFF;
     sub_81151E4(this->fade, 0, this->field_E4, 0x10, 0xFFFF, 0xFFFF, 0, 0);
-    sub_8019308(0, 0x1E, 0);
-    sub_80193B4(0, 0xFF, 0x10);
+    MusicPlayerPlayBgm(0, 0x1E, 0);
+    MusicPlayerSetBgmVolume(0, 0xFF, 0x10);
     BUFFER_REG_DISPCNT = this->field_E6;
     this->field_EF = 1;
 }

@@ -10,7 +10,7 @@
 #include "system_screens.h"
 #include "title_screen.h"
 #include "random.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -104,7 +104,7 @@ void AgbMain(void) {
         stru_203FFF8.field_6_7 = sub_8057568();
     }
 
-    sub_8018E24();
+    MusicPlayerInit();
     initBackgroundTask();
     initDecompressJobs();
     REG_IME = 0;
@@ -149,7 +149,7 @@ void sub_8017E34(void) {
     u16* pOamBuf;
 
     updateRumble();
-    sub_8018FC4();
+    MusicPlayerUpdateVolume();
     if (gGameState.field_88A_3) {
         resetInput = gGameState.rawInput.held & (SELECT_BUTTON | START_BUTTON | A_BUTTON | B_BUTTON);
         if (resetInput == (SELECT_BUTTON | START_BUTTON | A_BUTTON | B_BUTTON)) {
@@ -224,7 +224,7 @@ void sub_8017E34(void) {
 void VBlankIntrMain(void) {
     MultiSioVBlank();
     if (!gGameState.field_88C_1) {
-        sub_80196BC();
+        MusicPlayerVCount();
     }
 
     sub_80187A8();
@@ -239,7 +239,7 @@ void VBlankIntrMain(void) {
     sub_8018170();
     sub_801859C();
     gGameState.vBlankFunc();
-    sub_8019694();
+    MusicPlayerVBlank();
     gGameState.field_8C1 += 1;
     gGameState.gap20 += 1;
 

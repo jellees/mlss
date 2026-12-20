@@ -26,7 +26,7 @@
 #include "menu/text0812F5A4.h"
 #include "assets/localization/item_text.h"
 #include "random.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -1137,27 +1137,27 @@ void FieldManager::update() {
             }
 
             if (inBattle) {
-                sub_8019650(0, none, 0x10);
+                MusicPlayerResumeBgm(0, none, 0x10);
             } else if (field_2B8_0 || field_F8_1 || field_F8_4) {
                 switch (field_2B9) {
                     case -2:
                         break;
                     case 0:
-                        sub_8019628(0);
+                        MusicPlayerStopBgm(0);
                         break;
                     case -3:
-                        if (sub_80195F8(0) && field_D4->songId == sub_8019610(0)) {
+                        if (MusicPlayerBgmPlaying(0) && field_D4->songId == MusicPlayerGetBgmSongId(0)) {
                             break;
                         }
                     case -1:
-                        sub_8019308(0, field_D4->songId, 0);
+                        MusicPlayerPlayBgm(0, field_D4->songId, 0);
                         break;
                     default:
-                        sub_8019308(0, field_2B9, -1);
+                        MusicPlayerPlayBgm(0, field_2B9, -1);
                         break;
                 }
                 if (field_2B9 != 0) {
-                    sub_80193B4(0, 0xFF, 0x10);
+                    MusicPlayerSetBgmVolume(0, 0xFF, 0x10);
                 }
             }
 
@@ -1194,7 +1194,7 @@ void FieldManager::update() {
 
             if (field_F9_4) {
                 if (field_12C_2 != -2) {
-                    sub_80193B4(0, 0xFF, 8);
+                    MusicPlayerSetBgmVolume(0, 0xFF, 8);
                 }
                 state = 14;
             } else {
@@ -2508,7 +2508,7 @@ void FieldManager::sub_8026E94() {
         field_F8_2 = 0;
     }
     if (field_FC_0) {
-        sub_80193B4(0, field_1FA >> 8, 8);
+        MusicPlayerSetBgmVolume(0, field_1FA >> 8, 8);
         field_FC_0 = 0;
     }
     process = dword_3000D44;
@@ -2675,8 +2675,8 @@ void FieldManager::sub_80273E4() {
 void FieldManager::sub_8027558() {
     ((Process*)dword_3000D44)->disable();
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C[0];
-    sub_80193B4(0, 0x80, 8);
+    field_1FA = gGameState.bgmVol[0];
+    MusicPlayerSetBgmVolume(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
     sub_805A1A8(field_304);
@@ -2694,8 +2694,8 @@ void FieldManager::sub_8027558() {
 void FieldManager::sub_80275F4() {
     ((Process*)dword_3000D44)->disable();
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C[0];
-    sub_80193B4(0, 0x80, 8);
+    field_1FA = gGameState.bgmVol[0];
+    MusicPlayerSetBgmVolume(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
     sub_805A1A8(field_304);
@@ -2712,8 +2712,8 @@ void FieldManager::sub_80275F4() {
 // Like sub_8027558, but deletes field_304 and starts a "SIGN" process for the current room.
 void FieldManager::startViewingSign() {
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C[0];
-    sub_80193B4(0, 0x80, 8);
+    field_1FA = gGameState.bgmVol[0];
+    MusicPlayerSetBgmVolume(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
 
@@ -2737,8 +2737,8 @@ void FieldManager::startViewingSign() {
 // Like startViewingSign, but ends with createShop instead of the "SIGN" process.
 void FieldManager::sub_802772C() {
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C[0];
-    sub_80193B4(0, 0x80, 8);
+    field_1FA = gGameState.bgmVol[0];
+    MusicPlayerSetBgmVolume(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
     if (field_304) {
@@ -2833,7 +2833,7 @@ void FieldManager::start_battle_8027AC4() {
     }
     field_2B1_4 = field_2A9_5;
     field_2B4 = -1;
-    sub_8019628(0);
+    MusicPlayerStopBgm(0);
 
     for (i = 0; i < 2; i++) {
         FieldPlayerCharacter* player = i == 0 ? leader : follower;
@@ -3434,7 +3434,7 @@ void FieldManager::make_btl_8028F54() {
 
 void FieldManager::sub_8028FBC() {
     stopGameBoyPlayerSerial();
-    sub_8019628(0);
+    MusicPlayerStopBgm(0);
     sub_80273E4();
     sub_80E8DC0();
     if (field_304 != NULL) {

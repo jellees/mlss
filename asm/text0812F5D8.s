@@ -40,7 +40,7 @@ sub_812F5D8:
 	orrs r0, r1
 	strb r0, [r2, #0x00]
 	movs r0, #0x00
-	bl sub_8019628
+	bl MusicPlayerStopBgm
 	bl sub_8017E34__Fv
 	ldr r7, _0812F9D0 @ =0x03001034
 	movs r1, #0xC3

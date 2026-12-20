@@ -10,7 +10,7 @@
 #include "field/field_player_character.h"
 #include "field/field_monster.h"
 #include "event/field_event_script.h"
-#include "text08018E24.h"
+#include "music_player.h"
 
 // Hand power animation: (frame, animation) (sub_803D05C)
 u16 word_839FC58[4 * 2] = {
@@ -184,7 +184,7 @@ void FieldManager::startBattleTransition(int unused, bool fromEncounter) {
     field_291_3 = 2;
     battleTransitionFromEncounter = fromEncounter;
     leader->field_350_14 = follower->field_350_14 = 1;
-    sub_80193B4(0, 0, 16);
+    MusicPlayerSetBgmVolume(0, 0, 16);
     if (fromEncounter) {
         evts->disable();
         if (field_2A9_2) {
