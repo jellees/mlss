@@ -79,7 +79,7 @@ _0803E0F0:
 	cmp r0, #0x00
 	beq _0803E10C
 	movs r1, #0x03
-	bl sub_805CCC0
+	bl _._4S_FX
 _0803E10C:
 	str r6, [r4, #0x00]
 	movs r1, #0xC1

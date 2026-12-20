@@ -189,6 +189,19 @@ struct struc_83AAE08 {
     u16 layers[3]; // dword_8754D74 files of layers 2-0 (0xFFFF: layer follows layer 2)
     u16 field_6;   // dword_88E08E0 file (MIDS data)
 };
+
+struct struc_83AFC5C {
+    u8 field_0;
+    u8 field_1;
+    u8 field_2;
+    u8 field_3;
+    u8 pad4[3];
+    u8 field_7; // Bits 4-5: field_28/field_2A rate, bits 0-1: which one is 4 instead
+    u8 field_8; // High nibble: field_24 / 32, low nibble: field_26 / 16
+    u8 field_9; // BG0 (high nibble) and BG1 (low nibble) priority index
+    u8 padA[2];
+};
+
 // Tileset table (stru_83AAC4C): dword_86FFC20 files of the two MPCL halves
 struct struc_83AAC4C {
     u16 field_0;
@@ -691,7 +704,6 @@ void sub_8199498(void (*buffer)(void));
 void sub_81DD76C(void);
 void sub_812418C(void);
 u16 sub_8124270(u16, u16);
-void sub_805A1A8(struct Process*);
 void* sub_801B75C(void*);
 void sub_80FAFD8(void*, int);
 void sub_81166AC(struct Process*, int);
@@ -848,7 +860,6 @@ s8 sub_80F1C34(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1CF8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C7C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*, u8, u8);
 void sub_805C73C(struct Process*, u32);
-void sub_805CCC0(void*, u32);
 void sub_80F0184(struct EVTS*);
 void sub_80F032C(struct EVTS*);
 void get_field_object_count(u16 roomId, u8* count);
@@ -992,6 +1003,7 @@ extern u8 dword_821F808[];
 extern s16 word_83A75DC[]; // Indexed by S_MP::layerFlags & 0xF
 extern s16 word_83A75EC[];
 extern struct struc_83AAE08 word_83AAE08[]; // Per S_MP::roomId
+extern struct struc_83AFC5C stru_83AFC5C[]; // Per struc_8CDC2A8::field_1E
 extern u8 byte_83AAA6C[];                   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[];                 // Archive: offsets from its start
 extern u32 dword_8754D74[];                 // Archive of map layer data (S_MP::sub_80582DC)

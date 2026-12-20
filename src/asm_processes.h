@@ -48,7 +48,7 @@ class PANM : public Process {
     virtual void update();
 };
 
-// "S_FX": map effect owned by the FieldManager (field_1FC), implemented in asm/text080575C8.s.
+// "S_FX": map effect owned by the FieldManager (field_1FC), implemented in asm/text0805A230.s.
 class S_FX {
   public:
     u8 pad0[0xA];
@@ -56,6 +56,7 @@ class S_FX {
     u8 padB;
 
     S_FX();
+    ~S_FX();
     void sub_805CB54();
 };
 

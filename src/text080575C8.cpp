@@ -1,3 +1,4 @@
+#pragma implementation "text080575C8.h"
 #include "global.h"
 #include "common.h"
 #include "main.h"
@@ -1394,4 +1395,13 @@ u8 S_MP::sub_805A16C(s16 x, s16 z) {
 void S_MP::sub_805A188(u16 layer, s16* x, s16* y) {
     *x = layerX[layer];
     *y = layerY[layer];
+}
+
+void S_MP::sub_805A1A8() {
+    sub_80184F4((void*)VRAM);
+    delete[] cmpw;
+    CpuFastFill(0, (void*)VRAM, 0x8000);
+}
+
+void struc_8CDC298::update() {
 }

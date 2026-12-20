@@ -829,7 +829,7 @@ void FieldManager::sub_803E070() {
             field_314 = NULL;
             sub_80F0184(evts);
             if (field_1FC) {
-                sub_805CCC0(field_1FC, 3);
+                delete field_1FC;
             }
             field_1FC = NULL;
             delete field_304;

@@ -634,7 +634,7 @@ FieldManager::~FieldManager() {
     delete field_30C;
     delete field_310;
     if (field_1FC) {
-        sub_805CCC0(field_1FC, 3);
+        delete field_1FC;
     }
     if (field_308) {
         sub_805C73C(field_308, 3);
@@ -2639,7 +2639,7 @@ void FieldManager::sub_80273E4() {
     field_120_12 = gGameState.field_78_12;
     field_120_13 = gGameState.field_78_13;
     if (field_1FC) {
-        sub_805CCC0(field_1FC, 3);
+        delete field_1FC;
         field_1FC = NULL;
     }
     if (field_308) {
@@ -2679,7 +2679,7 @@ void FieldManager::sub_8027558() {
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
-    sub_805A1A8(field_304);
+    field_304->sub_805A1A8();
     field_304->disable();
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
@@ -2698,7 +2698,7 @@ void FieldManager::sub_80275F4() {
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
-    sub_805A1A8(field_304);
+    field_304->sub_805A1A8();
     field_304->disable();
     runtime_install_interrupt_callback(2, NULL);
     state = 2;
@@ -2959,7 +2959,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
         field_314 = NULL;
     }
     if (field_1FC) {
-        sub_805CCC0(field_1FC, 3);
+        delete field_1FC;
         field_1FC = NULL;
     }
     if (field_304) {

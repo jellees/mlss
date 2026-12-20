@@ -74547,7 +74547,7 @@ sub_8082D74:
 	str r4, [sp, #0x004]
 	str r6, [sp, #0x008]
 	adds r0, r5, #0x0
-	bl sub_805A230
+	bl __13struc_8CDC2A8UcPcUsUsUsPv
 	ldr r0, _08082DC8 @ =0x08CDC2A8
 	str r0, [r5, #0x18]
 	movs r1, #0xEF

@@ -2,10 +2,23 @@
 #define TEXT080575C8_H
 
 #include "process.h"
+#include "asm_processes.h"
 
-// Map file at 0x080575C8 (name unknown), partly still in asm/text080575C8.s. Interface-only: the
-// vtables (S_MP, Tmap) are still asm data.
+// Map file at 0x080575C8-0x0805A22F (name unknown).
 #pragma interface
+
+// Process that owns an S_FX (vtable 0x08CDC298); nothing creates it.
+class struc_8CDC298 : public Process {
+  public:
+    u8 pad1C[4];
+    S_FX fx;
+
+    struc_8CDC298(u8 priority, char* label) : Process(priority, label) {
+    }
+    ~struc_8CDC298() {
+    }
+    virtual void update();
+};
 
 // "S_MP": a three-layer scrollable map (made by the sign). Layer 2 follows the scroll position;
 // layers 0 and 1 scroll at a rate relative to it (in quarters) plus an offset, unless locked.
@@ -70,6 +83,7 @@ class S_MP : public Process {
     struct Coldef* get_coldef_ptr_by_xz(s16 x, s16 z);
     u8 sub_805A16C(s16 x, s16 z);
     void sub_805A188(u16 layer, s16* x, s16* y);
+    void sub_805A1A8();
     void sub_805B154();
     void sub_805B31C();
     void sub_805B590();
