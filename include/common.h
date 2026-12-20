@@ -166,6 +166,19 @@ struct RoomHeader {
     u16 itemBlocksIndex;
 };
 
+// Tileset table (stru_83AAC4C): dword_86FFC20 files of the two MPCL halves
+struct struc_83AAC4C {
+    u16 field_0;
+    u16 field_2;
+};
+// Tile mods table (stru_83B7108): field_4 = dword_89744D0 file
+struct struc_83B7108 {
+    u16 field_0;
+    u16 field_2;
+    u16 field_4;
+    u16 field_6;
+};
+
 enum SpriteBank {
     SPRITE_BANK_FIELD_BROTHERS,
     SPRITE_BANK_BATTLE_BROTHERS,
@@ -961,9 +974,17 @@ extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right
 extern struct RoomHeader stru_83A78D4[]; // Header of each room
 extern char*** dLocationNameTable[100]; // [RoomHeader::nameIndex][language] points to the location name
 extern u8 dword_821F808[];
-extern u8 byte_83AAA6C[];   // 3 archive entries per room (0xFF: none) + 1 unused?
-extern u32 dword_86527F4[]; // Archive: offsets from its start
-extern u32 dword_8A57994[]; // Archive of menu graphics: offsets from its start
+extern s16 word_83A75DC[]; // Indexed by S_MP::layerFlags & 0xF
+extern s16 word_83A75EC[];
+extern u16 word_83AAE08[][4]; // Per S_MP::roomId, layers 2-0 (0xFFFF: layer follows layer 2)
+extern u8 byte_83AAA6C[];     // 3 archive entries per room (0xFF: none) + 1 unused?
+extern u32 dword_86527F4[];   // Archive: offsets from its start
+extern u32 dword_8754D74[];   // Archive of map layer data (S_MP::sub_80582DC)
+extern u32 dword_86FFC20[];   // Archive (S_MP::sub_80587BC, tileset halves)
+extern u32 dword_89744D0[];   // Archive (S_MP::sub_80587BC, tile mods)
+extern struct struc_83AAC4C stru_83AAC4C[]; // Per RoomHeader::tilesetIndex: dword_86FFC20 files
+extern struct struc_83B7108 stru_83B7108[]; // Per RoomHeader::tileModsIndex
+extern u32 dword_8A57994[];                 // Archive of menu graphics: offsets from its start
 extern int loc_8198220();
 extern int loc_8198220_2();
 // ARM routines in ROM that sprite_routines_copy copies to IWRAM (gOamNodesSort, gOamNodesCopy,

@@ -376,3 +376,494 @@ void S_MP::update() {
         field_579 = 0;
     }
 }
+
+void S_MP::sub_8057F60(u8 layer, s16 x, s16 y) {
+    switch (layer) {
+        case 0:
+            if ((stru_3000DD0.layerScroll & 0xC000) == 0x8000) {
+                offsetX[0] += x;
+                offsetY[0] += y;
+            }
+            break;
+        case 1:
+            if ((stru_3000DD0.layerScroll & 0x3000) == 0x2000) {
+                offsetX[1] += x;
+                offsetY[1] += y;
+            }
+            break;
+    }
+}
+
+void S_MP::sub_8057FCC() {
+    s16 i;
+
+    for (i = 2; i >= 0; i--) {
+        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+            if (i != 2) {
+                if (!(layerFlags[i] & 0x80)) {
+                    s16 x = offsetX[i] + (field_5A[2] * rateX[i] >> 2);
+                    field_66[i] = x - field_5A[i];
+                    s16 y = offsetY[i] + (field_60[2] * rateY[i] >> 2);
+                    field_6C[i] = y - field_60[i];
+                } else {
+                    field_66[i] = field_66[2];
+                    field_6C[i] = field_6C[2];
+                }
+            }
+            if (field_66[i] != 0 || field_6C[i] != 0) {
+                sub_8058944(i, field_66[i], field_6C[i]);
+            }
+        } else {
+            layerX[i] = layerX[2];
+            layerY[i] = layerY[2];
+            field_5A[i] = layerX[i];
+            field_60[i] = layerY[i];
+        }
+    }
+
+    field_66[2] = 0;
+    field_66[1] = 0;
+    field_66[0] = 0;
+    field_6C[2] = 0;
+    field_6C[1] = 0;
+    field_6C[0] = 0;
+}
+
+void S_MP::sub_8058148() {
+    u16 i;
+
+    for (i = 0; i < 2; i++) {
+        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+            if (layerFlags[i] & 0x80) {
+                field_8D[i] += field_90[i];
+                field_66[i] = word_83A75DC[layerFlags[i] & 0xF] * (field_8D[i] >> 2);
+                field_6C[i] = word_83A75EC[layerFlags[i] & 0xF] * (field_8D[i] >> 2);
+                if (field_66[i] != 0 || field_6C[i] != 0) {
+                    sub_8058944(i, field_66[i], field_6C[i]);
+                    field_8D[i] = 0;
+                }
+            }
+            field_66[i] = 0;
+            field_6C[i] = 0;
+        } else {
+            layerX[i] = layerX[2];
+            layerY[i] = layerY[2];
+            field_5A[i] = layerX[i];
+            field_60[i] = layerY[i];
+        }
+    }
+}
+
+void S_MP::sub_8058278() {
+    u16 i;
+
+    for (i = 0; i < 2; i++) {
+        layerX[i] = offsetX[i] + (layerX[2] * rateX[i] >> 2);
+        layerY[i] = offsetY[i] + (layerY[2] * rateY[i] >> 2);
+    }
+}
+
+void S_MP::sub_80582DC() {
+    u16 i;
+    u8* archive = (u8*)dword_8754D74;
+
+    for (i = 0; i < 3; i++) {
+        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+            u8* data = archive + dword_8754D74[word_83AAE08[roomId][2 - i]];
+            int size = data[0] * 15;
+            u8 tileWidth;
+            u8 tileHeight;
+            u16 index;
+            u16 out;
+            u16 y;
+            u16 x;
+            u16 k;
+
+            if ((size & 3) == 0) {
+                field_2A[i] = tileWidth = (size >> 2) << 2;
+            } else {
+                field_2A[i] = tileWidth = ((size >> 2) + 1) << 2;
+            }
+            field_30[i] = tileHeight = data[1] * 10;
+            field_26 = field_42[i] = data[0] * 15;
+            field_28 = field_48[i] = data[1] * 10;
+            width[i] = data[0] * 15 * 16;
+            height[i] = data[1] * 10 * 16;
+
+            index = 2;
+            out = 0;
+            for (y = 0; y < tileHeight; y++) {
+                for (x = 0; x < tileWidth; x += 4) {
+                    u8 bits = data[index++];
+                    for (k = 0; k < 4; k++) {
+                        u16 tile = ((bits & 0xC0) << 2) | data[index++];
+                        ((u16*)mpdw)[i * 0x800 + out] = tile;
+                        bits <<= 2;
+                        out++;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (word_83AAE08[roomId][2 - i] == 0xFFFF) {
+            field_2A[i] = field_2A[2];
+            field_30[i] = field_30[2];
+            width[i] = width[2];
+            height[i] = height[2];
+            field_42[i] = field_42[2];
+            field_48[i] = field_48[2];
+        }
+    }
+}
+
+void S_MP::sub_80584F8() {
+    u16 i;
+
+    field_579 = 1;
+    for (i = 0; i < 3; i++) {
+        if (word_83AAE08[roomId][2 - i] != 0xFFFF) {
+            u16 stride;
+            u16 columns;
+            u16 rows;
+            s16 startX;
+            s16 startY;
+            s16 x;
+            s16 y;
+
+            if (layerFlags[i] & 0x40) {
+                stride = field_2A[i];
+                startX = (layerX[i] >> 4) - 1;
+                startY = (layerY[i] >> 4) - 1;
+                columns = 18;
+                rows = 13;
+                for (y = 0; y < rows; y++) {
+                    for (x = 0; x < columns; x++) {
+                        s16 tileX = x + startX;
+                        s16 tileY = y + startY;
+
+                        while (tileX < 0) {
+                            tileX += field_42[i];
+                        }
+                        while (tileY < 0) {
+                            tileY += field_48[i];
+                        }
+                        tileX = tileX % field_42[i];
+                        tileY = tileY % field_48[i];
+                        sub_8058898(i, startX + x, startY + y,
+                                    ((u16*)mpdw)[i * 0x800 + tileY * stride + tileX]);
+                    }
+                }
+            } else {
+                s16 tile;
+
+                stride = field_2A[i];
+                startX = (tile = layerX[i] >> 4) - 1;
+                startY = (layerY[i] >> 4) - 1;
+                columns = 18;
+                rows = 13;
+                if (tile == 0) {
+                    columns = 17;
+                    startX++;
+                }
+                if (tile + 15 > field_42[i]) {
+                    columns--;
+                }
+                tile = layerY[i] >> 4;
+                if (tile == 0) {
+                    rows = 12;
+                    startY++;
+                }
+                //! \bug decrements columns instead of rows
+                if (tile + 10 > field_48[i]) {
+                    columns--;
+                }
+                for (y = 0; y < rows; y++) {
+                    for (x = 0; x < columns; x++) {
+                        sub_8058898(i, x + startX, y + startY,
+                                    ((u16*)mpdw)[i * 0x800 + (y + startY) * stride + x + startX]);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void S_MP::sub_80587BC(int arg1) {
+    u8* archive = (u8*)dword_86FFC20;
+    u32* offsets = dword_86FFC20;
+    u8 tileset = stru_3000DD0.tilesetIndex;
+    u16* src = (u16*)(archive + offsets[stru_83AAC4C[tileset].field_0]);
+    u16 i;
+    u8 tileMods;
+
+    for (i = 0; i < 0x800; i++) {
+        ((u16*)mpcl)[i] = src[i];
+    }
+
+    src = (u16*)(archive + offsets[stru_83AAC4C[tileset].field_2]);
+    for (i = 0; i < 0x800; i++) {
+        ((u16*)mpcl)[0x800 + i] = src[i];
+    }
+
+    tileMods = stru_3000DD0.tileModsIndex;
+    if (tileMods != 0) {
+        src = (u16*)((u8*)dword_89744D0 + dword_89744D0[stru_83B7108[tileMods].field_4]);
+        for (i = 0; i < 0x400; i++) {
+            ((u16*)mpcl)[0x1000 + i] = src[i];
+        }
+    }
+}
+
+void S_MP::sub_8058898(u16 layer, s16 x, s16 y, u16 tile) {
+    u16* cells = (u16*)mpcl;
+    u16 top;
+    u16 bottom;
+
+    if ((x & 0x10) == 0) {
+        x &= 15;
+        y &= 15;
+        top = layer * 0x800 + y * 2 * 32 + x * 2;
+        bottom = layer * 0x800 + (y * 2 + 1) * 32 + x * 2;
+    } else {
+        x &= 15;
+        y &= 15;
+        top = layer * 0x800 + y * 2 * 32 + x * 2 + 0x400;
+        bottom = layer * 0x800 + (y * 2 + 1) * 32 + x * 2 + 0x400;
+    }
+    ((u16*)mapw)[top] = cells[tile * 4];
+    ((u16*)mapw)[top + 1] = cells[tile * 4 + 1];
+    ((u16*)mapw)[bottom] = cells[tile * 4 + 2];
+    ((u16*)mapw)[bottom + 1] = cells[tile * 4 + 3];
+}
+
+// https://decomp.me/scratch/ouLqS
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_8058944__4S_MPUsss.s\"");
+#else
+void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
+    s16 oldTileX;
+    s16 oldTileY;
+    s16 oldScreenX;
+    s16 oldScreenY;
+    s16 newTileX;
+    s16 newTileY;
+    s16 newScreenX;
+    s16 newScreenY;
+    s16 i;
+    u8 wrap = layerFlags[layer] & 0x40;
+
+    if (wrap == 0) {
+        oldTileX = layerX[layer] >> 4;
+        oldTileY = layerY[layer] >> 4;
+        layerX[layer] += x;
+        layerY[layer] += y;
+
+        if (layerX[layer] < 0) {
+            layerX[layer] = 0;
+        } else if (layerX[layer] > width[layer] - 240) {
+            layerX[layer] = width[layer] - 240;
+        }
+        if (layerY[layer] < 0) {
+            layerY[layer] = 0;
+        } else if (layerY[layer] > height[layer] - 160) {
+            layerY[layer] = height[layer] - 160;
+        }
+
+        newTileX = layerX[layer] >> 4;
+        newTileY = layerY[layer] >> 4;
+
+        if (newTileX > oldTileX) {
+            for (i = oldTileX + 1; i <= newTileX; i++) {
+                if (i < field_42[layer] - 16) {
+                    sub_805905C(layer, i + 16, newTileY - 1);
+                }
+            }
+        } else if (newTileX < oldTileX) {
+            for (i = oldTileX - 1; i >= newTileX; i--) {
+                if (i > 0) {
+                    sub_805905C(layer, i - 1, newTileY - 1);
+                }
+            }
+        }
+
+        if (newTileY > oldTileY) {
+            for (i = oldTileY + 1; i <= newTileY; i++) {
+                if (i < field_48[layer] - 11) {
+                    sub_8058ED0(layer, newTileX - 1, i + 11);
+                }
+            }
+        } else if (newTileY < oldTileY) {
+            for (i = oldTileY - 1; i >= newTileY; i--) {
+                if (i > 0) {
+                    sub_8058ED0(layer, newTileX - 1, i - 1);
+                }
+            }
+        }
+
+        field_5A[layer] = layerX[layer];
+        field_60[layer] = layerY[layer];
+    } else {
+        oldScreenX = field_5A[layer] >> 4;
+        oldScreenY = field_60[layer] >> 4;
+        field_5A[layer] += x;
+        field_60[layer] += y;
+        newScreenX = field_5A[layer] >> 4;
+        newScreenY = field_60[layer] >> 4;
+
+        oldTileX = layerX[layer] >> 4;
+        oldTileY = layerY[layer] >> 4;
+        layerX[layer] += x;
+        layerY[layer] += y;
+
+        if (layerX[layer] < 0) {
+            layerX[layer] += width[layer];
+        } else if (layerX[layer] >= width[layer]) {
+            layerX[layer] -= width[layer];
+        }
+        if (layerY[layer] < 0) {
+            layerY[layer] += height[layer];
+        } else if (layerY[layer] >= height[layer]) {
+            layerY[layer] -= height[layer];
+        }
+
+        newTileX = layerX[layer] >> 4;
+        newTileY = layerY[layer] >> 4;
+
+        if (x > 0 && newScreenX != oldScreenX) {
+            for (i = 0; i < x / 16 + 1; i++) {
+                sub_80592C8(layer, (16 + oldTileX + i) % field_42[layer], newTileY - 1,
+                            16 + oldScreenX + i, newScreenY - 1);
+            }
+        } else if (x < 0 && newScreenX != oldScreenX) {
+            u16 count = -x;
+
+            for (i = 0; i < (s16)count / 16 + 1; i++) {
+                sub_80592C8(layer, (oldTileX - 1 - i) % field_42[layer], newTileY - 1,
+                            oldScreenX - 1 - i, newScreenY - 1);
+            }
+        }
+
+        if (y > 0 && newScreenY != oldScreenY) {
+            for (i = 0; i < y / 16 + 1; i++) {
+                sub_8059190(layer, newTileX - 1, (i + 11 + oldTileY) % field_48[layer], newScreenX - 1,
+                            oldScreenY + i + 11);
+            }
+        } else if (y < 0 && newScreenY != oldScreenY) {
+            u16 count = -y;
+
+            for (i = 0; i < (s16)count / 16 + 1; i++) {
+                sub_8059190(layer, newTileX - 1, (oldTileY - 1 - i) % field_48[layer], newScreenX - 1,
+                            oldScreenY - i - 1);
+            }
+        }
+    }
+}
+#endif
+
+// https://decomp.me/scratch/esGEK
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_8058ED0__4S_MPUsss.s\"");
+#else
+void S_MP::sub_8058ED0(u16 layer, s16 x, s16 y) {
+    u16* cells = (u16*)mpcl;
+    u16 top;
+    u16 bottom;
+    u16 top2;
+    u16 bottom2;
+    u16 stride;
+    s16 start;
+    u16 base;
+    u16 i;
+    int row;
+
+    field_579 = 1;
+    start = x;
+    row = y & 15;
+    top = layer * 0x800 + row * 2 * 32;
+    bottom = layer * 0x800 + (row * 2 + 1) * 32;
+    top2 = layer * 0x800 + row * 2 * 32 + 0x400;
+    bottom2 = layer * 0x800 + (row * 2 + 1) * 32 + 0x400;
+
+    if (word_83AAE08[roomId][2 - layer] == 0xFFFF) {
+        return;
+    }
+
+    stride = field_2A[layer];
+    if (x < 0) {
+        start = 0;
+    }
+    base = layer * 0x800 + y * stride + start;
+    for (i = 0; i < 18; i++) {
+        u16 column = start + i;
+
+        if (column & 0x10) {
+            column &= 15;
+            column *= 2;
+            ((u16*)mapw)[top2 + column] = cells[((u16*)mpdw)[base + i] * 4];
+            ((u16*)mapw)[top2 + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
+            ((u16*)mapw)[bottom2 + column] = cells[((u16*)mpdw)[base + i] * 4 + 2];
+            ((u16*)mapw)[bottom2 + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
+        } else {
+            column &= 15;
+            column *= 2;
+            ((u16*)mapw)[top + column] = cells[((u16*)mpdw)[base + i] * 4];
+            ((u16*)mapw)[top + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
+            ((u16*)mapw)[bottom + column] = cells[((u16*)mpdw)[base + i] * 4 + 2];
+            ((u16*)mapw)[bottom + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
+        }
+    }
+}
+#endif
+
+// https://decomp.me/scratch/hfZdo
+#ifndef NONMATCHING
+asm_unified(".include \"asm/nonmatching/sub_805905C__4S_MPUsss.s\"");
+#else
+static inline u16 sub_80590EE(u16 value) {
+    return value;
+}
+
+void S_MP::sub_805905C(u16 layer, s16 x, s16 y) {
+    u16* cells = (u16*)mpcl;
+    u16 left;
+    u16 right;
+    u16 stride;
+    s16 start;
+    u16 index;
+    u16 i;
+    u16 column;
+
+    field_579 = 1;
+    column = x & 15;
+    start = y;
+    left = layer * 0x800 + column * 2;
+    right = layer * 0x800 + column * 2 + 0x400;
+
+    if (word_83AAE08[roomId][2 - layer] != 0xFFFF) {
+        if (y < 0) {
+            start = 0;
+        }
+        stride = field_2A[layer];
+        index = layer * 0x800 + start * stride + x;
+        for (i = 0; i < 13; i++) {
+            u16 tileY = i + start;
+            int row = (sub_80590EE(tileY) & 15) * 64;
+
+            if (x & 0x10) {
+                ((u16*)mapw)[right + row] = cells[((u16*)mpdw)[index] * 4];
+                ((u16*)mapw)[right + row + 1] = cells[((u16*)mpdw)[index] * 4 + 1];
+                ((u16*)mapw)[right + row + 32] = cells[((u16*)mpdw)[index] * 4 + 2];
+                ((u16*)mapw)[right + row + 33] = cells[((u16*)mpdw)[index] * 4 + 3];
+            } else {
+                ((u16*)mapw)[left + row] = cells[((u16*)mpdw)[index] * 4];
+                ((u16*)mapw)[left + row + 1] = cells[((u16*)mpdw)[index] * 4 + 1];
+                ((u16*)mapw)[left + row + 32] = cells[((u16*)mpdw)[index] * 4 + 2];
+                ((u16*)mapw)[left + row + 33] = cells[((u16*)mpdw)[index] * 4 + 3];
+            }
+            index += stride;
+        }
+    }
+}
+#endif

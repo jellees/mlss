@@ -681,7 +681,7 @@ _080F012C:
 	asrs r3, r3, #0x10
 	adds r0, r6, #0x0
 	adds r1, r5, #0x0
-	bl sub_8057F60
+	bl sub_8057F60__4S_MPUcss
 _080F0138:
 	cmp r7, #0x03
 	bne _080F0160

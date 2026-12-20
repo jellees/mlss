@@ -16,7 +16,10 @@ class S_MP : public Process {
     u16 field_20;
     s16 scrollX;
     s16 scrollY;
-    u8 pad26[0x10];
+    u16 field_26;
+    u16 field_28;
+    u16 field_2A[3];
+    u16 field_30[3];
     u16 width[3];
     u16 height[3];
     u16 field_42[3];
@@ -32,7 +35,7 @@ class S_MP : public Process {
     s16 rateX[3]; // In quarters (4 = same speed as layer 2)
     s16 rateY[3];
     u8 layerFlags[3]; // 0x80: locked to the scroll position
-    u8 pad8D[3];
+    u8 field_8D[3];
     u8 field_90[3];
     u8* mapw; // "MAPW"
     u8* mpdw; // "MPDW"
@@ -70,6 +73,17 @@ class S_MP : public Process {
     void sub_805B9D4();
     void sub_805C14C();
     void sub_8057BE4();
+    void sub_8057F60(u8 layer, s16 x, s16 y);
+    void sub_8058944(u16 layer, s16 x, s16 y);
+    void sub_8058ED0(u16 layer, s16 x, s16 y);
+    void sub_805905C(u16 layer, s16 x, s16 y);
+    void sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY);
+    void sub_80592C8(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY);
+    void sub_8058278();
+    void sub_80582DC();
+    void sub_80584F8();
+    void sub_80587BC(int arg1);
+    void sub_8058898(u16 layer, s16 x, s16 y, u16 tile);
     u8 sub_8057C9C(s16 x, s16 y);
     void sub_805C6B8();
 };
