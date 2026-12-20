@@ -1,6 +1,9 @@
+#pragma implementation "text0805A230.h"
 #include "global.h"
 #include "common.h"
+#include "main.h"
 #include "heap.h"
+#include "decompress.h"
 #include "process.h"
 #include "text0805A230.h"
 
@@ -66,4 +69,100 @@ struc_8CDC2A8::struc_8CDC2A8(u8 priority, char* label, u16 arg3, u16 arg4, u16 a
         BUFFER_REG_BG0CNT = priorities[bg0Priority] | (BGCNT_TXT512x256 | BGCNT_SCREENBASE(26));
         BUFFER_REG_BG1CNT = priorities[bg1Priority] | (BGCNT_TXT512x256 | BGCNT_SCREENBASE(28));
     }
+}
+
+void struc_8CDC2A8::update() {
+    u32* archive = dword_89FC058;
+    u8 index = stru_83AFC5C[field_1E].field_0;
+    u8 file;
+    u32 offset;
+
+    switch (field_1C) {
+        case -4:
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            file = byte_83AFE48[index].files[0];
+            offset = archive[file];
+            stru_3000DC0.src = (u8*)archive + offset;
+            stru_3000DC0.dest = bbcm;
+            stru_3000DC0.onFinished = NULL;
+            queueDecompressJob(&stru_3000DC0);
+            field_1C++;
+            break;
+
+        case -3:
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
+                break;
+            }
+            CpuFastSet(bbcm, (void*)VRAM, 0x800);
+            field_1C++;
+            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            file = byte_83AFE48[index].files[1];
+            offset = archive[file];
+            stru_3000DC0.src = (u8*)archive + offset;
+            stru_3000DC0.dest = bbcm;
+            stru_3000DC0.onFinished = NULL;
+            queueDecompressJob(&stru_3000DC0);
+            break;
+
+        case -2:
+            if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
+                break;
+            }
+            CpuFastSet(bbcm, (void*)(VRAM + 0x2000), 0x800);
+            field_1C++;
+            break;
+
+        case -1:
+            sub_805A618();
+            sub_805B074();
+            sub_805AEC8();
+            field_1C++;
+            break;
+
+        default:
+            if (*(u32*)&field_20 != 0) {
+                field_32 += field_20;
+                field_36 += field_22;
+            }
+            if (stru_83AFC5C[field_1E].field_7 & 0x80) {
+                field_2D += field_2E;
+                field_30 +=
+                    word_83A75DC[stru_83AFC5C[field_1E].field_7 & 7] * (field_2D >> 2) + field_20;
+                field_34 +=
+                    word_83A75EC[stru_83AFC5C[field_1E].field_7 & 7] * (field_2D >> 2) + field_22;
+                field_2D &= 3;
+            } else {
+                field_30 = ((field_32 * field_28) >> 2) + field_24;
+                field_34 = ((field_36 * field_2A) >> 2) + field_26;
+            }
+            field_22 = 0;
+            field_20 = 0;
+            sub_805AC98();
+            sub_805A95C();
+            break;
+    }
+}
+
+void struc_8CDC2A8::sub_805A618() {
+    u8* archive;
+    u32* offsets;
+
+    BUFFER_REG_BG0HOFS = field_30 & 0x1FF;
+    BUFFER_REG_BG1HOFS = field_32 & 0x1FF;
+    BUFFER_REG_BG0VOFS = field_34 & 0xFF;
+    BUFFER_REG_BG1VOFS = field_36 & 0xFF;
+    sub_805A6EC();
+    sub_805A900();
+    sub_805A7C0();
+    sub_8018218(bbmw, (void*)(VRAM + 0xD000), 0x2000, 0x20, 0);
+    if (gGameState.isGameBoyPlayer == 1) {
+        archive = (u8*)dword_8A53B30;
+        offsets = dword_8A53B30;
+    } else {
+        archive = (u8*)dword_8A4FCCC;
+        offsets = dword_8A4FCCC;
+    }
+    CpuFastSet(archive + offsets[byte_83AFFD8[stru_83AFC5C[field_1E].field_2]], (void*)BUFFER_BG_PLTT,
+               0x40);
+    gGameState.field_2 = 0x7FFF;
 }

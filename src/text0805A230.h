@@ -34,6 +34,14 @@ class struc_8CDC2A8 : public Process {
 
     struc_8CDC2A8(u8 priority, char* label, u16 arg3, u16 arg4, u16 arg5, void* arg6);
     virtual void update();
+    void sub_805A618();
+    void sub_805A6EC();
+    void sub_805A7C0();
+    void sub_805A900();
+    void sub_805A95C();
+    void sub_805AC98();
+    void sub_805AEC8();
+    void sub_805B074();
 };
 
 #endif

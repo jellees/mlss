@@ -202,6 +202,10 @@ struct struc_83AFC5C {
     u8 padA[2];
 };
 
+struct struc_83AFE48 {
+    u8 files[4]; // dword_89FC058 files
+};
+
 // Tileset table (stru_83AAC4C): dword_86FFC20 files of the two MPCL halves
 struct struc_83AAC4C {
     u16 field_0;
@@ -1004,6 +1008,11 @@ extern s16 word_83A75DC[]; // Indexed by S_MP::layerFlags & 0xF
 extern s16 word_83A75EC[];
 extern struct struc_83AAE08 word_83AAE08[]; // Per S_MP::roomId
 extern struct struc_83AFC5C stru_83AFC5C[]; // Per struc_8CDC2A8::field_1E
+extern struct struc_83AFE48 byte_83AFE48[]; // Per stru_83AFC5C::field_0
+extern u32 dword_89FC058[];                 // Archive (struc_8CDC2A8 "BBCM" data)
+extern u8 byte_83AFFD8[];                   // Palette files per stru_83AFC5C::field_2
+extern u32 dword_8A4FCCC[];                 // Archive of palettes (struc_8CDC2A8)
+extern u32 dword_8A53B30[];                 // Game Boy Player version of dword_8A4FCCC
 extern u8 byte_83AAA6C[];                   // 3 archive entries per room (0xFF: none) + 1 unused?
 extern u32 dword_86527F4[];                 // Archive: offsets from its start
 extern u32 dword_8754D74[];                 // Archive of map layer data (S_MP::sub_80582DC)

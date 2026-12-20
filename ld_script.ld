@@ -286,7 +286,8 @@ SECTIONS
         asm/vtables08CDC1F8.o(.gnu.linkonce.d.*);
         src/title_screen.o(.gnu.linkonce.d.*);
         src/text080575C8.o(.gnu.linkonce.d.*);
-        asm/vtables08CDC2A8.o(.gnu.linkonce.d.*);
+        src/text0805A230.o(.gnu.linkonce.d.*);
+        asm/vtables08CDC2B8.o(.gnu.linkonce.d.*);
         asm/vtables08CDC2C8.o(.gnu.linkonce.d.*);
         asm/event/field_event_script.o(.gnu.linkonce.d.*);
         asm/event/battle_ai.o(.gnu.linkonce.d.*);

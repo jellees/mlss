@@ -1,8 +1,6 @@
-
 gSpriteContext = 0x0203FFB8;
 gSpriteHeap = 0x0203FFA8;
 stru_203FFF8 = 0x0203FFF8;
-
 gIntrTable = 0x03000014;
 gIntrMainBuf = 0x0300004C;
 dword_3000D44 = 0x03000D44;
@@ -16,9 +14,7 @@ byte_3001006 = 0x03001006;
 dword_3001034 = 0x03001034;
 dword_3001038 = 0x03001038;
 gRandom = 0x03001078;
-
 gEEPROMConfig = 0x03001BD0;
-
 loc_8198220 = 0x08198220;
 loc_8198220_2 = 0x08198220;
 loc_819832C = 0x0819832C;
@@ -134,4 +130,8 @@ _vt.4FMDR = 0x08CDBDD8;
 _vt.10FieldBlock = 0x08CDC068;
 _vt.17FieldSpriteLayout = 0x08CDC108;
 stru_83AFC5C = 0x083AFC5C;
-_vt.13struc_8CDC2A8 = 0x08CDC2A8;
+byte_83AFE48 = 0x083AFE48;
+dword_89FC058 = 0x089FC058;
+byte_83AFFD8 = 0x083AFFD8;
+dword_8A4FCCC = 0x08A4FCCC;
+dword_8A53B30 = 0x08A53B30;
