@@ -4,6 +4,7 @@
 #include "heap.h"
 #include "sprite.h"
 #include "event/message_window.h"
+#include "text08018E24.h"
 
 void* dword_3000FB4; // "AMSF" buffer (sub_80E5810)
 struc_3000FB8* dword_3000FB8;

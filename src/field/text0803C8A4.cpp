@@ -10,6 +10,7 @@
 #include "field/field_player_character.h"
 #include "field/field_monster.h"
 #include "event/field_event_script.h"
+#include "text08018E24.h"
 
 // Hand power animation: (frame, animation) (sub_803D05C)
 u16 word_839FC58[4 * 2] = {

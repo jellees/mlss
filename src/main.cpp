@@ -10,6 +10,7 @@
 #include "system_screens.h"
 #include "title_screen.h"
 #include "random.h"
+#include "text08018E24.h"
 
 struct Unk_0839EC6C {
     u16 unk0;

@@ -26,6 +26,7 @@
 #include "menu/text0812F5A4.h"
 #include "assets/localization/item_text.h"
 #include "random.h"
+#include "text08018E24.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -2674,7 +2675,7 @@ void FieldManager::sub_80273E4() {
 void FieldManager::sub_8027558() {
     ((Process*)dword_3000D44)->disable();
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C;
+    field_1FA = gGameState.field_89C[0];
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
@@ -2693,7 +2694,7 @@ void FieldManager::sub_8027558() {
 void FieldManager::sub_80275F4() {
     ((Process*)dword_3000D44)->disable();
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C;
+    field_1FA = gGameState.field_89C[0];
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
@@ -2711,7 +2712,7 @@ void FieldManager::sub_80275F4() {
 // Like sub_8027558, but deletes field_304 and starts a "SIGN" process for the current room.
 void FieldManager::startViewingSign() {
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C;
+    field_1FA = gGameState.field_89C[0];
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
@@ -2736,7 +2737,7 @@ void FieldManager::startViewingSign() {
 // Like startViewingSign, but ends with createShop instead of the "SIGN" process.
 void FieldManager::sub_802772C() {
     stopGameBoyPlayerSerial();
-    field_1FA = gGameState.field_89C;
+    field_1FA = gGameState.field_89C[0];
     sub_80193B4(0, 0x80, 8);
     field_FC_0 = 1;
     sub_80273E4();
