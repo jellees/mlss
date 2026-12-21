@@ -8,4 +8,4 @@ This is a decompilation of Mario & Luigi Superstar Saga (US). Mario Bros is (for
 It builds the following ROM:
 * mlss.gba `sha1: 7c303cdde5061ee329296948060b875cb50ba410`
 
-Join the [Discord server](https://discord.gg/CuYPust8j).
+Join the [Discord server](https://discord.gg/M2csbxGxxS).
