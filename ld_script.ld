@@ -99,7 +99,7 @@ SECTIONS
         asm/text0815085C.o(.text);
         src/random.o(.text);
         asm/text0819A204.o(.text);
-        asm/text0819A694.o(.text);
+        src/text0819A694.o(.text);
         asm/sound_data.o(.text);
         /* Edited songs can be smaller, but the rest of the ROM can't move yet */
         . = 0x001DA690;
@@ -182,7 +182,8 @@ SECTIONS
         asm/menu/shop.o(.rodata);
         src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
-        asm/rodata0821C98C.o(.rodata);
+        src/text0819A694.o(.rodata);
+        asm/rodata0821CB70.o(.rodata);
         src/eeprom.o(.rodata);
         *libc.a:syscalls.o(.rodata);
         *libc.a:impure.o(.rodata);
@@ -259,7 +260,7 @@ SECTIONS
         asm/sprites/menu_tiles.o(.data);
         asm/sprites/title_and_ending_tiles.o(.data);
         asm/sprites/mini_games_tiles.o(.data);
-        asm/data08A80688.o(.data);
+        src/text0819A694.o(.data);
         asm/sound_samples.o(.data);
         /* Edited samples can be smaller, but the rest of the ROM can't move yet */
         . = 0x00ABDA20;
