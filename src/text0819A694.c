@@ -141,50 +141,49 @@ const u8 dUnk_0821CA74[60] = {
 	0x03, 0x02, 0x01, 0x00
 };
 
-void (*const dUnk_0821CAB0[7])(struct SoundInfo_0*) = {
-	sub_819AAE4,
-	sub_819AAE4,
-	sub_819ABB8,
-	sub_819AB78,
-	sub_819AA38,
-	sub_819AAC0,
-	sub_819ABF8,
-};
-
-void (*const dUnk_0821CACC[7])(struct SoundInfo_0*) = {
-	sub_819AAE4,
-	sub_819AAE4,
-	sub_819ABB8,
-	sub_819AB78,
-	sub_819AA38,
-	sub_819AAC0,
-	sub_819ABF8,
-};
-
-void (*const dUnk_0821CAE8[7])(struct SoundInfo_0*) = {
-	sub_819AB30,
-	sub_819AB30,
-	sub_819ABB8,
-	sub_819AB78,
-	sub_819AA38,
-	sub_819AAC0,
-	sub_819ABF8,
-};
-
-void (*const dUnk_0821CB04[7])(struct SoundInfo_0*) = {
-	sub_819AAE4,
-	sub_819AAE4,
-	sub_819ABB8,
-	sub_819AB78,
-	sub_819AA9C,
-	sub_819AAC0,
-	sub_819ABF8,
+void (*const dUnk_0821CAB0[4][7])(struct SoundInfo_0*) = {
+    [0] = {
+        sub_819AAE4,
+        sub_819AAE4,
+        sub_819ABB8,
+        sub_819AB78,
+        sub_819AA38,
+        sub_819AAC0,
+        sub_819ABF8,
+    },
+    [1] = {
+        sub_819AAE4,
+        sub_819AAE4,
+        sub_819ABB8,
+        sub_819AB78,
+        sub_819AA38,
+        sub_819AAC0,
+        sub_819ABF8,
+    },
+    [2] = {
+        sub_819AB30,
+        sub_819AB30,
+        sub_819ABB8,
+        sub_819AB78,
+        sub_819AA38,
+        sub_819AAC0,
+        sub_819ABF8,
+    },
+    [3] = {
+        sub_819AAE4,
+        sub_819AAE4,
+        sub_819ABB8,
+        sub_819AB78,
+        sub_819AA9C,
+        sub_819AAC0,
+        sub_819ABF8,
+    }
 };
 
 void (*const* dUnk_08A80688[0xC])(struct SoundInfo_0*) = {
     dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C,
     dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C,
-    dUnk_0821CAB0, dUnk_0821CACC, dUnk_0821CAE8, dUnk_0821CB04
+    dUnk_0821CAB0[0], dUnk_0821CAB0[1], dUnk_0821CAB0[2], dUnk_0821CAB0[3]
 };
 // clang-format on
 
