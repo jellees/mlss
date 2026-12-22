@@ -3,6 +3,8 @@
 #include "main.h"
 #include "music_player.h"
 
+struct SoundInfo;
+
 void MusicPlayerInit(void) {
     gGameState.sfxVol = 0xFF00;
     gGameState.bgmVol[0] = 0xFF00;
@@ -12,7 +14,7 @@ void MusicPlayerInit(void) {
     gGameState.field_8A4[1] = 0x4B00;
 
     sub_819A43C();
-    sub_819AFA8(BUFFER_SOUND_INFO);
+    sub_819AFA8((struct SoundInfo*)BUFFER_SOUND_INFO);
     gGameState.field_88C_1 = 3;
     sub_8018E88(0, 100);
 }
