@@ -1,5 +1,5 @@
-#ifndef TEXT08018E24_H
-#define TEXT08018E24_H
+#ifndef MUSIC_PLAYER_H
+#define MUSIC_PLAYER_H
 
 #ifdef __cplusplus
 extern "C" {
