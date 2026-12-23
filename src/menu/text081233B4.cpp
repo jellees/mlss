@@ -981,19 +981,18 @@ void sub_8125220(u8 flags, u8* unused, u8 volume) {
     }
 }
 
-extern "C" s32 sub_812525C(s8* songIDs) {
-    s32 var_r4;
-
-    var_r4 = 0;
+u8 sub_812525C(s8* songIDs) {
+    u8 flags = 0;
+    
     if (MusicPlayerBgmPlaying(0) == 1) {
-        var_r4 = 1;
+        flags = 1;
     }
     
     songIDs[0] = gGameState.bgmSongId[0];
     
     MusicPlayerStopBgm(0);
     if (MusicPlayerBgmPlaying(1) == 1) {
-        var_r4 |= 2;
+        flags |= 2;
     }
     
     songIDs[1] = gGameState.bgmSongId[1];
@@ -1001,10 +1000,10 @@ extern "C" s32 sub_812525C(s8* songIDs) {
     MusicPlayerStopBgm(1);
     MusicPlayerDisableAudio();
     
-    return var_r4;
+    return flags;
 }
 
-extern "C" u8 sub_81252BC(u8* arg0, s32 arg1) {
+u8 sub_81252BC(u8* arg0, s32 arg1) {
     u8 var_r5;
     u8 temp_r4;
 
@@ -1027,7 +1026,7 @@ extern "C" u8 sub_81252BC(u8* arg0, s32 arg1) {
     return var_r5;
 }
 
-extern "C" s32 sub_8125324(u8* data, u16 length) {
+s32 sub_8125324(u8* data, u16 length) {
     s32 sum = 0;
     s32 i;
 
