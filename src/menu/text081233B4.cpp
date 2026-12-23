@@ -980,3 +980,59 @@ void sub_8125220(u8 flags, u8* unused, u8 volume) {
         }
     }
 }
+
+u8 sub_812525C(s8* songIDs) {
+    u8 flags = 0;
+
+    if (MusicPlayerBgmPlaying(0) == 1) {
+        flags = 1;
+    }
+
+    songIDs[0] = gGameState.bgmSongId[0];
+
+    MusicPlayerStopBgm(0);
+    if (MusicPlayerBgmPlaying(1) == 1) {
+        flags |= 2;
+    }
+
+    songIDs[1] = gGameState.bgmSongId[1];
+
+    MusicPlayerStopBgm(1);
+    MusicPlayerDisableAudio();
+
+    return flags;
+}
+
+u8 sub_81252BC(u8* arg0, s32 arg1) {
+    u8 var_r5;
+    u8 temp_r4;
+
+    var_r5 = 0;
+    if (MusicPlayerBgmPlaying(0) == 1) {
+        var_r5 = 1;
+    }
+
+    arg0[0] = (s8)gGameState.bgmSongId[0];
+    temp_r4 = arg1;
+
+    MusicPlayerSetBgmVolume(0, 0, temp_r4);
+    if (MusicPlayerBgmPlaying(1) == 1) {
+        var_r5 |= 2;
+    }
+
+    arg0[1] = (s8)gGameState.bgmSongId[1];
+    MusicPlayerSetBgmVolume(1, 0, temp_r4);
+
+    return var_r5;
+}
+
+s32 sub_8125324(u8* data, u16 length) {
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 0; i < length; i++) {
+        sum += data[i];
+    }
+
+    return sum;
+}

@@ -723,7 +723,7 @@ void* sub_80FB080(void*, u8, char*);
 void* sub_80F92DC(void*, int, int, void*, int, void*, int, int, int, int);
 void sub_80E9384(void*, int);
 void sub_8125220(u8, u8*, u8);
-u8 sub_81252BC(u8*, u8);
+u8 sub_81252BC(u8*, s32);
 void sub_8083860(void*, u8, u16, u16, char*, u8);
 void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
 char* getLocationName(u16 nameIndex);
