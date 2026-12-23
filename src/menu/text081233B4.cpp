@@ -23,7 +23,7 @@ inline int Class_81233B4::calcChecksum(u8* data, u16 size) {
     return sum;
 }
 
-u8 sub_81233B4(void) {
+u8 Class_81233B4::sub_81233B4(void) {
     vu16 ie;
     //! Possible fake match: an unused array that only reserves the stack slot at sp+4
     u8 unused[4];
@@ -70,8 +70,7 @@ u8 sub_81233B4(void) {
             if (save->slots[i].field_0 != i || save->slots[i].field_2 != 'A'
                 || save->slots[i].field_3 != 'D'
                 || save->slots[i].field_1
-                       != (u8)Class_81233B4::calcChecksum((u8*)&save->slots[i].data,
-                                                          sizeof(save->slots[i].data))) {
+                       != (u8)calcChecksum((u8*)&save->slots[i].data, sizeof(save->slots[i].data))) {
                 save->field_7 |= 1 << (i + 1);
             }
         } else {
@@ -113,11 +112,11 @@ u8 sub_81233B4(void) {
             }
         }
         score = sub_81251DC();
-        if (((u8*)score)[7] != (u8)Class_81233B4::calcChecksum((u8*)score, 7)) {
+        if (((u8*)score)[7] != (u8)calcChecksum((u8*)score, 7)) {
             score->field_0 = 20000;
             *(u32*)&score->field_4 = 3;
         }
-        if (save->field_F == (u8)Class_81233B4::calcChecksum((u8*)save + 8, 7)) {
+        if (save->field_F == (u8)calcChecksum((u8*)save + 8, 7)) {
             gGameState.field_8C0 = 0;
             gGameState.field_88A_4 = save->field_8_3;
             gGameState.rumbleEnabled = save->field_8_4;
@@ -185,7 +184,7 @@ static inline void sub_8123A7E(u8 flags) {
 
 // Never called
 //! Possible fake match: the unused second parameter is reused for the flags
-u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
+u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
     vu16 ie;
     struct EeprStruct1* save;
     u16* data;
@@ -200,7 +199,7 @@ u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
     REG_IME = 0;
     REG_IE = 0;
 
-    flags = Class_81233B4::sub_81237B0(arg2);
+    flags = sub_81237B0(arg2);
 
     save->name[0] = 'M';
     save->name[1] = 'A';
@@ -218,7 +217,7 @@ u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;
-        save->slots[stru_3000D40.slot].field_1 = Class_81233B4::calcChecksum(
+        save->slots[stru_3000D40.slot].field_1 = calcChecksum(
             (u8*)&save->slots[stru_3000D40.slot].data, sizeof(save->slots[stru_3000D40.slot].data));
         save->slots[stru_3000D40.slot].field_2 = 'A';
         save->slots[stru_3000D40.slot].field_3 = 'D';
@@ -292,7 +291,7 @@ u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
     return 1;
 }
 
-void sub_8123BA8(int arg0) {
+void Class_81233B4::sub_8123BA8(int arg0) {
     struct EeprStruct1* save = dword_3000FFC;
     int i;
 
@@ -312,7 +311,7 @@ void sub_8123BA8(int arg0) {
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;
-        save->slots[stru_3000D40.slot].field_1 = Class_81233B4::calcChecksum(
+        save->slots[stru_3000D40.slot].field_1 = calcChecksum(
             (u8*)&save->slots[stru_3000D40.slot].data, sizeof(save->slots[stru_3000D40.slot].data));
         save->slots[stru_3000D40.slot].field_2 = 'A';
         save->slots[stru_3000D40.slot].field_3 = 'D';
@@ -326,7 +325,7 @@ void sub_8123BA8(int arg0) {
 }
 
 //! The gotos are needed: with break instead, the loops are not unrolled like in the original
-u16 sub_8123DC4(u16 block, u16 size) {
+u16 Class_81233B4::sub_8123DC4(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8 written = 0xFF;
@@ -416,7 +415,7 @@ end:
     return block;
 }
 
-void sub_812418C(void) {
+void Class_81233B4::sub_812418C(void) {
     struct EeprStruct1* save = dword_3000FFC;
     struct struc_203FFF8* score;
 
@@ -433,12 +432,12 @@ void sub_812418C(void) {
     save->field_8_3 = 0;
     save->field_8_4 = 0;
     save->field_8_5 = 0;
-    save->field_F = Class_81233B4::calcChecksum((u8*)save + 8, 7);
+    save->field_F = calcChecksum((u8*)save + 8, 7);
 
     score = sub_81251DC();
     score->field_0 = 20000;
     *(u32*)&score->field_4 = 3;
-    ((u8*)score)[7] = Class_81233B4::calcChecksum((u8*)score, 7);
+    ((u8*)score)[7] = calcChecksum((u8*)score, 7);
 
     MusicPlayerStopBgm(0);
     MusicPlayerStopBgm(1);
@@ -453,7 +452,7 @@ void sub_812418C(void) {
 asm_unified(".include \"asm/nonmatching/sub_8124270.s\"");
 #else
 //! The gotos are needed: with break instead, the loops are not unrolled like in the original
-u16 sub_8124270(u16 block, u16 size) {
+u16 Class_81233B4::sub_8124270(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8* data;
@@ -539,7 +538,7 @@ end:
 }
 #endif
 
-int sub_812454C(void) {
+int Class_81233B4::sub_812454C(void) {
     vu16 ie;
     vu16 dispstat;
     u8 unused[2];
@@ -548,7 +547,7 @@ int sub_812454C(void) {
     int tries;
     u16 block;
 
-    Class_81233B4::sub_81237B0(unused);
+    sub_81237B0(unused);
 
     ie = REG_IE;
     dispstat = REG_DISPSTAT;
@@ -567,7 +566,7 @@ int sub_812454C(void) {
     REG_KEYCNT &= ~0x4000;
     REG_JOYCNT &= ~0x40;
 
-    save->field_F = Class_81233B4::calcChecksum((u8*)save + 8, 7);
+    save->field_F = calcChecksum((u8*)save + 8, 7);
 
     block = 1;
     {
@@ -623,7 +622,7 @@ int sub_812454C(void) {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8124740.s\"");
 #else
-u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
+u8 Class_81233B4::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     vu16 ie;
     vu16 dispstat;
     u8 unused[2];
@@ -633,7 +632,7 @@ u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     u16 block;
 
     if (noPause == 0) {
-        flags = Class_81233B4::sub_81237B0(unused);
+        flags = sub_81237B0(unused);
     }
 
     ie = REG_IE;
@@ -654,7 +653,7 @@ u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     REG_KEYCNT &= ~0x4000;
     REG_JOYCNT &= ~0x40;
 
-    ((u8*)score)[7] = Class_81233B4::calcChecksum((u8*)score, 7);
+    ((u8*)score)[7] = calcChecksum((u8*)score, 7);
 
     block = 0x3FF;
     {
@@ -708,7 +707,7 @@ u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
 }
 #endif
 
-bool sub_8124978(int arg0, u8 value) {
+bool Class_81233B4::sub_8124978(int arg0, u8 value) {
     vu16 ie;
     vu16 dispstat;
     u16 buffer[4];
@@ -729,7 +728,7 @@ bool sub_8124978(int arg0, u8 value) {
     REG_IF = ie;
     REG_DISPSTAT = 0;
 
-    flags = Class_81233B4::sub_81237B0(unused);
+    flags = sub_81237B0(unused);
 
     REG_DMA0CNT_H &= ~(DMA_ENABLE | DMA_INTR_ENABLE);
     REG_DMA1CNT_H &= ~(DMA_ENABLE | DMA_INTR_ENABLE);
@@ -807,7 +806,7 @@ bool sub_8124978(int arg0, u8 value) {
     return true;
 }
 
-void sub_8124C44(u8* buffer, u16 size) {
+void Class_81233B4::sub_8124C44(u8* buffer, u16 size) {
     vu16 ie;
     //! Possible fake match: an unused buffer that only reserves the stack slot at sp+4, like the
     //! fill buffer in sub_8124978
@@ -822,7 +821,7 @@ void sub_8124C44(u8* buffer, u16 size) {
     REG_IME = 0;
     REG_IE = 0;
 
-    flags = Class_81233B4::sub_81237B0(unused);
+    flags = sub_81237B0(unused);
 
     start = 0x400;
     if (size % 8 != 0) {
@@ -855,7 +854,7 @@ void sub_8124C44(u8* buffer, u16 size) {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8124D84.s\"");
 #else
-u16 sub_8124D84(int arg0, int arg1, u16 block) {
+u16 Class_81233B4::sub_8124D84(int arg0, int arg1, u16 block) {
     vu16 ie;
     u16 buffer[4];
     int i;
@@ -866,7 +865,7 @@ u16 sub_8124D84(int arg0, int arg1, u16 block) {
 
     if (block == 0) {
         gGameState.field_888_6 = 1;
-        byte_3001004 = Class_81233B4::sub_81237B0(byte_3001006);
+        byte_3001004 = sub_81237B0(byte_3001006);
     }
 
     {
@@ -889,7 +888,7 @@ u16 sub_8124D84(int arg0, int arg1, u16 block) {
 }
 #endif
 
-bool sub_8124E9C(u8* buffer) {
+bool Class_81233B4::sub_8124E9C(u8* buffer) {
     vu16 ie;
     u8 unused[2];
     u8 flags;
@@ -898,7 +897,7 @@ bool sub_8124E9C(u8* buffer) {
     int i;
     u16 result;
 
-    flags = Class_81233B4::sub_81237B0(unused);
+    flags = sub_81237B0(unused);
 
     ie = REG_IE;
     REG_IME = 0;
@@ -926,7 +925,7 @@ bool sub_8124E9C(u8* buffer) {
     return true;
 }
 
-bool sub_8125000(u8* buffer) {
+bool Class_81233B4::sub_8125000(u8* buffer) {
     vu16 ie;
     u8 unused[2];
     u8 flags;
@@ -937,7 +936,7 @@ bool sub_8125000(u8* buffer) {
     int i;
     u16 result;
 
-    flags = Class_81233B4::sub_81237B0(unused);
+    flags = sub_81237B0(unused);
 
     ie = REG_IE;
     REG_IME = 0;
@@ -981,18 +980,18 @@ bool sub_8125000(u8* buffer) {
     return true;
 }
 
-struct struc_203FFF8* sub_81251DC() {
+struct struc_203FFF8* Class_81233B4::sub_81251DC() {
     return (struct struc_203FFF8*)dword_3000FFC + 0x3FF;
 }
 
-u8 sub_81251F0(void) {
+u8 Class_81233B4::sub_81251F0(void) {
     if ((dword_3000FFC->field_6 >> stru_3000D40.slot) & 1) {
         return 1;
     }
     return 0;
 }
 
-void sub_8125220(u8 flags, u8* unused, u8 volume) {
+void Class_81233B4::sub_8125220(u8 flags, u8* unused, u8 volume) {
     if (flags != 0) {
         if (flags & 1) {
             MusicPlayerResumeBgm(0, volume, 30);

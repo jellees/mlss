@@ -3,8 +3,8 @@
 	.syntax unified
 	.text
 
-	thumb_func_start sub_8124740
-sub_8124740:
+	thumb_func_start sub_8124740__13Class_81233B4P13struc_203FFF8Uc
+sub_8124740__13Class_81233B4P13struc_203FFF8Uc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9

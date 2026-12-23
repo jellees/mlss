@@ -27,6 +27,7 @@
 #include "assets/localization/item_text.h"
 #include "random.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -3014,7 +3015,7 @@ void FieldManager::sub_802814C() {
         delete this;
         sub_8123340();
         dword_3001034(0, CommonEvent::instance, 0x570);
-        if (sub_81251F0()) {
+        if (Class_81233B4::sub_81251F0()) {
             stru_3000D40.field_0_1 = 1;
             sub_80FC198();
             sub_812335C();

@@ -3,8 +3,8 @@
 	.syntax unified
 	.text
 
-	thumb_func_start sub_8124D84
-sub_8124D84:
+	thumb_func_start sub_8124D84__13Class_81233B4iiUs
+sub_8124D84__13Class_81233B4iiUs:
 	push {r4, r5, r6, r7, lr}
 	add sp, #-0x00C
 	lsls r2, r2, #0x10

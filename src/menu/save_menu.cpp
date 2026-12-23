@@ -338,7 +338,7 @@ void SaveMenu::update() {
                     break;
                 }
                 if (this->arrows[0]->animationComplete) {
-                    sub_8125220(this->field_62, &this->field_63, 0xFF);
+                    Class_81233B4::sub_8125220(this->field_62, &this->field_63, 0xFF);
                     this->state = 18;
                     break;
                 }
@@ -393,7 +393,7 @@ void SaveMenu::update() {
                 }
                 this->tsdr->update();
                 sub_8017E34();
-                this->field_BA = sub_8123DC4(this->field_BA, 8);
+                this->field_BA = Class_81233B4::sub_8123DC4(this->field_BA, 8);
                 if (this->field_BA == 0xFFFF) {
                     sub_819A43C();
                     this->save->slots[stru_3000D40.slot].field_0 = 0xFF;
@@ -428,7 +428,7 @@ void SaveMenu::update() {
             if (this->field_A4 == 0) {
                 gGameState.soundEnabled = 1;
             } else if (this->field_A4 == 10) {
-                sub_8125220(this->field_62, &this->field_63, 0x7F);
+                Class_81233B4::sub_8125220(this->field_62, &this->field_63, 0x7F);
             }
             if (++this->field_A4 > 180 && (this->input->pressed & (A_BUTTON | B_BUTTON))) {
                 this->field_AD = 0;
@@ -492,7 +492,7 @@ u8 SaveMenu::sub_8128D74() {
                 this->field_BA = stru_3000D40.slot * 223 + 2;
             }
             fieldManager->sub_8025F28();
-            sub_8123BA8(0);
+            Class_81233B4::sub_8123BA8(0);
             gGameState.field_88A_5 = 0;
             gGameState.field_88A_3 = 0;
             if (this->save->slots[stru_3000D40.slot]

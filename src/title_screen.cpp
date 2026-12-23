@@ -13,6 +13,7 @@
 #include "title_screen.h"
 #include "options_menu.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5
@@ -178,7 +179,7 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
 
     gBackgroundTask = runDecompressJobs;
 
-    v11 = sub_81251DC();
+    v11 = Class_81233B4::sub_81251DC();
     stru_203FFF8.field_0 = v11->field_0;
     stru_203FFF8.field_4 = v11->field_4;
     stru_203FFF8.field_7_0 = 0;
@@ -369,7 +370,7 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     sub_8017E34();
     gGameState.rawInput.repeatInterval = 8;
 
-    v5 = sub_81251DC();
+    v5 = Class_81233B4::sub_81251DC();
     stru_203FFF8.field_0 = v5->field_0;
     stru_203FFF8.field_4 = v5->field_4;
     stru_203FFF8.field_7_0 = 0;

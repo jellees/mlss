@@ -14,6 +14,7 @@
 #include "options_menu.h"
 #include "dialogue083D7C58.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 u8 dSystemScreenBackgroundTiles[] ALIGNED(4) = {
 #include "assets/system_screens/background.4bpp.mlz.inc"
@@ -693,7 +694,7 @@ int OptionsMenu::save() {
     dword_3000FFC->field_8_4 = ((this->options_4 >> OPTION_FLAGS_SHIFT_RUMBLE_FEATURE) & 1) != 0;
     dword_3000FFC->field_8_5 = ((this->options_4 >> OPTION_FLAGS_SHIFT_AUTO_FEATURE) & 1) != 0;
 
-    return sub_812454C();
+    return Class_81233B4::sub_812454C();
 }
 
 void OptionsMenu::drawLabels(int a2) {
@@ -1148,7 +1149,7 @@ void SaveClearScreen::update() {
                 if (this->popup.zoomFrame != 0) {
                     break;
                 }
-                sub_812418C();
+                Class_81233B4::sub_812418C();
                 off_839EC80[REG_OFFSET_DISPCNT + 1] |= 0x40;
                 off_839EC80[0x42] = 56;
                 off_839EC80[0x43] = 56;
@@ -1170,7 +1171,7 @@ void SaveClearScreen::update() {
                 gGameState.field_88A_3 = 0;
                 gGameState.soundEnabled = 0;
             } else {
-                progress = sub_8124270(this->field_3C, 8);
+                progress = Class_81233B4::sub_8124270(this->field_3C, 8);
                 if (progress == 0xFFFF) {
                     gGameState.soundEnabled = 1;
                     gGameState.field_8C0 = 0;

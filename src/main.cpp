@@ -11,6 +11,7 @@
 #include "title_screen.h"
 #include "random.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -98,7 +99,7 @@ void AgbMain(void) {
     }
     init_genrand(gGameState.random, 0x49895963);
 
-    gGameState.field_88A_2 = sub_81233B4();
+    gGameState.field_88A_2 = Class_81233B4::sub_81233B4();
     stru_203FFF8.field_6_7 = 0;
     if (gGameState.field_88A_2 && (stru_203FFF8.field_7_0 == 2)) {
         stru_203FFF8.field_6_7 = sub_8057568();

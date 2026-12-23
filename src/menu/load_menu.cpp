@@ -247,7 +247,7 @@ void LoadMenu::update() {
                     gGameState.soundEnabled = 1;
                 }
                 if (++this->field_EC > 20) {
-                    sub_8125220(this->field_F4, &this->field_F5, 0xFF);
+                    Class_81233B4::sub_8125220(this->field_F4, &this->field_F5, 0xFF);
                     this->field_F0 = 0;
                     this->field_EC = 0;
                 }
@@ -262,7 +262,7 @@ void LoadMenu::update() {
 
         case 14:
             if (this->field_EC == 0xFFFF) {
-                this->field_E8 = sub_8123DC4(this->field_E8, 8);
+                this->field_E8 = Class_81233B4::sub_8123DC4(this->field_E8, 8);
                 if (this->field_E8 == 0xFFFF) {
                     if (this->field_F0 == 3) {
                         for (i = 0; i < 2; i++) {
@@ -272,7 +272,7 @@ void LoadMenu::update() {
                     if (this->field_F0 == 2) {
                         stru_3000D40.slot = this->field_154[this->field_FB - 1];
                         this->field_FA = this->field_154[this->field_FB - 1];
-                        sub_8123BA8(1);
+                        Class_81233B4::sub_8123BA8(1);
                     }
                     stru_3000D40.slot = 0;
                     this->field_F1 = this->save->field_6;
@@ -390,7 +390,7 @@ void LoadMenu::update() {
                 if (this->field_F0 == 3) {
                     this->field_EC |= 0xFFFF;
                     stru_3000D40.slot = this->field_FA;
-                    sub_8123BA8(1);
+                    Class_81233B4::sub_8123BA8(1);
                     this->field_E8 = 0;
                     MusicPlayerDisableAudio();
                 } else if (this->field_F0 == 2) {
@@ -399,7 +399,7 @@ void LoadMenu::update() {
                     CpuCopy16(&this->save->slots[this->field_FA].data,
                               &this->save->slots[this->field_154[this->field_FB - 1]].data,
                               sizeof(struct SaveSlotData));
-                    sub_8123BA8(2);
+                    Class_81233B4::sub_8123BA8(2);
                     this->field_E8 = 0;
                     MusicPlayerDisableAudio();
                 }
@@ -412,7 +412,7 @@ void LoadMenu::update() {
                 this->field_F0 = 1;
                 gGameState.soundEnabled = 1;
             } else if (this->field_EC == 20) {
-                sub_8125220(this->field_F4, &this->field_F5, 0xFF);
+                Class_81233B4::sub_8125220(this->field_F4, &this->field_F5, 0xFF);
             }
             if (++this->field_EC > 180 && (this->input->pressed & (A_BUTTON | B_BUTTON))) {
                 this->field_E8 = 0;

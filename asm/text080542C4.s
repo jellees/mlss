@@ -55,7 +55,7 @@ sub_8054378:
 	adds r0, r4, #0x0
 	ands r0, r2
 	strb r0, [r1, #0x00]
-	bl sub_81251F0
+	bl sub_81251F0__13Class_81233B4
 	mov r2, r9
 	adds r2, #0x34
 	movs r3, #0x01
