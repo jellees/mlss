@@ -17,6 +17,7 @@
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;
@@ -530,7 +531,7 @@ u8 LoadMenu::sub_8126520() {
                 } else {
                     if (this->field_FB & 0x20) {
                         if (this->field_FB == 0x21) {
-                            this->field_F4 = sub_81252BC(&this->field_F5, 0x1E);
+                            this->field_F4 = Class_81233B4::sub_81252BC(&this->field_F5, 0x1E);
                             this->field_F0 = 3;
                             this->field_EE = 1;
                             this->field_EC = 0;
@@ -547,7 +548,7 @@ u8 LoadMenu::sub_8126520() {
                             this->field_EE = 1;
                         }
                     } else {
-                        this->field_F4 = sub_81252BC(&this->field_F5, 0x1E);
+                        this->field_F4 = Class_81233B4::sub_81252BC(&this->field_F5, 0x1E);
                         this->field_F0 = 2;
                         this->field_EE = 1;
                         this->field_EC = 0;

@@ -15,6 +15,7 @@
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {
@@ -598,7 +599,7 @@ u8 SaveMenu::sub_8128D74() {
             }
             this->field_AE = 0x80;
             this->field_A4 = 1;
-            this->field_62 = sub_81252BC(&this->field_63, 0x1E);
+            this->field_62 = Class_81233B4::sub_81252BC(&this->field_63, 0x1E);
             sprite_hide(this->cursor);
             this->field_B3 = 2;
             this->field_67 = 1;

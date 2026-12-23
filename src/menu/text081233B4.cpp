@@ -1,8 +1,11 @@
+#pragma implementation "text081233B4.h"
+
 #include "global.h"
 #include "common.h"
 #include "heap.h"
 #include "game_mode.h"
 #include "music_player.h"
+#include "menu/text081233B4.h"
 
 extern "C" {
 #include "gba/eeprom.h"
@@ -10,7 +13,7 @@ extern "C" {
 
 char* off_83C07A4 = "MALRPG";
 
-static inline int calcChecksum(u8* data, u16 size) {
+inline int Class_81233B4::calcChecksum(u8* data, u16 size) {
     int sum = 0;
     int i;
 
@@ -67,7 +70,8 @@ u8 sub_81233B4(void) {
             if (save->slots[i].field_0 != i || save->slots[i].field_2 != 'A'
                 || save->slots[i].field_3 != 'D'
                 || save->slots[i].field_1
-                       != (u8)calcChecksum((u8*)&save->slots[i].data, sizeof(save->slots[i].data))) {
+                       != (u8)Class_81233B4::calcChecksum((u8*)&save->slots[i].data,
+                                                          sizeof(save->slots[i].data))) {
                 save->field_7 |= 1 << (i + 1);
             }
         } else {
@@ -109,11 +113,11 @@ u8 sub_81233B4(void) {
             }
         }
         score = sub_81251DC();
-        if (((u8*)score)[7] != (u8)calcChecksum((u8*)score, 7)) {
+        if (((u8*)score)[7] != (u8)Class_81233B4::calcChecksum((u8*)score, 7)) {
             score->field_0 = 20000;
             *(u32*)&score->field_4 = 3;
         }
-        if (save->field_F == (u8)calcChecksum((u8*)save + 8, 7)) {
+        if (save->field_F == (u8)Class_81233B4::calcChecksum((u8*)save + 8, 7)) {
             gGameState.field_8C0 = 0;
             gGameState.field_88A_4 = save->field_8_3;
             gGameState.rumbleEnabled = save->field_8_4;
@@ -133,18 +137,36 @@ u8 sub_81233B4(void) {
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
-static inline u8 sub_81237B0(u8* arg0) {
+inline u8 Class_81233B4::sub_81252BC(u8* songIds, int fadeDuration) {
+    u8 flags = 0;
+    u8 duration;
+
+    if (MusicPlayerBgmPlaying(0) == 1) {
+        flags = 1;
+    }
+    songIds[0] = gGameState.bgmSongId[0];
+    duration = fadeDuration;
+    MusicPlayerSetBgmVolume(0, 0, duration);
+    if (MusicPlayerBgmPlaying(1) == 1) {
+        flags |= 2;
+    }
+    songIds[1] = gGameState.bgmSongId[1];
+    MusicPlayerSetBgmVolume(1, 0, duration);
+    return flags;
+}
+
+inline u8 Class_81233B4::sub_81237B0(u8* songIds) {
     u8 flags = 0;
 
     if (MusicPlayerBgmPlaying(0) == 1) {
         flags = 1;
     }
-    arg0[0] = gGameState.bgmSongId[0];
+    songIds[0] = gGameState.bgmSongId[0];
     MusicPlayerStopBgm(0);
     if (MusicPlayerBgmPlaying(1) == 1) {
         flags |= 2;
     }
-    arg0[1] = gGameState.bgmSongId[1];
+    songIds[1] = gGameState.bgmSongId[1];
     MusicPlayerStopBgm(1);
     MusicPlayerDisableAudio();
     return flags;
@@ -178,7 +200,7 @@ u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
     REG_IME = 0;
     REG_IE = 0;
 
-    flags = sub_81237B0(arg2);
+    flags = Class_81233B4::sub_81237B0(arg2);
 
     save->name[0] = 'M';
     save->name[1] = 'A';
@@ -196,7 +218,7 @@ u8 sub_812378C(int arg0, u8 flags, u8* arg2) {
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;
-        save->slots[stru_3000D40.slot].field_1 = calcChecksum(
+        save->slots[stru_3000D40.slot].field_1 = Class_81233B4::calcChecksum(
             (u8*)&save->slots[stru_3000D40.slot].data, sizeof(save->slots[stru_3000D40.slot].data));
         save->slots[stru_3000D40.slot].field_2 = 'A';
         save->slots[stru_3000D40.slot].field_3 = 'D';
@@ -290,7 +312,7 @@ void sub_8123BA8(int arg0) {
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;
-        save->slots[stru_3000D40.slot].field_1 = calcChecksum(
+        save->slots[stru_3000D40.slot].field_1 = Class_81233B4::calcChecksum(
             (u8*)&save->slots[stru_3000D40.slot].data, sizeof(save->slots[stru_3000D40.slot].data));
         save->slots[stru_3000D40.slot].field_2 = 'A';
         save->slots[stru_3000D40.slot].field_3 = 'D';
@@ -411,12 +433,12 @@ void sub_812418C(void) {
     save->field_8_3 = 0;
     save->field_8_4 = 0;
     save->field_8_5 = 0;
-    save->field_F = calcChecksum((u8*)save + 8, 7);
+    save->field_F = Class_81233B4::calcChecksum((u8*)save + 8, 7);
 
     score = sub_81251DC();
     score->field_0 = 20000;
     *(u32*)&score->field_4 = 3;
-    ((u8*)score)[7] = calcChecksum((u8*)score, 7);
+    ((u8*)score)[7] = Class_81233B4::calcChecksum((u8*)score, 7);
 
     MusicPlayerStopBgm(0);
     MusicPlayerStopBgm(1);
@@ -526,7 +548,7 @@ int sub_812454C(void) {
     int tries;
     u16 block;
 
-    sub_81237B0(unused);
+    Class_81233B4::sub_81237B0(unused);
 
     ie = REG_IE;
     dispstat = REG_DISPSTAT;
@@ -545,7 +567,7 @@ int sub_812454C(void) {
     REG_KEYCNT &= ~0x4000;
     REG_JOYCNT &= ~0x40;
 
-    save->field_F = calcChecksum((u8*)save + 8, 7);
+    save->field_F = Class_81233B4::calcChecksum((u8*)save + 8, 7);
 
     block = 1;
     {
@@ -611,7 +633,7 @@ u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     u16 block;
 
     if (noPause == 0) {
-        flags = sub_81237B0(unused);
+        flags = Class_81233B4::sub_81237B0(unused);
     }
 
     ie = REG_IE;
@@ -632,7 +654,7 @@ u8 sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     REG_KEYCNT &= ~0x4000;
     REG_JOYCNT &= ~0x40;
 
-    ((u8*)score)[7] = calcChecksum((u8*)score, 7);
+    ((u8*)score)[7] = Class_81233B4::calcChecksum((u8*)score, 7);
 
     block = 0x3FF;
     {
@@ -707,7 +729,7 @@ bool sub_8124978(int arg0, u8 value) {
     REG_IF = ie;
     REG_DISPSTAT = 0;
 
-    flags = sub_81237B0(unused);
+    flags = Class_81233B4::sub_81237B0(unused);
 
     REG_DMA0CNT_H &= ~(DMA_ENABLE | DMA_INTR_ENABLE);
     REG_DMA1CNT_H &= ~(DMA_ENABLE | DMA_INTR_ENABLE);
@@ -800,7 +822,7 @@ void sub_8124C44(u8* buffer, u16 size) {
     REG_IME = 0;
     REG_IE = 0;
 
-    flags = sub_81237B0(unused);
+    flags = Class_81233B4::sub_81237B0(unused);
 
     start = 0x400;
     if (size % 8 != 0) {
@@ -844,7 +866,7 @@ u16 sub_8124D84(int arg0, int arg1, u16 block) {
 
     if (block == 0) {
         gGameState.field_888_6 = 1;
-        byte_3001004 = sub_81237B0(byte_3001006);
+        byte_3001004 = Class_81233B4::sub_81237B0(byte_3001006);
     }
 
     {
@@ -876,7 +898,7 @@ bool sub_8124E9C(u8* buffer) {
     int i;
     u16 result;
 
-    flags = sub_81237B0(unused);
+    flags = Class_81233B4::sub_81237B0(unused);
 
     ie = REG_IE;
     REG_IME = 0;
@@ -915,7 +937,7 @@ bool sub_8125000(u8* buffer) {
     int i;
     u16 result;
 
-    flags = sub_81237B0(unused);
+    flags = Class_81233B4::sub_81237B0(unused);
 
     ie = REG_IE;
     REG_IME = 0;
@@ -979,60 +1001,4 @@ void sub_8125220(u8 flags, u8* unused, u8 volume) {
             MusicPlayerResumeBgm(1, volume, 30);
         }
     }
-}
-
-u8 sub_812525C(s8* songIDs) {
-    u8 flags = 0;
-
-    if (MusicPlayerBgmPlaying(0) == 1) {
-        flags = 1;
-    }
-
-    songIDs[0] = gGameState.bgmSongId[0];
-
-    MusicPlayerStopBgm(0);
-    if (MusicPlayerBgmPlaying(1) == 1) {
-        flags |= 2;
-    }
-
-    songIDs[1] = gGameState.bgmSongId[1];
-
-    MusicPlayerStopBgm(1);
-    MusicPlayerDisableAudio();
-
-    return flags;
-}
-
-u8 sub_81252BC(u8* arg0, s32 arg1) {
-    u8 var_r5;
-    u8 temp_r4;
-
-    var_r5 = 0;
-    if (MusicPlayerBgmPlaying(0) == 1) {
-        var_r5 = 1;
-    }
-
-    arg0[0] = (s8)gGameState.bgmSongId[0];
-    temp_r4 = arg1;
-
-    MusicPlayerSetBgmVolume(0, 0, temp_r4);
-    if (MusicPlayerBgmPlaying(1) == 1) {
-        var_r5 |= 2;
-    }
-
-    arg0[1] = (s8)gGameState.bgmSongId[1];
-    MusicPlayerSetBgmVolume(1, 0, temp_r4);
-
-    return var_r5;
-}
-
-s32 sub_8125324(u8* data, u16 length) {
-    s32 sum = 0;
-    s32 i;
-
-    for (i = 0; i < length; i++) {
-        sum += data[i];
-    }
-
-    return sum;
 }
