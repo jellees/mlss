@@ -1,7 +1,14 @@
 #ifndef TEXT081233B4_H
 #define TEXT081233B4_H
 
+struct EeprStruct1;
 struct struc_203FFF8;
+
+extern struct EeprStruct1* dword_3000FFC;
+extern u32 dword_3001000;
+extern u8 byte_3001004;
+extern u8 byte_3001005;
+extern u8 byte_3001006[2];
 
 #pragma interface
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "decompress.h"
 #include "heap.h"
+#include "menu/text081233B4.h"
 #include "menu/text08127BC8.h"
 
 #define IWRAM_DIV(a, b)                                                                                \

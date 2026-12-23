@@ -11,6 +11,12 @@ extern "C" {
 #include "gba/eeprom.h"
 }
 
+struct EeprStruct1* dword_3000FFC;
+u32 dword_3001000; // Unreferenced
+u8 byte_3001004;
+u8 byte_3001005; // Unreferenced
+u8 byte_3001006[2];
+
 char* off_83C07A4 = "MALRPG";
 
 inline int Class_81233B4::calcChecksum(u8* data, u16 size) {

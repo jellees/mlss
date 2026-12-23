@@ -898,9 +898,6 @@ extern u16 word_203FFC4[];
 
 // IWRAM
 extern void (*gIntrTable[INTERRUPT_COUNT])(void);
-extern struct EeprStruct1* dword_3000FFC;
-extern u8 byte_3001004;
-extern u8 byte_3001006[2];
 extern struct struc_3000FF4* dword_3000FF4;
 extern struct Equipment dBadges[];
 extern struct Equipment dPants[];

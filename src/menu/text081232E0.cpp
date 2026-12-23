@@ -1,6 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "heap.h"
+#include "menu/text081233B4.h"
 
 char* getLocationName(u16 nameIndex) {
     return *dLocationNameTable[nameIndex][gGameState.field_8C0];
