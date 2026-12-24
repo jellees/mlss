@@ -3,6 +3,47 @@
 
 struct struc_203FFF8;
 
+struct SaveSlotPlayer {
+    u16 roomId;
+    u8 field_2_0 : 3;
+    u8 field_2_3 : 5;
+    u8 pad3;
+    s16 field_4;
+    s16 field_6;
+    s16 field_8;
+    s16 field_A;
+};
+
+struct SaveSlotData {
+    u32 field_0_0 : 1;
+    u32 field_0_1 : 1;
+    u32 field_0_2 : 1;
+    u32 leadingBrother : 1; // enum Brother
+    u32 field_0_4 : 1;
+    u32 brothersTogether : 1;
+    u32 field_0_6 : 3;
+    u32 field_0_9 : 1;
+    u32 brothersForm : 3; // BrothersForm (FieldManager::brothersForm)
+    u32 field_0_13 : 5;
+    u32 field_0_18 : 1;
+    u32 field_0_19 : 1;
+    u32 field_0_20 : 10;
+    u32 field_0_30 : 2;
+    struct SaveSlotPlayer field_4[2];
+    struct struc_3000FF4 field_1C; // Copy of *dword_3000FF4
+    u8 pad1D8[0x514];
+    u32 field_6EC;
+};
+
+struct SaveSlot {
+    u8 field_0; // Slot index
+    u8 field_1; // Checksum of data
+    u8 field_2; // 'A'
+    u8 field_3; // 'D'
+    struct SaveSlotData data;
+    u8 field_6F4[4];
+};
+
 struct SaveData {
     char name[6];
     u8 field_6;
