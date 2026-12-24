@@ -219,7 +219,8 @@ u8 Save::sub_812378C(int arg0, u8 flags, u8* arg2) {
         if (arg0 == 0) {
             GameMode::sub_801AF50();
             save->slots[stru_3000D40.slot].data.field_6EC = gGameState.playTime;
-            IWRAM_COPY(dword_3000FF4, save->slots[stru_3000D40.slot].data.field_1C, 0x1BC);
+            IWRAM_COPY(dword_3000FF4, &save->slots[stru_3000D40.slot].data.field_1C,
+                       sizeof(struct struc_3000FF4));
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;
@@ -313,7 +314,8 @@ void Save::sub_8123BA8(int arg0) {
         if (arg0 == 0) {
             GameMode::sub_801AF50();
             save->slots[stru_3000D40.slot].data.field_6EC = gGameState.playTime;
-            CpuCopy16(dword_3000FF4, save->slots[stru_3000D40.slot].data.field_1C, 0x1BC);
+            CpuCopy16(dword_3000FF4, &save->slots[stru_3000D40.slot].data.field_1C,
+                      sizeof(struct struc_3000FF4));
         }
         save->field_6 |= 1 << stru_3000D40.slot;
         save->slots[stru_3000D40.slot].field_0 = stru_3000D40.slot;

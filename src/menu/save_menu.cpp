@@ -932,10 +932,10 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
                                            + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(time, 60);
         }
         oam = MenuGraphics::drawCoinsAndPlayTime(
-            oam, hours, minutes, this->save->slots[stru_3000D40.slot].data.entry.field_10);
+            oam, hours, minutes, this->save->slots[stru_3000D40.slot].data.field_1C.field_88);
         oam = MenuGraphics::drawPortraitBackgrounds(
-            oam, this->save->slots[stru_3000D40.slot].data.entry.items[0].field_4,
-            this->save->slots[stru_3000D40.slot].data.entry.items[1].field_4);
+            oam, this->save->slots[stru_3000D40.slot].data.field_1C.field_78[0].field_4,
+            this->save->slots[stru_3000D40.slot].data.field_1C.field_78[1].field_4);
     } else {
         oam = MenuGraphics::drawCoinsAndPlayTime(oam, this->entry.field_16, this->entry.field_17,
                                                  this->entry.field_10);

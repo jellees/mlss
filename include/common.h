@@ -492,9 +492,8 @@ struct SaveSlotData {
     u32 field_0_20 : 10;
     u32 field_0_30 : 2;
     struct SaveSlotPlayer field_4[2];
-    struct struc_3000FF4_0 field_1C[2];
-    struct LoadMenuEntry entry;
-    u8 padB0[0x63C];
+    struct struc_3000FF4 field_1C; // Copy of *dword_3000FF4
+    u8 pad1D8[0x514];
     u32 field_6EC;
 };
 

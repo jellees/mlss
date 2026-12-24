@@ -15,11 +15,11 @@ void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot) {
     struct SaveData* save = gSaveData;
     u32 value;
 
-    entry->field_14 = save->slots[slot].data.field_1C[0].level;
-    entry->field_15 = save->slots[slot].data.field_1C[1].level;
-    entry->items[0] = save->slots[slot].data.entry.items[0];
-    entry->items[1] = save->slots[slot].data.entry.items[1];
-    entry->field_10 = save->slots[slot].data.entry.field_10;
+    entry->field_14 = save->slots[slot].data.field_1C.field_0[0].level;
+    entry->field_15 = save->slots[slot].data.field_1C.field_0[1].level;
+    entry->items[0] = save->slots[slot].data.field_1C.field_78[0];
+    entry->items[1] = save->slots[slot].data.field_1C.field_78[1];
+    entry->field_10 = save->slots[slot].data.field_1C.field_88;
 
     value = IWRAM_DIV(save->slots[slot].data.field_6EC, 216000);
     if (value > 99) {
