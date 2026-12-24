@@ -1,17 +1,17 @@
-#pragma implementation "text081233B4.h"
+#pragma implementation "save.h"
 
 #include "global.h"
 #include "common.h"
 #include "heap.h"
 #include "game_mode.h"
 #include "music_player.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 
 extern "C" {
 #include "gba/eeprom.h"
 }
 
-struct EeprStruct1* dword_3000FFC;
+struct SaveData* gSaveData;
 u32 dword_3001000; // Unreferenced
 u8 byte_3001004;
 u8 byte_3001005; // Unreferenced
@@ -19,7 +19,7 @@ u8 byte_3001006[2];
 
 char* off_83C07A4 = "MALRPG";
 
-inline int Class_81233B4::calcChecksum(u8* data, u16 size) {
+inline int Save::calcChecksum(u8* data, u16 size) {
     int sum = 0;
     int i;
 
@@ -29,11 +29,11 @@ inline int Class_81233B4::calcChecksum(u8* data, u16 size) {
     return sum;
 }
 
-u8 Class_81233B4::sub_81233B4(void) {
+u8 Save::sub_81233B4(void) {
     vu16 ie;
     //! Possible fake match: an unused array that only reserves the stack slot at sp+4
     u8 unused[4];
-    struct EeprStruct1* save;
+    struct SaveData* save;
     struct struc_203FFF8* score;
     u16* data;
     int tries;
@@ -42,15 +42,15 @@ u8 Class_81233B4::sub_81233B4(void) {
     if (EEPROMConfigure(64) != 0) {
         return 0;
     }
-    if (dword_3000FFC != NULL) {
+    if (gSaveData != NULL) {
         return 0;
     }
 
-    dword_3000FFC = (struct EeprStruct1*)new (1, "EEPR", 1) u8[0x2000];
+    gSaveData = (struct SaveData*)new (1, "EEPR", 1) u8[0x2000];
     ie = REG_IE;
     REG_IME = 0;
     REG_IE = 0;
-    data = (u16*)dword_3000FFC;
+    data = (u16*)gSaveData;
     for (i = 0; i < gEEPROMConfig->size; i++) {
         for (tries = 0; tries < 5; tries++) {
             if (EEPROMRead(i, data) == 0) {
@@ -63,7 +63,7 @@ u8 Class_81233B4::sub_81233B4(void) {
         data += 4;
     }
 
-    save = dword_3000FFC;
+    save = gSaveData;
     for (i = 0; i < 6; i++) {
         if (save->name[i] != off_83C07A4[i]) {
             save->field_7 |= 1;
@@ -142,7 +142,7 @@ u8 Class_81233B4::sub_81233B4(void) {
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
-inline u8 Class_81233B4::sub_81252BC(u8* songIds, int fadeDuration) {
+inline u8 Save::sub_81252BC(u8* songIds, int fadeDuration) {
     u8 flags = 0;
     u8 duration;
 
@@ -160,7 +160,7 @@ inline u8 Class_81233B4::sub_81252BC(u8* songIds, int fadeDuration) {
     return flags;
 }
 
-inline u8 Class_81233B4::sub_81237B0(u8* songIds) {
+inline u8 Save::sub_81237B0(u8* songIds) {
     u8 flags = 0;
 
     if (MusicPlayerBgmPlaying(0) == 1) {
@@ -190,9 +190,9 @@ static inline void sub_8123A7E(u8 flags) {
 
 // Never called
 //! Possible fake match: the unused second parameter is reused for the flags
-u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
+u8 Save::sub_812378C(int arg0, u8 flags, u8* arg2) {
     vu16 ie;
-    struct EeprStruct1* save;
+    struct SaveData* save;
     u16* data;
     u16 result;
     int block;
@@ -200,7 +200,7 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
     int tries;
     int i;
 
-    save = dword_3000FFC;
+    save = gSaveData;
     ie = REG_IE;
     REG_IME = 0;
     REG_IE = 0;
@@ -236,7 +236,7 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
     size = 8;
     for (tries = 0; tries < 5; tries++) {
         result = 0;
-        data = (u16*)dword_3000FFC;
+        data = (u16*)gSaveData;
         for (i = 0; i < size / 8; i++) {
             result = EEPROMWrite1(block + i, data);
             if (result != 0) {
@@ -245,7 +245,7 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
             data += 4;
         }
         if (result == 0) {
-            data = (u16*)dword_3000FFC;
+            data = (u16*)gSaveData;
             for (i = 0; i < size / 8; i++) {
                 result = EEPROMCompare(block + i, data);
                 if (result != 0) {
@@ -268,7 +268,7 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
     size = sizeof(struct SaveSlot);
     for (tries = 0; tries < 5; tries++) {
         result = 0;
-        data = (u16*)&dword_3000FFC->slots[stru_3000D40.slot];
+        data = (u16*)&gSaveData->slots[stru_3000D40.slot];
         for (i = 0; i < size / 8; i++) {
             result = EEPROMWrite1(block + i, data);
             if (result != 0) {
@@ -277,7 +277,7 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
             data += 4;
         }
         if (result == 0) {
-            data = (u16*)&dword_3000FFC->slots[stru_3000D40.slot];
+            data = (u16*)&gSaveData->slots[stru_3000D40.slot];
             for (i = 0; i < size / 8; i++) {
                 result = EEPROMCompare(block + i, data);
                 if (result != 0) {
@@ -297,8 +297,8 @@ u8 Class_81233B4::sub_812378C(int arg0, u8 flags, u8* arg2) {
     return 1;
 }
 
-void Class_81233B4::sub_8123BA8(int arg0) {
-    struct EeprStruct1* save = dword_3000FFC;
+void Save::sub_8123BA8(int arg0) {
+    struct SaveData* save = gSaveData;
     int i;
 
     save->name[0] = 'M';
@@ -331,7 +331,7 @@ void Class_81233B4::sub_8123BA8(int arg0) {
 }
 
 //! The gotos are needed: with break instead, the loops are not unrolled like in the original
-u16 Class_81233B4::sub_8123DC4(u16 block, u16 size) {
+u16 Save::sub_8123DC4(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8 written = 0xFF;
@@ -362,7 +362,7 @@ u16 Class_81233B4::sub_8123DC4(u16 block, u16 size) {
     {
         int i;
 
-        data = (u8*)dword_3000FFC + block * 8;
+        data = (u8*)gSaveData + block * 8;
         for (i = 0; i < size / 8; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMWrite1(block + i, (u16*)data) == 0) {
@@ -382,7 +382,7 @@ u16 Class_81233B4::sub_8123DC4(u16 block, u16 size) {
     if (tries != 5) {
         int i;
 
-        data = (u8*)dword_3000FFC + block * 8;
+        data = (u8*)gSaveData + block * 8;
         for (i = 0; i < size / 8; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMCompare(block + i, (u16*)data) == 0) {
@@ -421,8 +421,8 @@ end:
     return block;
 }
 
-void Class_81233B4::sub_812418C(void) {
-    struct EeprStruct1* save = dword_3000FFC;
+void Save::sub_812418C(void) {
+    struct SaveData* save = gSaveData;
     struct struc_203FFF8* score;
 
     CpuFastFill(0, save, 0x2000);
@@ -458,7 +458,7 @@ void Class_81233B4::sub_812418C(void) {
 asm_unified(".include \"asm/nonmatching/sub_8124270.s\"");
 #else
 //! The gotos are needed: with break instead, the loops are not unrolled like in the original
-u16 Class_81233B4::sub_8124270(u16 block, u16 size) {
+u16 Save::sub_8124270(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8* data;
@@ -484,7 +484,7 @@ u16 Class_81233B4::sub_8124270(u16 block, u16 size) {
     {
         int i;
 
-        data = (u8*)dword_3000FFC + block * 8;
+        data = (u8*)gSaveData + block * 8;
         for (i = 0; i < size / 8; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMWrite1(block + i, (u16*)data) == 0) {
@@ -508,7 +508,7 @@ verify:
     {
         int i;
 
-        data = (u8*)dword_3000FFC + block * 8;
+        data = (u8*)gSaveData + block * 8;
         for (i = 0; i < size / 8; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMCompare(block + i, (u16*)data) == 0) {
@@ -544,11 +544,11 @@ end:
 }
 #endif
 
-int Class_81233B4::sub_812454C(void) {
+int Save::sub_812454C(void) {
     vu16 ie;
     vu16 dispstat;
     u8 unused[2];
-    struct EeprStruct1* save = dword_3000FFC;
+    struct SaveData* save = gSaveData;
     u8* data;
     int tries;
     u16 block;
@@ -578,7 +578,7 @@ int Class_81233B4::sub_812454C(void) {
     {
         u32 i;
 
-        data = (u8*)dword_3000FFC + 8;
+        data = (u8*)gSaveData + 8;
         for (i = 0; i < 1; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMWrite1(block + i, (u16*)data) == 0) {
@@ -595,7 +595,7 @@ int Class_81233B4::sub_812454C(void) {
     if (tries == 5) {
         u32 i;
 
-        data = (u8*)dword_3000FFC + 8;
+        data = (u8*)gSaveData + 8;
         for (i = 0; i < 1; i++) {
             for (tries = 0; tries < 5; tries++) {
                 if (EEPROMCompare(block + i, (u16*)data) == 0) {
@@ -628,7 +628,7 @@ int Class_81233B4::sub_812454C(void) {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8124740.s\"");
 #else
-u8 Class_81233B4::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
+u8 Save::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     vu16 ie;
     vu16 dispstat;
     u8 unused[2];
@@ -713,7 +713,7 @@ u8 Class_81233B4::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
 }
 #endif
 
-bool Class_81233B4::sub_8124978(int arg0, u8 value) {
+bool Save::sub_8124978(int arg0, u8 value) {
     vu16 ie;
     vu16 dispstat;
     u16 buffer[4];
@@ -796,7 +796,7 @@ bool Class_81233B4::sub_8124978(int arg0, u8 value) {
     }
 
     if (tries != 5) {
-        CpuFill32(0, dword_3000FFC, 0x2000);
+        CpuFill32(0, gSaveData, 0x2000);
     }
     sub_8123A7E(flags);
 
@@ -812,7 +812,7 @@ bool Class_81233B4::sub_8124978(int arg0, u8 value) {
     return true;
 }
 
-void Class_81233B4::sub_8124C44(u8* buffer, u16 size) {
+void Save::sub_8124C44(u8* buffer, u16 size) {
     vu16 ie;
     //! Possible fake match: an unused buffer that only reserves the stack slot at sp+4, like the
     //! fill buffer in sub_8124978
@@ -860,7 +860,7 @@ void Class_81233B4::sub_8124C44(u8* buffer, u16 size) {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8124D84.s\"");
 #else
-u16 Class_81233B4::sub_8124D84(int arg0, int arg1, u16 block) {
+u16 Save::sub_8124D84(int arg0, int arg1, u16 block) {
     vu16 ie;
     u16 buffer[4];
     int i;
@@ -894,7 +894,7 @@ u16 Class_81233B4::sub_8124D84(int arg0, int arg1, u16 block) {
 }
 #endif
 
-bool Class_81233B4::sub_8124E9C(u8* buffer) {
+bool Save::sub_8124E9C(u8* buffer) {
     vu16 ie;
     u8 unused[2];
     u8 flags;
@@ -931,7 +931,7 @@ bool Class_81233B4::sub_8124E9C(u8* buffer) {
     return true;
 }
 
-bool Class_81233B4::sub_8125000(u8* buffer) {
+bool Save::sub_8125000(u8* buffer) {
     vu16 ie;
     u8 unused[2];
     u8 flags;
@@ -986,18 +986,18 @@ bool Class_81233B4::sub_8125000(u8* buffer) {
     return true;
 }
 
-struct struc_203FFF8* Class_81233B4::sub_81251DC() {
-    return (struct struc_203FFF8*)dword_3000FFC + 0x3FF;
+struct struc_203FFF8* Save::sub_81251DC() {
+    return (struct struc_203FFF8*)gSaveData + 0x3FF;
 }
 
-u8 Class_81233B4::sub_81251F0(void) {
-    if ((dword_3000FFC->field_6 >> stru_3000D40.slot) & 1) {
+u8 Save::sub_81251F0(void) {
+    if ((gSaveData->field_6 >> stru_3000D40.slot) & 1) {
         return 1;
     }
     return 0;
 }
 
-void Class_81233B4::sub_8125220(u8 flags, u8* unused, u8 volume) {
+void Save::sub_8125220(u8 flags, u8* unused, u8 volume) {
     if (flags != 0) {
         if (flags & 1) {
             MusicPlayerResumeBgm(0, volume, 30);

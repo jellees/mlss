@@ -1,7 +1,7 @@
 #include "global.h"
 #include "common.h"
 #include "heap.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 
 char* getLocationName(u16 nameIndex) {
     return *dLocationNameTable[nameIndex][gGameState.field_8C0];
@@ -19,7 +19,7 @@ void sub_8123340(void) {
 }
 
 void sub_812335C(void) {
-    struct EeprStruct1* save = dword_3000FFC;
+    struct SaveData* save = gSaveData;
 
     dword_3000FF4 = new (1, "DBPD", 0) struc_3000FF4;
     CpuCopy16(save->slots[stru_3000D40.slot].data.field_1C, dword_3000FF4, sizeof(struc_3000FF4));

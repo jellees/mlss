@@ -507,20 +507,6 @@ struct SaveSlot {
     u8 field_6F4[4];
 };
 
-struct EeprStruct1 {
-    char name[6];
-    u8 field_6;
-    u8 field_7;
-    u8 field_8_0 : 3;
-    u8 field_8_3 : 1;
-    u8 field_8_4 : 1;
-    u8 field_8_5 : 1;
-    u8 field_8_6 : 1;
-    u8 pad9[6];
-    u8 field_F; // Checksum of bytes 0x8-0xE
-    struct SaveSlot slots[3];
-};
-
 // A running script (0xA8 bytes): position, end, return position, registers, counter stack, flags and
 // parent. MapEventInfo has four (its slots); FieldObjectEvent (the script of a field object) extends
 // it.

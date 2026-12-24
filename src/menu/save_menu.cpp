@@ -15,7 +15,7 @@
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "music_player.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {
@@ -103,7 +103,7 @@ void SaveMenu::update() {
             char* name;
             int n;
 
-            this->save = dword_3000FFC;
+            this->save = gSaveData;
             this->field_AF = 0;
             this->field_B5 = 0;
             this->field_B6 = 0;
@@ -338,7 +338,7 @@ void SaveMenu::update() {
                     break;
                 }
                 if (this->arrows[0]->animationComplete) {
-                    Class_81233B4::sub_8125220(this->field_62, &this->field_63, 0xFF);
+                    Save::sub_8125220(this->field_62, &this->field_63, 0xFF);
                     this->state = 18;
                     break;
                 }
@@ -393,7 +393,7 @@ void SaveMenu::update() {
                 }
                 this->tsdr->update();
                 sub_8017E34();
-                this->field_BA = Class_81233B4::sub_8123DC4(this->field_BA, 8);
+                this->field_BA = Save::sub_8123DC4(this->field_BA, 8);
                 if (this->field_BA == 0xFFFF) {
                     sub_819A43C();
                     this->save->slots[stru_3000D40.slot].field_0 = 0xFF;
@@ -428,7 +428,7 @@ void SaveMenu::update() {
             if (this->field_A4 == 0) {
                 gGameState.soundEnabled = 1;
             } else if (this->field_A4 == 10) {
-                Class_81233B4::sub_8125220(this->field_62, &this->field_63, 0x7F);
+                Save::sub_8125220(this->field_62, &this->field_63, 0x7F);
             }
             if (++this->field_A4 > 180 && (this->input->pressed & (A_BUTTON | B_BUTTON))) {
                 this->field_AD = 0;
@@ -492,7 +492,7 @@ u8 SaveMenu::sub_8128D74() {
                 this->field_BA = stru_3000D40.slot * 223 + 2;
             }
             fieldManager->sub_8025F28();
-            Class_81233B4::sub_8123BA8(0);
+            Save::sub_8123BA8(0);
             gGameState.field_88A_5 = 0;
             gGameState.field_88A_3 = 0;
             if (this->save->slots[stru_3000D40.slot]
@@ -599,7 +599,7 @@ u8 SaveMenu::sub_8128D74() {
             }
             this->field_AE = 0x80;
             this->field_A4 = 1;
-            this->field_62 = Class_81233B4::sub_81252BC(&this->field_63, 0x1E);
+            this->field_62 = Save::sub_81252BC(&this->field_63, 0x1E);
             sprite_hide(this->cursor);
             this->field_B3 = 2;
             this->field_67 = 1;

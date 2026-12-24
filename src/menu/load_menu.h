@@ -19,7 +19,7 @@ class LoadMenu : public Process {
     struct Sprite* cursor;
     struct Sprite* sprites[6];
     struct Sprite* arrows[4];
-    struct EeprStruct1* save;
+    struct SaveData* save;
     u8 field_4C[4];
     struct KeyInput* input;
     void* field_54;

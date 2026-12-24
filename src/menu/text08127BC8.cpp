@@ -2,7 +2,7 @@
 #include "common.h"
 #include "decompress.h"
 #include "heap.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 #include "menu/text08127BC8.h"
 
 #define IWRAM_DIV(a, b)                                                                                \
@@ -12,7 +12,7 @@
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
 
 void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot) {
-    struct EeprStruct1* save = dword_3000FFC;
+    struct SaveData* save = gSaveData;
     u32 value;
 
     entry->field_14 = save->slots[slot].data.field_1C[0].level;

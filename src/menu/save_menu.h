@@ -27,7 +27,7 @@ class SaveMenu : public Process {
     struct Sprite* field_40;
     struct Sprite* field_44;
     struct Sprite* arrows[5];
-    struct EeprStruct1* save;
+    struct SaveData* save;
     u8 field_60[2];
     u8 field_62;
     u8 field_63;

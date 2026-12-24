@@ -27,7 +27,7 @@
 #include "assets/localization/item_text.h"
 #include "random.h"
 #include "music_player.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -703,7 +703,7 @@ void FieldManager::update() {
             field_20B_3 = 0;
 
             if (field_F8_1) {
-                struct SaveSlotData* data = &dword_3000FFC->slots[stru_3000D40.slot].data;
+                struct SaveSlotData* data = &gSaveData->slots[stru_3000D40.slot].data;
 
                 field_F8_6 = data->field_0_0;
                 field_208_0 = data->field_0_1;
@@ -737,7 +737,7 @@ void FieldManager::update() {
             make_field_objects_80267C0(field_126);
 
             if (field_F8_1) {
-                struct SaveSlotData* data = &dword_3000FFC->slots[stru_3000D40.slot].data;
+                struct SaveSlotData* data = &gSaveData->slots[stru_3000D40.slot].data;
                 struct SaveSlotPlayer* saved = &data->field_4[leadingBrother];
                 struct SaveSlotPlayer* followerSaved;
 
@@ -2089,7 +2089,7 @@ bool FieldManager::checkKonamiCode() {
 }
 
 void FieldManager::sub_8025F28() {
-    struct SaveSlot* slot = &dword_3000FFC->slots[stru_3000D40.slot];
+    struct SaveSlot* slot = &gSaveData->slots[stru_3000D40.slot];
     struct SaveSlotData* data = &slot->data;
     struct SaveSlotPlayer* leaderData;
     struct SaveSlotPlayer* followerData;
@@ -3015,7 +3015,7 @@ void FieldManager::sub_802814C() {
         delete this;
         sub_8123340();
         dword_3001034(0, CommonEvent::instance, 0x570);
-        if (Class_81233B4::sub_81251F0()) {
+        if (Save::sub_81251F0()) {
             stru_3000D40.field_0_1 = 1;
             sub_80FC198();
             sub_812335C();

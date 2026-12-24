@@ -21,7 +21,7 @@ SECTIONS
         . = 0x00000FB4; src/event/message_window.o(.bss);
         . = 0x00000FC0; src/event/event.o(.bss);
         . = 0x00000FC8; src/event/field_event_script.o(.bss);
-        . = 0x00000FFC; src/menu/text081233B4.o(.bss);
+        . = 0x00000FFC; src/menu/save.o(.bss);
         . = 0x00001A20; *libgcc.a:dp-bit.o(.bss);
         *libgcc.a:fp-bit.o(.bss);
         . = 0x00001A68; *libc.a:syscalls.o(.bss);
@@ -87,7 +87,7 @@ SECTIONS
         src/menu/text08122BA0.o(.text);
         src/menu/text08122BFC.o(.text);
         src/menu/text081232E0.o(.text);
-        src/menu/text081233B4.o(.text);
+        src/menu/save.o(.text);
         src/menu/load_menu.o(.text);
         src/menu/text08127BC8.o(.text);
         src/menu/save_menu.o(.text);
@@ -174,7 +174,7 @@ SECTIONS
         src/menu/text08122BA0.o(.rodata);
         src/menu/rodata08202F80.o(.rodata);
         src/menu/text081232E0.o(.rodata);
-        src/menu/text081233B4.o(.rodata);
+        src/menu/save.o(.rodata);
         src/menu/load_menu.o(.rodata);
         src/menu/text08127BC8.o(.rodata);
         src/menu/save_menu.o(.rodata);
@@ -223,7 +223,7 @@ SECTIONS
         asm/data083BA4FC.o(.data);
         src/menu/menu.o(.data);
         src/menu/rodata08202F80.o(.data);
-        src/menu/text081233B4.o(.data);
+        src/menu/save.o(.data);
         src/menu/shop.o(.data);
         asm/data083C0D98.o(.data);
         asm/field_object_behavior.o(.data);

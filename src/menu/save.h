@@ -1,10 +1,23 @@
-#ifndef TEXT081233B4_H
-#define TEXT081233B4_H
+#ifndef SAVE_H
+#define SAVE_H
 
-struct EeprStruct1;
 struct struc_203FFF8;
 
-extern struct EeprStruct1* dword_3000FFC;
+struct SaveData {
+    char name[6];
+    u8 field_6;
+    u8 field_7;
+    u8 field_8_0 : 3;
+    u8 field_8_3 : 1;
+    u8 field_8_4 : 1;
+    u8 field_8_5 : 1;
+    u8 field_8_6 : 1;
+    u8 pad9[6];
+    u8 field_F; // Checksum of bytes 0x8-0xE
+    struct SaveSlot slots[3];
+};
+
+extern struct SaveData* gSaveData;
 extern u32 dword_3001000;
 extern u8 byte_3001004;
 extern u8 byte_3001005;
@@ -12,7 +25,7 @@ extern u8 byte_3001006[2];
 
 #pragma interface
 
-class Class_81233B4 {
+class Save {
   public:
     static u8 sub_81233B4(void);
     static u8 sub_812378C(int arg0, u8 flags, u8* arg2);

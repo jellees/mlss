@@ -13,7 +13,7 @@
 #include "title_screen.h"
 #include "options_menu.h"
 #include "music_player.h"
-#include "menu/text081233B4.h"
+#include "menu/save.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5
@@ -179,13 +179,13 @@ CompanyIntro::CompanyIntro(u8 priority, char* label) : Process(priority, label) 
 
     gBackgroundTask = runDecompressJobs;
 
-    v11 = Class_81233B4::sub_81251DC();
+    v11 = Save::sub_81251DC();
     stru_203FFF8.field_0 = v11->field_0;
     stru_203FFF8.field_4 = v11->field_4;
     stru_203FFF8.field_7_0 = 0;
-    stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
-    stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
-    stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
+    stru_203FFF8.field_7_2 = gSaveData->field_8_3;
+    stru_203FFF8.field_7_3 = gSaveData->field_8_5;
+    stru_203FFF8.field_7_4 = gSaveData->field_8_0;
     stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
     BUFFER_REG_BG0CNT = BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(28);
@@ -370,13 +370,13 @@ TitleScreen::TitleScreen(u8 priority, char* label, int selection) : Process(prio
     sub_8017E34();
     gGameState.rawInput.repeatInterval = 8;
 
-    v5 = Class_81233B4::sub_81251DC();
+    v5 = Save::sub_81251DC();
     stru_203FFF8.field_0 = v5->field_0;
     stru_203FFF8.field_4 = v5->field_4;
     stru_203FFF8.field_7_0 = 0;
-    stru_203FFF8.field_7_2 = dword_3000FFC->field_8_3;
-    stru_203FFF8.field_7_3 = dword_3000FFC->field_8_5;
-    stru_203FFF8.field_7_4 = dword_3000FFC->field_8_0;
+    stru_203FFF8.field_7_2 = gSaveData->field_8_3;
+    stru_203FFF8.field_7_3 = gSaveData->field_8_5;
+    stru_203FFF8.field_7_4 = gSaveData->field_8_0;
     stru_203FFF8.field_7_7 = gGameState.isGameBoyPlayer;
 
     gTitleScreenSkyScroll = new (0, "ORST", 1) TitleScreenSkyScroll;
