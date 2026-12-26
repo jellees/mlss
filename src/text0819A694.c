@@ -89,12 +89,13 @@ struct PSGChannel {
 struct SoundInfo {
     struct TrackData slotTracks[SLOT_COUNT][TRACK_COUNT];
     u16 eventQueue[8];
-    s16 field_490;
+    s16 eventCurrent;
     s16 eventIndex;
     u8 slotFlags[SLOT_COUNT];
-    u16 slotVolume[SLOT_COUNT * 2]; // TODO: only first three elements accessible?
+    u16 slotVolume[SLOT_COUNT];
+    u16 unused_49E[SLOT_COUNT];
     s32 field_4A4[SLOT_COUNT];
-    u16 sequenceTracks[12];
+    u16 trackSequence[12];
     struct PSGChannel psgChannels[4];
     u8 field_4F8;
 };
@@ -693,7 +694,7 @@ void SoundEngineInit(struct SoundInfo* soundInfo) {
 
     SOUND_INFO_PTR = soundInfo;
     sub_819A928();
-    SOUND_INFO_PTR->field_490 = SOUND_INFO_PTR->eventIndex = 0;
+    SOUND_INFO_PTR->eventCurrent = SOUND_INFO_PTR->eventIndex = 0;
     SOUND_INFO_PTR->slotFlags[0] = 1;
     SOUND_INFO_PTR->slotFlags[1] = 0;
     SOUND_INFO_PTR->slotFlags[2] = 0;
@@ -724,7 +725,7 @@ void SoundEnginePlayTrack(struct TrackData* trackData, void* start) {
     trackData->field_11 = 0;
 }
 
-void SoundEngineResetTrack(s32 slot, struct TrackData* trackData) {
+void SoundEngineResetTrack(s32 track, struct TrackData* trackData) {
     if (!(trackData->flags & TRACK_FLAGS_INIT)) {
         if (trackData->flags & TRACK_FLAGS_PLAYING) {
             TrackFunc[trackData->track][CHANNEL_SET_EXTEND](trackData);
@@ -753,7 +754,7 @@ void sub_819B0F8(s32 slot, s32 arg1) {
     SOUND_INFO_PTR->field_4A4[slot] = arg1;
 }
 
-void EventPlayBgm(s32 slot, s32 song) {
+void EventPlayBgm(s32 slot, s32 songId) {
     u16 trackBit;
     s32 track;
     struct TrackData* trackData;
@@ -764,8 +765,8 @@ void EventPlayBgm(s32 slot, s32 song) {
     sub_819B0F8(slot, 75);
     SOUND_INFO_PTR->slotFlags[slot] |= 1;
     SOUND_INFO_PTR->slotFlags[slot] &= ~2;
-    trackOffset = dSongs[song];
-    songOffset = dSongs[song];
+    trackOffset = dSongs[songId];
+    songOffset = dSongs[songId];
     trackData = &SOUND_INFO_PTR->slotTracks[slot][0];
     trackBit = *trackOffset++;
     track = 0;
@@ -800,22 +801,22 @@ void EventSetSlotVolume(s32 slot, s32 volume) {
     }
 }
 
-void EventPlaySfx(s32 sound) {
+void EventPlaySfx(s32 sfxId) {
     u16 trackBits;
     s32 track;
     struct TrackData* trackData;
-    const void* soundOffset;
+    const void* sfxOffset;
     const u16* trackOffset;
 
-    trackOffset = dSoundEffects[sound];
-    soundOffset = dSoundEffects[sound];
+    trackOffset = dSoundEffects[sfxId];
+    sfxOffset = dSoundEffects[sfxId];
     trackBits = *trackOffset++;
     trackData = &SOUND_INFO_PTR->slotTracks[0][0];
     track = 0;
     while (track < TRACK_COUNT) {
         if (trackBits & 1) {
-            SoundEnginePlayTrack(trackData, (void*)soundOffset + *trackOffset++);
-            SOUND_INFO_PTR->sequenceTracks[track] = sound;
+            SoundEnginePlayTrack(trackData, (void*)sfxOffset + *trackOffset++);
+            SOUND_INFO_PTR->trackSequence[track] = sfxId;
         }
         track++;
         trackData++;
@@ -823,14 +824,14 @@ void EventPlaySfx(s32 sound) {
     }
 }
 
-void EventStopSfx(s32 sound) {
+void EventStopSfx(s32 sfxId) {
     s32 track;
     struct TrackData* trackData;
 
     track = 0;
     trackData = &SOUND_INFO_PTR->slotTracks[0][0];
     while (track < TRACK_COUNT) {
-        if ((trackData->flags & TRACK_FLAGS_ACTIVE) && (SOUND_INFO_PTR->sequenceTracks[track] == sound)) {
+        if ((trackData->flags & TRACK_FLAGS_ACTIVE) && (SOUND_INFO_PTR->trackSequence[track] == sfxId)) {
             SoundEngineResetTrack(track, trackData);
             trackData->flags &= ~TRACK_FLAGS_ACTIVE;
         }
@@ -856,9 +857,9 @@ void EventStopAllSfx(void) {
 }
 
 void SoundEngineEventHandler(void) {
-    while (SOUND_INFO_PTR->field_490 != SOUND_INFO_PTR->eventIndex) {
-        u16 event = SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->field_490];
-        SOUND_INFO_PTR->field_490 = (SOUND_INFO_PTR->field_490 + 1) & 7;
+    while (SOUND_INFO_PTR->eventCurrent != SOUND_INFO_PTR->eventIndex) {
+        u16 event = SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->eventCurrent];
+        SOUND_INFO_PTR->eventCurrent = (SOUND_INFO_PTR->eventCurrent + 1) & 7;
         switch (event >> 12) {
             case EVENT_PLAY_BGM:
                 EventPlayBgm((event >> 8) & 0xF, event & 0xFF);
@@ -888,8 +889,8 @@ void SoundEngineEventHandler(void) {
     }
 }
 
-s32 SoundEngineQueueEvent(u16 sequence) {
-    SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->eventIndex] = sequence;
+s32 SoundEngineQueueEvent(u16 event) {
+    SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->eventIndex] = event;
     SOUND_INFO_PTR->eventIndex = (SOUND_INFO_PTR->eventIndex + 1) & 7;
     return 0;
 }
@@ -1142,12 +1143,12 @@ s32 SoundEngineSetSlotVolume(s32 slot, s32 volume) {
     return SoundEngineQueueEvent((slot << 8) | (EVENT_SET_SLOT_VOLUME << 12) | volume);
 }
 
-s32 SoundEnginePlaySfx(s32 soundId) {
-    return SoundEngineQueueEvent(soundId | (EVENT_PLAY_SFX << 12));
+s32 SoundEnginePlaySfx(s32 sfxId) {
+    return SoundEngineQueueEvent(sfxId | (EVENT_PLAY_SFX << 12));
 }
 
-s32 SoundEngineStopSfx(s32 soundId) {
-    return SoundEngineQueueEvent(soundId | (EVENT_STOP_SFX << 12));
+s32 SoundEngineStopSfx(s32 sfxId) {
+    return SoundEngineQueueEvent(sfxId | (EVENT_STOP_SFX << 12));
 }
 
 s32 SoundEngineStopAllSfx(void) {
@@ -1177,7 +1178,7 @@ s32 SoundEngineSlotsActive(void) {
     return slotBits;
 }
 
-s32 SoundEngineTracksActive(s32 sequenceId) {
+s32 SoundEngineTracksActive(s32 seqId) {
     s32 track;
     s32 trackBits;
 
@@ -1185,7 +1186,7 @@ s32 SoundEngineTracksActive(s32 sequenceId) {
     if (SOUND_INFO_PTR->slotFlags[0] & 1) {
         for (track = 0; track < TRACK_COUNT; track++) {
             if (SOUND_INFO_PTR->slotTracks[0][track].flags & TRACK_FLAGS_ACTIVE) {
-                if (SOUND_INFO_PTR->sequenceTracks[track] != sequenceId) {
+                if (SOUND_INFO_PTR->trackSequence[track] != seqId) {
                     break;
                 }
                 trackBits |= 1 << track;
