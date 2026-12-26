@@ -302,7 +302,7 @@ struct InstrumentRegion* SoundEngineGetInstrument(s32 instrument, s32 note) {
     return NULL;
 }
 
-void sub_819A928(void) {
+void SoundEngineResetPSG(void) {
     REG_NR50 = 0x77; // Sound 1-4 Master Volume Left and Right 100%
     REG_NR52 = SOUND_MASTER_ENABLE | SOUND_1_ON | SOUND_2_ON | SOUND_3_ON | SOUND_4_ON;
     REG_SOUNDCNT_H = (REG_SOUNDCNT_H & ~3) | SOUND_CGB_MIX_FULL; // Sound 1-4 100% Volume
@@ -311,7 +311,7 @@ void sub_819A928(void) {
 }
 
 // clang-format off
-const u16 dPCMFrequencyTable[102] = {
+const u16 dPCMFrequencyTable[] = {
 	0x07D3, 0x0763, 0x06F9, 0x0695, 0x0636, 0x05DD,
     0x0589, 0x0539, 0x04EE, 0x04A7, 0x0464, 0x0425,
     0x03E9, 0x03B1, 0x037C, 0x034A, 0x031B, 0x02EE,
@@ -350,7 +350,7 @@ u16 PCMGetFrequency(u16 noteFixed) {
 }
 
 // clang-format off
-const u8 dPSGFrequencyTable[60] = {
+const u8 dPSGFrequencyTable[] = {
 	0xD7, 0xD6, 0xD5, 0xD4, 0xC7, 0xC6,
     0xC5, 0xC4, 0xB7, 0xB6, 0xB5, 0xB4,
 	0xA7, 0xA6, 0xA5, 0xA4, 0x97, 0x96,
@@ -693,7 +693,7 @@ void SoundEngineInit(struct SoundInfo* soundInfo) {
     s32 slot;
 
     SOUND_INFO_PTR = soundInfo;
-    sub_819A928();
+    SoundEngineResetPSG();
     SOUND_INFO_PTR->eventCurrent = SOUND_INFO_PTR->eventIndex = 0;
     SOUND_INFO_PTR->slotFlags[0] = 1;
     SOUND_INFO_PTR->slotFlags[1] = 0;
@@ -896,6 +896,10 @@ s32 SoundEngineQueueEvent(u16 event) {
 }
 
 // fakematches: https://decomp.me/scratch/XOXbl
+// TODO: arg2 / field_4A4 seems to always be 75?
+// higher values slow the song down, while lower values speed the song up
+// trackData->field_3 seems to be some sort of related counter
+// maybe ticks?
 void SoundEngineParse(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*), s32 arg2) {
     s32 var_r1;
     s32 var_r8;
@@ -922,20 +926,20 @@ void SoundEngineParse(struct TrackData* trackData, void (*const* trackFunc)(stru
         return;
     }
 
-loop_9:
+process_rest:
     var_r8 -= trackData->rest;
     if (var_r8 < 0) {
         trackData->rest = -var_r8;
         return;
     }
 
-here:
+process_flags:
     if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING)) == TRACK_FLAGS_PLAYING) {
         trackData->flags &= ~(TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING);
         trackFunc[CHANNEL_SET_EXTEND](trackData);
         if (trackData->flags & TRACK_FLAGS_UNK0020) {
             trackData->rest = trackData->trackStart[trackData->trackOffset++];
-            goto loop_9;
+            goto process_rest;
         }
     }
 
@@ -972,7 +976,7 @@ process_command:
                 }
                 trackData->rest = command;
             }
-            goto loop_9;
+            goto process_rest;
         case 0xE0: // unused?
             trackData->field_18 = trackData->trackStart[trackData->trackOffset++];
             trackData->field_19 = trackData->trackStart[trackData->trackOffset++];
@@ -1022,16 +1026,16 @@ process_command:
             goto process_command;
         case 0xF6: // rest
             trackData->rest = trackData->trackStart[trackData->trackOffset++];
-            goto loop_9;
+            goto process_rest;
         case 0xF7: // unused?
             // TODO: is the goto fake?
-            goto here;
+            goto process_flags;
             if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING)) == TRACK_FLAGS_PLAYING) {
                 trackData->flags &= ~(TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING);
                 trackFunc[CHANNEL_SET_EXTEND](trackData);
                 if (trackData->flags & TRACK_FLAGS_UNK0020) {
                     trackData->rest = trackData->trackStart[trackData->trackOffset++];
-                    goto loop_9;
+                    goto process_rest;
                 }
             }
             goto process_command;
