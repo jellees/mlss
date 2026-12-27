@@ -14,7 +14,7 @@ void MusicPlayerInit(void) {
     gGameState.field_8A4[1] = 0x4B00;
 
     sub_819A43C();
-    sub_819AFA8((struct SoundInfo*)BUFFER_SOUND_INFO);
+    SoundInit((struct SoundInfo*)BUFFER_SOUND_INFO);
     gGameState.field_88C_1 = 3;
     sub_8018E88(0, 100);
 }
@@ -200,20 +200,20 @@ void MusicPlayerSetSfxVolume(u8 volume, u8 fadeDuration) {
     gGameState.sfxVolFadeStep = (targetVol - (gGameState.sfxVol << 8)) / fadeDuration;
 }
 
-bool sub_8019588(s32 arg0) {
-    return sub_819BABC(arg0) != 0;
+bool MusicPlayerSfxPlaying(s32 sfxId) {
+    return SoundGetChannelsPlayingSfx(sfxId) != 0;
 }
 
 void MusicPlayerStopAllSfx(void) {
     sub_819BA00();
 }
 
-void MusicPlayerStopSfx(s32 arg0) {
-    sub_819B9E8(arg0);
+void MusicPlayerStopSfx(s32 sfxId) {
+    sub_819B9E8(sfxId);
 }
 
-void MusicPlayerPlaySfx(s32 arg0, s32 volume) {
-    sub_819B9D0(arg0);
+void MusicPlayerPlaySfx(s32 sfxId, s32 volume) {
+    sub_819B9D0(sfxId);
     if ((volume != -1) || (gGameState.sfxVol == 0)) {
         if (gGameState.sfxVol == 0) {
             volume = 0xFF;
@@ -223,8 +223,8 @@ void MusicPlayerPlaySfx(s32 arg0, s32 volume) {
 }
 
 bool MusicPlayerBgmPlaying(s32 slot) {
-    u32 var = sub_819BA2C() >> (slot + 1);
-    return var & 1;
+    u32 player = SoundGetActivePlayers() >> (slot + 1);
+    return player & 1;
 }
 
 s32 MusicPlayerGetBgmSongId(s32 slot) {

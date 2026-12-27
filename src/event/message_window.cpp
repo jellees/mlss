@@ -97,7 +97,7 @@ struc_3000FCC::~struc_3000FCC() {
             if (!((field_4->field_1B2 >> i) & 1)) {
                 continue;
             }
-            if (sub_8019588(word_83B9512[entry->field_41_5])) {
+            if (MusicPlayerSfxPlaying(word_83B9512[entry->field_41_5])) {
                 MusicPlayerStopSfx(word_83B9512[entry->field_41_5]);
             }
         }

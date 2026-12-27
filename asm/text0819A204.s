@@ -1,4 +1,5 @@
 	.include "asm/macros.inc"
+	.include "constants/constants.inc"
 
 	.syntax unified
 	.text
@@ -68,7 +69,7 @@ sub_819A2F0: @ 0x0819A2F0
 	push {r5, r6, r7}
 	push {r2, r3}
 	movs r5, #0
-	ldr r6, _0819A63C @ =0x03001B50
+	ldr r6, _0819A63C @ =gUnk_03001B50
 	movs r7, #8
 	mov r9, r0
 	mov r10, r1
@@ -245,7 +246,7 @@ sub_819A43C: @ 0x0819A43C
 	adr r0, _0819A4AC
 	ldr r1, _0819A650 @ =0x03001080
 	svc #0x11
-	ldr r0, _0819A654 @ =0x03001B50
+	ldr r0, _0819A654 @ =gUnk_03001B50
 	movs r1, #0
 	movs r2, #0x10
 _0819A448:
@@ -258,47 +259,47 @@ _0819A448:
 	strb r1, [r0, #1]
 	movs r2, #0
 	strb r2, [r0, #2]
-	ldr r3, _0819A65C @ =0x04000060
+	ldr r3, _0819A65C @ =REG_SOUND1CNT
 	movs r0, #0x80
-	strh r0, [r3, #0x24]
+	strh r0, [r3, #REG_SOUNDCNT_X - REG_SOUND1CNT]
 	movs r1, #0x42
 	lsls r1, r1, #8
-	strh r1, [r3, #0x28]
+	strh r1, [r3, #REG_SOUNDBIAS - REG_SOUND1CNT]
 	movs r0, #0x88
 	lsls r0, r0, #8
-	strh r0, [r3, #0x22]
+	strh r0, [r3, #REG_SOUNDCNT_H - REG_SOUND1CNT]
 	movs r0, #0
 	movs r1, #8
 _0819A470:
-	str r0, [r3, #0x40]
-	str r0, [r3, #0x44]
+	str r0, [r3, #REG_FIFO_A - REG_SOUND1CNT]
+	str r0, [r3, #REG_FIFO_B - REG_SOUND1CNT]
 	subs r1, #1
 	bne _0819A470
-	ldr r2, _0819A660 @ =0x040000B0
-	movs r0, #0x40
+	ldr r2, _0819A660 @ =REG_DMA0
+	movs r0, #REG_FIFO_A - REG_SOUND1CNT
 	adds r0, r0, r3
-	str r0, [r2, #0x10]
-	adds r0, #4
-	str r0, [r2, #0x1c]
+	str r0, [r2, #REG_DMA1DAD - REG_DMA0]
+	adds r0, #REG_FIFO_B - REG_FIFO_A
+	str r0, [r2, #REG_DMA2DAD - REG_DMA0]
 	ldr r0, _0819A664 @ =0x03001600
-	str r0, [r2, #0xc]
+	str r0, [r2, #REG_DMA1SAD - REG_DMA0]
 	ldr r0, _0819A668 @ =0x03001810
-	str r0, [r2, #0x18]
+	str r0, [r2, #REG_DMA2SAD - REG_DMA0]
 	movs r0, #0xb6
 	movs r1, #4
 	lsls r0, r0, #0x18
 	orrs r0, r1
-	str r0, [r2, #0x14]
-	str r0, [r2, #0x20]
+	str r0, [r2, #REG_DMA1CNT - REG_DMA0]
+	str r0, [r2, #REG_DMA2CNT - REG_DMA0]
 	ldr r1, _0819A66C @ =0x0000120E
-	strh r1, [r3, #0x22]
-	ldr r2, _0819A670 @ =0x04000100
+	strh r1, [r3, #REG_SOUNDCNT_H - REG_SOUND1CNT]
+	ldr r2, _0819A670 @ =REG_TM0CNT
 	movs r0, #0
-	strh r0, [r2, #2]
+	strh r0, [r2, #REG_TM0CNT_H - REG_TM0CNT]
 	ldr r1, _0819A674 @ =0xFFFFFBD8
-	strh r1, [r2]
+	strh r1, [r2, #REG_TM0CNT_L - REG_TM0CNT]
 	movs r0, #0x80
-	strh r0, [r2, #2]
+	strh r0, [r2, #REG_TM0CNT_H - REG_TM0CNT]
 	bx lr
 _0819A4AC:
 	.byte 0x10, 0x58, 0x01, 0x00
@@ -335,20 +336,20 @@ sub_819A5D2: @ 0x0819A5D2
 	strb r0, [r3, #2]
 	strb r2, [r3, r0]
 	bne _0819A5FE
-	ldr r3, _0819A660 @ =0x040000B0
+	ldr r3, _0819A660 @ =REG_DMA0
 	ldr r1, _0819A67C @ =0x00008440
-	strh r1, [r3, #0x16]
-	strh r1, [r3, #0x22]
+	strh r1, [r3, #REG_DMA1CNT_H - REG_DMA0]
+	strh r1, [r3, #REG_DMA2CNT_H - REG_DMA0]
 	nop
 	nop
 	ldr r1, _0819A680 @ =0x00000440
-	strh r1, [r3, #0x16]
-	strh r1, [r3, #0x22]
+	strh r1, [r3, #REG_DMA1CNT_H - REG_DMA0]
+	strh r1, [r3, #REG_DMA2CNT_H - REG_DMA0]
 	nop
 	movs r1, #0xb6
 	lsls r1, r1, #8
-	strh r1, [r3, #0x16]
-	strh r1, [r3, #0x22]
+	strh r1, [r3, #REG_DMA1CNT_H - REG_DMA0]
+	strh r1, [r3, #REG_DMA2CNT_H - REG_DMA0]
 _0819A5FE:
 	bx lr
 
@@ -387,20 +388,20 @@ _0819A628:
 _0819A63A:
 	bx lr
 	.align 2, 0
-_0819A63C: .4byte 0x03001B50
+_0819A63C: .4byte gUnk_03001B50
 _0819A640: .4byte 0x0300117C
 _0819A644: .4byte dSamples
 _0819A648: .4byte 0x03001080
 _0819A64C: .4byte 0x0300111C
 _0819A650: .4byte 0x03001080
-_0819A654: .4byte 0x03001B50
+_0819A654: .4byte gUnk_03001B50
 _0819A658: .4byte 0x030011D8
-_0819A65C: .4byte 0x04000060
-_0819A660: .4byte 0x040000B0
+_0819A65C: .4byte REG_SOUND1CNT
+_0819A660: .4byte REG_DMA0
 _0819A664: .4byte 0x03001600
 _0819A668: .4byte 0x03001810
 _0819A66C: .4byte 0x0000120E
-_0819A670: .4byte 0x04000100
+_0819A670: .4byte REG_TM0CNT
 _0819A674: .4byte 0xFFFFFBD8
 _0819A678: .4byte 0x030011D8
 _0819A67C: .4byte 0x00008440
