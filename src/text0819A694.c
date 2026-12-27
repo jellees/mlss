@@ -1,16 +1,16 @@
 #include "global.h"
 #include "common.h"
 
-#define SLOT_COUNT 3
+#define SLOT_COUNT  3
 #define TRACK_COUNT 12
 
-#define TRACK_FLAGS_ACTIVE (1 << 0)
-#define TRACK_FLAGS_INIT (1 << 1)
+#define TRACK_FLAGS_ACTIVE  (1 << 0)
+#define TRACK_FLAGS_INIT    (1 << 1)
 #define TRACK_FLAGS_UNK0004 (1 << 2)
 #define TRACK_FLAGS_UNK0008 (1 << 3)
 #define TRACK_FLAGS_UNK0010 (1 << 4)
 #define TRACK_FLAGS_UNK0020 (1 << 5)
-#define TRACK_FLAGS_EXTEND (1 << 6)
+#define TRACK_FLAGS_EXTEND  (1 << 6)
 #define TRACK_FLAGS_PLAYING (1 << 7)
 #define TRACK_FLAGS_UNK0100 (1 << 8)
 #define TRACK_FLAGS_UNK0200 (1 << 9)
@@ -831,7 +831,8 @@ void EventStopSfx(s32 sfxId) {
     track = 0;
     trackData = &SOUND_INFO_PTR->slotTracks[0][0];
     while (track < TRACK_COUNT) {
-        if ((trackData->flags & TRACK_FLAGS_ACTIVE) && (SOUND_INFO_PTR->trackSequence[track] == sfxId)) {
+        if ((trackData->flags & TRACK_FLAGS_ACTIVE)
+            && (SOUND_INFO_PTR->trackSequence[track] == sfxId)) {
             SoundEngineResetTrack(track, trackData);
             trackData->flags &= ~TRACK_FLAGS_ACTIVE;
         }
@@ -900,7 +901,8 @@ s32 SoundEngineQueueEvent(u16 event) {
 // higher values slow the song down, while lower values speed the song up
 // trackData->field_3 seems to be some sort of related counter
 // maybe ticks?
-void SoundEngineParse(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*), s32 arg2) {
+void SoundEngineParse(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*),
+                      s32 arg2) {
     s32 var_r1;
     s32 var_r8;
     u8 noteByte;
@@ -1030,7 +1032,8 @@ process_command:
         case 0xF7: // unused?
             // TODO: is the goto fake?
             goto process_flags;
-            if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING)) == TRACK_FLAGS_PLAYING) {
+            if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING))
+                == TRACK_FLAGS_PLAYING) {
                 trackData->flags &= ~(TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING);
                 trackFunc[CHANNEL_SET_EXTEND](trackData);
                 if (trackData->flags & TRACK_FLAGS_UNK0020) {
@@ -1040,14 +1043,16 @@ process_command:
             }
             goto process_command;
         case 0xF8: // jump
-            trackData->trackOffset += (trackData->trackStart[trackData->trackOffset++] | (trackData->trackStart[trackData->trackOffset++] << 8));
+            trackData->trackOffset += (trackData->trackStart[trackData->trackOffset++]
+                                       | (trackData->trackStart[trackData->trackOffset++] << 8));
             goto process_command;
         case 0xE8: // unused?
         case 0xE9:
         case 0xEA:
         case 0xEB: {
             s32 var2 = trackData->trackStart[trackData->trackOffset++];
-            s32 var = trackData->trackStart[trackData->trackOffset++] | (trackData->trackStart[trackData->trackOffset++] << 8);
+            s32 var = trackData->trackStart[trackData->trackOffset++]
+                      | (trackData->trackStart[trackData->trackOffset++] << 8);
             trackData->field_1C[command & 3] += 1;
             if (var2 < trackData->field_1C[command & 3]) {
                 trackData->trackOffset += var;
@@ -1061,7 +1066,8 @@ process_command:
         case 0xEE:
         case 0xEF: {
             s32 var2 = trackData->trackStart[trackData->trackOffset++];
-            s32 var = trackData->trackStart[trackData->trackOffset++] | (trackData->trackStart[trackData->trackOffset++] << 8);
+            s32 var = trackData->trackStart[trackData->trackOffset++]
+                      | (trackData->trackStart[trackData->trackOffset++] << 8);
             trackData->field_1C[command & 3] += 1;
             if (var2 >= trackData->field_1C[command & 3]) {
                 trackData->trackOffset += var;

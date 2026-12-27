@@ -130,7 +130,7 @@ struct GameState {
     u16 sfxVolFadeTarget;
     s16 sfxVolFadeStep;
     u16 bgmSongId[2];
-    u16 bgmVol[2]; // Q8.8
+    u16 bgmVol[2];      // Q8.8
     u16 bgmSavedVol[2]; // Q8.8
     u16 field_8A4[2];
     u8 bgmVolFadeDuration[2];
@@ -148,7 +148,7 @@ struct GameState {
     void (*vBlankFunc)();
     void (*field_8C8)();
     void (*field_8CC)();
-    struct Random *random;
+    struct Random* random;
 };
 
 // RoomHeader::flags
@@ -460,7 +460,7 @@ struct Equipment {
 
 struct struc_83BF370 {
     struct ItemText** texts; // One per language
-    u8 field_4;    // Sprite (drawEffectPreview, 0: none)
+    u8 field_4;              // Sprite (drawEffectPreview, 0: none)
     u8 field_5;
     u8 pad6[2];
 };
