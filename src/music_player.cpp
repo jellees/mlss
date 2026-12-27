@@ -76,14 +76,14 @@ void MusicPlayerUpdateVolume(void) {
         gGameState.sfxFadeActive = StepVolumeFade(
             gGameState.sfxVolFadeStep, gGameState.sfxVolFadeTarget, gGameState.sfxVolFadeDuration,
             &gGameState.sfxVol, &gGameState.sfxVolFadeElapsed);
-        SoundEngineSetSlotVolume(0, gGameState.sfxVol >> 8);
+        SoundEngineSetPlayerVolume(0, gGameState.sfxVol >> 8);
     }
 
     if (gGameState.bgm0FadeActive) {
         gGameState.bgm0FadeActive = StepVolumeFade(
             gGameState.bgmVolFadeStep[0], gGameState.bgmVolFadeTarget[0],
             gGameState.bgmVolFadeDuration[0], &gGameState.bgmVol[0], &gGameState.bgmVolFadeElapsed[0]);
-        SoundEngineSetSlotVolume(1, gGameState.bgmVol[0] >> 8);
+        SoundEngineSetPlayerVolume(1, gGameState.bgmVol[0] >> 8);
         gGameState.bgmSavedVol[0] = gGameState.bgmVol[0];
         if (!gGameState.bgm0FadeActive && (gGameState.bgmVol[0] == 0)) {
             MusicPlayerStopBgm(0);
@@ -94,66 +94,65 @@ void MusicPlayerUpdateVolume(void) {
         gGameState.bgm1FadeActive = StepVolumeFade(
             gGameState.bgmVolFadeStep[1], gGameState.bgmVolFadeTarget[1],
             gGameState.bgmVolFadeDuration[1], &gGameState.bgmVol[1], &gGameState.bgmVolFadeElapsed[1]);
-        SoundEngineSetSlotVolume(2, gGameState.bgmVol[1] >> 8);
+        SoundEngineSetPlayerVolume(2, gGameState.bgmVol[1] >> 8);
         gGameState.bgmSavedVol[1] = gGameState.bgmVol[1];
         if (!gGameState.bgm1FadeActive && (gGameState.bgmVol[1] == 0)) {
             MusicPlayerStopBgm(1);
         }
     }
 
-    // TODO: what is the other associated sound type?
     if (gGameState.field_88D_5) {
         gGameState.field_88D_5 =
             StepVolumeFade(gGameState.field_8BC[0], gGameState.field_8B8[0], gGameState.field_8B4[0],
                            &gGameState.field_8A4[0], &gGameState.field_8B6[0]);
-        sub_819BA10(1, gGameState.field_8A4[0] >> 8);
+        SoundEngineSetDivisor(1, gGameState.field_8A4[0] >> 8);
     }
 
     if (gGameState.field_88D_6) {
         gGameState.field_88D_6 =
             StepVolumeFade(gGameState.field_8BC[1], gGameState.field_8B8[1], gGameState.field_8B4[1],
                            &gGameState.field_8A4[1], &gGameState.field_8B6[1]);
-        sub_819BA10(2, gGameState.field_8A4[1] >> 8);
+        SoundEngineSetDivisor(2, gGameState.field_8A4[1] >> 8);
     }
 }
 
-void MusicPlayerPlayBgm(s32 slot, s32 songId, s32 volume) {
+void MusicPlayerPlayBgm(s32 player, s32 songId, s32 volume) {
     if (songId == 0) {
-        MusicPlayerStopBgm(slot);
+        MusicPlayerStopBgm(player);
     } else {
-        if ((MusicPlayerBgmPlaying(slot) == 0) || (gGameState.bgmSongId[slot] != songId)) {
-            SoundEnginePlayBgm(slot + 1, songId);
+        if ((MusicPlayerBgmPlaying(player) == 0) || (gGameState.bgmSongId[player] != songId)) {
+            SoundEnginePlayBgm(player + 1, songId);
             if (volume == -1) {
-                if (gGameState.bgmSavedVol[slot] == 0) {
-                    MusicPlayerSetBgmVolume(slot, 0xFF, 0);
+                if (gGameState.bgmSavedVol[player] == 0) {
+                    MusicPlayerSetBgmVolume(player, 0xFF, 0);
                 } else {
-                    gGameState.bgmVol[slot] = gGameState.bgmSavedVol[slot];
+                    gGameState.bgmVol[player] = gGameState.bgmSavedVol[player];
                 }
             } else {
-                MusicPlayerSetBgmVolume(slot, volume, 0);
+                MusicPlayerSetBgmVolume(player, volume, 0);
             }
-            gGameState.field_8A4[slot] = 0x4B00;
+            gGameState.field_8A4[player] = 0x4B00;
         }
     }
-    gGameState.bgmSongId[slot] = songId;
+    gGameState.bgmSongId[player] = songId;
 }
 
-void MusicPlayerSetBgmVolume(s32 slot, u8 volume, u8 fadeDuration) {
+void MusicPlayerSetBgmVolume(s32 player, u8 volume, u8 fadeDuration) {
     s32 targetVol;
 
     // If no fade, set volume directly
     if (fadeDuration == 0) {
-        gGameState.bgmVol[slot] = gGameState.bgmSavedVol[slot] = volume << 8;
-        SoundEngineSetSlotVolume(slot + 1, volume);
+        gGameState.bgmVol[player] = gGameState.bgmSavedVol[player] = volume << 8;
+        SoundEngineSetPlayerVolume(player + 1, volume);
         return;
     }
 
     targetVol = volume << 8;
-    gGameState.bgmVolFadeTarget[slot] = targetVol;
-    gGameState.bgmVolFadeDuration[slot] = fadeDuration;
-    gGameState.bgmVolFadeElapsed[slot] = 0;
-    gGameState.bgmVolFadeStep[slot] = (targetVol - gGameState.bgmVol[slot]) / fadeDuration;
-    if (slot == 0) {
+    gGameState.bgmVolFadeTarget[player] = targetVol;
+    gGameState.bgmVolFadeDuration[player] = fadeDuration;
+    gGameState.bgmVolFadeElapsed[player] = 0;
+    gGameState.bgmVolFadeStep[player] = (targetVol - gGameState.bgmVol[player]) / fadeDuration;
+    if (player == 0) {
         gGameState.bgm0FadeActive = 1;
     } else {
         gGameState.bgm1FadeActive = 1;
@@ -165,7 +164,7 @@ void sub_8019460(s32 arg0, u8 arg1, u8 arg2) {
 
     if (arg2 == 0) {
         gGameState.field_8A4[arg0] = arg1 << 8;
-        sub_819BA10(arg0 + 1, arg1);
+        SoundEngineSetDivisor(arg0 + 1, arg1);
         return;
     }
 
@@ -187,7 +186,7 @@ void MusicPlayerSetSfxVolume(u8 volume, u8 fadeDuration) {
     // If no fade, set volume directly
     if (fadeDuration == 0) {
         gGameState.sfxVol = volume << 8;
-        SoundEngineSetSlotVolume(0, volume);
+        SoundEngineSetPlayerVolume(0, volume);
         return;
     }
 
@@ -201,7 +200,7 @@ void MusicPlayerSetSfxVolume(u8 volume, u8 fadeDuration) {
 }
 
 bool sub_8019588(s32 arg0) {
-    return SoundEngineTracksActive(arg0) != 0;
+    return SoundEngineGetSFXTracks(arg0) != 0;
 }
 
 void MusicPlayerStopAllSfx(void) {
@@ -222,29 +221,29 @@ void MusicPlayerPlaySfx(s32 arg0, s32 volume) {
     }
 }
 
-bool MusicPlayerBgmPlaying(s32 slot) {
-    u32 var = SoundEngineSlotsActive() >> (slot + 1);
+bool MusicPlayerBgmPlaying(s32 player) {
+    u32 var = SoundEngineGetPlayersActive() >> (player + 1);
     return var & 1;
 }
 
-s32 MusicPlayerGetBgmSongId(s32 slot) {
-    return gGameState.bgmSongId[slot];
+s32 MusicPlayerGetBgmSongId(s32 player) {
+    return gGameState.bgmSongId[player];
 }
 
-void MusicPlayerStopBgm(s32 slot) {
-    SoundEngineStopBgm(slot + 1);
-    gGameState.bgmVol[slot] = 0;
+void MusicPlayerStopBgm(s32 player) {
+    SoundEngineStopBgm(player + 1);
+    gGameState.bgmVol[player] = 0;
 }
 
-void MusicPlayerResumeBgm(s32 slot, s32 volume, u8 fadeDuration) {
-    SoundEngineResumeBgm(slot + 1);
+void MusicPlayerResumeBgm(s32 player, s32 volume, u8 fadeDuration) {
+    SoundEngineResumeBgm(player + 1);
     if (volume == -1) {
-        volume = gGameState.bgmSavedVol[slot] >> 8;
+        volume = gGameState.bgmSavedVol[player] >> 8;
         if (volume == 0) {
             volume = 0xFF;
         }
     }
-    MusicPlayerSetBgmVolume(slot, volume, fadeDuration);
+    MusicPlayerSetBgmVolume(player, volume, fadeDuration);
 }
 
 void MusicPlayerVBlank(void) {
