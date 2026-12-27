@@ -145,7 +145,7 @@ struct SoundInfo {
     s32 playerDivisors[PLAYER_COUNT];
     u16 trackSequence[TRACK_COUNT];
     struct PsgChannel psgChannels[PSG_CHANNEL_COUNT];
-    u8 field_4F8;
+    u8 wavetable;
 };
 
 struct PcmChannel {
@@ -355,7 +355,7 @@ void SoundEngineResetPSG(void) {
     REG_NR52 = SOUND_MASTER_ENABLE | SOUND_1_ON | SOUND_2_ON | SOUND_3_ON | SOUND_4_ON;
     REG_SOUNDCNT_H = (REG_SOUNDCNT_H & ~3) | SOUND_CGB_MIX_FULL; // Sound 1-4 100% Volume
     REG_NR14 = 0x80;                                             // Restart Sound
-    SOUND_INFO_PTR->field_4F8 = 0xFF;
+    SOUND_INFO_PTR->wavetable = 0xFF;
 }
 
 // clang-format off
@@ -483,9 +483,9 @@ void PSGFuncWaveInstrument(struct TrackData* trackData) {
 
     region = SoundEngineGetInstrument(trackData->instrument, trackData->note);
     if (region != NULL) {
-        if (SOUND_INFO_PTR->field_4F8 != region->sample) {
-            SOUND_INFO_PTR->field_4F8 = region->sample;
-            SoundEngineLoadWave(SOUND_INFO_PTR->field_4F8);
+        if (SOUND_INFO_PTR->wavetable != region->sample) {
+            SOUND_INFO_PTR->wavetable = region->sample;
+            SoundEngineLoadWave(SOUND_INFO_PTR->wavetable);
         }
         SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_WAVE].adsrState = ADSR_STATE_START;
     }
