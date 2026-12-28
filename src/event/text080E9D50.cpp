@@ -1057,7 +1057,7 @@ s8 EventBase::sub_80EAE30(struc_3000FC8* entries, EventThread* thread, s32* argu
 
     for (i = 0, entry = entries->entries; i <= 3; i++, entry++) {
         if (entry->field_F && entry->field_C == arguments[0]) {
-            sub_80E8EE0(entries, i);
+            entries->sub_80E8EE0(i);
             break;
         }
     }

@@ -8,7 +8,6 @@
 Process::Process(u8 priority, char* label) {
     u32 processCount;
     Process* latestProcess;
-    char* destLabel;
 
     processCount = 0;
     latestProcess = gGameState.startProcessLink;
@@ -17,38 +16,31 @@ Process::Process(u8 priority, char* label) {
         gGameState.startProcessLink = this;
         previousProcess = NULL;
         nextProcess = NULL;
-        destLabel = this->label;
     } else {
-        if (latestProcess == NULL) {
-        out:
-            latestProcess->nextProcess = this;
-            previousProcess = latestProcess;
-            nextProcess = NULL;
-            processCount++;
-        } else {
-            destLabel = this->label;
-
-            while (latestProcess->priority <= priority) {
-                if (latestProcess->nextProcess == NULL) {
-                    //! Possible fake match.
-                    goto out;
+        while (true) {
+            if (latestProcess->priority > priority) {
+                if (latestProcess->previousProcess == NULL) {
+                    gGameState.startProcessLink = this;
+                    previousProcess = NULL;
+                } else {
+                    latestProcess->previousProcess->nextProcess = this;
+                    previousProcess = latestProcess->previousProcess;
                 }
+                nextProcess = latestProcess;
+                latestProcess->previousProcess = this;
+                break;
+            }
 
-                latestProcess = latestProcess->nextProcess;
+            if (latestProcess->nextProcess == NULL) {
+                latestProcess->nextProcess = this;
+                previousProcess = latestProcess;
+                nextProcess = NULL;
                 processCount++;
+                break;
             }
 
-            if (latestProcess->previousProcess == NULL) {
-                gGameState.startProcessLink = this;
-                previousProcess = NULL;
-                nextProcess = latestProcess;
-                latestProcess->previousProcess = this;
-            } else {
-                latestProcess->previousProcess->nextProcess = this;
-                previousProcess = latestProcess->previousProcess;
-                nextProcess = latestProcess;
-                latestProcess->previousProcess = this;
-            }
+            latestProcess = latestProcess->nextProcess;
+            processCount++;
         }
     }
 
@@ -61,7 +53,11 @@ Process::Process(u8 priority, char* label) {
     executeMax = 1;
     executeCounter = 0;
     frames = 0;
-    COPY_LABEL(destLabel, label);
+
+    for (s32 i = 0; i < 4; i++) {
+        this->label[i] = label[i];
+    }
+    
     gGameState.processCount++;
 }
 

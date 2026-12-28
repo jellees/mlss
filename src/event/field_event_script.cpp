@@ -2022,7 +2022,7 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
 
         entry->field_8 = x;
         entry->field_A = y;
-        sub_80E8E78(dword_3000FC8, index);
+        dword_3000FC8->sub_80E8E78(index);
     }
     return TRUE;
 }
@@ -2457,7 +2457,7 @@ void EVTS::sub_80EF70C() {
     struc_3000FC8Entry* entry;
 
     for (i = 0, entry = dword_3000FC8->entries; i < 4; i++, entry++) {
-        if (sub_80E8EA0(dword_3000FC8, i)) {
+        if (dword_3000FC8->sub_80E8EA0(i)) {
             if (entry->field_E) {
                 FieldObject* object = ((FieldManager*)parentProcess)->objects[entry->field_C];
                 int x;
@@ -2468,7 +2468,7 @@ void EVTS::sub_80EF70C() {
                 entry->field_8 = x;
                 entry->field_A = y;
             }
-            sub_80E8E78(dword_3000FC8, i);
+            dword_3000FC8->sub_80E8E78(i);
         }
     }
 }

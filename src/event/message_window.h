@@ -85,7 +85,8 @@ struct struc_3000FBC {
     u32* field_0; // field_0-field_8 are set by sub_80E5AA0
     u32* field_4;
     u32* field_8;
-    u8 pad_C[0x28];
+    u8* field_C;       // Text position to resume at after an inserted text (sub_80E8B84)
+    u8 field_10[0x24]; // Buffer of sub_80E8C28/sub_80E8D20 (sub_80E8B84)
 };
 
 // "AMCW". Gets the tile area of struc_3000FCC's constructor; keeps count 12-byte entries ("AMBW"),
@@ -151,8 +152,12 @@ struct struc_3000FC8Entry {
 struct struc_3000FC8 {
     struct struc_3000FC8Entry* entries;
 
-    struc_3000FC8(); // 0x080E87E4
+    struc_3000FC8();  // 0x080E87E4
+    ~struc_3000FC8(); // 0x080E8EFC
     u8 sub_80E8878(u8 id, u8 animation, u8 follow, s16 x, s16 y, u8 arg6);
+    void sub_80E8E78(u8 index);
+    u8 sub_80E8EA0(u8 index);
+    void sub_80E8EE0(u8 index);
 };
 
 u32 sub_80E8944(struct struc_15 printer, int arg1);

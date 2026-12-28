@@ -747,7 +747,7 @@ _080F01AC:
 	cmp r0, #0x00
 	beq _080F01BC
 	movs r1, #0x03
-	bl sub_80E8EFC
+	bl _._13struc_3000FC8
 	str r4, [r5, #0x00]
 _080F01BC:
 	pop {r4, r5}

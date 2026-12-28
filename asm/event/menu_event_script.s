@@ -99,7 +99,7 @@ _080F902A:
 	ldr r0, [r6, #0x20]
 	lsls r4, r7, #0x18
 	lsrs r1, r4, #0x18
-	bl sub_80E8EA0
+	bl sub_80E8EA0__13struc_3000FC8Uc
 	lsls r0, r0, #0x18
 	cmp r0, #0x00
 	beq _080F9076
@@ -134,7 +134,7 @@ _080F9064:
 _080F906E:
 	ldr r0, [r6, #0x20]
 	lsrs r1, r4, #0x18
-	bl sub_80E8E78
+	bl sub_80E8E78__13struc_3000FC8Uc
 _080F9076:
 	lsls r0, r7, #0x10
 	movs r1, #0x80
@@ -1840,7 +1840,7 @@ _080FA668:
 	strh r7, [r0, #0x0A]
 	ldr r0, [r6, #0x20]
 	adds r1, r2, #0x0
-	bl sub_80E8E78
+	bl sub_80E8E78__13struc_3000FC8Uc
 _080FA6A6:
 	movs r0, #0x01
 	add sp, #0x00C
@@ -3017,7 +3017,7 @@ sub_80FAFD8:
 	cmp r0, #0x00
 	beq _080FAFF8
 	movs r1, #0x03
-	bl sub_80E8EFC
+	bl _._13struc_3000FC8
 	movs r0, #0x00
 	str r0, [r4, #0x20]
 _080FAFF8:

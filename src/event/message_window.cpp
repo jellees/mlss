@@ -1,10 +1,12 @@
 #include "global.h"
 #include "common.h"
 #include "main.h"
+#include "decompress.h"
 #include "heap.h"
 #include "sprite.h"
 #include "event/message_window.h"
 #include "music_player.h"
+#include "assets/localization/item_text.h"
 
 void* dword_3000FB4; // "AMSF" buffer (sub_80E5810)
 struc_3000FB8* dword_3000FB8;
@@ -1434,4 +1436,177 @@ u32 sub_80E8944(struc_15 printer, int arg1) {
         }
         c = *printer.field_8;
     }
+}
+
+void sub_80E8B84(struc_15* printer, int arg1) {
+    u8 code = printer->field_8[-1];
+    u8 c = printer->field_8[0];
+
+    if (arg1 != 0) {
+        if (code > 10) {
+            printer->field_8++;
+        }
+        switch (code) {
+            case 14:
+                dword_3000FBC->field_C = printer->field_8;
+                printer->field_8 = sub_80E8D20(dword_3000FBC->field_10, *(u16*)dword_3000FBC->field_4);
+                break;
+            case 15:
+                dword_3000FBC->field_C = printer->field_8;
+                printer->field_8 = sub_80E8C28(dword_3000FBC->field_10, 0, *dword_3000FBC->field_0);
+                break;
+            case 16:
+                dword_3000FBC->field_C = printer->field_8;
+                printer->field_8 = sub_80E8C28(dword_3000FBC->field_10, c, *dword_3000FBC->field_0);
+                break;
+            case 10:
+                if (dword_3000FBC->field_C != NULL) {
+                    printer->field_8 = dword_3000FBC->field_C;
+                    dword_3000FBC->field_C = NULL;
+                }
+                break;
+        }
+    }
+}
+
+u8* sub_80E8C28(u8* buffer, s16 arg1, s32 value) {
+    u8* text = buffer;
+    bool negative = false;
+    bool started;
+    s16 i;
+
+    if (value < 0) {
+        if (arg1 != 0) {
+            negative = true;
+        } else {
+            *text++ = '-';
+        }
+        value = -value;
+    }
+    value %= 1000000;
+    started = false;
+    for (i = arg1 != 0 ? 6 - arg1 : 0; i < sizeof(dword_83B9538) / sizeof(dword_83B9538[0]); i++) {
+        u16 digit = 0;
+        u32 power = dword_83B9538[i];
+
+        if (i == sizeof(dword_83B9538) / sizeof(dword_83B9538[0]) - 1) {
+            started = true;
+        }
+        while (value >= power) {
+            value -= power;
+            digit++;
+        }
+        if (digit != 0 || started) {
+            *text = digit + '0';
+            started = true;
+            text++;
+        } else {
+            *text = ' ';
+            if (arg1 != 0) {
+                text++;
+            }
+        }
+    }
+    text[0] = 0xFF;
+    text[1] = 10;
+    text[2] = 0;
+    if (negative) {
+        do {
+            text--;
+        } while (text != buffer && *text != ' ');
+        *text = '-';
+    }
+    return buffer;
+}
+
+u8* sub_80E8D20(u8* buffer, u16 item) {
+    const char* name = dItems[item & 0xFF].texts[gGameState.field_8C0]->name;
+    u8* text = buffer;
+
+    while (*name != 0) {
+        *text++ = *name++;
+    }
+    text[0] = 0xFF;
+    text[1] = 10;
+    text[2] = 0;
+    return buffer;
+}
+
+static inline void sub_80E8DF0() {
+    dword_3000FB8 = (struc_3000FB8*)heap_alloc(1, sizeof(struc_3000FB8), "AMS1");
+    dword_3001034(0, dword_3000FB8, sizeof(struc_3000FB8));
+}
+
+static inline void sub_80E8E10() {
+    u8* tiles = (u8*)dSpriteTiles[SPRITE_BANK_OBJECTS] + dSpriteTiles[SPRITE_BANK_OBJECTS][3];
+    u8* buffer = (u8*)heap_alloc(1, getDecompressedSize(tiles), "AMOC");
+
+    gDecompress(tiles, buffer);
+    DmaCopy32(3, buffer, OBJ_VRAM0, 0x280);
+    heap_free(buffer);
+}
+
+void sub_80E8D74() {
+    if (dword_3000FBC != NULL) {
+        heap_free(dword_3000FBC);
+        dword_3000FBC = NULL;
+    }
+}
+
+void sub_80E8D90() {
+    dword_3000FBC = (struc_3000FBC*)heap_alloc(1, sizeof(struc_3000FBC), "AMS2");
+    dword_3001034(0, dword_3000FBC, sizeof(struc_3000FBC));
+}
+
+void sub_80E8DC0() {
+    sub_80E57FC();
+    if (dword_3000FB8 != NULL) {
+        heap_free(dword_3000FB8);
+        dword_3000FB8 = NULL;
+    }
+    sub_80E8D74();
+}
+
+void sub_80E8DE4() {
+    sub_80E5810();
+    sub_8199F24(sub_80E8B84);
+    sub_80E8DF0();
+    sub_80E8D90();
+    sub_80E8E10();
+}
+
+void struc_3000FC8::sub_80E8E78(u8 index) {
+    struc_3000FC8Entry* entry = &entries[index];
+    Sprite* sprite = entry->sprite;
+
+    sprite->xPosition = entry->field_4 + entry->field_8;
+    sprite->yPosition = entry->field_6 + entry->field_A;
+    sprite->field_E = 0x7FFF - sprite->yPosition;
+}
+
+u8 struc_3000FC8::sub_80E8EA0(u8 index) {
+    struc_3000FC8Entry* entry = &entries[index];
+
+    if (entry->field_F == 0) {
+        return 0;
+    }
+    if (entry->field_D != 0 && --entry->field_D == 0) {
+        struc_3000FC8Entry* expired = &entries[index];
+
+        sprite_hide(expired->sprite);
+        expired->field_F = 0;
+        return 0;
+    }
+    return 1;
+}
+
+void struc_3000FC8::sub_80E8EE0(u8 index) {
+    struc_3000FC8Entry* entry = &entries[index];
+
+    sprite_hide(entry->sprite);
+    entry->field_F = 0;
+}
+
+struc_3000FC8::~struc_3000FC8() {
+    heap_free(entries);
 }
