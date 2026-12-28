@@ -223,7 +223,7 @@ _080E5CA4:
 	str r0, [sp, #0x004]
 	ldr r0, [sp, #0x018]
 	adds r1, r7, #0x0
-	bl sub_80E8FB8
+	bl sub_80E8FB8__13struc_3000FCCP18struc_3000FCCEntryUsUsUcUc
 	mov r2, r9
 	str r2, [sp, #0x000]
 	ldr r0, [sp, #0x028]
@@ -396,7 +396,7 @@ _080E5ED8:
 	mov r1, r8
 	adds r2, r5, #0x0
 	adds r3, r4, #0x0
-	bl sub_80E91B4
+	bl sub_80E91B4__13struc_3000FCCPUcssUcUc
 	b _080E5F32
 _080E5EE8:
 	ldr r1, [sp, #0x020]
@@ -421,7 +421,7 @@ _080E5EE8:
 	mov r1, r8
 	adds r2, r5, #0x0
 	adds r3, r4, #0x0
-	bl sub_80E90CC
+	bl sub_80E90CC__13struc_3000FCCPUcssUcUc
 	b _080E5F32
 _080E5F1C:
 	ldr r1, _080E5F6C @ =0x03001034

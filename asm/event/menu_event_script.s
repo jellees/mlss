@@ -318,7 +318,7 @@ _080F93C2:
 	bgt _080F93C2
 _080F93DC:
 	ldr r0, [r7, #0x28]
-	bl sub_80E92A8
+	bl sub_80E92A8__13struc_3000FCC
 	add sp, #0x018
 	pop {r3, r4, r5}
 	mov r8, r3

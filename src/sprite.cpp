@@ -2125,10 +2125,6 @@ void sprite_destroy(struct Sprite* sprite) {
     context->field_1--;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80213A0__FiiiUc.s\"");
-#else
 // Loads a sprite's tiles into a shared buffer (or finds the buffer loaded before) with a background
 // job. Returns 0 for sprites without such tiles, and for an existing buffer unless arg3 is set.
 struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
@@ -2161,10 +2157,9 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
         tileCount *= 32;
         job = (struct DecompressJob*)sprite_heap_search(SPRITE_HEAP_TILES, bank, tilesIndex);
         if (job == 0) {
-            tileCount += 16;
-            job = (struct DecompressJob*)sprite_heap_alloc(SPRITE_HEAP_TILES, tileCount, bank,
+            job = (struct DecompressJob*)sprite_heap_alloc(SPRITE_HEAP_TILES, tileCount + 16, bank,
                                                            tilesIndex);
-            dword_3001034(0, job, tileCount);
+            dword_3001034(0, job, tileCount + 16);
             job->status = DECOMPRESS_JOB_NEW;
             job->src = tiles;
             job->dest = (u8*)(job + 1);
@@ -2177,7 +2172,6 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
     }
     return 0;
 }
-#endif
 
 // Returns a sprite's tile map: the one in its animation file, or one built by sub_801E3EC in a shared
 // buffer (0 for an existing buffer unless arg3 is set).

@@ -12039,7 +12039,7 @@ sub_80F8D6C:
 	adds r3, r7, #0x0
 	bl __13struc_3000FCCPvii
 	str r0, [r4, #0x00]
-	bl sub_80E92A8
+	bl sub_80E92A8__13struc_3000FCC
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1

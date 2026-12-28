@@ -12,8 +12,8 @@ struct struc_3000FCCEntry {
     struct struc_15 printer; // Text printer (sub_8199D78, sub_8199D5C)
     u8 field_14[0x14];       // Buffer of sub_80E8C28/sub_80E8D20 (control codes 14-16)
     u8* field_28;            // Text position to resume at after an inserted text (control codes 13-16)
-    u8* tiles; // Tile buffer of the window, at its VRAM address + struc_3000FCCData::field_194
-    u8 pad_30[0x2];
+    u8* tiles;    // Tile buffer of the window, at its VRAM address + struc_3000FCCData::field_194
+    u16 field_30; // Offset in tiles of the changed part, whose size is field_32 (sub_80E906C)
     u16 field_32; // Set when characters were printed this frame; the tiles are then copied to VRAM
     s16 x;
     s16 y;
@@ -130,9 +130,19 @@ class struc_3000FCC {
     void sub_80E85C4(struct struc_3000FCCEntry* entry);
     void sub_80E84BC(struct struc_3000FCCEntry* entry, u8 index, u8 width, u8 height, u16 arg5,
                      u16 flags);
+    u16 sub_80E8F1C(u32 arg1);
+    void sub_80E8F38(u16 sfx, u16 state);
+    void sub_80E8FB8(struct struc_3000FCCEntry* entry, u16 x, u16 y, u8 width, u8 height);
+    void sub_80E906C(struct struc_3000FCCEntry* entry, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
+    void sub_80E90CC(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E9140(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E91B4(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E9228(u8* tiles, s16 x, s16 y, u8 width, u8 height);
+    void sub_80E926C(u8* tiles, s16 x, s16 y, u8 width, u8 height, u32 color);
+    struc_80E94AC* sub_80E92A8();
     u32 sub_80E92AC(u8* text, int arg2);
     u32 sub_80E9310(u8** texts);
-    void sub_80E9330(u16 arg1);
+    void sub_80E9330(u16 index);
 };
 
 // An entry of struc_3000FC8 (4 of them, 16 bytes each)

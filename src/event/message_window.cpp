@@ -197,7 +197,7 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     rows = height + 1;
     tiles = entry->tiles = (u8*)sub_80E9414(field_0, columns * rows * 32) + field_4->field_194;
     dword_3001034(0, tiles, columns * rows * 32);
-    sub_80E8FB8(this, entry, x, y, columns, rows);
+    sub_80E8FB8(entry, x, y, columns, rows);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
     x %= 8;
@@ -209,15 +209,15 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     switch (flags & 7) {
         case 1:
             sub_80E7B48(tiles, x, y, width, height);
-            sub_80E91B4(this, tiles, x, y, width, height);
+            sub_80E91B4(tiles, x, y, width, height);
             break;
         case 2:
             sub_80E7E0C(tiles, x, y, width, height);
-            sub_80E91B4(this, tiles, x, y, width, height);
+            sub_80E91B4(tiles, x, y, width, height);
             break;
         case 3:
             sub_80E8228(tiles, x, y, width, height);
-            sub_80E90CC(this, tiles, x, y, width, height);
+            sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
             dword_3001034(0, tiles, columns * rows * 32);
@@ -276,7 +276,7 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     tiles = entry->tiles =
         (u8*)sub_80E9414(field_0, (width + 1) * (height + 1) * 32) + field_4->field_194;
     dword_3001034(0, tiles, (width + 1) * (height + 1) * 32);
-    sub_80E8FB8(this, entry, x, y, width + 1, height + 1);
+    sub_80E8FB8(entry, x, y, width + 1, height + 1);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
     x %= 8;
@@ -288,15 +288,15 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     switch (flags & 7) {
         case 1:
             sub_80E7B48(tiles, x, y, width, height);
-            sub_80E91B4(this, tiles, x, y, width, height);
+            sub_80E91B4(tiles, x, y, width, height);
             break;
         case 2:
             sub_80E7E0C(tiles, x, y, width, height);
-            sub_80E91B4(this, tiles, x, y, width, height);
+            sub_80E91B4(tiles, x, y, width, height);
             break;
         case 3:
             sub_80E8228(tiles, x, y, width, height);
-            sub_80E90CC(this, tiles, x, y, width, height);
+            sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
             dword_3001034(0, tiles, (height + 1) * 4 * ((width + 1) * 8));
@@ -604,7 +604,7 @@ u16 struc_3000FCC::sub_80E635C() {
                                 sub_80E6FB8(i);
                                 field_4->field_1B2 &= ~closedMask;
                                 closedMask = 0;
-                                sub_80E8F38(this, entry->field_41_5, state);
+                                sub_80E8F38(entry->field_41_5, state);
                                 entry->field_41_3 = 0;
                                 continue;
                             }
@@ -617,7 +617,7 @@ u16 struc_3000FCC::sub_80E635C() {
                         }
                         sub_80E7A84(entry, i);
                         result |= 1 << i;
-                        sub_80E8F38(this, entry->field_41_5, state);
+                        sub_80E8F38(entry->field_41_5, state);
                         entry->field_41_3 = 0;
                         continue;
                     }
@@ -633,7 +633,7 @@ u16 struc_3000FCC::sub_80E635C() {
         }
         sub_80E7A84(entry, i);
         result |= 1 << i;
-        sub_80E8F38(this, entry->field_41_5, state);
+        sub_80E8F38(entry->field_41_5, state);
         entry->field_41_3 = (state == 0 || state == 2) ? 0 : 3;
     }
     if (result == 0 || field_4->field_1B6_1 > 1) {
@@ -1609,4 +1609,120 @@ void struc_3000FC8::sub_80E8EE0(u8 index) {
 
 struc_3000FC8::~struc_3000FC8() {
     heap_free(entries);
+}
+
+u16 struc_3000FCC::sub_80E8F1C(u32 arg1) {
+    return (u16)(arg1 - ((*field_4->bgControl & 0xC) << 12)) / 32;
+}
+
+void struc_3000FCC::sub_80E8F38(u16 sfx, u16 state) {
+    switch (state) {
+        case 0:
+            if (sfx != 0) {
+                MusicPlayerStopSfx(word_83B9512[sfx]);
+            }
+            break;
+        case 1:
+            if (sfx != 0) {
+                MusicPlayerPlaySfx(word_83B9512[sfx], -1);
+            }
+            break;
+        case 2:
+            if (sfx != 0) {
+                MusicPlayerStopSfx(word_83B9512[sfx]);
+                MusicPlayerPlaySfx(word_83B9512[sfx + 7], -1);
+            }
+            break;
+    }
+}
+
+void struc_3000FCC::sub_80E8FB8(struc_3000FCCEntry* entry, u16 x, u16 y, u8 width, u8 height) {
+    u16 tile = (field_4->palette << 12) | sub_80E8F1C((u32)entry->tiles - field_4->field_194);
+    u16 row;
+    u16 column;
+
+    x /= 8;
+    y /= 8;
+    width += x;
+    height += y;
+    for (row = y; row < height; row++) {
+        for (column = x; column < width; column++) {
+            field_4->tilemap[row * 32 + column] = tile++;
+        }
+    }
+}
+
+void struc_3000FCC::sub_80E906C(struc_3000FCCEntry* entry, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    u16 offset = entry->field_30;
+    u16 size = entry->field_32;
+    int columns = entry->width + 1;
+    int startRow = arg3 * columns;
+    int endRow;
+
+    entry->field_30 = (arg2 + startRow) * 32;
+    endRow = arg5 * columns;
+    entry->field_32 = (arg4 + endRow) * 32 - entry->field_30;
+    if (size != 0) {
+        if (offset < entry->field_30) {
+            entry->field_32 += entry->field_30 - offset;
+            entry->field_30 = offset;
+        } else {
+            entry->field_32 = size + (offset - entry->field_30);
+        }
+    }
+}
+
+void struc_3000FCC::sub_80E90CC(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    dword_3000F8C(tiles, width + 1, x + 8, y + 8, x + (u16)(width - 1) * 8, y + (u16)(height - 1) * 8,
+                  0x88888888);
+}
+
+void struc_3000FCC::sub_80E9140(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    dword_3000F8C(tiles, width + 1, x + 8, y + 8, x + (u16)(width - 1) * 8, y + (u16)(height - 1) * 8,
+                  0x55555555);
+}
+
+void struc_3000FCC::sub_80E91B4(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    dword_3000F8C(tiles, width + 1, x + 8, y + 8, x + (u16)(width - 1) * 8, y + (u16)(height - 1) * 8,
+                  0x55555555);
+}
+
+void struc_3000FCC::sub_80E9228(u8* tiles, s16 x, s16 y, u8 width, u8 height) {
+    dword_3000F8C(tiles, width + 1, x, y, x + width * 8, y + height * 8, 0);
+}
+
+void struc_3000FCC::sub_80E926C(u8* tiles, s16 x, s16 y, u8 width, u8 height, u32 color) {
+    dword_3000F8C(tiles, width + 1, 0, 0, width * 8, height * 8, color);
+}
+
+struc_80E94AC* struc_3000FCC::sub_80E92A8() {
+    return field_0;
+}
+
+u32 struc_3000FCC::sub_80E92AC(u8* text, int arg2) {
+    struc_15 printer;
+
+    sub_8199D78(&printer, NULL, 32, 0, 0, 0, 0, 6, 1, field_4->field_1B6_13);
+    sub_8199D5C(&printer, 0, 0, (int)text);
+    return sub_80E8944(printer, arg2);
+}
+
+u32 struc_3000FCC::sub_80E9310(u8** texts) {
+    u8* text = texts[gGameState.field_8C0];
+
+    return (text[0] << 16) | text[1];
+}
+
+void struc_3000FCC::sub_80E9330(u16 index) {
+    struc_3000FCCEntry* entry;
+
+    if (!((field_4->field_1B2 >> index) & 1)) {
+        return;
+    }
+    entry = &field_4->entries[index];
+    if (entry->field_42_2) {
+        entry->field_42_2 = 0;
+    } else {
+        entry->field_42_3++;
+    }
 }

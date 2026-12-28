@@ -197,7 +197,7 @@ _080E6042:
 	str r5, [sp, #0x004]
 	mov r0, r10
 	adds r1, r6, #0x0
-	bl sub_80E8FB8
+	bl sub_80E8FB8__13struc_3000FCCP18struc_3000FCCEntryUsUsUcUc
 	str r7, [sp, #0x000]
 	ldr r2, [sp, #0x024]
 	str r2, [sp, #0x004]
@@ -343,7 +343,7 @@ _080E622E:
 	mov r1, r8
 	adds r2, r5, #0x0
 	adds r3, r4, #0x0
-	bl sub_80E91B4
+	bl sub_80E91B4__13struc_3000FCCPUcssUcUc
 	b _080E62C2
 _080E6260:
 	ldr r1, [sp, #0x01C]
@@ -367,7 +367,7 @@ _080E6260:
 	mov r1, r8
 	adds r2, r5, #0x0
 	adds r3, r4, #0x0
-	bl sub_80E91B4
+	bl sub_80E91B4__13struc_3000FCCPUcssUcUc
 	b _080E62C2
 _080E6292:
 	ldr r2, [sp, #0x01C]
@@ -391,7 +391,7 @@ _080E6292:
 	mov r1, r8
 	adds r2, r5, #0x0
 	adds r3, r4, #0x0
-	bl sub_80E90CC
+	bl sub_80E90CC__13struc_3000FCCPUcssUcUc
 _080E62C2:
 	adds r4, r7, #0x1
 	mov r5, r9
