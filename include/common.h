@@ -28,6 +28,7 @@ enum Interrupt {
 // Defined in src/process.h.
 struct Process;
 struct FieldManager;
+struct MapEventInfoEntry320;
 struct FieldObject;
 struct FieldObjectEvent;
 struct FieldEventScript;
@@ -702,7 +703,6 @@ void sub_8199F24(void (*)(struct struc_15*, int));
 void sub_80E8B84(struct struc_15*, int);
 u8* sub_80E8C28(u8*, s16, s32);
 u8* sub_80E8D20(u8*, u16);
-void sub_80EFC08(struct EVTS*);
 void sub_80EFE7C(struct EVTS*);
 void sub_80F0000(struct EVTS*);
 u8 sub_8122E30(u8 type, u8 id, u8 amount);
@@ -865,7 +865,9 @@ extern u8* off_83B98C4[];  // CommonEvent::argumentCount
 extern u8* off_83B9D00[];  // CommonEvent::argumentSizes
 extern u8* off_83BA13C[];  // CommonEvent::argumentSigns
 extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
-extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
+extern u8 (*off_83BA4BC[])(struct FieldManager* fieldManager,
+                           struct MapEventInfoEntry320* entry); // MapEventInfoEntry320::field_9
+extern u8 byte_83B950C[]; // Default last argument of script_cmd_show_reaction_bubble per bubble
 extern void (*dword_3000D80[2])(void);
 extern u32 dword_3000E00;
 extern u32 dword_3000E04;

@@ -2401,7 +2401,7 @@ void EVTS::update() {
     EventThread* script;
     u8* field_548 = &dword_3000FD0->field_548;
 
-    sub_80EFC08(this);
+    sub_80EFC08();
     for (*field_548 = 0, script = dword_3000FD0->scripts; *field_548 < 3; (*field_548)++, script++) {
         if (script->flags & 0x100) {
             ((FieldManager*)parentProcess)->sub_8028C40();
@@ -2595,4 +2595,78 @@ void EVTS::sub_80EFB18() {
     dword_3000FD0->field_549 = 0;
     dword_3000FD0->field_55A_13 = 0;
     dword_3000FD0->field_55E_13 = 0;
+}
+
+void EVTS::sub_80EFC08() {
+    s16 i;
+    EventThread* thread;
+    FieldObject** objects;
+    MapEventInfoEntry320* entry;
+    u16 mask;
+
+    for (i = 3, thread = dword_3000FD0->scripts; i > 0; i--, thread++) {
+        if (thread->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
+            thread->flags ^= 0x100;
+        }
+        if (thread->flags & 0x10) {
+            sub_80EA778(thread);
+        }
+    }
+    for (i = ((FieldManager*)parentProcess)->objectCount,
+        objects = ((FieldManager*)parentProcess)->objects;
+         i > 0; i--, objects++) {
+        FieldObject* object = *objects;
+        FieldObjectEvent* script = &object->script;
+
+        if (object->script.flags & 0x84) {
+            continue;
+        }
+        if (object->script.flags & 2 && !object->sub_8047B78()) {
+            object->script.flags ^= 2;
+        }
+        if (script->flags & 0x40 && !(*objects)->sub_8047AF4()) {
+            script->flags ^= 0x40;
+        }
+        if (script->flags & 0x20) {
+            sub_80EB490(*objects, script);
+        }
+        if (script->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
+            script->flags ^= 0x100;
+        }
+        if (script->flags & 0x10) {
+            sub_80EA778(script);
+        }
+    }
+    if (dword_3000FD0->field_549 != 0) {
+        dword_3000FD0->field_549--;
+        return;
+    }
+    for (entry = dword_3000FD0->field_320, mask = dword_3000FD0->field_54A, i = 0; mask != 0;
+         mask >>= 1, entry++, i++) {
+        if (mask & 1) {
+            //! Possible fake match: the copy of entry.
+            MapEventInfoEntry320* current = entry;
+            FieldObject* object = entry->object;
+
+            if (object != NULL && object->type == FIELD_OBJECT_TYPE_FMON
+                && !(((FieldMonster*)object)->field_33C_0
+                     && ((FieldMonster*)object)->field_33C_1 == 0)) {
+                continue;
+            }
+            if (current->field_8 != 0) {
+                current->field_8--;
+                continue;
+            }
+            if (off_83BA4BC[current->field_9]((FieldManager*)parentProcess, entry)
+                != current->field_B_0) {
+                continue;
+            }
+            if (object != NULL && (object->script.field_17E_1 || !object->field_20C_0)) {
+                continue;
+            }
+            sub_80EB524(object, current->field_A, current->field_4);
+            dword_3000FD0->field_54A &= ~(1 << i);
+            object->script.flags &= ~0xC00;
+        }
+    }
 }

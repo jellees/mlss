@@ -5,6 +5,7 @@
 #include "event/event.h"
 #include "event/text080E9D50.h"
 
+class FieldManager;
 class FieldObject;
 struct FieldObjectEvent;
 
@@ -84,6 +85,7 @@ class EVTS : virtual public FieldEventScript {
     void sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg5, u16 arg6);
     void sub_80EFA14(u16 screenBase, u16 charBase);
     void sub_80EFB18();
+    void sub_80EFC08();
 };
 
 // "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
@@ -145,7 +147,7 @@ struct MapEventInfo {
     u8 field_544[2]; // Object indices, one per entry of field_550
     u8 field_546[2]; // Angles
     u8 field_548;
-    u8 field_549;  // Set to 0x10 by EVTS::sub_80EF79C
+    s8 field_549;  // Set to 0x10 by EVTS::sub_80EF79C
     u16 field_54A; // Bit mask of the field_320 entries set up by sub_80EF2EC
     u16 field_54C; // Set by EVTS::sub_80EF874
     u8 pad_54E[0x2];
