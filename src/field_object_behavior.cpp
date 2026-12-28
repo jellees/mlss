@@ -433,23 +433,21 @@ void sub_8137550(FieldObject* object, FieldObject* other) {
     s16 maxY = work->values_81370C4.field_3A + other->y / 256;
     s16 minX = other->x / 256 - work->values_81370C4.field_3C;
     s16 maxX = work->values_81370C4.field_3E + other->x / 256;
-    s16 distance = object->script.field_A8.values_81370C4.field_30[sub_81368C4(2)];
-    s32 margin = (object->script.field_A8.values_81370C4.field_36 & 1) * distance;
+    s16 distance = work->values_81370C4.field_30[sub_81368C4(2)];
+    s16 margin = (work->values_81370C4.field_36 & 1) * distance;
     s32 directions[4];
     u16 direction = 0;
-    u32 rolled;
-    Sprite* sprite;
 
-    if (y - (s16)margin > minY) {
+    if (y - margin > minY) {
         directions[direction++] = 0;
     }
-    if (y + (s16)margin < maxY) {
+    if (y + margin < maxY) {
         directions[direction++] = 1;
     }
-    if (x - (s16)margin > minX) {
+    if (x - margin > minX) {
         directions[direction++] = 2;
     }
-    if (x + (s16)margin < maxX) {
+    if (x + margin < maxX) {
         directions[direction++] = 3;
     }
     if (direction == 0) {
@@ -490,10 +488,7 @@ void sub_8137550(FieldObject* object, FieldObject* other) {
             }
             break;
     }
-    rolled = sub_81368C4(4);
-    sprite = object->sprite;
-    direction = rolled;
-    sprite->speed = object->field_239 = work->parameters.field_8[direction];
+    object->sprite->speed = object->field_239 = work->parameters.field_8[direction = sub_81368C4(4)];
     object->field_23E = work->parameters.field_0[direction];
     script->field_178 = direction;
     script->field_160 = x;
@@ -501,41 +496,41 @@ void sub_8137550(FieldObject* object, FieldObject* other) {
     script->field_164 = 0;
 }
 
+static inline int sub_8137802(int position, int angle, int radius) {
+    return position / 256 + word_8198584[angle & 0xFF] * radius / 0x4000;
+}
+
+static inline int sub_8137832(int position, int angle, int radius) {
+    return position / 256 + word_8198504[angle & 0xFF] * radius / 0x4000;
+}
+
 void sub_813774C(FieldObject* object, FieldObject* other) {
     FieldObjectEvent* script = &object->script;
-    FieldObjectEventA8* work = &object->script.field_A8;
-    s16* weights = object->script.field_A8.values_813774C.field_46;
+    FieldObjectEventA8* work = &script->field_A8;
+    s16* weights = work->values_813774C.field_46;
     s16* weight = weights;
     s16 i = 8;
     int value = 0;
-    int current;
-    int distanceX;
-    int distanceY;
-    int speed;
+    s16 distance;
     s16 index;
 
-    do {
+    for (; i > 0; i--) {
         value += *weight++;
-    } while (--i > 0);
+    }
     i = 0;
     value = sub_81368C4(value);
-    current = *weights;
-    while (value > current) {
-        value -= current;
-        weights++;
+    while (value > *weights) {
+        value -= *weights++;
         i++;
-        current = *weights;
     }
     value = (u8)(i * 32 - 0x40 + other->angle + sub_81368C4(0x20) - 0x10);
-    distanceX = work->values_80EE26C.field_3E[sub_81368C4(4)] << 4;
-    distanceY = distanceX;
-    script->field_160 = other->x / 256 + word_8198584[value & 0xFF] * distanceX / 0x4000;
-    script->field_162 = other->y / 256 + word_8198504[value & 0xFF] * distanceY / 0x4000;
+    distance = work->values_80EE26C.field_3E[sub_81368C4(4)];
+    script->field_160 = sub_8137802(other->x, value, distance * 16);
+    script->field_162 = sub_8137832(other->y, value, distance * 16);
     script->field_164 = object->z / 256;
-    index = script->field_178 = sub_81368C4(4);
+    script->field_178 = index = sub_81368C4(4);
     object->sprite->speed = object->field_239 = work->parameters.field_8[index];
-    speed = (s16)work->parameters.field_0[index];
-    object->field_23E = speed << 4;
+    object->field_23E = work->parameters.field_0[index] * 16;
 }
 
 void sub_81378CC(FieldObject* object, u8 relative, s32 x, s32 y) {
@@ -1624,11 +1619,6 @@ void sub_8139A6C(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior(fieldManager, object);
 }
 
-// NONMATCHING: the flag 0x40 byte copies compute the store address before loading the byte in the
-// original.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8139AA0.s\"");
-#else
 void sub_8139AA0(FieldMonster* monster) {
     FieldObjectEventA8* work = &monster->script.field_A8;
     s16* data = (s16*)monster->script.field_158[0];
@@ -1666,14 +1656,14 @@ void sub_8139AA0(FieldMonster* monster) {
     }
     if (flags & 0x40) {
         //! \bug bytes is only set when flag 0x20 (or 4) is set too.
-        work->parameters.field_40 = bytes[0];
-        work->parameters.field_41 = bytes[1];
+        //! Possible fake match: the *& makes the address load come before the byte load.
+        *&work->parameters.field_40 = bytes[0];
+        *&work->parameters.field_41 = bytes[1];
     }
     if (flags & 0xF000) {
         monster->field_33D_4 = (u16)flags >> 12;
     }
 }
-#endif
 
 void sub_8139BB0(s16* values, FieldObject* object, u16 flags, u16 offset) {
     u32 index = (flags & 0x10) == 0;
