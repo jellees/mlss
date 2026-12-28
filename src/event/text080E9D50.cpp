@@ -205,8 +205,11 @@ s8 EventBase::sub_80EA064(EventThread* thread, s32* arguments) {
             index -= 9;
         }
         if (index <= 2) {
-            entry->field_7_2 =
-                clear ? entry->field_7_2 & ~(1 << index) : entry->field_7_2 | (1 << index);
+            if (clear) {
+                entry->field_7_2 &= ~(1 << index);
+            } else {
+                entry->field_7_2 |= 1 << index;
+            }
         } else if (index <= 5) {
             index -= 3;
             if (clear) {

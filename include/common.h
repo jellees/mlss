@@ -389,10 +389,10 @@ struct TmevData {
 struct struc_3000FF4_0 {
     u8 pad0[0x4];
     u32 field_4 : 24; // Experience? (sub_811DE10 shows the table dLevelUps's value minus it)
-    u8 field_7_0 : 2;
-    u8 field_7_2 : 6;  // Bits 0-2 of the 9 flags of sub_80EA064
-    u16 field_8_0 : 6; // Bits 3-5
-    u16 field_8_6 : 6; // Bits 6-8
+    u32 field_7_0 : 2;
+    u32 field_7_2 : 6; // Bits 0-2 of the 9 flags of sub_80EA064
+    u32 field_8_0 : 6; // Bits 3-5
+    u32 field_8_6 : 6; // Bits 6-8
     u8 padA[0x4];
     u16 field_E;   // HP? (sub_80E9EE0 keeps it at 1 or more when lowering it)
     u16 baseMaxHp; // The base stats are without equipment

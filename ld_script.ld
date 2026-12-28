@@ -73,7 +73,6 @@ SECTIONS
         asm/text0805A230.o(.text);
         asm/text0805CCE0.o(.text);
         src/event/message_window.o(.text);
-        asm/event/message_window.o(.text);
         src/event/event.o(.text);
         src/event/text080E9D50.o(.text);
         src/event/field_event_script.o(.text);
@@ -161,7 +160,6 @@ SECTIONS
         asm/rodata081E2810.o(.rodata);
         asm/rodata081E2840.o(.rodata);
         src/event/message_window.o(.rodata);
-        asm/event/message_window.o(.rodata);
         src/event/event.o(.rodata);
         src/event/field_event_script.o(.rodata);
         asm/event/field_event_script.o(.rodata);

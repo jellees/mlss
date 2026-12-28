@@ -84,10 +84,6 @@ struc_3000FCC::struc_3000FCC(void* tiles, int size, int count) {
 }
 
 // Stops the sound effects of the active windows (bits of field_1B2) and frees the buffers.
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/_._13struc_3000FCC.s\"");
-#else
 struc_3000FCC::~struc_3000FCC() {
     int i;
     struc_3000FCCEntry* entry;
@@ -110,7 +106,6 @@ struc_3000FCC::~struc_3000FCC() {
         field_4 = NULL;
     }
 }
-#endif
 
 // Sets the background (bg, its tile map and shadow registers) and palette slot the windows use, and
 // loads the frame palette (word_83B8F24, or the one after it when gGameState.isGameBoyPlayer is set)
@@ -722,42 +717,35 @@ void struc_3000FCC::sub_80E6FB8(u16 index) {
     }
 }
 
+static inline bool sub_80E716E(u32 value) {
+    return !(value & 1);
+}
+
 // Copies the tile map areas of the windows in mask (bits 0-4) to the background's screen block in
 // VRAM (sub_8018218).
-// Regalloc: x gets r5 instead of r4 (and the byte offset r1 instead of r5). Reusing offset for
-// *bgControl & 0x1F00 gets one step closer; the permuter found nothing else.
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80E7118__13struc_3000FCCUc.s\"");
-#else
 void struc_3000FCC::sub_80E7118(u8 mask) {
     struc_3000FCCEntry* entry;
+    u16* screen;
     s16 i;
-    u8* screen;
-    u16 x;
-    u16 y;
-    u32 offset;
-    u16* start;
-    u32 size;
 
     if (mask == 0) {
         return;
     }
-    screen = (u8*)(VRAM + ((*field_4->bgControl & 0x1F00) << 3));
+    screen = (u16*)(VRAM + ((*field_4->bgControl & 0x1F00) >> 8) * 0x800);
     for (i = 0, entry = field_4->entries; i < 5; i++, entry++) {
-        if (!((mask >> i) & 1)) {
-            continue;
+        if (!sub_80E716E(mask >> i)) {
+            u16 x = entry->x >> 3;
+            u16 y = entry->y >> 3;
+            u32 offset = y * 32 + x;
+            u16* start = &field_4->tilemap[offset];
+            u16* end = field_4->tilemap + (entry->height + y + 1) * 32 + (entry->width + x + 2);
+            u32 size = (u32)end - (u32)start;
+
+            offset = (u32)(screen + offset);
+            sub_8018218(start, (void*)offset, size, 0x20, 0);
         }
-        x = entry->x >> 3;
-        y = entry->y >> 3;
-        offset = y * 32 + x;
-        start = &field_4->tilemap[offset];
-        size = (u8*)(field_4->tilemap + (y + entry->height + 1) * 32 + (entry->width + x + 2))
-               - (u8*)start;
-        sub_8018218(start, screen + offset * 2, size, 0x20, 0);
     }
 }
-#endif
 
 // Probably starts moving the windows by (x, y) (pixels, or tiles when flags & 1): field_19C/19E =
 // distance and field_1A0/1A2 = step per frame (1/16 pixels), field_1A4/1A6 = progress. With
@@ -1840,5 +1828,66 @@ struc_80E94AC::struc_80E94AC(void* tiles, int size, int count) {
             }
             entry->next = NULL;
         }
+    }
+}
+
+u16 sub_80E9594(s32 x, s32 y) {
+    bool negativeX;
+    bool negativeY;
+
+    if (x < 0) {
+        negativeX = true;
+        x = -x;
+    } else {
+        negativeX = false;
+    }
+    if (y < 0) {
+        negativeY = true;
+        y = -y;
+    } else {
+        negativeY = false;
+    }
+    while ((x | y) & 0xFFFF8000) {
+        x >>= 1;
+        y >>= 1;
+    }
+    if (negativeX) {
+        x = -x;
+    }
+    if (negativeY) {
+        y = -y;
+    }
+    return ArcTan2(x, y) + 0x5000;
+}
+
+void sub_80E95F4(s16 brother, s16 group, s16 bit) {
+    struc_3000FF4_0* entry = &dword_3000FF4->field_0[brother];
+
+    switch (group) {
+        case 0:
+            entry->field_7_2 |= 1 << bit;
+            break;
+        case 1:
+            entry->field_8_0 |= 1 << bit;
+            break;
+        case 2:
+            entry->field_8_6 |= 1 << bit;
+            break;
+    }
+}
+
+void sub_80E9688(s16 brother, s16 group, s16 bit) {
+    struc_3000FF4_0* entry = &dword_3000FF4->field_0[brother];
+
+    switch (group) {
+        case 0:
+            entry->field_7_2 &= ~(1 << bit);
+            break;
+        case 1:
+            entry->field_8_0 &= ~(1 << bit);
+            break;
+        case 2:
+            entry->field_8_6 &= ~(1 << bit);
+            break;
     }
 }
