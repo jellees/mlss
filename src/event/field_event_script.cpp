@@ -1,3 +1,5 @@
+#pragma implementation "field_event_script.h"
+
 #include "global.h"
 #include "common.h"
 #include "heap.h"
@@ -18,8 +20,6 @@ struc_3000FCC* dword_3000FCC;
 MapEventInfo* dword_3000FD0;
 BEVS* dword_3000FD4; // Set by BEVS's constructor
 
-// Runs the object's script (if it is active) until sub_80EB838 or a command stops it. Inline
-// (0x080F1E44 is its out-of-line copy at the end of this file).
 inline bool FieldEventScript::sub_80F1E44(FieldObject* object, FieldObjectEvent* script) {
     s32 arguments[13];
 
@@ -37,23 +37,57 @@ inline bool FieldEventScript::sub_80F1E44(FieldObject* object, FieldObjectEvent*
     return true;
 }
 
+inline void FieldEventScript::sub_80F1E1C(FieldObject* object, EventThread* script) {
+    if (!((FieldManager*)parentProcess)->sub_8028E70()) {
+        script->flags ^= 0x100;
+    }
+}
+
+inline void FieldEventScript::sub_80F1DF8(FieldObject* object, EventThread* script) {
+    if (!object->sub_8047B78()) {
+        script->flags ^= 2;
+    }
+}
+
+inline void FieldEventScript::sub_80F1DD4(FieldObject* object, EventThread* script) {
+    if (!object->sub_8047AF4()) {
+        script->flags ^= 0x40;
+    }
+}
+
+inline void FieldEventScript::sub_80F1D94(EventThread* script) {
+    if (script->nextPosition != NULL && !(script->flags & 1)) {
+        startScript(script, script->nextPosition, script->nextEndPosition, script->nextFlags,
+                    script->nextParentIndex);
+    }
+}
+
+inline bool FieldEventScript::sub_80F1D34(FieldObject* object) {
+    if (!object->field_2B5_0) {
+        return false;
+    }
+
+    if (object->field_2B6_6 && object->field_24_3) {
+        return false;
+    }
+
+    if (object->field_2B6_7 && object->field_24_11) {
+        return false;
+    }
+
+    return true;
+}
+
 // Runs the script of every field object.
-//! Possible fake match: the repeated `((FieldManager*)parentProcess)` casts (the second loop's header
-//! needs them instead of the `fieldManager` local) and the function-scope `script` shared by both
-//! loops. Revisit once the script engine and its globals are decompiled; the script calls also still
-//! use guessed prototypes and raw offsets into MapEventInfo/CommonEvent::instance.
 void FieldEventScript::sub_80EB248() {
-    FieldManager* fieldManager = (FieldManager*)parentProcess;
-    s16 count = fieldManager->objectCount;
+    s16 count = ((FieldManager*)parentProcess)->objectCount;
     FieldObject** objects;
     FieldObjectEvent* script;
     s16 i;
 
-    for (i = 0, objects = fieldManager->objects; i < count; i++, objects++) {
-        FieldObject* object = *objects;
-
-        if (!object->field_214_21) {
-            script = &object->script;
+    for (i = 0, objects = ((FieldManager*)parentProcess)->objects; i < count; i++, objects++) {
+        if (!(*objects)->field_214_21) {
+            script = &(*objects)->script;
 
             if (!(script->flags & 0x1B6)) {
                 CommonEvent::setVariable(dword_3000FD0->engineRegisters, script->registers,
@@ -66,26 +100,25 @@ void FieldEventScript::sub_80EB248() {
     for (i = ((FieldManager*)parentProcess)->objectCount,
         objects = ((FieldManager*)parentProcess)->objects;
          i > 0; i--, objects++) {
-        FieldObject* object = *objects;
-        script = &object->script;
+        script = &(*objects)->script;
 
-        object->sub_8046D18();
-        if ((object->script.flags & 0x42) && !(object->script.flags & 0x84)) {
+        (*objects)->sub_8046D18();
+        if ((script->flags & 0x42) && !(script->flags & 0x84)) {
             if (!(*objects)->field_214_21) {
                 (*objects)->sub_80461B4(((FieldManager*)parentProcess)->objects);
             }
         } else if ((script->flags & 0x484) == 0x400) {
-            FieldObject* current = *objects;
+            FieldObject* object = *objects;
 
-            if (current->field_20C_0
-                && (!current->field_214_21
-                    || (current->type == FIELD_OBJECT_TYPE_FMON
-                        && ((FieldMonster*)current)->field_344 != NULL
-                        && ((FieldMonster*)current)->field_344->field_20C_0))
-                && (current->type != FIELD_OBJECT_TYPE_FMON
-                    || (((FieldMonster*)current)->field_33C_0 == 1
-                        && ((FieldMonster*)current)->field_33C_1 == 0))) {
-                current->script.behavior((FieldManager*)parentProcess, current);
+            if (object->field_20C_0
+                && (!object->field_214_21
+                    || (object->type == FIELD_OBJECT_TYPE_FMON
+                        && ((FieldMonster*)object)->field_344 != NULL
+                        && ((FieldMonster*)object)->field_344->field_20C_0))
+                && (object->type != FIELD_OBJECT_TYPE_FMON
+                    || (((FieldMonster*)object)->field_33C_0 == 1
+                        && ((FieldMonster*)object)->field_33C_1 == 0))) {
+                object->script.behavior((FieldManager*)parentProcess, object);
             }
         } else if (script->flags & 0x100) {
             if (!(*objects)->field_214_21) {
@@ -695,7 +728,7 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
 
 // Called by sub_80EC970 before it starts a new script on target: calls a FieldObject method for each
 // of flags 2, 0x40 and 0x20 of the target's script.
-inline void FieldEventScript::sub_80EC970_prepare(FieldObject* target, FieldObjectEvent* targetScript) {
+static inline void sub_80EC970_prepare(FieldObject* target, FieldObjectEvent* targetScript) {
     if (targetScript->flags & 2) {
         target->sub_8046980();
     }
@@ -810,8 +843,6 @@ s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
 // Script command 10: ends the script in slot arguments[0] of MapEventInfo (0 = slot 0, 1 = slot 3,
 // 2 = slot 1, 3 = slot 2; any other value ends this script), and the scripts of the slots and objects
 // that are attached to that slot (parentIndex).
-//! Possible fake match: the s16 mask local in the field-object loop (found with decomp-permuter).
-//! It puts the 0xFFF7 constant first in the loop body, so it's hoisted before the 0xFF one.
 s8 FieldEventScript::sub_80ECCB0(FieldObjectEvent* script, s32* arguments) {
     EventThread* slot = script;
     //! \bug Only set for arguments[0] 0-3: when this script is ended, the loops below compare the
@@ -851,12 +882,11 @@ s8 FieldEventScript::sub_80ECCB0(FieldObjectEvent* script, s32* arguments) {
     count = fieldManager->objectCount;
     FieldObject** objects = fieldManager->objects;
     for (; count > 0; count--, objects++) {
-        FieldObject* object = *objects;
-        s16 mask = ~8;
+        other = &(*objects)->script;
 
-        if (object->script.parentIndex == index) {
-            object->script.parentIndex = 0xFF;
-            object->script.flags &= mask;
+        if (other->parentIndex == index) {
+            other->parentIndex = 0xFF;
+            other->flags &= ~8;
         }
     }
     return true;
@@ -1457,16 +1487,26 @@ s8 FieldEventScript::sub_80EDF90(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
+static inline void sub_80EE07C(FieldObjectEventA8::Points* points, s16 index, s32* arguments) {
+    arguments[2] += points->x[index];
+    arguments[3] += points->y[index];
+    arguments[4] = arguments[4] != 0x8000 ? arguments[4] + points->z[index] : arguments[4];
+}
+
+static inline void sub_80EE0FE(FieldObject* object, FieldObjectEventA8::Points* points, s16 index,
+                               s32* arguments) {
+    points->x[index] = arguments[2];
+    points->y[index] = arguments[3];
+    points->z[index] = arguments[4] != 0x8000 ? arguments[4] : (object->z + object->height) / 256;
+}
+
 // Sets point arguments[1] of the object's script (field_A8.points) to x arguments[2], y arguments[3]
 // and z arguments[4] (0x8000: the object's height, z + height). arguments[0] bit 0: the coordinates are
 // in 16-pixel tiles; arguments[0] >> 1 == 1: they are relative to the previous point (to the object for
 // point 0).
-//! Possible fake match: the (s16) casts on the index (a plain s16 local is zero-extended where it's
-//! set; the original only sign-extends at the uses).
 s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEventA8::Points* points = &object->script.field_A8.points;
     s32 mode;
-    s32 index;
 
     if (arguments[0] & 1) {
         arguments[2] <<= 4;
@@ -1474,13 +1514,9 @@ s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, 
         arguments[4] = arguments[4] != 0x8000 ? arguments[4] << 4 : arguments[4];
     }
     mode = arguments[0] >> 1;
-    index = arguments[1];
     if (mode == 1) {
-        if (index) {
-            arguments[2] += points->x[(s16)(index - 1)];
-            arguments[3] += points->y[(s16)(index - 1)];
-            arguments[4] =
-                arguments[4] != 0x8000 ? arguments[4] + points->z[(s16)(index - 1)] : arguments[4];
+        if (arguments[1]) {
+            sub_80EE07C(points, arguments[1] - 1, arguments);
         } else {
             arguments[2] += object->x / 256;
             arguments[3] += object->y / 256;
@@ -1488,9 +1524,7 @@ s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, 
                                                   : arguments[4];
         }
     }
-    points->x[(s16)index] = arguments[2];
-    points->y[(s16)index] = arguments[3];
-    points->z[(s16)index] = arguments[4] != 0x8000 ? arguments[4] : (object->z + object->height) / 256;
+    sub_80EE0FE(object, points, arguments[1], arguments);
     return TRUE;
 }
 
@@ -2556,8 +2590,8 @@ void EVTS::sub_80EFC08() {
     u16 mask;
 
     for (i = 3, thread = dword_3000FD0->scripts; i > 0; i--, thread++) {
-        if (thread->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
-            thread->flags ^= 0x100;
+        if (thread->flags & 0x100) {
+            sub_80F1E1C(NULL, thread);
         }
         if (thread->flags & 0x10) {
             sub_80EA778(thread);
@@ -2572,17 +2606,17 @@ void EVTS::sub_80EFC08() {
         if (object->script.flags & 0x84) {
             continue;
         }
-        if (object->script.flags & 2 && !object->sub_8047B78()) {
-            object->script.flags ^= 2;
+        if (object->script.flags & 2) {
+            sub_80F1DF8(object, &object->script);
         }
-        if (script->flags & 0x40 && !(*objects)->sub_8047AF4()) {
-            script->flags ^= 0x40;
+        if (script->flags & 0x40) {
+            sub_80F1DD4(*objects, script);
         }
         if (script->flags & 0x20) {
             sub_80EB490(*objects, script);
         }
-        if (script->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
-            script->flags ^= 0x100;
+        if (script->flags & 0x100) {
+            sub_80F1E1C(*objects, script);
         }
         if (script->flags & 0x10) {
             sub_80EA778(script);
@@ -2595,27 +2629,26 @@ void EVTS::sub_80EFC08() {
     for (entry = dword_3000FD0->field_320, mask = dword_3000FD0->field_54A, i = 0; mask != 0;
          mask >>= 1, entry++, i++) {
         if (mask & 1) {
-            //! Possible fake match: the copy of entry.
-            MapEventInfoEntry320* current = entry;
-            FieldObject* object = entry->object;
+            MapEventInfoEntry320& current = *entry;
+            FieldObject* object = current.object;
 
             if (object != NULL && object->type == FIELD_OBJECT_TYPE_FMON
                 && !(((FieldMonster*)object)->field_33C_0
                      && ((FieldMonster*)object)->field_33C_1 == 0)) {
                 continue;
             }
-            if (current->field_8 != 0) {
-                current->field_8--;
+            if (current.field_8 != 0) {
+                current.field_8--;
                 continue;
             }
-            if (off_83BA4BC[current->field_9]((FieldManager*)parentProcess, entry)
-                != current->field_B_0) {
+            if (off_83BA4BC[current.field_9]((FieldManager*)parentProcess, entry)
+                != current.field_B_0) {
                 continue;
             }
             if (object != NULL && (object->script.field_17E_1 || !object->field_20C_0)) {
                 continue;
             }
-            sub_80EB524(object, current->field_A, current->field_4);
+            sub_80EB524(object, current.field_A, current.field_4);
             dword_3000FD0->field_54A &= ~(1 << i);
             object->script.flags &= ~0xC00;
         }
@@ -2816,8 +2849,8 @@ EVTS::~EVTS() {
 void BEVS::sub_80F03C8() {
     EventThread* script = &dword_3000FD0->scripts[3];
 
-    if (script->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
-        script->flags ^= 0x100;
+    if (script->flags & 0x100) {
+        sub_80F1E1C(NULL, script);
     }
 
     if (script->flags & 0x10) {

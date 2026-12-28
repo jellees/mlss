@@ -9,10 +9,8 @@ class FieldManager;
 class FieldObject;
 struct FieldObjectEvent;
 
-// Event script processes of the field. Implemented in src/field_event_script.cpp and
-// asm/field_event_script.s (0x080EB248-0x080F1EE8), whose data holds the vtables of EVTS
-// (_vt.4EVTS.16FieldEventScript, 0x08CDC2F8) and BEVS (_vt.4BEVS.16FieldEventScript, 0x08CDC308).
-// Interface-only, so that no file emits them.
+// Event script processes of the field (0x080EB248-0x080F1EE8). Their vtables are emitted by
+// src/event/field_event_script.cpp, in reverse declaration order.
 #pragma interface
 
 // Common base of EVTS and BEVS, which derive from it virtually: their offset 0 is the pointer to
@@ -24,12 +22,12 @@ class FieldEventScript : public Process, public EventBase {
   public:
     FieldEventScript(u8 priority, char* label) : Process(priority, label) {
     }
+    ~FieldEventScript() {
+    }
     void sub_80EB248();
     void sub_80EB490(FieldObject* object, FieldObjectEvent* script);
     s8 executeNextCommand(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 sub_80EC970(FieldObject* object, FieldObjectEvent* script, s32* arguments, u8 index);
-    void sub_80EC970_prepare(FieldObject* target,
-                             FieldObjectEvent* targetScript); // inline, in the .cpp
     s8 sub_80ECB20(FieldObjectEvent* script, s32* arguments);
     s8 sub_80ECCB0(FieldObjectEvent* script, s32* arguments);
     s8 sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, s32* arguments);
@@ -150,7 +148,22 @@ class FieldEventScript : public Process, public EventBase {
     s8 sub_80F1CF8(FieldObjectEvent* script, s32* arguments);
     bool sub_80EB838(FieldObject* object, FieldObjectEvent* script);
     void sub_80EB524(FieldObject* object, u8 type, int arg);
-    bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script); // inline, in the .cpp
+    // Inline, in the .cpp
+    bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script);
+    void sub_80F1E1C(FieldObject* object, EventThread* script);
+    void sub_80F1DF8(FieldObject* object, EventThread* script);
+    void sub_80F1DD4(FieldObject* object, EventThread* script);
+    void sub_80F1D94(EventThread* script);
+    bool sub_80F1D34(FieldObject* object);
+};
+
+// "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
+class BEVS : virtual public FieldEventScript {
+  public:
+    BEVS(u8 priority, char* label); // 0x080F048C
+    ~BEVS();                        // 0x080F0420
+    virtual void update();          // 0x080EF34C
+    void sub_80F03C8();
 };
 
 // "EVTS": runs the scripts of the field objects. Created by FieldManager's constructor
@@ -174,15 +187,6 @@ class EVTS : virtual public FieldEventScript {
     void sub_80F0218(u8 objectIndex, u8* position);
     void sub_80F028C(u32 script, u8 objectIndex, u16 arg2);
     void sub_80F032C();
-};
-
-// "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
-class BEVS : virtual public FieldEventScript {
-  public:
-    BEVS(u8 priority, char* label); // 0x080F048C
-    ~BEVS();                        // 0x080F0420
-    virtual void update();          // 0x080EF34C
-    void sub_80F03C8();
 };
 
 // A 0x20-byte entry of MapEventInfo::field_2A0, set up by sub_80EE624: a velocity (field_14/18,
