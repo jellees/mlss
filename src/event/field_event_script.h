@@ -70,6 +70,17 @@ class FieldEventScript : public Process, public EventBase {
     void script_enable_flag_2(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 sub_80F04F8(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 sub_80F0540(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F056C(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F05DC(FieldObjectEvent* script, s32* arguments, u32* engineRegisters);
+    s8 sub_80F0618(FieldObjectEvent* script, s32* arguments, u32* engineRegisters);
+    s8 sub_80F0678(FieldObjectEvent* script, s32* arguments, u32* engineRegisters);
+    s8 sub_80F06EC(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F0704(FieldObjectEvent* script);
+    s8 sub_80F0724(FieldObjectEvent* script);
+    s8 sub_80F0744(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F0780(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F0794(FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F0814(FieldObjectEvent* script, s32* arguments);
     bool sub_80EB838(FieldObject* object, FieldObjectEvent* script);
     void sub_80EB524(FieldObject* object, u8 type, int arg);
     bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script); // inline, in the .cpp
@@ -131,7 +142,8 @@ struct MapEventInfoEntry320Part {
     s16 field_6;
     s16 field_8;
     s16 field_A;
-    u8 pad_C[0x4];
+    u8 field_C;
+    u8 pad_D[0x3];
 };
 
 // A 0x2C-byte entry of MapEventInfo::field_320.
@@ -142,6 +154,7 @@ struct MapEventInfoEntry320 {
     u8 field_9;
     u8 field_A;
     u8 field_B_0 : 1;
+    u8 field_B_1 : 1;
     struct MapEventInfoEntry320Part parts[2];
 };
 

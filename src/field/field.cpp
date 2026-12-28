@@ -3285,7 +3285,7 @@ void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other)
         }
     }
 
-    evts->sub_80EF874((s8)(player->field_33C_0 << 1) >> 1, *(u32*)((u8*)other + 0x22C), direction, arg5,
+    evts->sub_80EF874(player->field_33C_0, *(u32*)((u8*)other + 0x22C), direction, arg5,
                       (s8)player->field_344 != 0x10, (s8)player->field_344);
 }
 
@@ -4420,7 +4420,7 @@ void FieldManager::sub_802A740() {
             && (follower->height == 0 || (s8)follower->field_1 != -1)
             && (leader->z + leader->height == follower->z + follower->height
                 || (leader->field_26_4 & follower->field_26_4))) {
-            s8 value = (s8)(leader->field_33C_0 << 1) >> 1;
+            s8 value = leader->field_33C_0;
 
             if (value == (leadingBrother ^ 1) && (s8)(leader->field_33D_0 << 1) >> 1 == value
                 && (s8)leader->field_342 == -1) {
@@ -4547,7 +4547,7 @@ void FieldManager::sub_802B804(FieldPlayerCharacter* player, bool arg2) {
     int count;
     int start;
 
-    if (player != NULL && player->field_33C_0 == 0x7F && player->field_20C_0 && !player->field_214_21
+    if (player != NULL && player->field_33C_0 == -1 && player->field_20C_0 && !player->field_214_21
         && player->field_20C_24) {
         player->field_284 = player->x - (player->field_272 >> 1);
         player->field_288 = player->y + player->field_270;
@@ -4560,7 +4560,7 @@ void FieldManager::sub_802B804(FieldPlayerCharacter* player, bool arg2) {
         }
 
         if (player->collidesWithObjects && !player->isMole) {
-            if (player->field_33C_0 == 0x7F && field_112 != 0) {
+            if (player->field_33C_0 == -1 && field_112 != 0) {
                 others = &objects[field_112];
                 for (count = field_113; count != 0; count--, others++) {
                     FieldObject* other = *others;
@@ -4578,7 +4578,7 @@ void FieldManager::sub_802B804(FieldPlayerCharacter* player, bool arg2) {
                 }
             }
 
-            if (!arg2 && player->field_33C_0 == 0x7F) {
+            if (!arg2 && player->field_33C_0 == -1) {
                 if ((!brothersTogether || player->field_352_7
                      || brothersForm == BROTHERS_FORM_MOLE_LUIGI
                      || brothersForm == BROTHERS_FORM_THUNDER_TICKLE)
@@ -4594,7 +4594,7 @@ void FieldManager::sub_802B804(FieldPlayerCharacter* player, bool arg2) {
                     count = field_10F + field_111 - start + 2;
                     while (count != 0) {
                         if (player->sub_804B028(*others) && !player->field_358_3) {
-                            FieldObject* other = objects[(s8)(player->field_33C_0 << 1) >> 1];
+                            FieldObject* other = objects[player->field_33C_0];
 
                             if ((other->type == FIELD_OBJECT_TYPE_FCHR && player->field_352_0)
                                 || (other->type == FIELD_OBJECT_TYPE_FBRD && player->field_352_1)) {
@@ -4648,7 +4648,7 @@ void FieldManager::sub_802B804(FieldPlayerCharacter* player, bool arg2) {
                     }
                 }
 
-                if (player->field_33C_0 == 0x7F && field_11A != 0) {
+                if (player->field_33C_0 == -1 && field_11A != 0) {
                     FieldObject** group = &objects[field_11A];
                     int groupCount;
 
@@ -5037,7 +5037,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                             player->state = 9;
                         }
                     } else if (hit) {
-                        FieldObject* other = objects[(s8)(player->field_33C_0 << 1) >> 1];
+                        FieldObject* other = objects[player->field_33C_0];
 
                         if (other->type == FIELD_OBJECT_TYPE_FBRL
                             || (other->type == FIELD_OBJECT_TYPE_FRCK
@@ -5059,7 +5059,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                             player->state = 9;
                         }
                     } else if (hit) {
-                        FieldObject* other = objects[(s8)(player->field_33C_0 << 1) >> 1];
+                        FieldObject* other = objects[player->field_33C_0];
 
                         if (other->type == FIELD_OBJECT_TYPE_FBRL
                             || (other->type == FIELD_OBJECT_TYPE_FRCK
@@ -7424,23 +7424,23 @@ void FieldManager::sub_80326F4() {
         return;
     }
     height = (leader->z + leader->height) / 256;
-    other = objects[(s8)(leader->field_33C_0 << 1) >> 1];
+    other = objects[leader->field_33C_0];
     otherHeight = (other->z + other->height) / 256;
     if (height + 8 < otherHeight || height - 8 > otherHeight) {
         return;
     }
     follower->state = leader->state = 39;
     follower->field_350_14 = leader->field_350_14 = 1;
-    target = objects[(s8)(leader->field_33C_0 << 1) >> 1];
+    target = objects[leader->field_33C_0];
     leader->sub_8045A94(1, 0, target->x / 256, target->y / 256, (leader->z + leader->height) / 256, 0);
     field_20A_7 = 1;
     leader->collidesWithObjects = 1;
     leader->field_20C_12 = 0;
     leader->sprite->priority0 = leader->sprite->priority1 =
-        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->priority1;
+        objects[leader->field_33C_0]->sprite->priority1;
     follower->field_20C_12 = 0;
     follower->sprite->priority0 = follower->sprite->priority1 =
-        objects[(s8)(leader->field_33C_0 << 1) >> 1]->sprite->priority0;
+        objects[leader->field_33C_0]->sprite->priority0;
     MusicPlayerStopSfx(0x5D);
     MusicPlayerPlaySfx(0x8E, -1);
 }
@@ -7452,7 +7452,7 @@ void FieldManager::sub_80328B4() {
     if (!(leader->state >= 33 && leader->state <= 36) && leader->state != 44) {
         return;
     }
-    index = (s8)(leader->field_33C_0 << 1) >> 1;
+    index = leader->field_33C_0;
     other = objects[index];
     field_25C = index;
     field_254 = other->z + other->height + 0x6000;
@@ -7649,7 +7649,7 @@ void FieldManager::sub_8032A90() {
             follower->state = leader->state = 35;
             break;
         case 41:
-            if (leader->field_33C_0 == 0x7F) {
+            if (leader->field_33C_0 == -1) {
                 follower->field_20C_12 = 1;
                 leader->field_20C_12 = 1;
             }
@@ -9187,8 +9187,7 @@ void FieldManager::sub_8036F84() {
                     if (leader->field_24_3) {
                         if (stopped) {
                             if (leader->x == leader->previousX && leader->y == leader->previousY) {
-                                if (objects[(s8)(leader->field_33C_0 << 1) >> 1]->type
-                                    == FIELD_OBJECT_TYPE_FRCK) {
+                                if (objects[leader->field_33C_0]->type == FIELD_OBJECT_TYPE_FRCK) {
                                     follower->state = leader->state = 114;
                                 } else {
                                     action = 3;
@@ -10345,7 +10344,7 @@ void FieldManager::sub_803ADA8(bool arg) {
     FieldObject* object;
 
     follower->state = leader->state = 168;
-    object = objects[(s8)(leader->field_33C_0 << 1) >> 1];
+    object = objects[leader->field_33C_0];
     leader->sub_8045A94(1, 0, object->x / 256, object->y / 256, 0, 0x200);
     field_26A_1 = arg;
     field_20B_7 = 1;

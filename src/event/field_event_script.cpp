@@ -621,18 +621,18 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 161:
             return sub_80F087C(this, script, arguments);
         case 163:
-            return sub_80F0814(this, script, arguments);
+            return sub_80F0814(script, arguments);
         case 164:
-            return sub_80F0794(this, script, arguments);
+            return sub_80F0794(script, arguments);
         case 165:
-            return sub_80F0780(this, script, arguments);
+            return sub_80F0780(script, arguments);
         case 78:
         case 166:
             return sub_80EECD0(script, arguments);
         case 167:
-            return sub_80F0744(this, script, arguments);
+            return sub_80F0744(script, arguments);
         case 168:
-            return sub_80F0724(this, script);
+            return sub_80F0724(script);
         case 169:
             return sub_80EEE08(script, arguments);
         case 170:
@@ -648,11 +648,11 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             ((FieldManager*)parentProcess)->sub_803C538(arguments[0]);
             break;
         case 173:
-            return sub_80F0704(this, script);
+            return sub_80F0704(script);
         case 174:
             return sub_80EEECC(script, arguments);
         case 175:
-            return sub_80F06EC(this, script, arguments);
+            return sub_80F06EC(script, arguments);
         case 176:
             BUFFER_REG_BLDALPHA = (arguments[1] << 8) | arguments[0];
             // return instead of break: decides which of cases 162 and 176 keeps the shared tail.
@@ -670,13 +670,13 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 179:
             return sub_80EF0B0(script, arguments, dword_3000FD0->engineRegisters);
         case 180:
-            return sub_80F0678(this, script, arguments, dword_3000FD0->engineRegisters);
+            return sub_80F0678(script, arguments, dword_3000FD0->engineRegisters);
         case 181:
-            return sub_80F0618(this, script, arguments, dword_3000FD0->engineRegisters);
+            return sub_80F0618(script, arguments, dword_3000FD0->engineRegisters);
         case 182:
-            return sub_80F05DC(this, script, arguments, dword_3000FD0->engineRegisters);
+            return sub_80F05DC(script, arguments, dword_3000FD0->engineRegisters);
         case 183:
-            return sub_80F056C(this, script, arguments);
+            return sub_80F056C(script, arguments);
         case 184:
             return sub_80EF220(script, arguments);
         case 185:
@@ -968,14 +968,6 @@ s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, 
 // 1 calls sub_804790C or sub_804794C with a value decoded from arguments[2]; 2 sets the collision
 // flags selected by the mask arguments[2] to arguments[1] (like sub_80ECDA4 type 5, marking a brother);
 // 3 sets field_20C_1 and 4 sets field_270 to arguments[1].
-// https://decomp.me/scratch/TODO
-//! Nonmatching: in case 1, the original does each sign-extending shift pair in place (lsls r1, r1, #28;
-//! asrs r1, r1, #24), this goes through r0. decomp-permuter (~/perm/sub_80ED17C) found nothing in 15
-//! min.
-#ifndef NONMATCHING
-asm_unified(".include "
-            "\"asm/nonmatching/sub_80ED17C__16FieldEventScriptP11FieldObjectP16FieldObjectEventPi.s\"");
-#else
 s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     s32 value = arguments[2];
 
@@ -985,31 +977,40 @@ s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, 
             break;
         case 1:
             if (*arguments++) {
-                s32 speed = *arguments;
-
-                object->sub_804790C(speed & 0x40 ? speed & 0xF : (s8)(speed << 4));
+                if (arguments[0] & 0x40) {
+                    object->sub_804790C(arguments[0] & 0xF);
+                } else {
+                    object->sub_804790C(arguments[0] << 4);
+                }
             } else {
-                s32 speed = *arguments;
-
-                object->sub_804794C(speed & 0x40 ? (speed & 0xF) << 4 : (s8)speed << 8);
+                if (arguments[0] & 0x40) {
+                    object->sub_804794C((arguments[0] & 0xF) << 4);
+                } else {
+                    object->sub_804794C(arguments[0] << 8);
+                }
             }
             break;
         case 2:
             if (object->objectIndex <= 1) {
                 dword_3000FD0->field_55A_6 |= 1 << object->objectIndex;
             }
+
             if ((value >> 4) & 1) {
                 object->blocksBrothers = *arguments;
             }
+
             if ((value >> 3) & 1) {
                 object->collidesWithBrothers = *arguments;
             }
+
             if ((value >> 2) & 1) {
                 object->field_20C_7 = *arguments;
             }
+
             if ((value >> 1) & 1) {
                 object->collidesWithObjects = *arguments;
             }
+
             if (value & 1) {
                 object->blocksObjects = *arguments;
             }
@@ -1021,9 +1022,9 @@ s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, 
             object->field_270 = value;
             break;
     }
+
     return true;
 }
-#endif
 
 // Script command 82: sets a property of the object arguments[0] to arguments[2], chosen by arguments[1]
 // (like sub_80ECDA4).
@@ -1231,65 +1232,41 @@ s8 FieldEventScript::sub_80ED9A4(FieldObject* object, FieldObjectEvent* script, 
 // arguments[1]; the property is chosen by arguments[1] >> 1: 0 spriteActive, 1 the object's script
 // running (flags bit 0), 2 field_24_3 or field_24_7, 3 field_24_11, 4 the object is the leader's or
 // follower's field_33C_0, 5 field_20C_0.
-// https://decomp.me/scratch/TODO
-//! Nonmatching: regalloc. result (36 refs) outranks object in global-alloc, so result takes r3 and
-//! object goes to ip; the original has object in r3 and result in r4, with each case computing its
-//! value in r1 and copying it to r4. Tried result as bool/u8/s8/u16/u32, ternaries, an early
-//! initialization, `(x & 1) == (cond != 0)`, xor forms, a bool flag local and an inline helper.
-//! decomp-permuter (~/perm/sub_80EDAB0) found nothing in 15 min.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80EDAB0__16FieldEventScriptP16FieldObjectEventPi.s\"");
-#else
 s8 FieldEventScript::sub_80EDAB0(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
     FieldObjectEvent* objectScript = &object->script;
-    int result;
+    u8 result;
 
-    switch (*arguments >> 1) {
+    switch (arguments[0] >> 1) {
         case 0:
-            result = (*arguments & 1) == object->spriteActive;
+            result = (arguments[0] & 1) == object->spriteActive;
             break;
         case 1:
-            if (objectScript->flags & 1) {
-                result = *arguments & 1;
-            } else {
-                result = !(*arguments & 1);
-            }
+            result = (objectScript->flags & 1) ? arguments[0] & 1 : !(arguments[0] & 1);
             break;
         case 2:
-            if (object->field_24_3 | object->field_24_7) {
-                result = *arguments & 1;
-            } else {
-                result = !(*arguments & 1);
-            }
+            result = (object->field_24_3 | object->field_24_7) ? arguments[0] & 1 : !(arguments[0] & 1);
             break;
         case 3:
-            if (object->field_24_11) {
-                result = *arguments & 1;
-            } else {
-                result = !(*arguments & 1);
-            }
+            result = object->field_24_11 ? arguments[0] & 1 : !(arguments[0] & 1);
             break;
         case 4:
-            if ((s8)(((FieldManager*)parentProcess)->leader->field_33C_0 << 1) >> 1
-                    == object->objectIndex
-                || (s8)(((FieldManager*)parentProcess)->follower->field_33C_0 << 1) >> 1
-                       == object->objectIndex) {
-                result = *arguments & 1;
-            } else {
-                result = !(*arguments & 1);
-            }
+            result = (((FieldManager*)parentProcess)->leader->field_33C_0 == object->objectIndex
+                      || ((FieldManager*)parentProcess)->follower->field_33C_0 == object->objectIndex)
+                         ? arguments[0] & 1
+                         : !(arguments[0] & 1);
             break;
         case 5:
-            result = (*arguments & 1) == object->field_20C_0;
+            result = (arguments[0] & 1) == object->field_20C_0;
             break;
     }
+
     if (result) {
         script->position = (u8*)arguments[1];
     }
+
     return true;
 }
-#endif
 
 s8 FieldEventScript::sub_80EDBC4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     int centerX;
@@ -1827,17 +1804,8 @@ s8 FieldEventScript::sub_80EE73C(FieldObjectEvent* script, s32* arguments) {
 // Opens a dialogue box (sub_80E5BCC) for object arguments[1] with the text arguments[5]. arguments[2]:
 // the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own width).
 // arguments[3]: flags (bits 0-1 the box style, then the tail and position bits). Unless the flags fix
-// the position, the box goes above or below the speaker depending on where the leader is, and it's
-// kept on the 240x160 screen with the tail (tailX) pointing at the speaker.
-// Not matching (29 lines after register normalization): the leader's objects[] address is formed as
-// (index * 4 + fieldManager)[0x28] instead of fieldManager + 0x28 + index * 4, tailX - width * 8 - 8 is
-// associated differently, two (flags & 0xC0) tests don't copy flags first, and the three x stores at
-// the end aren't merged.
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include "
-            "\"asm/nonmatching/script_cmd_start_dialogue__16FieldEventScriptP16FieldObjectEventPi.s\"");
-#else
+// the position, the box goes above or below the speaker depending on where the leader is, and it's kept
+// on the 240x160 screen with the tail (tailX) pointing at the speaker.
 s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* arguments) {
     FieldObject* speaker = ((FieldManager*)parentProcess)->objects[arguments[1]];
     int x;
@@ -1847,46 +1815,48 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     s16 tailX;
     u8 height;
     u16 flags;
-    u16 width;
-    u8 columns;
-    int tailOffset;
+    u16 columns;
+    u8 width;
+    s16 tailOffset;
 
     ((FieldManager*)parentProcess)->get_fobj_screen_pos(arguments[1], &x, &y);
     tailX = x;
     height = word_83BA4B4[(u8)arguments[2]];
     flags = (arguments[3] & 0x1F) | ((arguments[3] << 1) & 0x3C0) | ((arguments[3] << 2) & 0x800);
     if ((flags & 3) == 2) {
-        if (height < 4) {
+        if (height <= 3) {
             height = 4;
         } else {
             height = (height + 1) & ~1;
         }
     }
-    if (!(flags & 0x300)) {
-        u8 position;
+
+    if ((flags & 0x300) == 0) {
         FieldObject* leader =
-            ((FieldManager*)parentProcess)->objects[((FieldManager*)parentProcess)->leadingBrother];
+            *(((FieldManager*)parentProcess)->objects + ((FieldManager*)parentProcess)->leadingBrother);
+        u8 side;
 
         ((FieldManager*)parentProcess)
             ->get_fobj_screen_pos(((FieldManager*)parentProcess)->leadingBrother, &leaderX, &leaderY);
-        if ((speaker->field_283 >> 1) + 0x50 < y) {
-            position = 2;
+        if ((speaker->field_283 >> 1) + 80 < y) {
+            side = 2;
             if (y - speaker->field_283 + leader->field_283 > leaderY) {
-                position = 0x82;
+                side = 0x82;
                 if (160 - y > (height + 3) * 8) {
-                    position = 1;
+                    side = 1;
                 }
             }
         } else {
-            position = 1;
+            side = 1;
             if (y < leaderY) {
-                position = 0x81;
+                side = 0x81;
                 if (y - speaker->field_283 > (height + 3) * 8) {
-                    position = 2;
+                    side = 2;
                 }
             }
         }
-        if (position & 0x80) {
+
+        if (side & 0x80) {
             int dx = leaderX - x;
 
             if (dx >= 0) {
@@ -1899,103 +1869,105 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
                 tailX += 24;
             }
         }
-        flags |= (position << 8) & 0x300;
-    } else if (flags & 0x40) {
-        s16 offset = flags & 0x80 ? -24 : 24;
 
-        tailX += offset;
+        flags |= (side << 8) & 0x300;
+    } else if (flags & 0x40) {
+        s16 dx = (flags & 0x80) ? -24 : 24;
+
+        tailX += dx;
     }
+
     if ((flags & 0x300) == 0x200) {
         y -= (height + 2) * 8 + speaker->field_283 + 13;
     } else {
-        y = y - 2;
+        y -= 2;
     }
+
     if (y < 0) {
         y = 0;
         if (flags & 0x100) {
             y = 16;
             flags |= 0x40;
         }
-    } else if (y + height * 8 + 20 > 159) {
+    } else if (y + height * 8 + 20 >= 160) {
         y = 144 - height * 8;
         if (flags & 0x200) {
-            y = y - 16;
+            y -= 16;
             flags |= 0x40;
         }
     }
-    width = (arguments[2] >> 8) & 0xFF;
-    if (width == 0) {
-        width = (dword_3000FCC->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
+
+    columns = (arguments[2] >> 8) & 0xFF;
+    if (columns == 0) {
+        columns = (dword_3000FCC->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
     }
+
     if ((flags & 3) == 2) {
-        width = (width + 2) / 3 * 3;
-        if (width & 1) {
+        columns = (columns + 2) / 3 * 3;
+        if (columns & 1) {
             x += 4;
         }
     }
-    columns = width;
-    if (columns == 0) {
-        width = 2;
-        columns = 2;
+
+    width = columns;
+    if (width == 0) {
+        width = columns = 2;
     }
+
     if (x < 0) {
         tailX = 32;
-        flags = (flags & 0xFF7F) | 0x40;
-    } else if (x > 239) {
+        flags = (flags & ~0x80) | 0x40;
+    } else if (x >= 240) {
         tailX = 208;
         flags |= 0xC0;
     }
-    x -= width * 4 + 16;
+
+    x -= columns * 4 + 16;
     if (x + 24 > tailX) {
         x = tailX - 24;
-    } else if (x + width * 8 + 8 < tailX) {
-        x = tailX - width * 8 - 8;
+    } else if (x + columns * 8 + 8 < tailX) {
+        x = tailX - (columns * 8 + 8);
     }
+
     if (tailX < 24) {
-        if ((flags & 0xC0) == 0xC0) {
+        if (flags & 0x80 && flags & 0x40) {
             tailX += 48;
         } else {
             tailX = 24;
         }
+
         x = 0;
-        flags = (flags & 0xFF7F) | 0x40;
-        if (x < tailX - width * 2 - 24) {
-            x = tailX - width * 2 - 24;
+        flags = (flags & ~0x80) | 0x40;
+        if (x < tailX - columns * 2 - 24) {
+            x = tailX - columns * 2 - 24;
         }
-    } else if (tailX > 215) {
-        if ((flags & 0xC0) == 0x40) {
+    } else if (tailX >= 216) {
+        if (!(flags & 0x80) && flags & 0x40) {
             tailX -= 48;
         } else {
             tailX = 200;
         }
-        x = 208 - width * 8;
+
+        x = 208 - columns * 8;
         flags |= 0xC0;
         if (x > tailX - 24) {
             x = tailX - 24;
         }
     }
-    if (x < 0) {
-        if ((flags & 3) == 2) {
-            x = (s16)(tailX % 8);
-        } else {
-            x = 0;
-        }
-    } else if (x + width * 8 + 32 > 240) {
-        int right = 208 - width * 8;
 
-        if ((flags & 3) == 2) {
-            right -= 8;
-            right += (s16)(tailX % 8);
-        }
-        x = right;
+    if (x < 0) {
+        x = (flags & 3) == 2 ? tailX % 8 : 0;
+    } else if (x + columns * 8 + 32 > 240) {
+        x = 208 - columns * 8 + ((flags & 3) == 2 ? tailX % 8 - 8 : 0);
     }
+
     tailOffset = tailX - x;
     flags -= 0x100;
-    dword_3000FCC->sub_80E5BCC(arguments[0], x, y, columns, height, tailOffset, flags, arguments[4],
+    dword_3000FCC->sub_80E5BCC(arguments[0], x, y, width, height, tailOffset, flags, arguments[4],
                                arguments[5]);
+
     return TRUE;
 }
-#endif
 
 // Shows reaction bubble arguments[1] (sub_80E8878) over object arguments[0]. arguments[2] != 0: at the
 // object's screen position, raised by its height (field_283). arguments[3]/[4] are passed through, and
@@ -2031,19 +2003,13 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
 // Separates the brothers (field modes 3-5 retry the command next frame): arguments[0] 0-3 call
 // sub_802E754 with bits 0 and 1, 4 and 7 call sub_802E4C8(0) and (1), 5 and 6 clear brothersTogether
 // and set field_208_3 to arguments[0] - 5.
-// Not matching: cases 5/6 keep the 0x208 offset in r4 (the original rebuilds it for the second store),
-// which costs an extra saved register.
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80EEC18__16FieldEventScriptP16FieldObjectEventPi.s\"");
-#else
 s8 FieldEventScript::sub_80EEC18(FieldObjectEvent* script, s32* arguments) {
-    u8 mode = ((FieldManager*)parentProcess)->fieldMode - FIELD_MODE_REGROUP;
-
-    if (mode <= FIELD_MODE_PUMP_FORM - FIELD_MODE_REGROUP) {
+    if (((FieldManager*)parentProcess)->fieldMode >= FIELD_MODE_REGROUP
+        && ((FieldManager*)parentProcess)->fieldMode <= FIELD_MODE_PUMP_FORM) {
         script->position = script->commandPosition;
         return FALSE;
     }
+
     switch (arguments[0]) {
         case 0:
         case 1:
@@ -2055,17 +2021,17 @@ s8 FieldEventScript::sub_80EEC18(FieldObjectEvent* script, s32* arguments) {
             ((FieldManager*)parentProcess)->sub_802E4C8(0);
             break;
         case 5:
-        case 6:
             ((FieldManager*)parentProcess)->brothersTogether = FALSE;
+        case 6:
             ((FieldManager*)parentProcess)->field_208_3 = arguments[0] - 5;
             break;
         case 7:
             ((FieldManager*)parentProcess)->sub_802E4C8(1);
             break;
     }
+
     return TRUE;
 }
-#endif
 
 // Jumps to arguments[1] if the condition arguments[0] holds:
 // - 0-4: sub_80316FC (0: none, 1: Pump Mario form, 2: jet, 3: bubble, 4: other shot bullet) is not 0,
@@ -2147,15 +2113,11 @@ s8 FieldEventScript::sub_80EECD0(FieldObjectEvent* script, s32* arguments) {
 
 // Sets the flag (0x960 + the record's flag index) of object arguments[1] of room arguments[0] to
 // arguments[2], if its record (20 bytes, from the room's object list) has type 3. Room 0x3FF instead
-// sets (arguments[2] != 0) or clears all object flags (savedFlags[75-138]) at once. Not matching: in
-// the 0x3FF branch arguments and common swap registers (r5/r4), and the original computes the fill
-// destination before loading dword_3001034. https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80EEE08__16FieldEventScriptP16FieldObjectEventPi.s\"");
-#else
+// sets (arguments[2] != 0) or clears all object flags (savedFlags[75-138]) at once.
 s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
     if (arguments[0] != 0x3FF) {
-        u8* header = *(dword_83D6C58 + (stru_83A78D4 + *arguments++)->objectsIndex);
+        RoomHeader* room = &stru_83A78D4[*arguments++];
+        u8* header = *(dword_83D6C58 + room->objectsIndex);
         u8* record = header - ((header[7] << 8) | header[6]) + *arguments++ * 0x14;
 
         if (((record[0x12] >> 3) & 7) == 3) {
@@ -2166,15 +2128,17 @@ s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
                 *arguments);
         }
     } else {
-        CommonEvent* common = CommonEvent::instance;
+        u32* flags = &CommonEvent::instance->savedFlags[0x960 / 32];
 
-        common->savedFlags[0x960 / 32] = arguments[0] = arguments[2] ? -1 : 0;
-        dword_3001034(arguments[0], &common->savedFlags[0x960 / 32 + 1], 0xFC);
-        common->savedFlags[0x960 / 32 + 63] = arguments[0];
+        *flags = arguments[0] = arguments[2] ? -1 : 0;
+        flags++;
+        dword_3001034(arguments[0], flags, 0xFC);
+        flags += 62;
+        *flags = arguments[0];
     }
+
     return TRUE;
 }
-#endif
 
 // Inline setter (int parameter: the argument is loaded as a full word, a plain assignment loads a
 // byte). Probably a FieldPlayerCharacter member; inlined in sub_80EEECC.
@@ -2264,9 +2228,9 @@ s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* 
             FieldPlayerCharacter* leader = ((FieldManager*)parentProcess)->leader;
             FieldPlayerCharacter* follower = ((FieldManager*)parentProcess)->follower;
 
-            if ((s8)(leader->field_33C_0 << 1) >> 1 == arguments[2]) {
+            if (leader->field_33C_0 == arguments[2]) {
                 value = leader->objectIndex;
-            } else if ((s8)(follower->field_33C_0 << 1) >> 1 == arguments[2]) {
+            } else if (follower->field_33C_0 == arguments[2]) {
                 value = follower->objectIndex;
             } else {
                 value = 0xFF;
@@ -2889,6 +2853,176 @@ s8 FieldEventScript::sub_80F04F8(FieldObject* object, FieldObjectEvent* script, 
 s8 FieldEventScript::sub_80F0540(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     if (*arguments++ == 0) {
         dword_3000FD0->field_54A &= ~(1 << *arguments);
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F056C(FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry320* entry = &dword_3000FD0->field_320[*arguments++];
+    s32 flags = *arguments++;
+    MapEventInfoEntry320Part* part = &entry->parts[flags & 1];
+
+    if (flags & 2) {
+        if (*arguments >= ((FieldManager*)parentProcess)->objectCount) {
+            entry->field_B_1 = *arguments & 1;
+            part->field_C = 0xFF;
+        } else {
+            part->field_C = *arguments;
+        }
+    } else {
+        entry->object = *(((FieldManager*)parentProcess)->objects + *arguments);
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F05DC(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    CommonEvent::setVariable(engineRegisters, script->registers,
+                             CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                             ((FieldManager*)parentProcess)->field_11E);
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0618(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    if (arguments[1]) {
+        arguments[2] >>= 4;
+        arguments[3] >>= 4;
+    }
+
+    CommonEvent::setVariable(engineRegisters, script->registers,
+                             CommonEvent::instance->fieldEngineFlags, 0, arguments[0],
+                             (u32)((FieldManager*)parentProcess)
+                                 ->field_304->get_coldef_ptr_by_xz(arguments[2], arguments[3]));
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0678(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    FieldObject* first = ((FieldManager*)parentProcess)->objects[arguments[2]];
+    FieldObject* second = ((FieldManager*)parentProcess)->objects[arguments[3]];
+    u8 value;
+
+    if (arguments[1] == 0) {
+        value = sub_80EA670(first->x, first->y, second->x, second->y);
+    }
+
+    CommonEvent::setVariable(engineRegisters, script->registers,
+                             CommonEvent::instance->fieldEngineFlags, 0, arguments[0], value);
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F06EC(FieldObjectEvent* script, s32* arguments) {
+    if (arguments[0] == 0) {
+        ((FieldManager*)parentProcess)->sub_8029380();
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0704(FieldObjectEvent* script) {
+    if (((FieldManager*)parentProcess)->sub_803C508()) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0724(FieldObjectEvent* script) {
+    if (((FieldManager*)parentProcess)->isBattleTransitionActive()) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0744(FieldObjectEvent* script, s32* arguments) {
+    switch (*arguments++) {
+        case 0:
+            ((FieldManager*)parentProcess)->startBattleTransition(*arguments, false);
+            break;
+        case 1:
+            ((FieldManager*)parentProcess)->sub_80297D8(0);
+            break;
+        case 2:
+            ((FieldManager*)parentProcess)->sub_8029788();
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0780(FieldObjectEvent* script, s32* arguments) {
+    if (arguments[0] != 5) {
+        ((FieldManager*)parentProcess)->sub_803C898(arguments[0]);
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0794(FieldObjectEvent* script, s32* arguments) {
+    switch (arguments[0]) {
+        case 5:
+            ((FieldManager*)parentProcess)->sub_803AC8C();
+            break;
+        case 6:
+            ((FieldManager*)parentProcess)->sub_803AAE4();
+            break;
+        case 7:
+            ((FieldManager*)parentProcess)->sub_803AE38();
+            break;
+        case 8:
+            ((FieldManager*)parentProcess)->sub_803ADA8(true);
+            break;
+        case 9:
+            ((FieldManager*)parentProcess)->sub_802F834();
+            break;
+        case 10:
+            ((FieldManager*)parentProcess)->sub_803C638();
+            break;
+        case 11:
+            ((FieldManager*)parentProcess)->sub_803C424();
+            break;
+        default:
+            ((FieldManager*)parentProcess)->changeBrotherForm(arguments[0], FALSE);
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0814(FieldObjectEvent* script, s32* arguments) {
+    switch ((arguments[0] >> 1) & 0xF) {
+        case 0:
+            switch (arguments[0] & 1) {
+                case 0:
+                    ((FieldManager*)parentProcess)->sub_80326F4();
+                    break;
+                case 1:
+                    if (((FieldManager*)parentProcess)->sub_803C4A0()) {
+                        script->position = script->commandPosition;
+                        return FALSE;
+                    }
+                    break;
+            }
+            break;
+        case 1:
+            switch (arguments[0] & 1) {
+                case 0:
+                    ((FieldManager*)parentProcess)->sub_80328B4();
+                    break;
+                case 1:
+                    if (((FieldManager*)parentProcess)->sub_803C468()) {
+                        script->position = script->commandPosition;
+                        return FALSE;
+                    }
+                    break;
+            }
+            break;
     }
 
     return TRUE;

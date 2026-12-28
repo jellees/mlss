@@ -94,7 +94,7 @@ struct PlayerAction {
 
 class FieldPlayerCharacter : public FieldObject {
   public:
-    u8 field_33C_0 : 7;
+    s8 field_33C_0 : 7; // Object index, -1 for none
     u8 field_33C_7 : 1;
     u16 field_33D_0 : 7; // method5's copy of field_33C_0
     u16 field_33D_7 : 1; // method5's copy of field_33C_7

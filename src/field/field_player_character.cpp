@@ -10,7 +10,7 @@
 
 FieldPlayerCharacter::FieldPlayerCharacter(int roomId, int index) : FieldObject(roomId, index) {
     field_355 = 0;
-    field_33C_0 = 0x7F;
+    field_33C_0 = -1;
     field_33D_0 = 0x7F;
     field_33E = -1;
     field_346 = 14;
@@ -894,7 +894,7 @@ void FieldPlayerCharacter::method11() {
     u8 flags;
 
     FieldObject::method11();
-    field_33C_0 = 0x7F;
+    field_33C_0 = -1;
     field_350_6 = 0;
     field_33C_7 = 0;
     field_350_0 = 0;

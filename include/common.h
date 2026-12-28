@@ -707,17 +707,6 @@ u8 sub_8122E30(u8 type, u8 id, u8 amount);
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
-s8 sub_80F056C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F05DC(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
-s8 sub_80F0618(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
-s8 sub_80F0678(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
-s8 sub_80F06EC(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0704(struct FieldEventScript*, struct FieldObjectEvent*);
-s8 sub_80F0724(struct FieldEventScript*, struct FieldObjectEvent*);
-s8 sub_80F0744(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0780(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0794(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0814(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F087C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F08A0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F08C0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
