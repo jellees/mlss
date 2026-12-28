@@ -3704,20 +3704,14 @@ void sub_8029888(void (*callback)(void), int index) {
     }
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80298B0.s\"");
-#else
 void sub_80298B0(void) {
-    void (**callback)(void) = &dword_3000D80[1];
+    int i;
 
-    do {
-        *callback = NULL;
-        callback--;
-    } while ((int)callback >= (int)dword_3000D80);
+    for (i = 0; i < 2; i++) {
+        dword_3000D80[i] = NULL;
+    }
     runtime_install_interrupt_callback(2, sub_8029910);
 }
-#endif
 
 void sub_8029910(void) {
     int i;

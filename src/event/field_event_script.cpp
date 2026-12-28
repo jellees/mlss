@@ -4,6 +4,7 @@
 #include "sprite.h"
 #include "field/field.h"
 #include "field/field_object.h"
+#include "field/field_block.h"
 #include "field/field_monster.h"
 #include "event/event.h"
 #include "event/text080E9D50.h"
@@ -296,36 +297,36 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 4:
             return sub_80EC970(object, script, arguments, dword_3000FD0->field_548);
         case 5:
-            return sub_80F1CF8(this, script, arguments);
+            return sub_80F1CF8(script, arguments);
         case 6:
-            return sub_80F1C7C(this, object, script, arguments, dword_3000FD0->field_548,
+            return sub_80F1C7C(object, script, arguments, dword_3000FD0->field_548,
                                ((FieldManager*)parentProcess)->objectCount);
         case 7:
-            return sub_80F1C34(this, script, arguments);
+            return sub_80F1C34(script, arguments);
         case 8:
-            return sub_80F1C0C(this, script, arguments);
+            return sub_80F1C0C(script, arguments);
         case 9:
             return sub_80ECB20(script, arguments);
         case 10:
             return sub_80ECCB0(script, arguments);
         case 11:
-            return sub_80F1BA4(this, script, arguments);
+            return sub_80F1BA4(script, arguments);
         case 12:
-            return sub_80F1B14(this, script, arguments, dword_3000FD0->engineRegisters);
+            return sub_80F1B14(script, arguments, dword_3000FD0->engineRegisters);
         case 13:
-            return sub_80F131C(this, object, script, arguments);
+            return sub_80F131C(object, script, arguments);
         case 14:
-            return sub_80F12C8(this, object, script, arguments);
+            return sub_80F12C8(object, script, arguments);
         case 15:
             return sub_80F11D0(object, script, arguments);
         case 16:
-            return sub_80F18C4(this, object, script, arguments);
+            return sub_80F18C4(object, script, arguments);
         case 17:
-            return sub_80F1858(this, object, script, arguments);
+            return sub_80F1858(object, script, arguments);
         case 18:
-            return sub_80F1648(this, script, arguments);
+            return sub_80F1648(script, arguments);
         case 19:
-            return sub_80F15DC(this, script, arguments);
+            return sub_80F15DC(script, arguments);
         case 20:
             return sub_80ED750(script, arguments);
         case 21:
@@ -435,9 +436,9 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 74:
             return sub_80EA854(script, arguments, dword_3000FD0->engineRegisters);
         case 75:
-            return sub_80F1AEC(this, script, arguments);
+            return sub_80F1AEC(script, arguments);
         case 76:
-            return sub_80F1AE4(this, script, arguments);
+            return sub_80F1AE4(script, arguments);
         case 80:
             return sub_80ECDA4(object, script, arguments);
         case 81:
@@ -447,16 +448,16 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 83:
             return sub_80ED4EC(script, arguments);
         case 84:
-            return sub_80F1AA4(this, object, script, arguments);
+            return sub_80F1AA4(object, script, arguments);
         case 88:
-            return sub_80F1A7C(this, object, script, arguments);
+            return sub_80F1A7C(object, script, arguments);
         case 89:
-            return sub_80F1A3C(this, object, script, arguments);
+            return sub_80F1A3C(object, script, arguments);
         case 90:
             object->sub_804173C(arguments[0], arguments[1], arguments[3], arguments[2]);
             break;
         case 91:
-            return sub_80F1A1C(this, object, script, arguments);
+            return sub_80F1A1C(object, script, arguments);
         case 92:
             ((FieldManager*)parentProcess)
                 ->showItemPopOutAbove(((FieldManager*)parentProcess)->objects[arguments[0]],
@@ -478,25 +479,25 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             object->sub_8047364(arguments[0]);
             break;
         case 111:
-            return sub_80F17F4(this, script, arguments);
+            return sub_80F17F4(script, arguments);
         case 112:
             return sub_80ED6A8(script, arguments);
         case 105:
-            return sub_80F1998(this, object, script, arguments);
+            return sub_80F1998(object, script, arguments);
         case 106:
-            return sub_80F1934(this, object, script, arguments);
+            return sub_80F1934(object, script, arguments);
         case 107:
-            return sub_80F1738(this, script, arguments);
+            return sub_80F1738(script, arguments);
         case 108:
-            return sub_80F16C0(this, script, arguments);
+            return sub_80F16C0(script, arguments);
         case 113:
-            return sub_80F17DC(this, script, arguments);
+            return sub_80F17DC(script, arguments);
         case 114:
-            return script_cmd_80F17C4(this, script, arguments);
+            return script_cmd_80F17C4(script, arguments);
         case 115:
-            return sub_80F155C(this, object, script, arguments);
+            return sub_80F155C(object, script, arguments);
         case 116:
-            return sub_80F14D4(this, script, arguments);
+            return sub_80F14D4(script, arguments);
         case 117:
             return sub_80ED7D4(object, script, arguments);
         case 118:
@@ -504,19 +505,19 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 119:
             return sub_80ED90C(script, arguments);
         case 120:
-            return sub_80F14C4(this, object, script, arguments);
+            return sub_80F14C4(object, script, arguments);
         case 121:
-            return sub_80F1490(this, object, script, arguments);
+            return sub_80F1490(object, script, arguments);
         case 122:
-            return sub_80F1478(this, script, arguments);
+            return sub_80F1478(script, arguments);
         case 123:
-            return sub_80F143C(this, script, arguments);
+            return sub_80F143C(script, arguments);
         case 124:
             return sub_80ED9A4(object, script, arguments);
         case 125:
             return sub_80EDAB0(script, arguments);
         case 93:
-            return sub_80F13A4(this, object, script, arguments);
+            return sub_80F13A4(object, script, arguments);
         case 94:
             return sub_80EDBC4(object, script, arguments);
         case 95:
@@ -3512,4 +3513,463 @@ s8 FieldEventScript::sub_80F1230(FieldObject* object, FieldObjectEvent* script, 
     }
 
     return FALSE;
+}
+
+s8 FieldEventScript::sub_80F12C8(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    FieldObject* target = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    if (object->sub_8045A94(1, 0, target->x >> 8, target->y >> 8, target->z >> 8, 0)) {
+        script_enable_flag_2(object, script, NULL);
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F131C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    int x;
+    int y;
+    int z;
+    int mode;
+
+    sub_80EA6D4(arguments, &x, &y, &z);
+    arguments += 3;
+    mode = *arguments++;
+
+    if ((mode & 3) == 1) {
+        if (*arguments & 0x40) {
+            *arguments = (*arguments & 0xF) << 4;
+        } else {
+            *arguments <<= 8;
+        }
+
+        if (*arguments) {
+            object->sub_804794C(*arguments);
+        }
+    }
+
+    object->sub_8045A94(mode & 3, 1, x, y, z, *arguments);
+    script_enable_flag_2(object, script, NULL);
+    return FALSE;
+}
+
+s8 FieldEventScript::sub_80F13A4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    if (arguments[0]) {
+        arguments[2] <<= 4;
+        arguments[3] <<= 4;
+        arguments[4] <<= 4;
+    }
+
+    if (((arguments[1] >> 1) & 3) == 1) {
+        if (arguments[5] & 0x40) {
+            arguments[5] = (arguments[5] & 0xF) << 4;
+        } else {
+            arguments[5] <<= 8;
+        }
+
+        if (arguments[5]) {
+            object->sub_804794C(arguments[5]);
+        }
+    }
+
+    if (object->sub_8045A94((arguments[1] >> 1) & 3, arguments[1] & 1, arguments[2], arguments[3],
+                            arguments[4], arguments[5])) {
+        script_enable_flag_2(object, script, NULL);
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F143C(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
+
+    switch (*arguments) {
+        case 0:
+            object->sub_8047D84(1);
+            break;
+        case 1:
+            object->sub_8047D64();
+            break;
+        case 2:
+            object->sub_8047D44();
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1478(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
+
+    object->sub_8047E50(*arguments);
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1490(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    switch (arguments[0]) {
+        case 0:
+            object->sub_8047D84(1);
+            break;
+        case 1:
+            object->sub_8047D64();
+            break;
+        case 2:
+            object->sub_8047D44();
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F14C4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047E50(arguments[0]);
+    return TRUE;
+}
+
+u8 FieldEventScript::sub_80F14D4(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_8047364(1);
+    object->sub_8047258(arguments[3]);
+    object->sub_8047154(arguments[1], 0);
+
+    if (arguments[3]) {
+        object->field_214_8 = 0;
+    } else {
+        object->field_214_7 = 0;
+    }
+
+    object->script.flags |= 0x200;
+    return sub_80EA60C(&object->script, object->sprite, arguments[3], arguments[2]);
+}
+
+u8 FieldEventScript::sub_80F155C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047364(1);
+    object->sub_8047258(arguments[2]);
+    object->sub_8047154(arguments[0], 0);
+
+    if (arguments[2]) {
+        object->field_214_8 = 0;
+    } else {
+        object->field_214_7 = 0;
+    }
+
+    script->flags |= 0x200;
+    return sub_80EA60C(script, object->sprite, arguments[2], arguments[1]);
+}
+
+s8 FieldEventScript::sub_80F15DC(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_8047364(0);
+    object->sub_8047258(0);
+    object->sub_8047154(arguments[1], arguments[2]);
+    object->field_214_7 = 0;
+    object->sprite->animationEndAction = ANIMATION_END_LOOP;
+    object->sprite->hFlip ^= arguments[3];
+    return TRUE;
+}
+
+u8 FieldEventScript::sub_80F1648(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_8047364(1);
+    object->sub_8047258(arguments[3]);
+    object->sub_8047154(arguments[1], 0);
+
+    if (arguments[3]) {
+        object->field_214_8 = 0;
+    } else {
+        object->field_214_7 = 0;
+    }
+
+    return sub_80EA60C(&object->script, object->sprite, arguments[3], arguments[2]);
+}
+
+s8 FieldEventScript::sub_80F16C0(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_8047364(0);
+    object->sub_8047258(0);
+    object->method18(arguments[1]);
+    object->sub_8047154(arguments[2], arguments[3]);
+    object->sprite->animationEndAction = ANIMATION_END_LOOP;
+    object->sprite->hFlip ^= arguments[4];
+    return TRUE;
+}
+
+u8 FieldEventScript::sub_80F1738(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_8047364(1);
+    object->sub_8047258(0);
+
+    if (arguments[4]) {
+        object->method19(arguments[1]);
+    } else {
+        object->method18(arguments[1]);
+    }
+
+    object->sub_8047154(arguments[2], 0);
+    return sub_80EA60C(&object->script, object->sprite, arguments[4], arguments[3]);
+}
+
+s8 FieldEventScript::script_cmd_80F17C4(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
+
+    object->sub_8047364(*arguments);
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F17DC(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
+
+    object->sub_80473DC();
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F17F4(FieldObjectEvent* script, s32* arguments) {
+    int brother;
+
+    if (arguments[0] != 0xFF) {
+        if (((FieldManager*)parentProcess)->leadingBrother != arguments[0]) {
+            if (((FieldManager*)parentProcess)->brothersTogether) {
+                ((FieldManager*)parentProcess)->sub_802E854(arguments[1]);
+            } else {
+                ((FieldManager*)parentProcess)->sub_802EC64(arguments[1]);
+            }
+        }
+
+        brother = arguments[0];
+        ((FieldManager*)parentProcess)->sub_8029830();
+    } else {
+        brother = 0xFF;
+        ((FieldManager*)parentProcess)->sub_8029804();
+    }
+
+    dword_3000FD0->engineRegisters[30] = brother;
+    return FALSE;
+}
+
+s8 FieldEventScript::sub_80F1858(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047364(0);
+
+    if (arguments[0] == 0xFF) {
+        arguments[0] = object->sprite->animation;
+    }
+
+    object->sub_8047258(0);
+    object->sub_8047154(arguments[0], arguments[1]);
+    object->field_214_7 = 0;
+    object->sprite->hFlip ^= arguments[2];
+    return TRUE;
+}
+
+u8 FieldEventScript::sub_80F18C4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047364(1);
+    object->sub_8047258(arguments[2]);
+    object->sub_8047154(arguments[0], 0);
+
+    if (arguments[2]) {
+        object->field_214_8 = 0;
+    } else {
+        object->field_214_7 = 0;
+    }
+
+    return sub_80EA60C(script, object->sprite, arguments[2], arguments[1]);
+}
+
+s8 FieldEventScript::sub_80F1934(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047364(0);
+    object->sub_8047258(0);
+    object->method18(arguments[0]);
+    object->sub_8047154(arguments[1], arguments[2]);
+    object->sprite->hFlip ^= arguments[3];
+    return TRUE;
+}
+
+u8 FieldEventScript::sub_80F1998(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    object->sub_8047364(1);
+    object->sub_8047258(arguments[3]);
+
+    if (arguments[3]) {
+        object->method19(arguments[0]);
+    } else {
+        object->method18(arguments[0]);
+    }
+
+    object->sub_8047154(arguments[1], 0);
+    return sub_80EA60C(script, object->sprite, arguments[3], arguments[2]);
+}
+
+s8 FieldEventScript::sub_80F1A1C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    switch (arguments[0]) {
+        case 0:
+            ((FieldBlock*)object)->setEmpty();
+            break;
+        case 1:
+            ((FieldBlock*)object)->reset();
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1A3C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    if (*arguments != 0x3F) {
+        object = *(((FieldManager*)parentProcess)->objects + *arguments++);
+    } else {
+        arguments++;
+    }
+
+    object->sprite->hFlip ^= *arguments;
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1A7C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    if (*arguments != 0x3F) {
+        object = *(((FieldManager*)parentProcess)->objects + *arguments++);
+    } else {
+        arguments++;
+    }
+
+    object->sub_80475A0(*arguments);
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1AA4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    if (*arguments++) {
+        object->field_2B6_7 = *arguments;
+    } else {
+        object->field_2B6_6 = *arguments;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1AE4(FieldObjectEvent* script, s32* arguments) {
+    script->position = (u8*)arguments[0];
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1AEC(FieldObjectEvent* script, s32* arguments) {
+    if (dword_3000FD0->field_54C == *arguments++) {
+        script->position = (u8*)*arguments;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1B14(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
+    EventThread* thread;
+
+    switch (arguments[1]) {
+        case 0:
+            thread = &dword_3000FD0->scripts[0];
+            break;
+        case 1:
+            thread = &dword_3000FD0->scripts[3];
+            break;
+        case 2:
+            thread = &dword_3000FD0->scripts[1];
+            break;
+        case 3:
+            thread = &dword_3000FD0->scripts[2];
+            break;
+    }
+
+    CommonEvent::setVariable(engineRegisters, script->registers,
+                             CommonEvent::instance->fieldEngineFlags, NULL, arguments[0],
+                             thread->flags & 1);
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1BA4(FieldObjectEvent* script, s32* arguments) {
+    EventThread* thread;
+
+    switch (*arguments++) {
+        case 0:
+            thread = &dword_3000FD0->scripts[0];
+            break;
+        case 1:
+            thread = &dword_3000FD0->scripts[3];
+            break;
+        case 2:
+            thread = &dword_3000FD0->scripts[1];
+            break;
+        case 3:
+            thread = &dword_3000FD0->scripts[2];
+            break;
+    }
+
+    if (thread->flags & 1) {
+        script->position = (u8*)*arguments;
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1C0C(FieldObjectEvent* script, s32* arguments) {
+    dword_3000FD0->field_55A_0 = arguments[0];
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1C34(FieldObjectEvent* script, s32* arguments) {
+    FieldObject** object = ((FieldManager*)parentProcess)->objects + arguments[0];
+    FieldObjectEvent* target = &(*object)->script;
+
+    if (target->flags & 2) {
+        (*object)->sub_8046980();
+    }
+
+    if (target->flags & 0x40) {
+        (*object)->sub_8046A10();
+    }
+
+    target->flags = 0;
+    target->position = target->endPosition;
+    target->returnPosition = NULL;
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1C7C(FieldObject* object, FieldObjectEvent* script, s32* arguments,
+                                 u8 index, s16 count) {
+    FieldObject** objects = ((FieldManager*)parentProcess)->objects;
+    s16 i;
+
+    if (object != NULL) {
+        index = object->objectIndex + 4;
+    }
+
+    if (arguments[0] == 0) {
+        objects += arguments[1];
+        count = 1;
+    }
+
+    for (i = count; i > 0; i--, objects++) {
+        FieldObjectEvent* target = &(*objects)->script;
+
+        if (target->flags & 1 && target->parentIndex == index) {
+            script->position = script->commandPosition;
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F1CF8(FieldObjectEvent* script, s32* arguments) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[1]);
+
+    switch (arguments[0]) {
+        case 0:
+            object->script.flags |= 4;
+            break;
+        case 1:
+            object->script.flags &= ~4;
+            break;
+    }
+
+    return TRUE;
 }

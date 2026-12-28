@@ -1174,31 +1174,39 @@ u8 sub_8138C8C(FieldManager* fieldManager, FieldObject* object) {
     return 1;
 }
 
-// NONMATCHING: the original rebuilds the field_278 offset with movs/lsls for object->field_278 instead
-// of adding 0x6C to the field_20C address register.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8138E28.s\"");
-#else
 u8 sub_8138E28(FieldManager* fieldManager, FieldObject* object, s32 x, s32 y, s32 z) {
-    FieldObject* luigi = fieldManager->objects[BROTHER_LUIGI];
-    s32 luigiX = luigi->x / 256;
-    s32 luigiY = luigi->y / 256;
-    s32 luigiZ = luigi->z / 256;
-    s16 width = luigi->field_278 >> 8;
-    s16 height = luigi->field_27C >> 8;
+    s32 luigiX = fieldManager->objects[BROTHER_LUIGI]->x / 256;
+    s32 luigiY = fieldManager->objects[BROTHER_LUIGI]->y / 256;
+    s32 luigiZ = fieldManager->objects[BROTHER_LUIGI]->z / 256;
+    s16 width = fieldManager->objects[BROTHER_LUIGI]->field_278 >> 8;
+    s16 height = fieldManager->objects[BROTHER_LUIGI]->field_27C >> 8;
 
     x /= 256;
     y /= 256;
     z /= 256;
-    if (fieldManager->brothersForm == BROTHERS_FORM_MOLE_LUIGI && luigi->field_20C_0 && luigiZ == z
-        && luigiX - (width >> 1) - 2 <= x + (object->field_278 >> 9)
-        && luigiX + (width >> 1) + 2 >= x - (object->field_278 >> 9) && luigiY - height - 2 <= y
-        && luigiY + 2 >= y - object->field_27C) {
-        return 1;
+    if (fieldManager->brothersForm != BROTHERS_FORM_MOLE_LUIGI) {
+        return 0;
     }
-    return 0;
+    if (!fieldManager->objects[BROTHER_LUIGI]->field_20C_0) {
+        return 0;
+    }
+    if (luigiZ != z) {
+        return 0;
+    }
+    if (luigiX - (width >> 1) - 2 > x + (object->field_278 >> 9)) {
+        return 0;
+    }
+    if (luigiX + (width >> 1) + 2 < x - (object->field_278 >> 9)) {
+        return 0;
+    }
+    if (luigiY - height - 2 > y) {
+        return 0;
+    }
+    if (luigiY + 2 < y - object->field_27C) {
+        return 0;
+    }
+    return 1;
 }
-#endif
 
 s32 sub_8138F1C(s32 x, s32 width, s32 height, s32 speed) {
     width /= 8;
