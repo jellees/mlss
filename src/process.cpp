@@ -57,7 +57,7 @@ Process::Process(u8 priority, char* label) {
     for (s32 i = 0; i < 4; i++) {
         this->label[i] = label[i];
     }
-    
+
     gGameState.processCount++;
 }
 

@@ -86,6 +86,7 @@ class EVTS : virtual public FieldEventScript {
     void sub_80EFA14(u16 screenBase, u16 charBase);
     void sub_80EFB18();
     void sub_80EFC08();
+    void sub_80EFE7C();
 };
 
 // "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
@@ -163,7 +164,7 @@ struct MapEventInfo {
     u16 field_55A_9 : 4; // Bit mask of the field_2A0 entries in use (set by sub_80EE624)
     u16 field_55A_13 : 2;
     u8 pad_55C;
-    u8 field_55D; // field_55D-field_55E are set by sub_80EE73C
+    s8 field_55D; // field_55D-field_55E are set by sub_80EE73C
     u16 field_55E_0 : 6;
     u16 field_55E_6 : 7;
     u16 field_55E_13 : 2;

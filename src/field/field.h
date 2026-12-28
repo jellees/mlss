@@ -214,8 +214,8 @@ class FieldManager : public Process {
     u8 field_12D_4 : 1;
     u8 field_12D_5 : 1;
     u8 field_12D_6 : 2;
-    u16 field_12E;
-    u16 field_130;
+    s16 field_12E;
+    s16 field_130;
     u8 pad_132[0x2];
     DigSpot digSpots[16];
     u8 digSpotCount;

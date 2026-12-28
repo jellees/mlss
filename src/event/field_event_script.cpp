@@ -2410,7 +2410,7 @@ void EVTS::update() {
         }
     }
     sub_80EB248();
-    sub_80EFE7C(this);
+    sub_80EFE7C();
     sub_80F0000(this);
     if (dword_3000FCC->field_4->field_1B2) {
         dword_3000FCC->field_4->field_1B2 = dword_3000FCC->sub_80E635C();
@@ -2667,6 +2667,58 @@ void EVTS::sub_80EFC08() {
             sub_80EB524(object, current->field_A, current->field_4);
             dword_3000FD0->field_54A &= ~(1 << i);
             object->script.flags &= ~0xC00;
+        }
+    }
+}
+
+void EVTS::sub_80EFE7C() {
+    s16* offset;
+    s16 value;
+    s16 limit;
+
+    if (dword_3000FD0->field_55E_0 || dword_3000FD0->field_55E_13) {
+        if (dword_3000FD0->field_55E_15) {
+            offset = &((FieldManager*)parentProcess)->field_130;
+        } else {
+            offset = &((FieldManager*)parentProcess)->field_12E;
+        }
+
+        *offset += dword_3000FD0->field_55D;
+
+        if (*offset >= 0) {
+            value = *offset;
+            limit = dword_3000FD0->field_55E_6;
+        } else {
+            value = -*offset;
+            limit = -dword_3000FD0->field_55E_6;
+        }
+
+        if (value >= dword_3000FD0->field_55E_6) {
+            if (dword_3000FD0->field_55E_0 && --dword_3000FD0->field_55E_0 == 0) {
+                dword_3000FD0->field_55E_13 = 1;
+            }
+            *offset = limit;
+            dword_3000FD0->field_55D *= -1;
+        }
+
+        if (dword_3000FD0->field_55E_13 == 1) {
+            limit = dword_3000FD0->field_55D;
+            value = *offset;
+
+            if (value < 0) {
+                value = -value;
+                if (limit < 0) {
+                    limit = -limit;
+                }
+            } else if (limit < 0) {
+                limit = -limit;
+            }
+
+            if (value - limit <= 0) {
+                ((FieldManager*)parentProcess)->field_130 = 0;
+                ((FieldManager*)parentProcess)->field_12E = 0;
+                dword_3000FD0->field_55E_13 = 0;
+            }
         }
     }
 }
