@@ -159,12 +159,6 @@ void FieldObject::sub_804034C() {
     }
 }
 
-// https://decomp.me/scratch/TODO
-// Only constant sharing differs: the original tests spriteStateSaved with its own 1 but shares another
-// 1 for the `& 1` of the copied 1-bit fields, and derives some masks from each other (-7 from -13).
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/createSprite__11FieldObjectPUsT1Pv.s\"");
-#else
 void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
     struct Sprite* sprite;
     struct SpriteInfo* entry;
@@ -252,7 +246,6 @@ void FieldObject::createSprite(u16* arg1, u16* arg2, void* arg3) {
         field_212_5 = 1;
     }
 }
-#endif
 
 //! Possible fake match: field_214_17 is passed as `field_214_17 != 0` here and in createSprite (the
 //! original reads it as `(x >> 1) & 1`); the source probably passed the result of an inline bool

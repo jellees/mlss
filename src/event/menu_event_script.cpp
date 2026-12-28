@@ -321,3 +321,167 @@ bool Tmev::sub_80F9668(EventThread* script) {
 
     return true;
 }
+
+s8 Tmev::executeNextCommand(EventThread* script, s32* arguments) {
+    switch (script->currentOpcode) {
+        case 0:
+            return commandEnd(script);
+        case 1:
+            return commandReturn(script);
+        case 2:
+            return commandCall(script, arguments);
+        case 3:
+            return commandWaitFrames(script, arguments);
+        case 4:
+            return sub_80F9D5C(script, arguments, field_24->field_9A0);
+        case 5:
+            return sub_80FAD2C(script, arguments);
+        case 6:
+            return sub_80FACCC(script, arguments, field_24->field_9A0);
+        case 7:
+            return sub_80FAC5C(script, arguments);
+        case 9:
+            return sub_80FAC30(script, arguments);
+        case 13:
+            return sub_80FA734(script, arguments);
+        case 16:
+            return sub_80FAAA0(script, arguments);
+        case 17:
+            return sub_80FAA34(script, arguments);
+        case 18:
+            return sub_80FA960(script, arguments);
+        case 19:
+            return sub_80FA908(script, arguments);
+        case 20:
+            return sub_80FA8A4(script, arguments);
+        case 21:
+            return sub_80EB11C(field_28, script, arguments);
+        case 23:
+            return sub_80FA2F0(field_28, script, arguments);
+        case 22:
+            return sub_80E9D50(field_28, script, arguments);
+        case 24:
+            return commandWaitForUserInput(field_28, script, arguments);
+        case 25:
+            return sub_80EB09C(field_28, script, arguments);
+        case 26:
+            return sub_80EB05C(field_28, script, arguments);
+        case 31:
+            return sub_80EB048(field_28, arguments);
+        case 35:
+            return sub_80EAFB4(script, arguments);
+        case 36:
+            return sub_80EAF4C(script, arguments);
+        case 37:
+            return commandSoundEffect(script, arguments);
+        case 38:
+            return sub_80EAEE0(script, arguments);
+        case 28:
+            return sub_80EAEBC(field_28, script, arguments);
+        case 29:
+            return sub_80EAE9C(script, arguments);
+        case 30:
+            return sub_80EAE70(script, arguments, field_24->engineRegisters);
+        case 32:
+            return sub_80EAE30(field_20, script, arguments);
+        case 33:
+            return sub_80FA600(script, arguments);
+        case 34:
+            return sub_80EADEC(field_20, script, arguments);
+        case 39:
+            return sub_80EADC4(script, arguments);
+        case 40:
+            return sub_80EAD98(script, arguments);
+        case 41:
+            return sub_80EAD7C(script, arguments);
+        case 42:
+            return sub_80E9E10(script, arguments);
+        case 43:
+            return sub_80EACDC(script, arguments, field_24->engineRegisters);
+        case 44:
+            return sub_80FA6DC(script, arguments);
+        case 47:
+            return sub_80FA6BC(script);
+        case 49:
+            return sub_80E9EE0(script, arguments);
+        case 50:
+            return sub_80EA064(script, arguments);
+        case 51:
+            return sub_80EAC78(script, arguments, field_24->engineRegisters);
+        case 52:
+            return sub_80EA144(script, arguments, field_24->engineRegisters);
+        case 53:
+            return sub_80EA358(script, arguments, field_24->engineRegisters);
+        case 54:
+            return commandCalculate(script, arguments, field_24->engineRegisters, field_24->engineFlags,
+                                    NULL);
+        case 55:
+            return sub_80EAB20(script, arguments);
+        case 57:
+            return sub_80EAA84(script, arguments, field_24->engineRegisters);
+        case 58:
+            return sub_80EAA5C(script, arguments, field_24->engineRegisters);
+        case 59:
+            return sub_80EAA04(script, arguments);
+        case 60:
+            return sub_80EA9B8(script, arguments);
+        case 56:
+            return sub_80EAB00(script, arguments);
+        case 61:
+            return sub_80EA9A8(script, arguments);
+        case 63:
+            return commandConditionalJump(script, arguments);
+        case 65:
+            return sub_80EA968(script, arguments, field_24->engineRegisters);
+        case 66:
+            return sub_80EA940(script, arguments);
+        case 67:
+            return sub_80EA928(script, arguments);
+        case 70:
+            return commandSetCompareValue(script, arguments);
+        case 68:
+            return sub_80EA904(script);
+        case 69:
+            return sub_80EA478(script, arguments);
+        case 71:
+            return commandCompareJump(script, arguments);
+        case 72:
+            return sub_80EA8A4(script, arguments);
+        case 73:
+            return sub_80EA88C(script, arguments);
+        case 74:
+            return sub_80EA854(script, arguments, field_24->engineRegisters);
+        case 77:
+            return sub_80F9E64(script, arguments);
+        case 78:
+            return sub_80F9F2C(script, arguments);
+        case 79:
+            return sub_80FACA4(script, arguments);
+        case 80:
+            return sub_80FA078(script, arguments);
+        case 81:
+            return sub_80FA180(script, arguments);
+        case 82:
+            return sub_80FA220(script, arguments);
+        case 83:
+            return sub_80FAB9C(script, arguments);
+        case 84:
+            return sub_80FAB18(script, arguments);
+        case 85:
+            return sub_80FA104(script, arguments);
+        case 86:
+            return sub_80FA9C4(script, arguments);
+        case 87:
+            return sub_80EAACC(script, arguments);
+        case 88:
+            return sub_80FA818(script, arguments);
+        case 89:
+            return sub_80FA7E4(script);
+        case 90:
+            return sub_80FA7C4(script, arguments);
+        case 91:
+            return sub_80FA7A0(script, arguments);
+    }
+
+    return TRUE;
+}

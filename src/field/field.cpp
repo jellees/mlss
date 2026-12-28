@@ -5861,10 +5861,6 @@ inline void FieldManager::sub_803C6C8(int mask) {
     }
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_802E854__12FieldManageri.s\"");
-#else
 void FieldManager::sub_802E854(int arg) {
     sub_803C6C8(1);
     leader->field_350_14 = 1;
@@ -5899,7 +5895,6 @@ void FieldManager::sub_802E854(int arg) {
     field_208_6 = 1;
     field_209_0 = 1;
 }
-#endif
 
 void FieldManager::sub_802EA70() {
     u16 trailIndex;
@@ -6000,11 +5995,6 @@ u8 FieldManager::checkWarps(FieldPlayerCharacter* player, bool arg2, bool arg3, 
     return false;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_802EF18__12FieldManager.s\"");
-#else
-// Only the stack slots of three spilled values differ.
 void FieldManager::sub_802EF18() {
     int distance;
     int dx;
@@ -6170,7 +6160,6 @@ void FieldManager::sub_802EF18() {
         field_20A_7 = 2;
     }
 }
-#endif
 
 void FieldManager::sub_802F498() {
     if (!field_2B8_4) {
@@ -9355,10 +9344,6 @@ void FieldManager::sub_8036F84() {
     }
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8038140__12FieldManager.s\"");
-#else
 void FieldManager::sub_8038140() {
     sub_802C4D4(1, 1);
     sub_803C6C8(1);
@@ -9382,7 +9367,6 @@ void FieldManager::sub_8038140() {
     brothersForm = BROTHERS_FORM_THUNDER_TICKLE;
     MusicPlayerPlaySfx(0x87, -1);
 }
-#endif
 
 void FieldManager::sub_80382CC() {
     int action;
