@@ -22,7 +22,7 @@ class LoadMenu : public Process {
     struct SaveData* save;
     u8 field_4C[4];
     struct KeyInput* input;
-    void* field_54;
+    u16* field_54;
     void* field_58;
     void* field_5C;
     struct struc_80E94AC* field_60;

@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "event/event.h"
+#include "event/menu_event_script.h"
 #include "event/message_window.h"
 #include "menu/menu.h"
 #include "asm_processes.h"
@@ -170,7 +171,7 @@ void Menu::update() {
     switch (state) {
         case 0: {
             dword_3001034(0, (void*)VRAM, 0x10000);
-            field_220 = new (1, "MMSB", 1) u8[0x800];
+            field_220 = new (1, "MMSB", 1) u16[0x400];
             field_144 = new (1, "MRST", 1) u16[160];
             dword_3000FE8 = dword_3000FE4 = field_144;
             for (int i = 0; i < 160; i++) {
@@ -424,7 +425,7 @@ void Menu::update() {
             tmev->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
             field_15C =
-                sub_80F92DC(tmev, 0, 0xF, (void*)(VRAM + 0x8000), 0x4B00, field_220, 0, 0x7000, 0xF, 0);
+                tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00, field_220, 0, 0x7000, 0xF, 0);
             field_152 = 3;
             sub_811EE20();
             if (!CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x225)
@@ -2936,7 +2937,7 @@ void Menu::sub_811E7E4() {
     BUFFER_REG_DISPCNT = field_17E;
 }
 
-#define TMEV_BASE (*(u32*)(tmev->field_28->field_4 + 0x194))
+#define TMEV_BASE (tmev->field_28->field_4->field_194)
 
 // Inlined in sub_811EE20 (badge name y on the equipment page).
 static inline int sub_81208CC(u8 b) {

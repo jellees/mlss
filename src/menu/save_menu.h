@@ -70,7 +70,7 @@ class SaveMenu : public Process {
     vu16 field_BE;
     u16 field_C0[3];
     u8 padC6[2];
-    void* field_C8;
+    u16* field_C8;
     struct struc_15 field_CC;
     struct struc_15 field_E0;
     struct struc_15 field_F4;

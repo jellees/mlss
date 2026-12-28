@@ -387,11 +387,6 @@ struct LoadMenuEntry {
     u8 pad19[3];
 };
 
-struct TmevData {
-    u8 pad0[4];
-    u8* field_4;
-};
-
 struct struc_3000FF4_0 {
     u8 pad0[0x4];
     u32 field_4 : 24; // Experience? (sub_811DE10 shows the table dLevelUps's value minus it)
@@ -662,7 +657,6 @@ void sub_80E8D74(void);
 void sub_80E8D90(void);
 void sub_80E8DC0(void);
 void* sub_80FB080(void*, u8, char*);
-struct struc_80E94AC* sub_80F92DC(void*, int, int, void*, int, void*, int, int, int, int);
 void sub_8083860(void*, u8, u16, u16, char*, u8);
 void sub_8083934(void*, u8, u16, u16, int, u8, int, int);
 char* getLocationName(u16 nameIndex);

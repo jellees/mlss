@@ -7,6 +7,7 @@
 #include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
+#include "event/menu_event_script.h"
 #include "event/message_window.h"
 #include "menu/menu.h"
 #include "assets/localization/menu_text.h"
@@ -175,7 +176,7 @@ void SaveMenu::update() {
             this->field_65 = 0;
             this->field_66 = 4;
             this->field_A4 = 0;
-            this->field_C8 = operator new[](0x800, 1, "MMSB", 1);
+            this->field_C8 = new (1, "MMSB", 1) u16[0x400];
             this->field_AA[0] = 0x2E;
             this->field_AA[1] = 0x3B;
             for (n = 0; get_text(texts, 0)[n] != 0 || get_text(texts, 0)[n - 1] == 0xFF; n++) {
@@ -219,8 +220,8 @@ void SaveMenu::update() {
             this->tmev = (struct Tmev*)sub_80FB080(operator new(0x2C, 0, "TSEV", 0), 7, "TSEV");
             this->tmev->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
-            this->field_6C = sub_80F92DC(this->tmev, 0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
-                                         this->field_C8, 0, 0x7000, 0xF, 1);
+            this->field_6C = this->tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
+                                                     this->field_C8, 0, 0x7000, 0xF, 1);
             this->field_67 = 3;
             sub_8129C98();
             this->state = 6;
@@ -946,7 +947,7 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
     return oam;
 }
 
-#define SAVE_TMEV_BASE(menu) (*(u32*)((menu)->tmev->field_28->field_4 + 0x194))
+#define SAVE_TMEV_BASE(menu) ((menu)->tmev->field_28->field_4->field_194)
 
 #define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 

@@ -77,6 +77,7 @@ SECTIONS
         src/event/text080E9D50.o(.text);
         src/event/field_event_script.o(.text);
         asm/event/battle_ai.o(.text);
+        src/event/menu_event_script.o(.text);
         asm/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
         asm/menu/text08116A2C.o(.text);
@@ -163,6 +164,7 @@ SECTIONS
         src/event/field_event_script.o(.rodata);
         asm/event/battle_ai.o(.rodata);
         asm/event/menu_event_script.o(.rodata);
+        src/event/menu_event_script.o(.rodata);
         asm/rodata082001F8.o(.rodata);
         asm/menu/text08116A2C.o(.rodata);
         src/menu/menu.o(.rodata);

@@ -8,6 +8,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "game_mode.h"
+#include "event/menu_event_script.h"
 #include "event/message_window.h"
 #include "menu/menu.h"
 #include "assets/localization/menu_text.h"
@@ -100,7 +101,7 @@ void LoadMenu::update() {
             this->field_F2 = 0;
             this->field_F1 = this->save->field_6;
             sub_812791C();
-            this->field_54 = operator new[](0x800, 1, "MMSB", 1);
+            this->field_54 = new (1, "MMSB", 1) u16[0x400];
             this->state = 1;
             break;
 
@@ -214,8 +215,8 @@ void LoadMenu::update() {
             this->field_160 = (struct Tmev*)sub_80FB080(operator new(0x2C, 0, "TMEV", 0), 7, "TMEV");
             this->field_160->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x20);
-            this->field_60 = sub_80F92DC(this->field_160, 0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
-                                         this->field_54, 0, 0x7000, 0xF, 1);
+            this->field_60 = this->field_160->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
+                                                          this->field_54, 0, 0x7000, 0xF, 1);
             this->field_EE = 3;
             sub_8127238();
             this->field_F2 = 0;
@@ -442,7 +443,7 @@ void LoadMenu::update() {
             }
             dword_3001034(0, this->field_58, 0xF20);
             this->field_60->sub_80E9384((int)this->field_58
-                                        - *(u32*)(this->field_160->field_28->field_4 + 0x194));
+                                        - this->field_160->field_28->field_4->field_194);
             dword_3001034(0, this->field_54, 0x800);
             *(u16*)0x2000080 = 0;
             gGameState.field_2 = 1;
@@ -868,7 +869,7 @@ u16* LoadMenu::sub_81270E4(u16* oam) {
     return oam;
 }
 
-#define TMEV_BASE(menu) (*(u32*)((menu)->field_160->field_28->field_4 + 0x194))
+#define TMEV_BASE(menu) ((menu)->field_160->field_28->field_4->field_194)
 
 void LoadMenu::sub_8127238() {
     struct MenuText* texts;

@@ -272,40 +272,34 @@ void sub_8136FB4(FieldManager* fieldManager, FieldObject* object) {
     }
 }
 
-// Only register allocation differs: direction and work swap r4/r5 (direction has a much higher
-// allocation priority here, because it's dead inside the direction > 3 block).
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_81370C4.s\"");
-#else
 void sub_81370C4(FieldObject* object, u16 direction) {
     FieldObjectEvent* script = &object->script;
     FieldObjectEventA8* work = &script->field_A8;
     s32 x = object->x / 256;
     s32 y = object->y / 256;
     s16 distance = work->values_81370C4.field_30[sub_81368C4(2)];
-    u16 index;
 
     if (direction > 3) {
         s32 directions[4];
         s16 margin = (work->values_81370C4.field_36 & 1) * distance;
-        u16 count = 0;
 
+        direction = 0;
         if (y - margin > work->values_81370C4.field_38) {
-            directions[count++] = 0;
+            directions[direction++] = 0;
         }
         if (y + margin < work->values_81370C4.field_3A) {
-            directions[count++] = 1;
+            directions[direction++] = 1;
         }
         if (x - margin > work->values_81370C4.field_3C) {
-            directions[count++] = 2;
+            directions[direction++] = 2;
         }
         if (x + margin < work->values_81370C4.field_3E) {
-            directions[count++] = 3;
+            directions[direction++] = 3;
         }
-        if (count == 0) {
+        if (direction == 0) {
             return;
         }
-        direction = directions[sub_81368C4(count)];
+        direction = directions[sub_81368C4(direction)];
     }
     x *= direction >> 1;
     if (direction >> 1) {
@@ -341,14 +335,13 @@ void sub_81370C4(FieldObject* object, u16 direction) {
             }
             break;
     }
-    object->sprite->speed = object->field_239 = work->parameters.field_8[index = sub_81368C4(4)];
-    object->field_23E = work->parameters.field_0[index];
-    script->field_178 = index;
+    object->sprite->speed = object->field_239 = work->parameters.field_8[direction = sub_81368C4(4)];
+    object->field_23E = work->parameters.field_0[direction];
+    script->field_178 = direction;
     script->field_160 = x;
     script->field_162 = y;
     script->field_164 = 0;
 }
-#endif
 
 void sub_813729C(FieldObject* object) {
     FieldObjectEventA8* work = &object->script.field_A8;
@@ -431,46 +424,38 @@ void sub_8137440(FieldObject* object) {
     }
 }
 
-// Only register allocation differs: distance and count swap r4/r5, and distance is loaded before the
-// field_36 flag instead of after it.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8137550.s\"");
-#else
 void sub_8137550(FieldObject* object, FieldObject* other) {
     FieldObjectEvent* script = &object->script;
     FieldObjectEventA8* work = &script->field_A8;
     s32 x = object->x / 256;
     s32 y = object->y / 256;
-    s32 otherY = other->y;
-    s16 minY = otherY / 256 - work->values_81370C4.field_38;
-    s16 maxY = otherY / 256 + work->values_81370C4.field_3A;
-    s32 otherX = other->x;
-    s16 minX = otherX / 256 - work->values_81370C4.field_3C;
-    s16 maxX = otherX / 256 + work->values_81370C4.field_3E;
-    int distance;
+    s16 minY = other->y / 256 - work->values_81370C4.field_38;
+    s16 maxY = work->values_81370C4.field_3A + other->y / 256;
+    s16 minX = other->x / 256 - work->values_81370C4.field_3C;
+    s16 maxX = work->values_81370C4.field_3E + other->x / 256;
+    s16 distance = object->script.field_A8.values_81370C4.field_30[sub_81368C4(2)];
+    s32 margin = (object->script.field_A8.values_81370C4.field_36 & 1) * distance;
     s32 directions[4];
-    s16 margin = (distance = work->values_81370C4.field_30[sub_81368C4(2)])
-                 * (work->values_81370C4.field_36 & 1);
-    u16 count = 0;
-    u16 direction;
-    u16 index;
+    u16 direction = 0;
+    u32 rolled;
+    Sprite* sprite;
 
-    if (y - margin > minY) {
-        directions[count++] = 0;
+    if (y - (s16)margin > minY) {
+        directions[direction++] = 0;
     }
-    if (y + margin < maxY) {
-        directions[count++] = 1;
+    if (y + (s16)margin < maxY) {
+        directions[direction++] = 1;
     }
-    if (x - margin > minX) {
-        directions[count++] = 2;
+    if (x - (s16)margin > minX) {
+        directions[direction++] = 2;
     }
-    if (x + margin < maxX) {
-        directions[count++] = 3;
+    if (x + (s16)margin < maxX) {
+        directions[direction++] = 3;
     }
-    if (count == 0) {
+    if (direction == 0) {
         return;
     }
-    direction = directions[sub_81368C4(count)];
+    direction = directions[sub_81368C4(direction)];
     x *= direction >> 1;
     if (direction >> 1) {
         y = 0;
@@ -505,53 +490,53 @@ void sub_8137550(FieldObject* object, FieldObject* other) {
             }
             break;
     }
-    object->sprite->speed = object->field_239 = work->parameters.field_8[index = sub_81368C4(4)];
-    object->field_23E = work->parameters.field_0[index];
-    script->field_178 = index;
+    rolled = sub_81368C4(4);
+    sprite = object->sprite;
+    direction = rolled;
+    sprite->speed = object->field_239 = work->parameters.field_8[direction];
+    object->field_23E = work->parameters.field_0[direction];
+    script->field_178 = direction;
     script->field_160 = x;
     script->field_162 = y;
     script->field_164 = 0;
 }
-#endif
 
-// NONMATCHING: the original masks the angle with 0xFF again at the table lookups and keeps a second
-// copy of distance for the second multiply, which changes the register allocation of that part.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_813774C.s\"");
-#else
 void sub_813774C(FieldObject* object, FieldObject* other) {
     FieldObjectEvent* script = &object->script;
-    FieldObjectEventA8* work = &script->field_A8;
-    s16* weights = work->values_813774C.field_46;
-    s16* weight;
-    s16 i;
-    int total;
-    u8 angle;
-    int distance;
+    FieldObjectEventA8* work = &object->script.field_A8;
+    s16* weights = object->script.field_A8.values_813774C.field_46;
+    s16* weight = weights;
+    s16 i = 8;
+    int value = 0;
+    int current;
+    int distanceX;
+    int distanceY;
+    int speed;
     s16 index;
 
-    weight = weights;
-    i = 8;
-    total = 0;
-    for (; i > 0; i--) {
-        total += *weight++;
-    }
+    do {
+        value += *weight++;
+    } while (--i > 0);
     i = 0;
-    total = sub_81368C4(total);
-    while (total > *weights) {
-        total -= *weights++;
+    value = sub_81368C4(value);
+    current = *weights;
+    while (value > current) {
+        value -= current;
+        weights++;
         i++;
+        current = *weights;
     }
-    angle = i * 32 - 0x40 + other->angle + sub_81368C4(0x20) - 0x10;
-    distance = work->values_80EE26C.field_3E[sub_81368C4(4)] << 4;
-    script->field_160 = other->x / 256 + word_8198584[angle] * distance / 0x4000;
-    script->field_162 = other->y / 256 + word_8198504[angle] * distance / 0x4000;
+    value = (u8)(i * 32 - 0x40 + other->angle + sub_81368C4(0x20) - 0x10);
+    distanceX = work->values_80EE26C.field_3E[sub_81368C4(4)] << 4;
+    distanceY = distanceX;
+    script->field_160 = other->x / 256 + word_8198584[value & 0xFF] * distanceX / 0x4000;
+    script->field_162 = other->y / 256 + word_8198504[value & 0xFF] * distanceY / 0x4000;
     script->field_164 = object->z / 256;
-    script->field_178 = index = sub_81368C4(4);
+    index = script->field_178 = sub_81368C4(4);
     object->sprite->speed = object->field_239 = work->parameters.field_8[index];
-    object->field_23E = work->parameters.field_0[index] * 16;
+    speed = (s16)work->parameters.field_0[index];
+    object->field_23E = speed << 4;
 }
-#endif
 
 void sub_81378CC(FieldObject* object, u8 relative, s32 x, s32 y) {
     FieldObjectEvent* script = &object->script;

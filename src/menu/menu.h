@@ -201,7 +201,7 @@ class Menu : public Process {
     u8 pad1D6[0xA];
     void* field_1E0[11]; // "MSCR", tilemaps
     u8 pad20C[0x14];
-    void* field_220; // "MMSB"
+    u16* field_220; // "MMSB"
     u8 pad224[0x28];
     u8* field_24C;
     u8* field_250;
