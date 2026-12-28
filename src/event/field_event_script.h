@@ -265,4 +265,12 @@ struct MapEventInfo {
     u16 field_55E_15 : 1;
 };
 
+// Script command tables, indexed by engine (0 field, 1 battle, 2 menu).
+extern u8* off_83B9704[];  // CommonEvent::hasResultVariable
+extern u8* off_83B98C4[];  // CommonEvent::argumentCount
+extern u8* off_83B9D00[];  // CommonEvent::argumentSizes
+extern u8* off_83BA13C[];  // CommonEvent::argumentSigns
+extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
+extern u16 word_83BA4B4[]; // Text window heights
+
 #endif

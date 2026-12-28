@@ -18,7 +18,204 @@
 struc_3000FC8* dword_3000FC8;
 struc_3000FCC* dword_3000FCC;
 MapEventInfo* dword_3000FD0;
-BEVS* dword_3000FD4; // Set by BEVS's constructor
+BEVS* dword_3000FD4;
+
+u8 byte_83B9550[] ALIGNED(4) = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+                                 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0 };
+
+u8 byte_83B9610[] ALIGNED(4) = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+                                 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+u8 byte_83B96A8[] ALIGNED(4) = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+                                 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+                                 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+u8* off_83B9704[] = { byte_83B9550, byte_83B9610, byte_83B96A8 };
+
+u8 byte_83B9710[] ALIGNED(4) = { 0, 0, 2, 1, 3, 2, 2, 1, 1, 2, 1, 2, 1, 5, 1, 1, 3, 3, 4, 4, 3, 8, 6, 6,
+                                 1, 1, 2, 4, 2, 2, 0, 1, 1, 6, 1, 3, 4, 2, 3, 3, 1, 2, 1, 1, 2, 4, 7, 0,
+                                 1, 4, 3, 2, 4, 1, 3, 2, 1, 1, 0, 4, 4, 1, 3, 5, 3, 1, 4, 1, 0, 4, 1, 3,
+                                 1, 4, 1, 2, 1, 5, 2, 0, 2, 3, 3, 3, 2, 2, 0, 2, 2, 2, 4, 1, 4, 6, 6, 5,
+                                 7, 4, 2, 2, 3, 2, 3, 3, 1, 4, 4, 5, 5, 0, 1, 2, 2, 1, 2, 3, 4, 4, 5, 6,
+                                 1, 1, 2, 2, 2, 3, 5, 5, 3, 9, 3, 6, 5, 1, 3, 8, 8, 5, 5, 3, 2, 5, 0, 1,
+                                 1, 1, 2, 4, 0, 0, 2, 1, 7, 1, 1, 2, 0, 1, 2, 1, 1, 0, 1, 1, 1, 1, 2, 2,
+                                 0, 3, 2, 1, 1, 0, 3, 1, 2, 2, 1, 2, 3, 3, 0, 3, 6, 8, 6, 2, 3, 1 };
+
+u8 byte_83B97D0[] ALIGNED(4) = { 0, 0, 2, 1, 3, 2, 2, 1, 1, 2, 1, 2, 1, 5, 1, 1, 3, 3, 4, 4, 3, 8,
+                                 6, 6, 1, 1, 2, 4, 2, 2, 0, 1, 1, 6, 1, 3, 4, 2, 3, 3, 1, 2, 1, 1,
+                                 2, 4, 7, 0, 1, 4, 3, 2, 4, 1, 3, 2, 1, 1, 0, 4, 4, 1, 3, 5, 3, 1,
+                                 4, 1, 0, 4, 1, 3, 1, 4, 1, 2, 1, 1, 3, 4, 1, 1, 2, 2, 3, 2, 6, 4,
+                                 4, 2, 2, 3, 4, 4, 5, 5, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 3, 3, 1, 2,
+                                 2, 1, 0, 7, 8, 1, 1, 3, 4, 2, 3, 2, 1, 2, 1, 5, 2, 3, 2, 3, 2, 2,
+                                 3, 4, 3, 0, 2, 1, 4, 5, 1, 1, 4, 0, 0, 4, 4, 1, 1, 1 };
+
+u8 byte_83B9868[] ALIGNED(4) = { 0, 0, 2, 1, 3, 2, 2, 1, 1, 2, 1, 2, 1, 5, 1, 1, 3, 3, 4, 4, 3, 8, 6,
+                                 6, 1, 1, 2, 4, 2, 2, 0, 1, 1, 6, 1, 3, 4, 2, 3, 3, 1, 2, 1, 1, 2, 4,
+                                 7, 0, 1, 4, 3, 2, 4, 1, 3, 2, 1, 1, 0, 4, 4, 1, 3, 5, 3, 1, 4, 1, 0,
+                                 4, 1, 3, 1, 4, 1, 2, 1, 1, 2, 2, 3, 5, 3, 4, 4, 5, 5, 1, 1, 0, 0, 1 };
+
+u8* off_83B98C4[] = { byte_83B9710, byte_83B97D0, byte_83B9868 };
+
+u8 byte_83B98D0[] ALIGNED(4) = {
+    2,   255, 11,  3,  6,   255, 1,  6,   1,   6,   6,   1,   2,   255, 2,   2,   255, 2,   6,  16,
+    1,   3,   16,  8,  8,   8,   1,  3,   8,   8,   1,   6,   8,   1,   3,   6,   8,   8,   1,  6,
+    8,   1,   3,   10, 10,  16,  8,  10,  3,   128, 3,   8,   16,  4,   3,   128, 3,   8,   16, 10,
+    3,   128, 5,   5,  1,   5,   3,  16,  16,  16,  3,   255, 4,   255, 7,   6,   6,   3,   1,  16,
+    16,  8,   6,   3,  6,   7,   3,  6,   7,   8,   3,   9,   3,   9,   8,   7,   7,   7,   6,  8,
+    8,   2,   2,   4,  8,   2,   8,  16,  16,  1,   8,   5,   5,   5,   16,  16,  6,   2,   4,  1,
+    16,  4,   1,   16, 1,   4,   3,  12,  1,   10,  12,  4,   32,  32,  2,   10,  6,   1,   2,  2,
+    16,  255, 2,   2,  16,  255, 10, 1,   8,   255, 4,   32,  32,  1,   255, 3,   16,  255, 32, 2,
+    255, 255, 255, 15, 5,   5,   16, 255, 15,  5,   16,  255, 5,   5,   16,  16,  2,   5,   6,  255,
+    255, 6,   8,   8,  8,   1,   3,  255, 5,   2,   4,   2,   16,  6,   4,   1,   4,   7,   16, 1,
+    1,   2,   2,   16, 6,   6,   6,  6,   6,   1,   8,   8,   8,   2,   6,   6,   6,   9,   1,  3,
+    16,  16,  16,  16, 5,   2,   16, 16,  16,  16,  3,   2,   16,  16,  16,  1,   16,  16,  16, 2,
+    1,   1,   6,   8,  8,   8,   2,  16,  1,   255, 6,   1,   255, 2,   7,   6,   16,  16,  4,  16,
+    16,  6,   8,   8,  1,   3,   8,  8,   8,   1,   6,   8,   8,   1,   3,   6,   8,   8,   8,  1,
+    5,   8,   1,   8,  1,   6,   6,  5,   8,   1,   3,   6,   8,   1,   3,   8,   8,   1,   3,  6,
+    8,   8,   1,   3,  6,   8,   8,  8,   4,   1,   16,  2,   6,   16,  6,   2,   10,  1,   6,  5,
+    255, 2,   16,  16, 16,  16,  2,  6,   16,  16,  16,  2,   8,   8,   1,   16,  16,  16,  16, 16,
+    16,  16,  16,  1,  3,   10,  1,  4,   16,  16,  16,  16,  1,   4,   16,  16,  10,  7,   7,  254,
+    254, 10,  2,   6,  10,  10,  10, 7,   254, 10,  2,   6,   12,  11,  11,  7,   254, 1,   3,  16,
+    16,  8,   3,   6,  12,  12,  8,  5,   5,   5,   1,   8,   2,   3,   16,  16,  8,   6,   6,  8,
+    8,   1,   1,   7,  8,   6,   6,  1,   6,   32,  6,   6,   16,  7,   3,   6,   5,   6,   4,  4,
+    3,   2,   255, 1,  6,   2,   5,  6,   6,   4,   255, 4,   6,   10,  6,   1,   6,   3,   3,  3,
+    6,   4,   1,   4,  6,   6,   6,  6,   6,   4,   6,   2,   6,   6,   1,   16,  16,  4,   2,  6,
+    4,   2,   16,  16, 16,  16,  4,  2,   16,  16,  16,  16,  16,  16,  4,   6,   3,   1,   8,  255,
+    2,   6,   6,   1,  255, 14
+};
+
+u8 byte_83B9AB8[] ALIGNED(4) = {
+    2,  255, 11,  3,   6,  255, 1,  6,   1,   6,  6,   1,   2,   255, 2,   2,   255, 2,  6,  16,  1,
+    3,  16,  8,   8,   8,  1,   3,  8,   8,   1,  6,   8,   1,   3,   6,   8,   8,   1,  6,  8,   1,
+    3,  10,  10,  16,  8,  10,  3,  128, 3,   8,  16,  4,   3,   128, 3,   8,   16,  10, 3,  128, 5,
+    5,  1,   5,   3,   16, 16,  16, 3,   255, 4,  255, 7,   6,   6,   3,   1,   16,  16, 8,  6,   3,
+    6,  7,   3,   6,   7,  8,   3,  9,   3,   9,  8,   7,   7,   7,   6,   8,   8,   2,  2,  4,   8,
+    2,  8,   16,  16,  1,  8,   5,  5,   5,   16, 16,  6,   2,   4,   1,   16,  4,   1,  16, 1,   4,
+    3,  12,  1,   10,  12, 4,   32, 32,  2,   10, 6,   1,   2,   2,   16,  255, 2,   2,  16, 255, 10,
+    1,  8,   255, 4,   32, 32,  1,  255, 3,   16, 255, 32,  2,   255, 255, 255, 15,  5,  5,  16,  255,
+    15, 5,   16,  255, 5,  5,   16, 16,  2,   5,  6,   255, 255, 1,   4,   1,   255, 6,  4,  1,   255,
+    4,  4,   3,   8,   4,  6,   6,  2,   8,   6,  16,  1,   3,   16,  16,  16,  16,  2,  16, 16,  16,
+    6,  16,  16,  16,  16, 16,  1,  255, 6,   1,  255, 16,  8,   1,   3,   16,  8,   8,  1,  6,   16,
+    8,  1,   3,   6,   16, 8,   8,  1,   3,   3,  6,   4,   4,   32,  6,   6,   4,   6,  6,  4,   4,
+    16, 4,   16,  6,   17, 6,   6,  3,   16,  6,  3,   32,  6,   4,   1,   6,   6,   10, 6,  6,   4,
+    17, 17,  17,  4,   6,  6,   6,  4,   17,  17, 17,  4,   4,   7,   16,  8,   10,  6,  16, 8,   10,
+    3,  6,   6,   2,   16, 1,   6,  2,   6,   8,  6,   1,   6,   16,  16,  16,  6,   6,  6,  16,  1,
+    6,  6,   4,   6,   16, 3,   6,  3,   16,  6,  4,   16,  2,   16,  16,  1,   2,   16, 16, 1,   16,
+    16, 16,  16,  16,  16, 6,   16, 16,  16,  16, 6,   7,   1,   6,   6,   6,   3,   16, 16, 1,   16,
+    16, 16,  1,   4,   7,  14
+};
+
+u8 byte_83B9C24[] ALIGNED(4) = {
+    2,   255, 11, 3,   6,   255, 1,   6,   1,   6,   6,  1,   2,  255, 2,  2,  255, 2,   6,  16, 1,  3,
+    16,  8,   8,  8,   1,   3,   8,   8,   1,   6,   8,  1,   3,  6,   8,  8,  1,   6,   8,  1,  3,  10,
+    10,  16,  8,  10,  3,   128, 3,   8,   16,  4,   3,  128, 3,  8,   16, 10, 3,   128, 5,  5,  1,  5,
+    3,   16,  16, 16,  3,   255, 4,   255, 7,   6,   6,  3,   1,  16,  16, 8,  6,   3,   6,  7,  3,  6,
+    7,   8,   3,  9,   3,   9,   8,   7,   7,   7,   6,  8,   8,  2,   2,  4,  8,   2,   8,  16, 16, 1,
+    8,   5,   5,  5,   16,  16,  6,   2,   4,   1,   16, 4,   1,  16,  1,  4,  3,   12,  1,  10, 12, 4,
+    32,  32,  2,  10,  6,   1,   2,   2,   16,  255, 2,  2,   16, 255, 10, 1,  8,   255, 4,  32, 32, 1,
+    255, 3,   16, 255, 32,  2,   255, 255, 255, 15,  5,  5,   16, 255, 15, 5,  16,  255, 5,  5,  16, 16,
+    2,   5,   6,  255, 255, 3,   3,   8,   6,   1,   6,  1,   8,  1,   3,  16, 16,  16,  2,  16, 16, 16,
+    8,   1,   3,  16,  8,   8,   1,   6,   16,  8,   1,  3,   6,  16,  8,  8,  1,   10,  16, 1
+};
+
+u8* off_83B9D00[] = { byte_83B98D0, byte_83B9AB8, byte_83B9C24 };
+
+u8 byte_83B9D0C[] ALIGNED(4) = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0,
+    0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0,
+    0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+    1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+};
+
+u8 byte_83B9EF4[] ALIGNED(4) = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0,
+    0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1
+};
+
+u8 byte_83BA060[] ALIGNED(4) = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0,
+    0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+    1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+
+u8* off_83BA13C[] = { byte_83B9D0C, byte_83B9EF4, byte_83BA060 };
+
+u16 word_83BA148[] = { 0,   0,   0,   2,   3,   6,   8,   10,  11,  12,  14,  15,  17,  18,  23,  24,
+                       25,  28,  31,  35,  39,  42,  50,  56,  62,  63,  64,  66,  70,  72,  74,  74,
+                       75,  76,  82,  83,  86,  90,  92,  95,  98,  99,  101, 102, 103, 105, 109, 116,
+                       116, 117, 121, 124, 126, 130, 131, 134, 136, 137, 138, 138, 142, 146, 147, 150,
+                       155, 158, 159, 163, 164, 164, 168, 169, 172, 173, 177, 178, 180, 181, 186, 188,
+                       188, 190, 193, 196, 199, 201, 203, 203, 205, 207, 209, 213, 214, 218, 224, 230,
+                       235, 242, 246, 248, 250, 253, 255, 258, 261, 262, 266, 270, 275, 280, 280, 281,
+                       283, 285, 286, 288, 291, 295, 299, 304, 310, 311, 312, 314, 316, 318, 321, 326,
+                       331, 334, 343, 346, 352, 357, 358, 361, 369, 377, 382, 387, 390, 392, 397, 397,
+                       398, 399, 400, 402, 406, 406, 406, 408, 409, 416, 417, 418, 420, 420, 421, 423,
+                       424, 425, 425, 426, 427, 428, 429, 431, 433, 433, 436, 438, 439, 440, 440, 443,
+                       444, 446, 448, 449, 451, 454, 457, 457, 460, 466, 474, 480, 482, 485 };
+
+u16 word_83BA2C4[] = { 0,   0,   0,   2,   3,   6,   8,   10,  11,  12,  14,  15,  17,  18,  23,
+                       24,  25,  28,  31,  35,  39,  42,  50,  56,  62,  63,  64,  66,  70,  72,
+                       74,  74,  75,  76,  82,  83,  86,  90,  92,  95,  98,  99,  101, 102, 103,
+                       105, 109, 116, 116, 117, 121, 124, 126, 130, 131, 134, 136, 137, 138, 138,
+                       142, 146, 147, 150, 155, 158, 159, 163, 164, 164, 168, 169, 172, 173, 177,
+                       178, 180, 181, 182, 185, 189, 190, 191, 193, 195, 198, 200, 206, 210, 214,
+                       216, 218, 221, 225, 229, 234, 239, 240, 242, 243, 245, 247, 250, 251, 253,
+                       255, 258, 261, 264, 265, 267, 269, 270, 270, 277, 285, 286, 287, 290, 294,
+                       296, 299, 301, 302, 304, 305, 310, 312, 315, 317, 320, 322, 324, 327, 331,
+                       334, 334, 336, 337, 341, 346, 347, 348, 352, 352, 352, 356, 360, 361, 362 };
+
+u16 word_83BA3F0[] = { 0,   0,   0,   2,   3,   6,   8,   10,  11,  12,  14,  15,  17,  18,  23,  24,
+                       25,  28,  31,  35,  39,  42,  50,  56,  62,  63,  64,  66,  70,  72,  74,  74,
+                       75,  76,  82,  83,  86,  90,  92,  95,  98,  99,  101, 102, 103, 105, 109, 116,
+                       116, 117, 121, 124, 126, 130, 131, 134, 136, 137, 138, 138, 142, 146, 147, 150,
+                       155, 158, 159, 163, 164, 164, 168, 169, 172, 173, 177, 178, 180, 181, 182, 184,
+                       186, 189, 194, 197, 201, 205, 210, 215, 216, 217, 217, 217 };
+
+u16* off_83BA4A8[] = { word_83BA148, word_83BA2C4, word_83BA3F0 };
+
+u16 word_83BA4B4[] = { 3, 5, 6, 9 };
+
+u8 (*off_83BA4BC[])(FieldManager* fieldManager, MapEventInfoEntry320* entry) = {
+    sub_80FC164, sub_80FC148, sub_80FC128, sub_80FC0C0, sub_80FC058, sub_80FBFEC,
+    sub_80FBF7C, sub_80FBF10, sub_80FBEA0, sub_80FB800, sub_80FB888, sub_80FB914,
+    sub_80FB99C, sub_80FBA28, sub_80FBE7C, sub_80FBE5C
+};
 
 inline bool FieldEventScript::sub_80F1E44(FieldObject* object, FieldObjectEvent* script) {
     s32 arguments[13];
@@ -78,7 +275,6 @@ inline bool FieldEventScript::sub_80F1D34(FieldObject* object) {
     return true;
 }
 
-// Runs the script of every field object.
 void FieldEventScript::sub_80EB248() {
     s16 count = ((FieldManager*)parentProcess)->objectCount;
     FieldObject** objects;
@@ -149,9 +345,6 @@ void FieldEventScript::sub_80EB490(FieldObject* object, FieldObjectEvent* script
     }
 }
 
-// Starts the script arg in the object's script (type 4) or in one of the four script slots of
-// MapEventInfo (types 0-3), but only if that thread isn't running (flags bit 0). Any other
-// type picks the first free one in the order object, slot 1, slot 2, slot 3, slot 0.
 void FieldEventScript::sub_80EB524(FieldObject* object, u8 type, int arg) {
     EventThread* slot;
 
@@ -179,7 +372,6 @@ void FieldEventScript::sub_80EB524(FieldObject* object, u8 type, int arg) {
                 }
                 break;
             }
-            // fallthrough
         case 3:
             slot = &dword_3000FD0->scripts[2];
             if (!(slot->flags & 1) && dword_3000FD0->field_55A_0) {
@@ -238,10 +430,6 @@ void FieldEventScript::sub_80EB524(FieldObject* object, u8 type, int arg) {
     }
 }
 
-// Checked before each command of a script (sub_80F1E44 stops when it returns true). Returns false
-// while the script hasn't reached endPosition, or after starting the next script (nextPosition).
-// With flag 8 set it clears flag 4 of the parent script (parentIndex: a slot of MapEventInfo
-// for 0-3, field object index + 4 otherwise).
 bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script) {
     if (script->position != script->endPosition) {
         return false;
@@ -254,7 +442,6 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
         if (index <= 3) {
             other = &dword_3000FD0->scripts[index];
         } else {
-            // Pointer arithmetic, not objects[index - 4]: g++ only folds the offset for a pointer.
             other = &(*(((FieldManager*)parentProcess)->objects + index - 4))->script;
         }
         other->flags &= ~4;
@@ -315,8 +502,6 @@ bool FieldEventScript::sub_80EB838(FieldObject* object, FieldObjectEvent* script
     return true;
 }
 
-// Executes the command that readCommand read (the opcode is script->currentOpcode, its arguments
-// are in arguments). Returns the result of the command handler; commands without one return true.
 s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     switch (script->currentOpcode) {
         case 0:
@@ -689,7 +874,6 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
             return sub_80F06EC(script, arguments);
         case 176:
             BUFFER_REG_BLDALPHA = (arguments[1] << 8) | arguments[0];
-            // return instead of break: decides which of cases 162 and 176 keeps the shared tail.
             return true;
         case 177: {
             int value = (arguments[1] << 8) | arguments[0];
@@ -726,8 +910,6 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
     return true;
 }
 
-// Called by sub_80EC970 before it starts a new script on target: calls a FieldObject method for each
-// of flags 2, 0x40 and 0x20 of the target's script.
 static inline void sub_80EC970_prepare(FieldObject* target, FieldObjectEvent* targetScript) {
     if (targetScript->flags & 2) {
         target->sub_8046980();
@@ -740,10 +922,6 @@ static inline void sub_80EC970_prepare(FieldObject* target, FieldObjectEvent* ta
     }
 }
 
-// Script command 4: starts the script at arguments[2] on the object arguments[1]. arguments[0] bit 0
-// makes this script wait for it (flag 4); modes 2-3 and 6-7 don't pass this script's position, and
-// modes 4-7 use replaceNextScript instead if the target's script is already running. Returns false
-// while waiting.
 s8 FieldEventScript::sub_80EC970(FieldObject* object, FieldObjectEvent* script, s32* arguments,
                                  u8 index) {
     FieldObject* target = *(((FieldManager*)parentProcess)->objects + arguments[1]);
@@ -793,9 +971,6 @@ s8 FieldEventScript::sub_80EC970(FieldObject* object, FieldObjectEvent* script, 
     return !(script->flags & 4);
 }
 
-// Script command 9: starts the script at arguments[1] in slot arguments[0] of MapEventInfo (0 = slot
-// 0, 1 = slot 3, 2 = slot 1, 3 = slot 2). Slots 0 and 3 are restarted unconditionally; slots 1 and 2
-// only if they aren't running, like FieldEventScript::sub_80EB524 types 2 and 3.
 s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
     EventThread* slot;
     int type = *arguments++;
@@ -827,9 +1002,7 @@ s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
                 }
                 break;
             }
-            // fallthrough
         case 3: {
-            // Its own variable (not the shared slot): the original keeps it in another register.
             EventThread* slot = &dword_3000FD0->scripts[2];
             if (!(slot->flags & 1) && dword_3000FD0->field_55A_0) {
                 startScript(slot, (u8*)*arguments, NULL, 1, 0xFF);
@@ -840,13 +1013,8 @@ s8 FieldEventScript::sub_80ECB20(FieldObjectEvent* script, s32* arguments) {
     return true;
 }
 
-// Script command 10: ends the script in slot arguments[0] of MapEventInfo (0 = slot 0, 1 = slot 3,
-// 2 = slot 1, 3 = slot 2; any other value ends this script), and the scripts of the slots and objects
-// that are attached to that slot (parentIndex).
 s8 FieldEventScript::sub_80ECCB0(FieldObjectEvent* script, s32* arguments) {
     EventThread* slot = script;
-    //! \bug Only set for arguments[0] 0-3: when this script is ended, the loops below compare the
-    //! uninitialized index.
     u8 index;
 
     switch (arguments[0]) {
@@ -892,14 +1060,10 @@ s8 FieldEventScript::sub_80ECCB0(FieldObjectEvent* script, s32* arguments) {
     return true;
 }
 
-// Script command 80: sets a property of the object to arguments[1], chosen by arguments[0]. Type 4
-// turns the collision flags off, or back to the values in the object's record; types 4 and 5 also mark
-// a brother in field_55A_6 (sub_80EB838 turns collidesWithObjects back on for unmarked brothers).
 s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     switch (*arguments++) {
         case 1:
             object->sub_804776C(*arguments);
-            // fallthrough
         case 0:
             object->setSpriteActive(*arguments);
             break;
@@ -920,8 +1084,6 @@ s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, 
             }
             break;
         case 4: {
-            // Pointer arithmetic, not dword_83D6C58[...]: the array form loads the table address
-            // earlier.
             u8* header = *(dword_83D6C58 + ((FieldManager*)parentProcess)->field_126);
             u8* record = header - ((header[7] << 8) | header[6]) + object->objectIndex * 0x14;
 
@@ -995,10 +1157,6 @@ s8 FieldEventScript::sub_80ECDA4(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-// Script command 81, chosen by arguments[0]: 0 calls sub_80472D0 with the field object arguments[2];
-// 1 calls sub_804790C or sub_804794C with a value decoded from arguments[2]; 2 sets the collision
-// flags selected by the mask arguments[2] to arguments[1] (like sub_80ECDA4 type 5, marking a brother);
-// 3 sets field_20C_1 and 4 sets field_270 to arguments[1].
 s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     s32 value = arguments[2];
 
@@ -1057,8 +1215,6 @@ s8 FieldEventScript::sub_80ED17C(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-// Script command 82: sets a property of the object arguments[0] to arguments[2], chosen by arguments[1]
-// (like sub_80ECDA4).
 s8 FieldEventScript::sub_80ED304(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
 
@@ -1073,8 +1229,6 @@ s8 FieldEventScript::sub_80ED304(FieldObjectEvent* script, s32* arguments) {
             object->field_20C_4 = *arguments;
             break;
         case 3: {
-            // Pointer arithmetic, not dword_83D6C58[...]: the array form loads the table address
-            // earlier.
             u8* header = *(dword_83D6C58 + ((FieldManager*)parentProcess)->field_126);
             u8* record = header - ((header[7] << 8) | header[6]) + object->objectIndex * 0x14;
 
@@ -1103,8 +1257,6 @@ s8 FieldEventScript::sub_80ED304(FieldObjectEvent* script, s32* arguments) {
     return true;
 }
 
-// Script command 83: like sub_80ED304, for other properties. Type 4 sets the collision flags selected
-// by the low bits of arguments[2] to its bit 15.
 s8 FieldEventScript::sub_80ED4EC(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object;
 
@@ -1259,10 +1411,6 @@ s8 FieldEventScript::sub_80ED9A4(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-// Script command: jumps to arguments[2] if a property of the object arguments[0] equals bit 0 of
-// arguments[1]; the property is chosen by arguments[1] >> 1: 0 spriteActive, 1 the object's script
-// running (flags bit 0), 2 field_24_3 or field_24_7, 3 field_24_11, 4 the object is the leader's or
-// follower's field_33C_0, 5 field_20C_0.
 s8 FieldEventScript::sub_80EDAB0(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + *arguments++);
     FieldObjectEvent* objectScript = &object->script;
@@ -1368,8 +1516,6 @@ s8 FieldEventScript::sub_80EDBC4(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-// Like sub_80EDBC4, around the object arguments[2]: the axis chosen by arguments[1] takes the center
-// from this object, the other two from arguments[2].
 s8 FieldEventScript::sub_80EDD48(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObject* other = *(((FieldManager*)parentProcess)->objects + arguments[2]);
     int centerX;
@@ -1412,7 +1558,6 @@ s8 FieldEventScript::sub_80EDD48(FieldObject* object, FieldObjectEvent* script, 
             arguments[4] <<= 8;
         }
         if (arguments[4]) {
-            //! \bug Passes the object index arguments[2] instead of the speed arguments[4].
             object->sub_804794C(arguments[2]);
         }
     }
@@ -1425,8 +1570,6 @@ s8 FieldEventScript::sub_80EDD48(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-// Turns the object to a direction chosen by arguments[0]: 0 the direction arguments[1], 1 its direction
-// plus arguments[1], 2 towards the object arguments[1] (-1: the leader), 3 a random direction.
 s8 FieldEventScript::sub_80EDEB4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     u8 direction;
 
@@ -1463,22 +1606,14 @@ s8 FieldEventScript::sub_80EDEB4(FieldObject* object, FieldObjectEvent* script, 
     return true;
 }
 
-//! Possible fake match (permuter): identity helper. Passing x through an inline function keeps it out
-//! of a promoted local, so it's sign-extended at its uses instead of zero-extended where it's set.
-static inline s16 sub_80EDFDC(s32 value) {
-    return value;
-}
-
-// Sets two x and two y coordinates of the object's script (field_A8.work[28-31]) to
-// arguments[1] and arguments[3] (x) and arguments[2] and arguments[4] (y). arguments[0] bit 0: the
-// arguments are in 16-pixel tiles (pointing at the tile centers), bit 1: they are relative to the
-// object.
 s8 FieldEventScript::sub_80EDF90(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     s16* work = object->script.field_A8.work;
     s16 scale = arguments[0] & 1 ? 16 : 1;
     s16 offset = arguments[0] & 1 ? 8 : 0;
     s16 y = (arguments[0] & 2 ? object->y / 256 : 0) + offset;
-    s16 x = sub_80EDFDC(offset + (*arguments++ & 2 ? object->x / 256 : 0));
+    s16 x;
+
+    x = offset + (*arguments++ & 2 ? object->x / 256 : 0);
 
     work[30] = x + *arguments++ * scale;
     work[28] = y + *arguments++ * scale;
@@ -1500,10 +1635,6 @@ static inline void sub_80EE0FE(FieldObject* object, FieldObjectEventA8::Points* 
     points->z[index] = arguments[4] != 0x8000 ? arguments[4] : (object->z + object->height) / 256;
 }
 
-// Sets point arguments[1] of the object's script (field_A8.points) to x arguments[2], y arguments[3]
-// and z arguments[4] (0x8000: the object's height, z + height). arguments[0] bit 0: the coordinates are
-// in 16-pixel tiles; arguments[0] >> 1 == 1: they are relative to the previous point (to the object for
-// point 0).
 s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEventA8::Points* points = &object->script.field_A8.points;
     s32 mode;
@@ -1528,8 +1659,6 @@ s8 FieldEventScript::sub_80EE028(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Sets 8 values of the object's script (field_A8.work[35-42]) to arguments[1-8].
-// arguments[0] bit 1: sets them on the object's FMCH (FieldMonster::field_344) instead.
 s8 FieldEventScript::sub_80EE140(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     if (*arguments++ & 2) {
         object = ((FieldMonster*)object)->field_344;
@@ -1545,8 +1674,6 @@ s8 FieldEventScript::sub_80EE140(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Sets a field of the object chosen by arguments[1] (0-7) to arguments[2]. arguments[0] != 0: sets it
-// on the object's FMCH (FieldMonster::field_344) instead.
 s8 FieldEventScript::sub_80EE1A4(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     if (*arguments++) {
         object = ((FieldMonster*)object)->field_344;
@@ -1580,10 +1707,6 @@ s8 FieldEventScript::sub_80EE1A4(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Sets 4 values of the object's script (field_A8.parameters or field_A8.values_80EE26C) chosen by
-// arguments[1] to arguments[2-5]. Cases 0 and 1 convert each value (bit 0x40 set: the low 4 bits
-// scaled by 1 or 16, else scaled by 16 or 256), case 3 multiplies them by 16. arguments[0] != 0: sets
-// them on the object's FMCH (FieldMonster::field_344) instead.
 s8 FieldEventScript::sub_80EE26C(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEventA8::Parameters* parameters;
     FieldObjectEventA8::Values80EE26C* values;
@@ -1701,9 +1824,6 @@ s8 FieldEventScript::sub_80EE26C(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Installs callback arguments[0] (< 0x34) of off_83C9FC0 as the object's behavior (script.behavior,
-// enabled by flag 0x400); a larger value disables it. Also sets field_2B6_7, and field_2B6_6 to 1 for
-// callback 0 and to 0 for callback 1.
 s8 FieldEventScript::sub_80EE440(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEvent* objectScript = &object->script;
 
@@ -1727,8 +1847,6 @@ s8 FieldEventScript::sub_80EE440(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Same as sub_80EE440, then sets the script's field_158[0] and field_158[1] to arguments[1] and
-// arguments[2] (copied to the object's FMCH, FieldMonster::field_344, if it has one).
 s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     FieldObjectEvent* objectScript = &object->script;
     FieldObject* monster;
@@ -1761,11 +1879,6 @@ s8 FieldEventScript::sub_80EE4CC(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Moves the camera (FieldManager::sub_8028AFC, mode (arguments[0] >> 1) & 3) to the screen position of
-// object arguments[1] offset by arguments[2] (x) and arguments[3] (y), so that the point ends up at the
-// screen center. arguments[0] bit 0: the offsets are in 16-pixel tiles. arguments[4]: speed (mode 1;
-// bit 0x40 set: the low 4 bits times 16, else times 256). Sets script flag 0x100 and stops the script
-// for this frame.
 s8 FieldEventScript::sub_80EE594(FieldObjectEvent* script, s32* arguments) {
     int x;
     int y;
@@ -1789,10 +1902,6 @@ s8 FieldEventScript::sub_80EE594(FieldObjectEvent* script, s32* arguments) {
     return FALSE;
 }
 
-// Sets up MapEventInfo::field_2A0[arguments[0]] (and marks it in field_55A_9) to move by the negated
-// offsets arguments[2] (x) and arguments[3] (y). arguments[1] bit 0: the offsets are in 16-pixel tiles;
-// (arguments[1] >> 1) & 3 == 1: arguments[4] is a speed (bit 0x40 set: the low 4 bits times 4, else
-// times 64) and the velocity points along the offsets, else arguments[4] is a frame count.
 s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     MapEventInfoEntry* entry = &dword_3000FD0->field_2A0[*arguments];
     int length;
@@ -1825,8 +1934,6 @@ s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Sets MapEventInfo::field_55E_15, field_55E_6, field_55D and field_55E_0 to arguments[0-3] and
-// field_55E_13 to 2 (read by sub_80EFB18 and sub_80EFE7C).
 s8 FieldEventScript::sub_80EE73C(FieldObjectEvent* script, s32* arguments) {
     dword_3000FD0->field_55E_15 = *arguments++;
     dword_3000FD0->field_55E_6 = *arguments++;
@@ -1836,11 +1943,6 @@ s8 FieldEventScript::sub_80EE73C(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Opens a dialogue box (sub_80E5BCC) for object arguments[1] with the text arguments[5]. arguments[2]:
-// the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own width).
-// arguments[3]: flags (bits 0-1 the box style, then the tail and position bits). Unless the flags fix
-// the position, the box goes above or below the speaker depending on where the leader is, and it's kept
-// on the 240x160 screen with the tail (tailX) pointing at the speaker.
 s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* arguments) {
     FieldObject* speaker = ((FieldManager*)parentProcess)->objects[arguments[1]];
     int x;
@@ -2004,9 +2106,6 @@ s8 FieldEventScript::script_cmd_start_dialogue(FieldObjectEvent* script, s32* ar
     return TRUE;
 }
 
-// Shows reaction bubble arguments[1] (sub_80E8878) over object arguments[0]. arguments[2] != 0: at the
-// object's screen position, raised by its height (field_283). arguments[3]/[4] are passed through, and
-// arguments[5] = 0xFF takes the bubble's default from byte_83B950C.
 s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s32* arguments) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + arguments[0]);
     int x;
@@ -2023,8 +2122,6 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
     }
     index = dword_3000FC8->sub_80E8878(arguments[0], arguments[1], arguments[2], arguments[3],
                                        arguments[4], arguments[5]);
-    //! \bug sub_80E8878 returns 0xFF when all bubbles are in use, so this check never fails and
-    //! entry 0xFF (past the 4 entries) gets written.
     if (index != 0x3F) {
         struc_3000FC8Entry* entry = &dword_3000FC8->entries[index];
 
@@ -2035,9 +2132,6 @@ s8 FieldEventScript::script_cmd_show_reaction_bubble(FieldObjectEvent* script, s
     return TRUE;
 }
 
-// Separates the brothers (field modes 3-5 retry the command next frame): arguments[0] 0-3 call
-// sub_802E754 with bits 0 and 1, 4 and 7 call sub_802E4C8(0) and (1), 5 and 6 clear brothersTogether
-// and set field_208_3 to arguments[0] - 5.
 s8 FieldEventScript::sub_80EEC18(FieldObjectEvent* script, s32* arguments) {
     if (((FieldManager*)parentProcess)->fieldMode >= FIELD_MODE_REGROUP
         && ((FieldManager*)parentProcess)->fieldMode <= FIELD_MODE_PUMP_FORM) {
@@ -2068,14 +2162,6 @@ s8 FieldEventScript::sub_80EEC18(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Jumps to arguments[1] if the condition arguments[0] holds:
-// - 0-4: sub_80316FC (0: none, 1: Pump Mario form, 2: jet, 3: bubble, 4: other shot bullet) is not 0,
-//   greater than 1, 2, 4 or 3
-// - 5: a brother is in ACTION_MODE_BARREL_LUIGI
-// - 6: field_F8_1 is set (and clears it)
-// - 7: field_2B8_6 is set
-// - 8, 9: sub_803C440 / sub_803C4D8
-// - 10, 11: field_F8_2 is set / clear
 s8 FieldEventScript::sub_80EECD0(FieldObjectEvent* script, s32* arguments) {
     switch (*arguments++) {
         case 0:
@@ -2146,9 +2232,6 @@ s8 FieldEventScript::sub_80EECD0(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Sets the flag (0x960 + the record's flag index) of object arguments[1] of room arguments[0] to
-// arguments[2], if its record (20 bytes, from the room's object list) has type 3. Room 0x3FF instead
-// sets (arguments[2] != 0) or clears all object flags (savedFlags[75-138]) at once.
 s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
     if (arguments[0] != 0x3FF) {
         RoomHeader* room = &stru_83A78D4[*arguments++];
@@ -2175,14 +2258,10 @@ s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Inline setter (int parameter: the argument is loaded as a full word, a plain assignment loads a
-// byte). Probably a FieldPlayerCharacter member; inlined in sub_80EEECC.
 static inline void sub_80EEEF6(FieldPlayerCharacter* player, int value) {
     player->field_350_15 = value;
 }
 
-// Sets a flag to arguments[2], chosen by arguments[1]: 0 the field_350_15 of brother arguments[0],
-// 1-3 FieldManager::field_209_6, field_20B_5 and field_26A_6.
 s8 FieldEventScript::sub_80EEECC(FieldObjectEvent* script, s32* arguments) {
     FieldPlayerCharacter* player =
         (FieldPlayerCharacter*)((FieldManager*)parentProcess)->objects[*arguments++];
@@ -2204,8 +2283,6 @@ s8 FieldEventScript::sub_80EEECC(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Stores a FieldManager value in variable arguments[0], chosen by arguments[1]: 0 roomId, 1 field_27E,
-// 2 field_280, 3 shotBulletIndex, 4 field_26E.
 s8 FieldEventScript::sub_80EEF54(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
     switch (arguments[1]) {
         case 0:
@@ -2237,10 +2314,6 @@ s8 FieldEventScript::sub_80EEF54(FieldObjectEvent* script, s32* arguments, u32* 
     return TRUE;
 }
 
-// Stores a property of the object arguments[2] in variable arguments[0], chosen by arguments[1]: 0 x,
-// 1 y, 2 z + height (in pixels), 3 direction, 4 the objectIndex of the brother whose field_33C_0 is
-// the object (0xFF if none), 5 field_0, 6 from field_23E, 7-8 the screen x and y, 9 the sprite's frame,
-// 10 FieldManager::sub_803C66C, 11 FieldManager::sub_8025C04.
 s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* engineRegisters) {
     FieldObject* object = ((FieldManager*)parentProcess)->objects[arguments[2]];
     int value;
@@ -2301,8 +2374,6 @@ s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* 
     return TRUE;
 }
 
-// Sets field_0, field_6, field_2 and field_4 of part arguments[1] & 1 of
-// MapEventInfo::field_320[arguments[0]] to arguments[2-5], multiplied by 16 if arguments[1] & 2.
 s8 FieldEventScript::sub_80EF220(FieldObjectEvent* script, s32* arguments) {
     MapEventInfoEntry320* entry = &dword_3000FD0->field_320[*arguments++];
     s32 flags = *arguments++;
@@ -2321,8 +2392,6 @@ s8 FieldEventScript::sub_80EF220(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Sets field_0, field_6, field_8, field_2, field_4 and field_A of part arguments[1] & 1 of
-// MapEventInfo::field_320[arguments[0]] to arguments[2-7], multiplied by 16 if arguments[1] & 2.
 s8 FieldEventScript::sub_80EF27C(FieldObjectEvent* script, s32* arguments) {
     MapEventInfoEntry320* entry = &dword_3000FD0->field_320[*arguments++];
     s32 flags = *arguments++;
@@ -2345,8 +2414,6 @@ s8 FieldEventScript::sub_80EF27C(FieldObjectEvent* script, s32* arguments) {
     return TRUE;
 }
 
-// Sets up MapEventInfo::field_320[arguments[0]] (marking it in field_54A): field_9, field_A, field_B_0,
-// field_8 and field_4 from arguments[1-5], and the object if there is one.
 s8 FieldEventScript::sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
     MapEventInfoEntry320* entry;
 
@@ -2363,9 +2430,6 @@ s8 FieldEventScript::sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, 
     return TRUE;
 }
 
-// Runs MapEventInfo::scripts[3] (through the sub_80F1E44 inline) after sub_80F03C8 and setting
-// field_548 to 3, unless its flags have 0x14 set; with flags bit 8 set, calls
-// FieldManager::sub_8028C40 instead.
 void BEVS::update() {
     EventThread* script;
     u8* field_548 = &dword_3000FD0->field_548;
@@ -2380,8 +2444,6 @@ void BEVS::update() {
     }
 }
 
-// Allocates MapEventInfo, installs the field script command tables and clears the
-// struc_3000FCC/struc_3000FC8 instances.
 EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
     dword_3000FD0 = (MapEventInfo*)heap_alloc(1, sizeof(MapEventInfo), "MEVI");
     dword_3001034(0, dword_3000FD0, sizeof(MapEventInfo));
@@ -2395,8 +2457,6 @@ EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
     dword_3000D44->field_26 = dword_3000D44->field_27 = 0;
 }
 
-// Runs the three global scripts MapEventInfo::scripts[0-2] (field_548 is the index of the running
-// one) like BEVS::update, then the field objects' scripts (sub_80EB248) and the windows.
 void EVTS::update() {
     EventThread* script;
     u8* field_548 = &dword_3000FD0->field_548;
@@ -2418,9 +2478,6 @@ void EVTS::update() {
     }
 }
 
-// Opens a window (sub_80E5FB0) for text at y, centred horizontally and kept on screen like
-// EventBase::sub_80E9D50; a width of 0 is the text's own width. Loads one of the word_83B8F24
-// palettes, chosen by gGameState.isGameBoyPlayer.
 void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     s32 top = y;
     u16 height = word_83BA4B4[0];
@@ -2450,8 +2507,6 @@ void EVTS::sub_80EF618(u16 y, u8* text, u16 width) {
     dword_3000FCC->sub_80E5FB0(4, x, top, width, height, 0, 0x803, 0, text - 2);
 }
 
-// Updates the struc_3000FC8 entries that are in use (sub_80E8EA0): an entry with field_E set follows
-// the screen position of object field_C (field_283 above it).
 void EVTS::sub_80EF70C() {
     s16 i;
     struc_3000FC8Entry* entry;
@@ -2473,8 +2528,6 @@ void EVTS::sub_80EF70C() {
     }
 }
 
-// Starts the scripts of the map: resets the MapEventInfo state, starts every field object's script
-// (startScript), updates once and starts script in MapEventInfo::scripts[0].
 void EVTS::sub_80EF79C(u8* script) {
     s16 i;
     FieldObject** objects;
@@ -2493,11 +2546,6 @@ void EVTS::sub_80EF79C(u8* script) {
     startScript(&dword_3000FD0->scripts[0], script, NULL, 1, 0xFF);
 }
 
-// Starts script (with script command 9 type 2, in MapEventInfo::scripts[1]) for object objectIndex:
-// records the object and its angle in slot 0 of field_544/field_546 (slot 1 if scripts[1] is
-// running, which needs field_55A_0 and scripts[2] not running), stops it and sets register 0x31 to
-// arg4 + 7, or to direction (turning the object if arg5 and its field_20C_4 are set), and register
-// 0x2F to objectIndex.
 void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg5, u16 arg6) {
     FieldObject* object = *(((FieldManager*)parentProcess)->objects + objectIndex);
     s32 arguments[2];
@@ -2538,9 +2586,6 @@ void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg
     dword_3000FD0->field_54C = arg6;
 }
 
-// Sets up BG0 for the windows (tile map at VRAM + screenBase, tiles at VRAM + charBase): creates
-// struc_3000FCC ("AFMW") and MapEventInfo::field_4AC ("AMSW", a 0x800-byte copy of the
-// tile map), and clears the tile map and the first tile.
 void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
     MapEventInfo* info = dword_3000FD0;
     int zero;
@@ -2557,8 +2602,6 @@ void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
                                &info->engineRegisters[34], &info->engineRegisters[30]);
 }
 
-// Resets the script state for a new room: clears the global scripts except scripts[3] (BEVS's), the
-// field engine flags, the temporary byte variables and parts of MapEventInfo.
 void EVTS::sub_80EFB18() {
     s16 i;
     EventThread* script;
@@ -3406,7 +3449,6 @@ s8 FieldEventScript::sub_80F0FA0(FieldObject* object, FieldObjectEvent* script, 
     switch (arguments[0]) {
         case 6:
             object->sub_8047994();
-            // fallthrough
         case 2:
             object->sub_80479A8();
             break;
@@ -3420,7 +3462,6 @@ s8 FieldEventScript::sub_80F0FA0(FieldObject* object, FieldObjectEvent* script, 
             if (!object->sub_8047A1C()) {
                 break;
             }
-            // fallthrough
         case 3:
             if (object->sub_8047A3C()) {
                 script->position = script->commandPosition;

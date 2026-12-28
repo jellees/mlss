@@ -722,6 +722,23 @@ u8 sub_80FBD44(struct FieldManager* fieldManager, u8* brother);
 u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, u16 arg3, u16 arg4);
 u8 sub_80FBDE0(s16* bounds, struct FieldObject* object, s16 maxZ, s16 minZ);
 void sub_80FC1F8(void);
+// Functions of off_83BA4BC
+u8 sub_80FB800(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FB888(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FB914(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FB99C(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBA28(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBE5C(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBE7C(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBEA0(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBF10(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBF7C(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FBFEC(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FC058(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FC0C0(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FC128(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FC148(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
+u8 sub_80FC164(struct FieldManager* fieldManager, struct MapEventInfoEntry320* entry);
 void sub_801BD30(void);
 void sub_801BC40(struct struc_3000D44*, u16, u8);
 void sub_801BBE4(struct struc_3000D44*, s8, s8, s8);
@@ -774,17 +791,7 @@ extern struct struc_3000D44* dword_3000D44;
 extern u16 word_2000272;
 extern u8 byte_3000C24;
 extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
-extern u16 word_83BA4B4[]; // sub_80E9D50: height per index
-// Field script command tables, indexed by engine (0 field, 1 battle, 2 menu); EVTS's constructor
-// installs index 0 into CommonEvent.
-extern u8* off_83B9704[];  // CommonEvent::hasResultVariable
-extern u8* off_83B98C4[];  // CommonEvent::argumentCount
-extern u8* off_83B9D00[];  // CommonEvent::argumentSizes
-extern u8* off_83BA13C[];  // CommonEvent::argumentSigns
-extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
-extern u8 (*off_83BA4BC[])(struct FieldManager* fieldManager,
-                           struct MapEventInfoEntry320* entry); // MapEventInfoEntry320::field_9
-extern u8 byte_83B950C[]; // Default last argument of script_cmd_show_reaction_bubble per bubble
+extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
 extern void (*dword_3000D80[2])(void);
 extern u32 dword_3000E00;
 extern u32 dword_3000E04;
