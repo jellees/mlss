@@ -650,7 +650,7 @@ FieldManager::~FieldManager() {
     operator delete(field_24);
     delete evts;
     delete bevs;
-    sub_80F0184(evts);
+    evts->sub_80F0184();
     sprite_context_release();
     runtime_install_interrupt_callback(2, NULL);
     gGameState.field_88A_5 = 0;
@@ -894,7 +894,7 @@ void FieldManager::update() {
 
         case 11:
             evts->sub_80EFA14(0xA800, 0xB000);
-            sub_80F01D4(evts, 0x7000, 0xF);
+            evts->sub_80F01D4(0x7000, 0xF);
             state = 12;
             break;
 
@@ -2222,7 +2222,7 @@ void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
         text = *(dBeans + arg3)->field_0[gGameState.field_8C0];
     }
     if (text != 0) {
-        sub_80F032C(evts);
+        evts->sub_80F032C();
         dst = field_1C->field_27C;
         src = dItemNamePrefix;
         while (*src != 0) {
@@ -2564,7 +2564,7 @@ void FieldManager::sub_8027168(int mode, int arg2, u16 x, u16 y) {
     s16 dy;
     struct struc_839EC80* buffer;
 
-    sub_80F032C(evts);
+    evts->sub_80F032C();
     field_10A = 0;
     dword_3001034(0x99999999, (void*)0x0600C000, 0x20);
     dword_3001034(0xF000F000, (void*)0x0600C800, 0x800);
@@ -2656,7 +2656,7 @@ void FieldManager::sub_80273E4() {
         delete field_30C;
         field_30C = NULL;
     }
-    sub_80F0184(evts);
+    evts->sub_80F0184();
     if (field_F8_0) {
         sprite_context_release();
         field_F8_0 = 0;
@@ -2770,7 +2770,7 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
     int i;
 
     MusicPlayerStopAllSfx();
-    sub_80F032C(evts);
+    evts->sub_80F032C();
     fmex = field_1C;
     for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
         if (!fmex->itemPopOuts[i].sprite->hidden) {
@@ -2950,7 +2950,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
         delete field_30C;
         field_30C = NULL;
     }
-    sub_80F0184(evts);
+    evts->sub_80F0184();
     sub_80E8DC0();
     if (field_308) {
         sub_805C73C(field_308, 3);

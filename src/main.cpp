@@ -233,8 +233,8 @@ void VBlankIntrMain(void) {
         DmaCopy32(3, gGameState.oamBuffers[gGameState.field_888_3 ^ gGameState.field_888_5], OAM,
                   OAM_SIZE);
     } else {
-        IWRAM_COPY(gGameState.oamBuffers[gGameState.field_888_3 ^ gGameState.field_888_5], (void*)OAM,
-                   OAM_SIZE);
+        IWRAM_COPY((void*)gGameState.oamBuffers[gGameState.field_888_3 ^ gGameState.field_888_5],
+                   (void*)OAM, OAM_SIZE);
     }
 
     sub_8018170();

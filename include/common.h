@@ -94,7 +94,7 @@ struct GameState {
     u16 field_7A; // Flags set and cleared by sub_80EAB20
     u16 field_7C; // Flags set by sub_80EAB20
     u8 pad7E[0x2];
-    struct OamData oamBuffers[2][128]; // Shadow OAM, double-buffered (field_888_3 selects)
+    volatile struct OamData oamBuffers[2][128]; // Shadow OAM, double-buffered (field_888_3 selects)
 
     u16* oamCursor; // Where gOamNodesCopy writes next in oamBuffers
     u32 field_884;
@@ -694,7 +694,6 @@ u32** sub_81980C8(int);
 void sub_8199E48(void*, int, int, int, u32*, u8, int, u8);
 void sub_80FC198(void);
 void sub_812335C(void);
-void sub_80F03C8(struct BEVS*);
 void sub_80E57FC();
 void sub_80E5810();
 void* sub_80E3FD8(void* buffer);
@@ -703,15 +702,11 @@ void sub_8199F24(void (*)(struct struc_15*, int));
 void sub_80E8B84(struct struc_15*, int);
 u8* sub_80E8C28(u8*, s16, s32);
 u8* sub_80E8D20(u8*, u16);
-void sub_80F0000(struct EVTS*);
 u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
-s8 script_enable_flag_2(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F04F8(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0540(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F056C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F05DC(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
 s8 sub_80F0618(struct FieldEventScript*, struct FieldObjectEvent*, s32*, u32*);
@@ -790,8 +785,6 @@ s8 sub_80F1C34(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1CF8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 s8 sub_80F1C7C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*, u8, u8);
 void sub_805C73C(struct Process*, u32);
-void sub_80F0184(struct EVTS*);
-void sub_80F032C(struct EVTS*);
 void get_field_object_count(u16 roomId, u8* count);
 void init_fobj_with_data_80FB128(u16 roomId, u8 index, void* object);
 u8 get_field_object_type(u16 roomId, u8 index);
@@ -809,7 +802,6 @@ void sub_8054378(void*, u8, char*, u8);
 void sub_8123340(void);
 u8* sub_80FB7E0(u16);
 u8* sub_80FB7F0(u16);
-void sub_80F01D4(struct EVTS*, int, int);
 void sub_80298B0(void);
 void init_btl_process_80FC25C(void*, u8, char*, void*);
 void sub_8029888(void (*)(void), int);

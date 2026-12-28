@@ -10,6 +10,7 @@
 #include "event/field_event_script.h"
 #include "event/message_window.h"
 #include "random.h"
+#include "text080575C8.h"
 
 struc_3000FC8* dword_3000FC8;
 struc_3000FCC* dword_3000FCC;
@@ -683,9 +684,9 @@ s8 FieldEventScript::executeNextCommand(FieldObject* object, FieldObjectEvent* s
         case 186:
             return sub_80EF2EC(object, script, arguments);
         case 187:
-            return sub_80F0540(this, object, script, arguments);
+            return sub_80F0540(object, script, arguments);
         case 188:
-            return sub_80F04F8(this, object, script, arguments);
+            return sub_80F04F8(object, script, arguments);
     }
 
     return true;
@@ -1353,7 +1354,7 @@ s8 FieldEventScript::sub_80EDBC4(FieldObject* object, FieldObjectEvent* script, 
     if (object->sub_8045F04(((arguments[0] >> 2) & 3) + 3, (arguments[0] >> 1) & 1, centerX, centerY,
                             centerZ, moveX << 8, moveY << 8, moveZ << 8, 0x100, 0x100, 0x100,
                             arguments[4], arguments[5], arguments[0] & 1 ? 1 : -1, -1)) {
-        script_enable_flag_2(this, object, script, NULL);
+        script_enable_flag_2(object, script, NULL);
         return false;
     }
     return true;
@@ -1410,7 +1411,7 @@ s8 FieldEventScript::sub_80EDD48(FieldObject* object, FieldObjectEvent* script, 
     if (object->sub_8045F04(((arguments[0] >> 1) & 3) + 3, 0, centerX, centerY, centerZ, moveX << 8,
                             moveY << 8, moveZ << 8, 0x100, 0x100, 0x100, arguments[3], arguments[4],
                             arguments[0] & 1 ? 1 : -1, arguments[2])) {
-        script_enable_flag_2(this, object, script, NULL);
+        script_enable_flag_2(object, script, NULL);
         return false;
     }
     return true;
@@ -2370,7 +2371,7 @@ void BEVS::update() {
     EventThread* script;
     u8* field_548 = &dword_3000FD0->field_548;
 
-    sub_80F03C8(this);
+    sub_80F03C8();
     *field_548 = 3;
     script = &dword_3000FD0->scripts[3];
     if (script->flags & 0x100) {
@@ -2411,7 +2412,7 @@ void EVTS::update() {
     }
     sub_80EB248();
     sub_80EFE7C();
-    sub_80F0000(this);
+    sub_80F0000();
     if (dword_3000FCC->field_4->field_1B2) {
         dword_3000FCC->field_4->field_1B2 = dword_3000FCC->sub_80E635C();
         dword_3000FCC->sub_80E7438();
@@ -2541,26 +2542,12 @@ void EVTS::sub_80EF874(u8 objectIndex, u32 script, u8 direction, u8 arg4, u8 arg
 // Sets up BG0 for the windows (tile map at VRAM + screenBase, tiles at VRAM + charBase): creates
 // struc_3000FCC ("AFMW") and MapEventInfo::field_4AC ("AMSW", a 0x800-byte copy of the
 // tile map), and clears the tile map and the first tile.
-// https://decomp.me/scratch/TODO
-//! Nonmatching: scheduling. The original loads the BUFFER_REG_ADDR_BG0HOFS address before the 0 it
-//! stores (`ldr r0` then `movs r3, #0`); here they're swapped. The 0 has to be a full-width register,
-//! reused as operator new's last argument: plain BUFFER_REG stores (volatile or not) give a separate
-//! `movs r3, #0` before the call, the int-parameter inline below only swaps the two instructions.
-//! Tried two parameters, a BG0CNT parameter and loading `info` after the stores.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80EFA14__4EVTSUsUs.s\"");
-#else
-// Inline: sets the BG0 scroll offsets (int parameters: the original keeps the 0 in a register that is
-// reused as operator new's last argument).
-static inline void sub_80EFA2A(int offset) {
-    BUFFER_REG_BG0HOFS = offset;
-    BUFFER_REG_BG0VOFS = offset;
-}
-
 void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
     MapEventInfo* info = dword_3000FD0;
+    int zero;
 
-    sub_80EFA2A(0);
+    BUFFER_REG_BG0HOFS = zero = 0;
+    BUFFER_REG_BG0VOFS = zero;
     BUFFER_REG_BG0CNT = ((screenBase >> 11) << 8) | ((charBase >> 14) << 2);
     dword_3000FCC = new (0, "AFMW", 0) struc_3000FCC((void*)(0x06000020 + charBase), 0x4AE0, 6);
     dword_3001034(0x01800180, (void*)(0x06000000 + screenBase), 0x800);
@@ -2570,7 +2557,6 @@ void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
     dword_3000FCC->sub_80E5AA0(0, 0xF, dword_3000FD0->field_4AC, 2, 0x180, &info->engineRegisters[36],
                                &info->engineRegisters[34], &info->engineRegisters[30]);
 }
-#endif
 
 // Resets the script state for a new room: clears the global scripts except scripts[3] (BEVS's), the
 // field engine flags, the temporary byte variables and parts of MapEventInfo.
@@ -2721,4 +2707,189 @@ void EVTS::sub_80EFE7C() {
             }
         }
     }
+}
+
+void EVTS::sub_80F0000() {
+    MapEventInfoEntry* entry;
+    int i;
+
+    for (entry = dword_3000FD0->field_2A0, i = 0; i < 4; entry++, i++) {
+        if (dword_3000FD0->field_55A_9 >> i & 1) {
+            s16 finished = 0;
+
+            if (entry->field_14 >= 0) {
+                if (entry->field_0 - entry->field_8 >= 0x100) {
+                    entry->field_8 = entry->field_0 & ~0xFF;
+                }
+
+                entry->field_0 += entry->field_14;
+
+                if (entry->field_10 << 8 <= entry->field_0) {
+                    entry->field_0 = entry->field_10 << 8;
+                    finished = 1;
+                }
+            } else {
+                if (entry->field_8 - entry->field_0 >= 0x100) {
+                    entry->field_8 = entry->field_0 & ~0xFF;
+                }
+
+                entry->field_0 += entry->field_14;
+
+                if (entry->field_10 << 8 >= entry->field_0) {
+                    entry->field_0 = entry->field_10 << 8;
+                    finished = 1;
+                }
+            }
+
+            if (entry->field_18 >= 0) {
+                if (entry->field_4 - entry->field_C >= 0x100) {
+                    entry->field_C = entry->field_4 & ~0xFF;
+                }
+
+                entry->field_4 += entry->field_18;
+
+                if (entry->field_12 << 8 <= entry->field_4) {
+                    entry->field_4 = entry->field_12 << 8;
+                    finished |= 2;
+                }
+            } else {
+                if (entry->field_C - entry->field_4 >= 0x100) {
+                    entry->field_C = entry->field_4 & ~0xFF;
+                }
+
+                entry->field_4 += entry->field_18;
+
+                if (entry->field_12 << 8 >= entry->field_4) {
+                    entry->field_4 = entry->field_12 << 8;
+                    finished |= 2;
+                }
+            }
+
+            switch (i) {
+                case 1:
+                case 2:
+                    ((FieldManager*)parentProcess)
+                        ->field_304->sub_8057F60(i - 1, (entry->field_0 - entry->field_8) / 256,
+                                                 (entry->field_4 - entry->field_C) / 256);
+                    break;
+            }
+
+            if (finished == 3) {
+                dword_3000FD0->field_55A_9 &= ~(1 << i);
+            }
+        }
+    }
+}
+
+void EVTS::sub_80F0184() {
+    heap_free(dword_3000FD0->field_4AC);
+    dword_3000FD0->field_4AC = NULL;
+
+    if (dword_3000FCC != NULL) {
+        delete dword_3000FCC;
+        dword_3000FCC = NULL;
+    }
+
+    if (dword_3000FC8 != NULL) {
+        delete dword_3000FC8;
+        dword_3000FC8 = NULL;
+    }
+}
+
+void EVTS::sub_80F01D4(u16 arg0, u8 arg1) {
+    dword_3000D44->field_20 = arg0;
+    dword_3000D44->field_28_2 = arg1;
+    dword_3000FC8 = new (0, "AFBW", 0) struc_3000FC8;
+}
+
+void EVTS::sub_80F0218(u8 objectIndex, u8* position) {
+    FieldObject* object = *(((FieldManager*)parentProcess)->objects + objectIndex);
+    FieldObjectEvent* script = &object->script;
+
+    if (script->flags & 2) {
+        object->sub_8046980();
+    }
+
+    if (script->flags & 0x40) {
+        object->sub_8046A10();
+    }
+
+    if (script->flags & 0x20) {
+        object->sub_80473DC();
+    }
+
+    startScript(script, position, NULL, 1, 0xFF);
+}
+
+void EVTS::sub_80F028C(u32 script, u8 objectIndex, u16 arg2) {
+    s32 arguments[2];
+
+    if (dword_3000FD0->scripts[1].flags & 1) {
+        if (dword_3000FD0->scripts[2].flags & 1 || !dword_3000FD0->field_55A_0) {
+            return;
+        }
+    }
+
+    arguments[0] = 2;
+    arguments[1] = script;
+    CommonEvent::setVariable(dword_3000FD0->engineRegisters, NULL,
+                             CommonEvent::instance->fieldEngineFlags, 0, 0x2F, objectIndex);
+    sub_80ECB20((FieldObjectEvent*)&dword_3000FD0->scripts[1], arguments);
+    dword_3000FD0->field_54C = arg2;
+}
+
+void EVTS::sub_80F032C() {
+    dword_3000FCC->sub_80E6FB8(4);
+    dword_3000FCC->sub_80E7118(0x10);
+}
+
+EVTS::~EVTS() {
+    sub_80E8DC0();
+    heap_free(dword_3000FD0);
+}
+
+void BEVS::sub_80F03C8() {
+    EventThread* script = &dword_3000FD0->scripts[3];
+
+    if (script->flags & 0x100 && !((FieldManager*)parentProcess)->sub_8028E70()) {
+        script->flags ^= 0x100;
+    }
+
+    if (script->flags & 0x10) {
+        sub_80EA778(script);
+    }
+}
+
+BEVS::~BEVS() {
+}
+
+BEVS::BEVS(u8 priority, char* label) : FieldEventScript(priority, label) {
+    dword_3000FD4 = this;
+}
+
+void FieldEventScript::script_enable_flag_2(FieldObject* object, FieldObjectEvent* script,
+                                            s32* arguments) {
+    script->flags |= 2;
+}
+
+s8 FieldEventScript::sub_80F04F8(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    MapEventInfoEntry320* entry = &dword_3000FD0->field_320[8];
+
+    if (object != NULL) {
+        entry->object = object;
+    }
+
+    if (off_83BA4BC[arguments[0]]((FieldManager*)parentProcess, entry) == arguments[1]) {
+        script->position = (u8*)arguments[2];
+    }
+
+    return TRUE;
+}
+
+s8 FieldEventScript::sub_80F0540(FieldObject* object, FieldObjectEvent* script, s32* arguments) {
+    if (*arguments++ == 0) {
+        dword_3000FD0->field_54A &= ~(1 << *arguments);
+    }
+
+    return TRUE;
 }

@@ -67,6 +67,9 @@ class FieldEventScript : public Process, public EventBase {
     s8 sub_80EF27C(FieldObjectEvent* script, s32* arguments);
     s8 sub_80EF2EC(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     s8 script_cmd_start_dialogue(FieldObjectEvent* script, s32* arguments);
+    void script_enable_flag_2(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F04F8(FieldObject* object, FieldObjectEvent* script, s32* arguments);
+    s8 sub_80F0540(FieldObject* object, FieldObjectEvent* script, s32* arguments);
     bool sub_80EB838(FieldObject* object, FieldObjectEvent* script);
     void sub_80EB524(FieldObject* object, u8 type, int arg);
     bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script); // inline, in the .cpp
@@ -87,6 +90,12 @@ class EVTS : virtual public FieldEventScript {
     void sub_80EFB18();
     void sub_80EFC08();
     void sub_80EFE7C();
+    void sub_80F0000();
+    void sub_80F0184();
+    void sub_80F01D4(u16 arg0, u8 arg1);
+    void sub_80F0218(u8 objectIndex, u8* position);
+    void sub_80F028C(u32 script, u8 objectIndex, u16 arg2);
+    void sub_80F032C();
 };
 
 // "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
@@ -95,6 +104,7 @@ class BEVS : virtual public FieldEventScript {
     BEVS(u8 priority, char* label); // 0x080F048C
     ~BEVS();                        // 0x080F0420
     virtual void update();          // 0x080EF34C
+    void sub_80F03C8();
 };
 
 // A 0x20-byte entry of MapEventInfo::field_2A0, set up by sub_80EE624: a velocity (field_14/18,

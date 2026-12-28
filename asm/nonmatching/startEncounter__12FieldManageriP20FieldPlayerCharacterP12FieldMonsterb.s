@@ -24,7 +24,7 @@ startEncounter__12FieldManageriP20FieldPlayerCharacterP12FieldMonsterb:
 	lsls r1, r1, #0x02
 	adds r0, r6, r1
 	ldr r0, [r0, #0x00]
-	bl sub_80F032C
+	bl sub_80F032C__4EVTS
 	ldr r4, [r6, #0x1C]
 	movs r2, #0x97
 	lsls r2, r2, #0x02

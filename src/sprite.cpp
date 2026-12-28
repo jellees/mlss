@@ -506,7 +506,8 @@ struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg
             if (count & 0x80) {
                 count &= 0x7F;
                 if (!sprite->field_28_11) {
-                    u16* dest = &gGameState.oamBuffers[gGameState.field_888_3][matrix * 4].affineParam;
+                    u16* dest =
+                        (u16*)&gGameState.oamBuffers[gGameState.field_888_3][matrix * 4].affineParam;
 
                     for (i = 0; i < count; i++, p += 6) {
                         struct ObjAffineSrcData src;
@@ -569,7 +570,7 @@ struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg
 
             if (!sprite->field_28_11) {
                 u8 buffer = gGameState.field_888_3;
-                u16* base = &gGameState.oamBuffers[buffer][0].affineParam;
+                u16* base = (u16*)&gGameState.oamBuffers[buffer][0].affineParam;
 
                 for (i = 0; i < 4; i++) {
                     if (matrices[i] != -1) {

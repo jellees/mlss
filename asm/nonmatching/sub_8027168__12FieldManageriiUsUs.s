@@ -29,7 +29,7 @@ sub_8027168__12FieldManageriiUsUs:
 	lsls r1, r1, #0x02
 	adds r0, r7, r1
 	ldr r0, [r0, #0x00]
-	bl sub_80F032C
+	bl sub_80F032C__4EVTS
 	movs r2, #0x85
 	lsls r2, r2, #0x01
 	adds r1, r7, r2

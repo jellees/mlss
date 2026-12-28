@@ -811,12 +811,6 @@ void FieldManager::sub_803DF9C(FieldPlayerCharacter* player) {
     MusicPlayerPlaySfx(0x49, -1);
 }
 
-// https://decomp.me/scratch/TODO
-// Only differs in case 1's OAM loop: the original reloads each byte for the objMode store (4 more
-// ldrb), as if the test and the store used different address expressions that loop.c merged later.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_803E070__12FieldManager.s\"");
-#else
 void FieldManager::sub_803E070() {
     switch (field_290) {
         case 0:
@@ -827,7 +821,7 @@ void FieldManager::sub_803E070() {
                 sub_81166AC(field_314, 3);
             }
             field_314 = NULL;
-            sub_80F0184(evts);
+            evts->sub_80F0184();
             if (field_1FC) {
                 delete field_1FC;
             }
@@ -848,8 +842,8 @@ void FieldManager::sub_803E070() {
             delete field_30C;
             field_30C = NULL;
             for (i = 0; i < 128; i++) {
-                if (gGameState.oamBuffers[0][i].objMode == 0) {
-                    gGameState.oamBuffers[0][i].objMode = 1;
+                if (gGameState.oamBuffers[0][i].priority == 0) {
+                    gGameState.oamBuffers[0][i].priority = 1;
                 }
             }
             if (field_F8_0) {
@@ -915,44 +909,37 @@ void FieldManager::sub_803E070() {
             sub_801DC00(dword_3000D88, 0);
             CpuSet(dBattleStarVertices, dword_3000D8C, 0x3C);
             vertex = dword_3000D8C;
-            for (i = 0; i < 20; vertex += 3, i++) {
-                s32 z1;
-                s32 y1;
-                s32 y3;
-                s32 x3;
-                s32 z2;
-                s32 x2;
-                s32 z;
+            for (i = 0; i < 20; i++) {
+                s32 first;
+                s32 second;
 
-                vertex[1] = (word_8198584[byte_3000D98] * (y1 = vertex[1])
-                             + word_8198504[byte_3000D98] * (z1 = vertex[2]))
+                vertex[1] = (word_8198584[byte_3000D98] * (first = vertex[1])
+                             + word_8198504[byte_3000D98] * (second = vertex[2]))
+                            / 0x4000;
+                vertex[2] = (word_8198504[byte_3000D98] * -first + word_8198584[byte_3000D98] * second)
+                            / 0x4000;
+                vertex[0] = (word_8198584[byte_3000D99] * (first = vertex[0])
+                             - word_8198504[byte_3000D99] * (second = vertex[2]))
                             / 0x4000;
                 vertex[2] =
-                    (word_8198504[byte_3000D98] * -y1 + word_8198584[byte_3000D98] * z1) / 0x4000;
-                vertex[0] = (word_8198584[byte_3000D99] * (x2 = vertex[0])
-                             - word_8198504[byte_3000D99] * (z2 = vertex[2]))
-                            / 0x4000;
-                vertex[2] = z =
-                    (word_8198504[byte_3000D99] * x2 + word_8198584[byte_3000D99] * z2) / 0x4000;
-                vertex[0] = (word_8198584[byte_3000D9A] * (x3 = vertex[0])
-                             - word_8198504[byte_3000D9A] * (y3 = vertex[1]))
+                    (word_8198504[byte_3000D99] * first + word_8198584[byte_3000D99] * second) / 0x4000;
+                vertex[0] = (word_8198584[byte_3000D9A] * (first = vertex[0])
+                             - word_8198504[byte_3000D9A] * (second = vertex[1]))
                             / 0x4000;
                 vertex[1] =
-                    (word_8198504[byte_3000D9A] * x3 + word_8198584[byte_3000D9A] * y3) / 0x4000;
-                vertex[2] = z - 0x800;
+                    (word_8198504[byte_3000D9A] * first + word_8198584[byte_3000D9A] * second) / 0x4000;
+                vertex[2] -= 0x800;
                 vertex[0] =
                     ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        -(vertex[0] << 11), vertex[2])
+                        -(vertex[0] * 0x800), vertex[2])
                     * word_3000D9C / 16;
-                {
-                    s32 screenY = ((int (*)(int, int))((u8*)dword_3001038
-                                                       + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                                      -(vertex[1] << 11), vertex[2])
-                                  * word_3000D9C / 16;
-
-                    vertex[0] += 120;
-                    vertex[1] = screenY + 80;
-                }
+                vertex[1] =
+                    ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
+                        -(vertex[1] * 0x800), vertex[2])
+                    * word_3000D9C / 16;
+                vertex[0] += 120;
+                vertex[1] += 80;
+                vertex += 3;
             }
             order = dword_3000D90;
             depth = dword_3000D94;
@@ -1023,7 +1010,6 @@ void FieldManager::sub_803E070() {
             break;
     }
 }
-#endif
 
 bool FieldManager::isBattleTransitionActive() {
     return battleTransitionActive;

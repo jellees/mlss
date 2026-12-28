@@ -182,7 +182,7 @@ _0803EAFC:
 	asrs r3, r3, #0x18
 	lsls r3, r3, #0x10
 	lsrs r3, r3, #0x10
-	bl sub_80F028C
+	bl sub_80F028C__4EVTSUiUcUs
 	ldrb r1, [r4, #0x00]
 	movs r0, #0x61
 	negs r0, r0
@@ -428,7 +428,7 @@ _0803ED14:
 	asrs r3, r3, #0x18
 	lsls r3, r3, #0x10
 	lsrs r3, r3, #0x10
-	bl sub_80F028C
+	bl sub_80F028C__4EVTSUiUcUs
 _0803ED4A:
 	mov r0, r9
 	str r5, [r0, #0x00]

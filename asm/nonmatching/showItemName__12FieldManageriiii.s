@@ -45,7 +45,7 @@ _0802645A:
 	lsls r1, r1, #0x02
 	adds r0, r5, r1
 	ldr r0, [r0, #0x00]
-	bl sub_80F032C
+	bl sub_80F032C__4EVTS
 	ldr r0, [r5, #0x1C]
 	movs r1, #0x9F
 	lsls r1, r1, #0x02
