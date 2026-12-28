@@ -1119,7 +1119,7 @@ s8 EventBase::commandSoundEffect(EventThread* thread, s32* arguments) {
             break;
 
         case 2:
-            if (sub_8019588(arguments[0])) {
+            if (MusicPlayerSfxPlaying(arguments[0])) {
                 thread->position = thread->commandPosition;
                 return false;
             }

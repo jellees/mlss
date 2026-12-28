@@ -364,8 +364,8 @@ _0819A922:
 _0819A924:
 	pop {r1}
 	bx r1
-	thumb_func_start sub_819A928
-sub_819A928:
+	thumb_func_start SoundPsgInit
+SoundPsgInit:
 	ldr r1, _0819A958 @ =0x04000080
 	movs r0, #0x77
 	strb r0, [r1, #0x00]
@@ -1211,12 +1211,12 @@ sub_819AF88:
 nullsub_7: @ 0819AFA4
 	bx lr
 	.align 2, 0
-	thumb_func_start sub_819AFA8
-sub_819AFA8:
+	thumb_func_start SoundInit
+SoundInit:
 	push {r4, r5, r6, lr}
 	ldr r4, _0819B02C @ =0x03007FF0
 	str r0, [r4, #0x00]
-	bl sub_819A928
+	bl SoundPsgInit
 	ldr r0, [r4, #0x00]
 	ldr r1, _0819B030 @ =0x00000492
 	adds r2, r0, r1
@@ -1285,8 +1285,8 @@ _0819B030: .4byte 0x00000492
 _0819B034: .4byte 0x00000494
 _0819B038: .4byte 0x00000496
 _0819B03C: .4byte 0x0000FFFF
-	thumb_func_start sub_819B040
-sub_819B040:
+	thumb_func_start SoundTrackInit
+SoundTrackInit:
 	push {r4, lr}
 	movs r3, #0x00
 	movs r4, #0x00
@@ -1443,7 +1443,7 @@ _0819B160:
 	add r1, r8
 	adds r5, #0x02
 	adds r0, r4, #0x0
-	bl sub_819B040
+	bl SoundTrackInit
 	b _0819B186
 	.align 2, 0
 _0819B178: .4byte 0x03007FF0
@@ -1563,7 +1563,7 @@ _0819B24C:
 	add r1, r9
 	adds r4, #0x02
 	adds r0, r6, #0x0
-	bl sub_819B040
+	bl SoundTrackInit
 	ldr r0, _0819B28C @ =0x03007FF0
 	ldr r0, [r0, #0x00]
 	lsls r1, r7, #0x01
@@ -2557,8 +2557,8 @@ sub_819BA10:
 	pop {r1}
 	bx r1
 _0819BA28: .4byte 0xFFFF8000
-	thumb_func_start sub_819BA2C
-sub_819BA2C:
+	thumb_func_start SoundGetActivePlayers
+SoundGetActivePlayers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -2633,8 +2633,8 @@ _0819BAA6:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	thumb_func_start sub_819BABC
-sub_819BABC:
+	thumb_func_start SoundGetChannelsPlayingSfx
+SoundGetChannelsPlayingSfx:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0x0
 	movs r6, #0x00

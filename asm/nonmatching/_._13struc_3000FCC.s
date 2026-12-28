@@ -41,7 +41,7 @@ _080E5980:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl sub_8019588
+	bl MusicPlayerSfxPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0x00
 	beq _080E59C8
@@ -79,7 +79,7 @@ _080E59D4:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl sub_8019588
+	bl MusicPlayerSfxPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0x00
 	beq _080E5A14
@@ -111,7 +111,7 @@ _080E5A14:
 	lsls r0, r0, #0x01
 	adds r0, r0, r5
 	ldrh r0, [r0, #0x00]
-	bl sub_8019588
+	bl MusicPlayerSfxPlaying
 	lsls r0, r0, #0x18
 	cmp r0, #0x00
 	beq _080E5A56
