@@ -3,323 +3,6 @@
 	.syntax unified
 	.text
 
-	thumb_func_start sub_80F94A8
-sub_80F94A8:
-	push {r4, r5, r6, r7, lr}
-	adds r6, r0, #0x0
-	ldr r0, [r6, #0x24]
-	ldr r1, _080F952C @ =0x000009A3
-	adds r0, r0, r1
-	ldrb r1, [r0, #0x00]
-	movs r0, #0x01
-	ands r0, r1
-	cmp r0, #0x00
-	beq _080F94F8
-	movs r7, #0x0C
-	ldr r0, [r6, #0x14]
-	movs r1, #0xAC
-	lsls r1, r1, #0x01
-	adds r0, r0, r1
-	ldr r5, [r0, #0x00]
-	adds r4, r5, #0x0
-	adds r4, #0x3A
-_080F94CC:
-	ldr r0, [r5, #0x00]
-	cmp r0, #0x00
-	beq _080F94E8
-	bl sprite_destroy__FP6Sprite
-	movs r0, #0x00
-	str r0, [r5, #0x00]
-	movs r0, #0x80
-	lsls r0, r0, #0x01
-	strh r0, [r4, #0x00]
-	ldrb r0, [r4, #0x02]
-	movs r1, #0x01
-	orrs r0, r1
-	strb r0, [r4, #0x02]
-_080F94E8:
-	adds r4, #0x40
-	adds r5, #0x40
-	lsls r0, r7, #0x10
-	ldr r1, _080F9530 @ =0xFFFF0000
-	adds r0, r0, r1
-	lsrs r7, r0, #0x10
-	cmp r0, #0x00
-	bgt _080F94CC
-_080F94F8:
-	ldr r4, _080F9534 @ =0x03001034
-	ldr r1, [r6, #0x24]
-	ldr r0, _080F9538 @ =0x0000099C
-	adds r1, r1, r0
-	ldr r3, [r4, #0x00]
-	movs r0, #0x00
-	movs r2, #0x04
-	bl _call_via_r3
-	ldr r1, [r6, #0x24]
-	ldr r0, _080F953C @ =0x00000908
-	adds r1, r1, r0
-	ldr r3, [r4, #0x00]
-	movs r0, #0x00
-	movs r2, #0x94
-	bl _call_via_r3
-	ldr r0, [r6, #0x24]
-	ldr r1, _080F9540 @ =0x000009A1
-	adds r0, r0, r1
-	movs r1, #0x00
-	strb r1, [r0, #0x00]
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.byte 0x00, 0x00
-_080F952C: .4byte 0x000009A3
-_080F9530: .4byte 0xFFFF0000
-_080F9534: .4byte 0x03001034
-_080F9538: .4byte 0x0000099C
-_080F953C: .4byte 0x00000908
-_080F9540: .4byte 0x000009A1
-	thumb_func_start sub_80F9544
-sub_80F9544:
-	push {r4, lr}
-	lsls r1, r1, #0x18
-	ldr r0, [r0, #0x14]
-	movs r2, #0xAC
-	lsls r2, r2, #0x01
-	adds r0, r0, r2
-	lsrs r1, r1, #0x12
-	ldr r0, [r0, #0x00]
-	adds r3, r0, r1
-	ldr r4, [r3, #0x00]
-	cmp r4, #0x00
-	beq _080F95B8
-	ldrh r0, [r4, #0x0E]
-	strh r0, [r3, #0x12]
-	adds r0, r4, #0x0
-	adds r0, #0x20
-	ldrb r0, [r0, #0x00]
-	strb r0, [r3, #0x0F]
-	ldrb r0, [r4, #0x1F]
-	lsls r0, r0, #0x1E
-	lsrs r0, r0, #0x1B
-	ldrb r2, [r3, #0x10]
-	movs r1, #0x19
-	negs r1, r1
-	ands r1, r2
-	orrs r1, r0
-	strb r1, [r3, #0x10]
-	ldrb r0, [r4, #0x1F]
-	lsls r0, r0, #0x1C
-	lsrs r0, r0, #0x1E
-	lsls r0, r0, #0x05
-	movs r2, #0x61
-	negs r2, r2
-	ands r1, r2
-	orrs r1, r0
-	strb r1, [r3, #0x10]
-	ldrb r1, [r4, #0x1F]
-	lsls r1, r1, #0x1A
-	lsrs r1, r1, #0x1E
-	lsls r1, r1, #0x07
-	ldrh r2, [r3, #0x10]
-	ldr r0, _080F95B4 @ =0xFFFFFE7F
-	ands r0, r2
-	orrs r0, r1
-	strh r0, [r3, #0x10]
-	ldrb r1, [r4, #0x1F]
-	lsrs r1, r1, #0x06
-	lsls r1, r1, #0x01
-	ldrb r2, [r3, #0x11]
-	movs r0, #0x07
-	negs r0, r0
-	ands r0, r2
-	orrs r0, r1
-	strb r0, [r3, #0x11]
-	b _080F95F2
-	.byte 0x00, 0x00
-_080F95B4: .4byte 0xFFFFFE7F
-_080F95B8:
-	movs r0, #0x80
-	lsls r0, r0, #0x08
-	strh r0, [r3, #0x12]
-	movs r0, #0x10
-	strb r0, [r3, #0x0F]
-	ldrb r1, [r3, #0x11]
-	subs r0, #0x17
-	ands r0, r1
-	movs r1, #0x02
-	orrs r0, r1
-	strb r0, [r3, #0x11]
-	ldrh r1, [r3, #0x10]
-	ldr r0, _080F95F8 @ =0xFFFFFE7F
-	ands r0, r1
-	movs r1, #0x80
-	orrs r0, r1
-	strh r0, [r3, #0x10]
-	ldrb r1, [r3, #0x10]
-	movs r0, #0x61
-	negs r0, r0
-	ands r0, r1
-	movs r1, #0x20
-	orrs r0, r1
-	movs r1, #0x19
-	negs r1, r1
-	ands r0, r1
-	movs r1, #0x08
-	orrs r0, r1
-	strb r0, [r3, #0x10]
-_080F95F2:
-	pop {r4}
-	pop {r0}
-	bx r0
-_080F95F8: .4byte 0xFFFFFE7F
-	thumb_func_start sub_80F95FC
-sub_80F95FC:
-	push {r4, lr}
-	lsls r1, r1, #0x18
-	ldr r0, [r0, #0x14]
-	movs r2, #0xAC
-	lsls r2, r2, #0x01
-	adds r0, r0, r2
-	lsrs r1, r1, #0x12
-	ldr r3, [r0, #0x00]
-	adds r3, r3, r1
-	ldr r4, [r3, #0x00]
-	ldrh r0, [r3, #0x12]
-	strh r0, [r4, #0x0E]
-	ldrb r1, [r3, #0x0F]
-	adds r0, r4, #0x0
-	adds r0, #0x20
-	strb r1, [r0, #0x00]
-	ldrb r0, [r3, #0x10]
-	lsls r0, r0, #0x1B
-	lsrs r0, r0, #0x1E
-	ldrb r2, [r4, #0x1F]
-	movs r1, #0x04
-	negs r1, r1
-	ands r1, r2
-	orrs r1, r0
-	strb r1, [r4, #0x1F]
-	ldrb r0, [r3, #0x10]
-	lsls r0, r0, #0x19
-	lsrs r0, r0, #0x1E
-	lsls r0, r0, #0x02
-	movs r2, #0x0D
-	negs r2, r2
-	ands r2, r1
-	orrs r2, r0
-	strb r2, [r4, #0x1F]
-	ldrh r0, [r3, #0x10]
-	lsls r0, r0, #0x17
-	lsrs r0, r0, #0x1E
-	lsls r0, r0, #0x04
-	movs r1, #0x31
-	negs r1, r1
-	ands r1, r2
-	orrs r1, r0
-	strb r1, [r4, #0x1F]
-	ldrb r0, [r3, #0x11]
-	lsls r0, r0, #0x1D
-	lsrs r0, r0, #0x1E
-	lsls r0, r0, #0x06
-	movs r2, #0x3F
-	ands r1, r2
-	orrs r1, r0
-	strb r1, [r4, #0x1F]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_start sub_80F9668
-sub_80F9668:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0x0
-	adds r3, r1, #0x0
-	ldr r1, [r3, #0x00]
-	ldr r0, [r3, #0x04]
-	cmp r1, r0
-	beq _080F967A
-	movs r0, #0x00
-	b _080F970E
-_080F967A:
-	adds r5, r3, #0x0
-	adds r5, #0xA0
-	ldrh r1, [r5, #0x00]
-	movs r0, #0x08
-	ands r0, r1
-	cmp r0, #0x00
-	beq _080F96A8
-	adds r0, r3, #0x0
-	adds r0, #0xA4
-	ldrb r1, [r0, #0x00]
-	movs r0, #0xA8
-	muls r0, r1
-	ldr r1, [r6, #0x24]
-	adds r1, r1, r0
-	adds r1, #0xA0
-	ldrh r2, [r1, #0x00]
-	ldr r0, _080F96E8 @ =0x0000FFFB
-	ands r0, r2
-	strh r0, [r1, #0x00]
-	ldrh r1, [r5, #0x00]
-	ldr r0, _080F96EC @ =0x0000FFF7
-	ands r0, r1
-	strh r0, [r5, #0x00]
-_080F96A8:
-	ldrh r4, [r5, #0x00]
-	movs r0, #0x02
-	negs r0, r0
-	ands r4, r0
-	cmp r4, #0x00
-	bne _080F96F2
-	ldr r0, [r3, #0x08]
-	cmp r0, #0x00
-	beq _080F96F0
-	str r0, [r3, #0x00]
-	ldr r0, [r3, #0x0C]
-	str r0, [r3, #0x04]
-	adds r6, r3, #0x0
-	adds r6, #0xA2
-	ldrh r0, [r6, #0x00]
-	movs r2, #0x00
-	strh r0, [r5, #0x00]
-	movs r0, #0xA5
-	adds r0, r0, r3
-	mov r12, r0
-	ldrb r1, [r0, #0x00]
-	adds r0, r3, #0x0
-	adds r0, #0xA4
-	strb r1, [r0, #0x00]
-	str r4, [r3, #0x0C]
-	str r4, [r3, #0x08]
-	strh r4, [r6, #0x00]
-	mov r0, r12
-	strb r2, [r0, #0x00]
-	movs r0, #0x00
-	b _080F970E
-	.byte 0x00, 0x00
-_080F96E8: .4byte 0x0000FFFB
-_080F96EC: .4byte 0x0000FFF7
-_080F96F0:
-	strh r0, [r5, #0x00]
-_080F96F2:
-	ldr r1, [r6, #0x24]
-	movs r2, #0x9A
-	lsls r2, r2, #0x04
-	adds r0, r1, r2
-	ldrb r2, [r0, #0x00]
-	cmp r2, #0x00
-	bne _080F970C
-	ldr r0, _080F9714 @ =0x000009A1
-	adds r1, r1, r0
-	ldrb r0, [r1, #0x00]
-	cmp r0, #0x01
-	beq _080F970C
-	strb r2, [r1, #0x00]
-_080F970C:
-	movs r0, #0x01
-_080F970E:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-_080F9714: .4byte 0x000009A1
 	thumb_func_start stc_script_execute_next_command
 stc_script_execute_next_command: @ 080F9718
 	push {r4, r5, r6, lr}
@@ -674,7 +357,7 @@ sub_80FA104:
 	adds r6, r1, #0x0
 	adds r4, r2, #0x0
 	ldrb r1, [r4, #0x00]
-	bl sub_80F9544
+	bl sub_80F9544__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
@@ -686,7 +369,7 @@ sub_80FA104:
 	bl sub_81218E4__4MenuUcii
 	ldrb r1, [r4, #0x00]
 	adds r0, r5, #0x0
-	bl sub_80F95FC
+	bl sub_80F95FC__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldr r1, [r4, #0x00]
 	movs r2, #0xAC
@@ -1821,7 +1504,7 @@ sub_80FA9C4:
 	adds r5, r0, #0x0
 	adds r4, r2, #0x0
 	ldrb r1, [r4, #0x00]
-	bl sub_80F9544
+	bl sub_80F9544__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldrb r1, [r4, #0x00]
 	ldr r2, [r4, #0x04]
@@ -1833,7 +1516,7 @@ sub_80FA9C4:
 	bl sub_81218E4__4MenuUcii
 	ldrb r1, [r4, #0x00]
 	adds r0, r5, #0x0
-	bl sub_80F95FC
+	bl sub_80F95FC__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldr r1, [r4, #0x00]
 	movs r6, #0xAC
@@ -2001,7 +1684,7 @@ sub_80FAB18:
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
-	bl sub_80F9544
+	bl sub_80F9544__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x00]
 	adds r1, r4, #0x0
@@ -2013,7 +1696,7 @@ sub_80FAB18:
 	bl sub_81218E4__4MenuUcii
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
-	bl sub_80F95FC
+	bl sub_80F95FC__4TmevUc
 	ldr r0, [r5, #0x14]
 	movs r1, #0xAC
 	lsls r1, r1, #0x01
@@ -2067,7 +1750,7 @@ sub_80FAB9C:
 	lsrs r4, r4, #0x18
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
-	bl sub_80F9544
+	bl sub_80F9544__4TmevUc
 	ldr r0, [r5, #0x14]
 	ldr r2, [r6, #0x00]
 	adds r1, r4, #0x0
@@ -2079,7 +1762,7 @@ sub_80FAB9C:
 	bl sub_81218E4__4MenuUcii
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
-	bl sub_80F95FC
+	bl sub_80F95FC__4TmevUc
 	ldr r0, [r5, #0x14]
 	movs r1, #0xAC
 	lsls r1, r1, #0x01
@@ -2331,7 +2014,7 @@ _080FAD88:
 _080FADB2:
 	adds r0, r5, #0x0
 	adds r1, r4, #0x0
-	bl sub_80F9668
+	bl sub_80F9668__4TmevP11EventThread
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	cmp r1, #0x00
@@ -2505,7 +2188,7 @@ _080FAEF8: .4byte 0x000009A1
 sub_80FAEFC:
 	push {r4, lr}
 	adds r4, r0, #0x0
-	bl sub_80F94A8
+	bl sub_80F94A8__4Tmev
 	adds r0, r4, #0x0
 	bl sub_80FADD4
 	ldr r0, _080FAF24 @ =0x03000FC0

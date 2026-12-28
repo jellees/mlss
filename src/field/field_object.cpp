@@ -2682,11 +2682,6 @@ struct Coldef* FieldObject::sub_80457E8(int cellX, int cellY, int* floor, int* c
     return coldef;
 }
 
-// https://decomp.me/scratch/TODO
-// Only register allocation differs (the original spills the loop counter to the stack).
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80458B0__11FieldObject.s\"");
-#else
 bool FieldObject::sub_80458B0() {
     int floor;
     int ceiling;
@@ -2703,7 +2698,6 @@ bool FieldObject::sub_80458B0() {
     }
     return 0;
 }
-#endif
 
 void FieldObject::updateFlicker() {
     if (flickerMode != FIELD_OBJECT_FLICKER_NONE) {

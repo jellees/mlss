@@ -1368,8 +1368,9 @@ void sub_8139364(FieldManager* fieldManager, FieldObject* object,
 void sub_813939C(FieldManager* fieldManager, FieldObject* object) {
     object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
     if (!object->script.field_17E_1) {
-        //! Possible fake match: & 1 on a 1-bit field (tests the bit with lsls #31 like the original)
-        if (object->script.field_17E_0 & 1) {
+        u8 finished = object->script.field_17E_0;
+
+        if (finished) {
             object->script.behavior = object->script.field_144;
         }
     }
@@ -1656,9 +1657,8 @@ void sub_8139AA0(FieldMonster* monster) {
     }
     if (flags & 0x40) {
         //! \bug bytes is only set when flag 0x20 (or 4) is set too.
-        //! Possible fake match: the *& makes the address load come before the byte load.
-        *&work->parameters.field_40 = bytes[0];
-        *&work->parameters.field_41 = bytes[1];
+        *work->parameters.field_40 = bytes[0];
+        *(work->parameters.field_40 + 1) = bytes[1];
     }
     if (flags & 0xF000) {
         monster->field_33D_4 = (u16)flags >> 12;

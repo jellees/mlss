@@ -76,8 +76,7 @@ union FieldObjectEventA8 {
         s16 field_32;
         u16 field_34;
         u8 pad_36[0xA];
-        u8 field_40;
-        u8 field_41;
+        s8 field_40[2];
     } parameters;
     s16 work[0x4A];
     // x, y and z of the points set by sub_80EE028

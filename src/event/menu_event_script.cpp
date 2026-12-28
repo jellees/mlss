@@ -233,3 +233,91 @@ void Tmev::sub_80F940C() {
         }
     }
 }
+
+void Tmev::sub_80F94A8() {
+    if (field_24->field_9A3_0) {
+        s16 i;
+        MenuEventData* object;
+
+        for (i = 12, object = ((Menu*)parentProcess)->field_158; i > 0; object++, i--) {
+            if (object->field_0 != NULL) {
+                sprite_destroy(object->field_0);
+                object->field_0 = NULL;
+                object->field_3A = 0x100;
+                object->field_3C_0 = 1;
+            }
+        }
+    }
+
+    dword_3001034(0, field_24->engineFlags, sizeof(field_24->engineFlags));
+    dword_3001034(0, field_24->engineRegisters, sizeof(field_24->engineRegisters));
+    field_24->field_9A1 = 0;
+}
+
+void Tmev::sub_80F9544(u8 index) {
+    MenuEventData* object = &((Menu*)parentProcess)->field_158[index];
+    Sprite* sprite = object->field_0;
+
+    if (sprite != NULL) {
+        object->field_12 = sprite->field_E;
+        object->field_F = sprite->speed;
+        object->field_10_3 = sprite->priority0;
+        object->field_10_5 = sprite->priority1;
+        object->field_10_7 = sprite->priority2;
+        object->field_10_9 = sprite->priority3;
+    } else {
+        object->field_12 = 0x8000;
+        object->field_F = 16;
+        object->field_10_9 = 1;
+        object->field_10_7 = 1;
+        object->field_10_5 = 1;
+        object->field_10_3 = 1;
+    }
+}
+
+void Tmev::sub_80F95FC(u8 index) {
+    MenuEventData* object = &((Menu*)parentProcess)->field_158[index];
+    Sprite* sprite = object->field_0;
+
+    sprite->field_E = object->field_12;
+    sprite->speed = object->field_F;
+    sprite->priority0 = object->field_10_3;
+    sprite->priority1 = object->field_10_5;
+    sprite->priority2 = object->field_10_7;
+    sprite->priority3 = object->field_10_9;
+}
+
+bool Tmev::sub_80F9668(EventThread* script) {
+    if (script->position != script->endPosition) {
+        return false;
+    }
+
+    if (script->flags & 8) {
+        EventThread* parent = &field_24->scripts[script->parentIndex];
+
+        parent->flags &= ~4;
+        script->flags &= ~8;
+    }
+
+    if (!(script->flags & ~1)) {
+        if (script->nextPosition != NULL) {
+            script->position = script->nextPosition;
+            script->endPosition = script->nextEndPosition;
+            script->flags = script->nextFlags;
+            script->parentIndex = script->nextParentIndex;
+            script->nextEndPosition = NULL;
+            script->nextPosition = NULL;
+            script->nextFlags = 0;
+            script->nextParentIndex = 0;
+            return false;
+        }
+
+        script->flags = 0;
+    }
+
+    if (field_24->field_9A0 == 0 && field_24->field_9A1 != 1) {
+        field_24->field_9A1 = 0;
+    }
+
+    return true;
+}

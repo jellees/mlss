@@ -34,6 +34,10 @@ class Tmev : public Process, public EventBase {
     struc_80E94AC* sub_80F92DC(u8 bg, u8 palette, void* tiles, int size, u16* tilemap, u16 arg6,
                                u16 arg7, u8 arg8, u8 arg9);
     void sub_80F940C();
+    void sub_80F94A8();
+    void sub_80F9544(u8 index);
+    void sub_80F95FC(u8 index);
+    bool sub_80F9668(EventThread* script);
     bool sub_80FAD6C(EventThread* script);
     void sub_80FAE64(EventThread* script, u8 index);
     void sub_80FAEC4(EventThread* script, u8 index);

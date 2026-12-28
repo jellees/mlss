@@ -296,6 +296,15 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     }
 }
 
+// Inlined in sub_80E635C.
+static inline void sub_80E6A06(struc_3000FCCEntry* entry, struc_15* printer, u16 offsetX, u16 offsetY) {
+    struc_3000FB8* choices = dword_3000FB8;
+
+    choices->field_8[choices->field_31] = (entry->x & ~7) + printer->field_C + offsetX;
+    choices->field_18[choices->field_31] = (entry->y & ~7) + printer->field_D + offsetY;
+    choices->field_31++;
+}
+
 // Updates the open windows once per frame: the choice cursor (dword_3000FB8) and the text printers,
 // which print characters and handle control codes (sub_8199624 returns 0xFF00 | code for them).
 // Text advances on one frame of every 8 (field_1B6_1) unless field_1B6_5 is set. Returns the
@@ -496,14 +505,7 @@ u16 struc_3000FCC::sub_80E635C() {
                         field_4->field_1B6_4 = 0;
                         field_4->field_1B6_0++;
                     }
-                    {
-                        struc_3000FB8* choices = dword_3000FB8;
-                        choices->field_8[choices->field_31] = (entry->x & ~7) + printer->field_C + 11;
-                        //! Possible fake match: - 7 gives subs instead of adding 0xFFF9.
-                        choices->field_18[choices->field_31] =
-                            (entry->y & ~7) + printer->field_D + 0xFFF9u;
-                        choices->field_31++;
-                    }
+                    sub_80E6A06(entry, printer, 11, (u16)-7);
                     goto loop;
                 case 5:
                     if (entry->field_42_3) {
@@ -706,8 +708,7 @@ void struc_3000FCC::sub_80E6FB8(u16 index) {
     field_4->field_1B4 &= field_4->field_1B2;
     entry->printer.field_8 = NULL;
     data = field_4;
-    //! Possible fake match: & 1 on a 1-bit field.
-    if (data->field_1B2 == 0 && data->field_1B8_2 & 1) {
+    if ((data->field_1B2 == 0) & data->field_1B8_2) {
         BUFFER_REG_DISPCNT ^= DISPCNT_WIN0_ON;
         *data->bgHorizontalOffset = 0;
         *data->bgVerticalOffset = 0;
@@ -815,7 +816,6 @@ void struc_3000FCC::sub_80E71D0(u8 flags, s16 x, s16 y, s16 speed) {
 // they reach field_19C/19E, moves window 0 along (kept on screen) and scrolls BG0.
 void struc_3000FCC::sub_80E7438() {
     struc_3000FCCData* data;
-    struc_3000FCCData* window;
     s16 dx;
     s16 dy;
 
@@ -879,9 +879,8 @@ void struc_3000FCC::sub_80E7438() {
     }
     BUFFER_REG_BG0HOFS = -(field_4->field_198 = field_4->field_1A4 / 16);
     BUFFER_REG_BG0VOFS = -(field_4->field_19A = field_4->field_1A6 / 16);
-    //! Possible fake match: assigning window inside the expression loads the register address first.
-    BUFFER_REG_WIN0H = ((window = field_4)->left << 8) | window->right;
-    BUFFER_REG_WIN0V = (window->top << 8) | window->bottom;
+    BUFFER_REG_WIN0H = (field_4->left << 8) | field_4->right;
+    BUFFER_REG_WIN0V = (field_4->top << 8) | field_4->bottom;
 }
 
 // Draws the choice cursor (one OAM entry at gGameState.oamCursor) at its position plus the window
