@@ -485,3 +485,148 @@ s8 Tmev::executeNextCommand(EventThread* script, s32* arguments) {
 
     return TRUE;
 }
+
+s8 Tmev::sub_80F9D5C(EventThread* script, s32* arguments, u8 index) {
+    EventThread* target = field_24->scripts + arguments[1] + 1;
+    int flags = 1;
+
+    if (arguments[0] & flags) {
+        script->flags |= 4;
+        flags = 9;
+    }
+
+    switch (arguments[0]) {
+        case 0:
+        case 1:
+            startScript(target, script->position, (u8*)arguments[2], flags, index);
+            script->position = (u8*)arguments[2];
+            break;
+
+        case 2:
+        case 3:
+            startScript(target, (u8*)arguments[2], NULL, flags, index);
+            break;
+
+        case 4:
+        case 5:
+            if (!(target->flags & 1)) {
+                startScript(target, script->position, (u8*)arguments[2], flags, index);
+            } else {
+                replaceNextScript(target, script->position, (u8*)arguments[2], flags, index);
+            }
+
+            script->position = (u8*)arguments[2];
+            break;
+
+        case 6:
+        case 7:
+            if (!(target->flags & 1)) {
+                startScript(target, (u8*)arguments[2], NULL, flags, index);
+            } else {
+                replaceNextScript(target, (u8*)arguments[2], NULL, flags, index);
+            }
+            break;
+    }
+
+    return !(script->flags & 4);
+}
+
+s8 Tmev::sub_80F9E64(EventThread* script, s32* arguments) {
+    switch (arguments[0]) {
+        case 0:
+        case 1:
+            ((Menu*)parentProcess)->field_158[field_24->field_9A0 - 1].field_3C_0 = arguments[0] & 1;
+            break;
+
+        case 2:
+            ((Menu*)parentProcess)->field_158[field_24->field_9A0 - 1].field_0->field_E = 0;
+            break;
+
+        case 3:
+            ((Menu*)parentProcess)->field_158[field_24->field_9A0 - 1].field_0->field_E = 0xF000;
+            break;
+
+        case 4:
+            ((Menu*)parentProcess)->field_158[field_24->field_9A0 - 1].field_0->field_E = 0x8000;
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80F9F2C(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+    Sprite* sprite;
+    u16 value;
+
+    switch (*arguments++) {
+        case 0:
+            if (*arguments & 0x40) {
+                ((Menu*)parentProcess)->field_158[index].field_3A = (*arguments & 0xF) << 4;
+            } else {
+                ((Menu*)parentProcess)->field_158[index].field_3A = *arguments << 8;
+            }
+            break;
+
+        case 1:
+            if (*arguments & 0x40) {
+                ((Menu*)parentProcess)->field_158[index].field_0->speed = *arguments & 0xF;
+            } else {
+                ((Menu*)parentProcess)->field_158[index].field_0->speed = *arguments << 4;
+            }
+            break;
+
+        case 2:
+            sprite = ((Menu*)parentProcess)->field_158[index].field_0;
+            value = ((Menu*)parentProcess)->field_158[*arguments].field_0->field_E;
+
+            if (value > 0) {
+                sprite->field_E = value - 1;
+            }
+            break;
+
+        case 3:
+            sprite = ((Menu*)parentProcess)->field_158[index].field_0;
+            value = ((Menu*)parentProcess)->field_158[*arguments].field_0->field_E;
+
+            if (value > 0xF000) {
+                sprite->field_E = value + 1;
+            }
+            break;
+
+        case 4:
+            ((Menu*)parentProcess)->field_158[index].field_3D = *arguments;
+            break;
+
+        case 5:
+            ((Menu*)parentProcess)->field_158[index].field_0->priority0 =
+                ((Menu*)parentProcess)->field_158[index].field_0->priority1 = *arguments;
+            break;
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA078(EventThread* script, s32* arguments) {
+    u8 index = *arguments++;
+
+    switch (*arguments++) {
+        case 0:
+            if (*arguments & 0x40) {
+                ((Menu*)parentProcess)->field_158[index].field_3A = (*arguments & 0xF) << 4;
+            } else {
+                ((Menu*)parentProcess)->field_158[index].field_3A = *arguments << 8;
+            }
+            break;
+
+        case 1:
+            if (*arguments & 0x40) {
+                ((Menu*)parentProcess)->field_158[index].field_0->speed = *arguments & 0xF;
+            } else {
+                ((Menu*)parentProcess)->field_158[index].field_0->speed = *arguments << 4;
+            }
+            break;
+    }
+
+    return TRUE;
+}

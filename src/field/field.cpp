@@ -1826,74 +1826,69 @@ void FieldManager::sub_8025584() {
     field_20->field_0_0 = 0;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_802563C__12FieldManager.s\"");
-#else
 void FieldManager::sub_802563C() {
+    FieldObject** object;
     int start;
 
     if (field_10E != 0) {
-        FieldObject** objects = &this->objects[field_10E];
-        int count = field_10F;
-        if (count != 0) {
-            do {
-                if (field_209_0 == 0) {
-                    if (brothersForm != BROTHERS_FORM_MOLE_LUIGI) {
-                        (*objects)->method12(&this->objects[leadingBrother], 1, 0);
-                    }
-                    if (brothersTogether == 0 || brothersForm == BROTHERS_FORM_MOLE_LUIGI) {
-                        (*objects)->method12(&this->objects[leadingBrother ^ 1], 1, 0);
-                    }
+        u32 count;
+
+        object = &objects[field_10E];
+        for (count = field_10F; count != 0; count--) {
+            if (!field_209_0) {
+                if (brothersForm != BROTHERS_FORM_MOLE_LUIGI) {
+                    (*object)->method12(&objects[leadingBrother], 1, 0);
                 }
-                (*objects++)->method12(&this->objects[2], objectCount - 2, 0);
-                count--;
-            } while (count != 0);
+                if (!brothersTogether || brothersForm == BROTHERS_FORM_MOLE_LUIGI) {
+                    (*object)->method12(&objects[leadingBrother ^ 1], 1, 0);
+                }
+            }
+            (*object)->method12(&objects[2], objectCount - 2, 0);
+            object++;
         }
     }
-
     if (field_110 != 0) {
-        FieldObject** objects = &this->objects[field_110];
-        int count = field_111;
-        if (count != 0) {
-            do {
-                int index;
-                int arg;
-                if (brothersForm == BROTHERS_FORM_MOLE_LUIGI) {
-                    (*objects)->method12(&this->objects[0], 1, 0);
-                    index = 2;
-                    arg = objectCount - 2;
-                } else {
-                    index = 0;
-                    arg = objectCount;
-                }
-                (*objects++)->method12(&this->objects[index], arg, 0);
-                count--;
-            } while (count != 0);
+        FieldObject** object = &objects[field_110];
+        u32 count = field_111;
+
+        while (count != 0) {
+            u32 first;
+            u32 length;
+
+            if (brothersForm == BROTHERS_FORM_MOLE_LUIGI) {
+                (*object)->method12(objects, 1, 0);
+                first = 2;
+                length = objectCount - 2;
+            } else {
+                first = 0;
+                length = objectCount;
+            }
+            (*object)->method12(&objects[first], length, 0);
+            count--;
+            object++;
         }
     }
-
     if (field_112 != 0) {
-        FieldObject** objects = &this->objects[field_112];
-        int count = field_113;
-        if (count != 0) {
-            do {
-                int index;
-                int arg;
-                if (brothersForm == BROTHERS_FORM_BARREL_LUIGI) {
-                    index = 1;
-                    arg = objectCount - 1;
-                } else {
-                    index = 2;
-                    arg = objectCount - 2;
-                }
-                (*objects)->method12(&this->objects[index], arg, 0);
-                ((FieldMonster*)*objects++)->sub_80503CC();
-                count--;
-            } while (count != 0);
+        FieldObject** object = &objects[field_112];
+        u32 count = field_113;
+
+        while (count != 0) {
+            u32 first;
+            u32 length;
+
+            if (brothersForm == BROTHERS_FORM_BARREL_LUIGI) {
+                first = 1;
+                length = objectCount - 1;
+            } else {
+                first = 2;
+                length = objectCount - 2;
+            }
+            (*object)->method12(&objects[first], length, 0);
+            ((FieldMonster*)*object)->sub_80503CC();
+            count--;
+            object++;
         }
     }
-
     if (field_114 != 0) {
         start = field_114;
     } else if (field_116 != 0) {
@@ -1902,24 +1897,25 @@ void FieldManager::sub_802563C() {
         start = 0;
     }
     if (start > 0) {
-        FieldObject** objects = &this->objects[start];
-        int count = field_115 + field_117;
-        if (count != 0) {
-            do {
-                if ((*objects)->sprite->animation == 1 && (*objects)->sprite->animationComplete) {
-                    (*objects)->setSpriteActive(false);
-                    (*objects)->field_214_0 = 0;
-                    sprite_set_animation((*objects)->sprite, 0, 0);
-                    (*objects)->sprite->animationEndAction = ANIMATION_END_LOOP;
-                    (*objects)->sprite->animationComplete = false;
-                }
-                count--;
-                objects++;
-            } while (count != 0);
+        u32 count;
+
+        object = &objects[start];
+        count = field_115 + field_117;
+        while (count != 0) {
+            FieldObject* current = *object;
+
+            if (current->sprite->animation == 1 && current->sprite->animationComplete) {
+                current->setSpriteActive(false);
+                (*object)->field_214_0 = 0;
+                sprite_set_animation((*object)->sprite, 0, 0);
+                (*object)->sprite->animationEndAction = ANIMATION_END_LOOP;
+                (*object)->sprite->animationComplete = false;
+            }
+            count--;
+            object++;
         }
     }
 }
-#endif
 
 void FieldManager::sub_8025ACC() {
     int start;
