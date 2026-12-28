@@ -214,10 +214,15 @@ struct struc_83AAC4C {
     u16 field_0;
     u16 field_2;
 };
+
+struct struc_83B7108Entry {
+    u8 pad_0[0x10];
+    u16 field_10_0 : 15; // Flag index - 0x720 (sub_80F0B0C)
+};
+
 // Tile mods table (stru_83B7108): field_4 = dword_89744D0 file
 struct struc_83B7108 {
-    u16 field_0;
-    u16 field_2;
+    struct struc_83B7108Entry* field_0;
     u16 field_4;
     u16 field_6;
 };
@@ -707,41 +712,6 @@ u8 sub_8122E30(u8 type, u8 id, u8 amount);
 s8 script_cmd_80F17C4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
-s8 sub_80F087C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F08A0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F08C0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0914(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0938(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F095C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0984(struct FieldEventScript*, struct FieldObjectEvent*);
-s8 sub_80F09A8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F09E8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0A30(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0AE0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0B0C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0B4C(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0B80(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0BA4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0BC0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0BD8(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0BF0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0C08(struct FieldEventScript*, struct FieldObject*);
-s8 sub_80F0CC4(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0D38(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0DA0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0E18(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0E80(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0EEC(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0F60(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F0FA0(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F1054(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F1088(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F10E0(struct FieldEventScript*, struct FieldObjectEvent*, s32*);
-s8 sub_80F110C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F112C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F1170(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F11D0(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
-s8 sub_80F1230(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F12C8(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F131C(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
 s8 sub_80F13A4(struct FieldEventScript*, struct FieldObject*, struct FieldObjectEvent*, s32*);
@@ -798,7 +768,6 @@ void sub_8029910(void);
 void sub_805BFF0(struct Process*);
 void sub_805BED8(struct Process*);
 void sub_805C9DC(void*, u8);
-struct Process* sub_8079D1C(void*, int, char*, u8, u16, u16*, int, int, void (*)(s16*));
 void sub_80292A0(s16*);
 void sub_801BD50(int);
 void sub_81230D0(u8 brother);

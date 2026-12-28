@@ -48,6 +48,17 @@ class PANM : public Process {
     virtual void update();
 };
 
+// "WIPE": screen wipe process, implemented in asm (constructor 0x08079D1C). release is called with
+// shape when the wipe ends.
+class WIPE : public Process {
+  public:
+    u8 pad1C[0x28];
+
+    WIPE(u8 priority, char* label, u8 kind, u16 duration, u16* shape, int window, int windowArg,
+         void (*release)(s16*));
+    virtual void update();
+};
+
 // "S_FX": map effect owned by the FieldManager (field_1FC), implemented in asm/text0805A230.s.
 class S_FX {
   public:

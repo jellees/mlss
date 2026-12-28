@@ -2731,7 +2731,8 @@ void FieldObject::updateFlicker() {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8045A94__11FieldObjectiiiiiUs.s\"");
 #else
-int FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, int targetZ, u16 speed) {
+bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, int targetZ,
+                              u16 speed) {
     int dx;
     int dy;
     int dz;
@@ -3129,19 +3130,17 @@ void FieldObject::sub_8046A10() {
     }
 }
 
-int FieldObject::sub_8046A90(int mode, int relative, u16 target, u16 speed) {
+int FieldObject::sub_8046A90(int mode, int relative, s16 target, u16 speed) {
     if (relative == 1) {
-        s16 value = target;
-
-        target = value + sprite->xScale;
+        target += sprite->xScale;
     }
     field_2FA[0] = sprite->xScale;
     field_302[0] = target;
-    if (field_2FA[0] == (s16)target) {
+    if (field_2FA[0] == target) {
         return 0;
     }
     if (mode == 1) {
-        field_30A[0] = field_2FA[0] < (s16)target ? speed : -speed;
+        field_30A[0] = field_2FA[0] < target ? speed : -speed;
     } else {
         field_31A[0] = speed;
     }
@@ -3150,19 +3149,17 @@ int FieldObject::sub_8046A90(int mode, int relative, u16 target, u16 speed) {
     return 1;
 }
 
-int FieldObject::sub_8046B30(int mode, int relative, u16 target, u16 speed) {
+int FieldObject::sub_8046B30(int mode, int relative, s16 target, u16 speed) {
     if (relative == 1) {
-        s16 value = target;
-
-        target = value + sprite->yScale;
+        target += sprite->yScale;
     }
     field_2FA[1] = sprite->yScale;
     field_302[1] = target;
-    if (field_2FA[1] == (s16)target) {
+    if (field_2FA[1] == target) {
         return 0;
     }
     if (mode == 1) {
-        field_30A[1] = field_2FA[1] < (s16)target ? speed : -speed;
+        field_30A[1] = field_2FA[1] < target ? speed : -speed;
     } else {
         field_31A[1] = speed;
     }
@@ -3172,11 +3169,9 @@ int FieldObject::sub_8046B30(int mode, int relative, u16 target, u16 speed) {
 }
 
 // Not called anywhere.
-int FieldObject::sub_8046BC8(int mode, int relative, u16 target, u16 speed) {
+int FieldObject::sub_8046BC8(int mode, int relative, s16 target, u16 speed) {
     if (relative == 1) {
-        s16 value = target;
-
-        target = value + sprite->field_8;
+        target += sprite->field_8;
     }
     //! \bug Stores the start and target in slot 0 (the xScale slot) instead of slot 2.
     field_2FA[0] = sprite->field_8;
@@ -3195,19 +3190,17 @@ int FieldObject::sub_8046BC8(int mode, int relative, u16 target, u16 speed) {
 }
 
 // Not called anywhere.
-int FieldObject::sub_8046C78(int mode, int relative, u16 target, u16 speed) {
+int FieldObject::sub_8046C78(int mode, int relative, s16 target, u16 speed) {
     if (relative == 1) {
-        s16 value = target;
-
-        target = value + sprite->field_A;
+        target += sprite->field_A;
     }
     field_2FA[3] = sprite->field_A;
     field_302[3] = target;
-    if (field_2FA[3] == (s16)target) {
+    if (field_2FA[3] == target) {
         return 0;
     }
     if (mode == 1) {
-        field_30A[3] = field_2FA[3] < (s16)target ? speed : -speed;
+        field_30A[3] = field_2FA[3] < target ? speed : -speed;
     } else {
         field_31A[3] = speed;
     }

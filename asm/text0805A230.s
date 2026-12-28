@@ -1565,8 +1565,8 @@ _0805B47C:
 	pop {r0}
 	bx r0
 _0805B48C: .4byte 0x00007FFF
-	thumb_func_start sub_805B490
-sub_805B490:
+	thumb_func_start sub_805B490__4S_MPUs
+sub_805B490__4S_MPUs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r10
 	mov r6, r9
@@ -1739,7 +1739,7 @@ _0805B5A8:
 	bne _0805B5E6
 	adds r0, r7, #0x0
 	adds r1, r4, #0x0
-	bl sub_805B618
+	bl sub_805B618__4S_MPUs
 _0805B5E6:
 	adds r1, r4, #0x0
 	adds r0, r1, #0x1
@@ -1763,8 +1763,8 @@ _0805B608: .4byte 0x03000DD0
 _0805B60C: .4byte 0x083B7108
 _0805B610: .4byte 0x00007FFF
 _0805B614: .4byte 0x03000FC0
-	thumb_func_start sub_805B618
-sub_805B618:
+	thumb_func_start sub_805B618__4S_MPUs
+sub_805B618__4S_MPUs:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0x0
 	lsls r1, r1, #0x10
@@ -3433,8 +3433,8 @@ _0805C77C: .4byte 0x08CDC2B8
 _0805C780: .4byte 0x040000BA
 _0805C784: .4byte 0x03000E04
 _0805C788: .4byte 0x03000E00
-	thumb_func_start sub_805C78C
-sub_805C78C:
+	thumb_func_start sub_805C78C__4S_MPUcUc
+sub_805C78C__4S_MPUcUc:
 	push {r4, lr}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
@@ -3453,8 +3453,8 @@ sub_805C78C:
 	pop {r0}
 	bx r0
 _0805C7B0: .4byte 0x0000057C
-	thumb_func_start sub_805C7B4
-sub_805C7B4:
+	thumb_func_start sub_805C7B4__4S_MPUc
+sub_805C7B4__4S_MPUc:
 	push {r4, r5, lr}
 	add sp, #-0x008
 	adds r5, r0, #0x0
@@ -3607,7 +3607,7 @@ _0805C8C2:
 	bne _0805C8DE
 	mov r0, r8
 	adds r1, r4, #0x0
-	bl sub_805B618
+	bl sub_805B618__4S_MPUs
 _0805C8DE:
 	adds r0, r6, #0x1
 	lsls r0, r0, #0x10
@@ -3659,7 +3659,7 @@ _0805C926:
 	bne _0805C942
 	mov r0, r8
 	adds r1, r4, #0x0
-	bl sub_805B618
+	bl sub_805B618__4S_MPUs
 _0805C942:
 	adds r0, r6, #0x1
 	lsls r0, r0, #0x10

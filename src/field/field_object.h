@@ -424,7 +424,7 @@ class FieldObject {
     void sub_80418E8(FieldObject** objects);
     struct Coldef* sub_80457E8(int cellX, int cellY, int* floor, int* ceiling, int* top);
     bool sub_80458B0();
-    int sub_8045A94(int mode, int relative, int targetX, int targetY, int targetZ, u16 speed);
+    bool sub_8045A94(int mode, int relative, int targetX, int targetY, int targetZ, u16 speed);
     bool sub_8045F04(int mode, int relative, int centerX, int centerY, int centerZ, int arg6, int arg7,
                      int arg8, u16 arg9, u16 arg10, u16 arg11, u16 angle, u16 speed, int direction,
                      int flags);
@@ -432,10 +432,10 @@ class FieldObject {
     void sub_80465D8();
     void sub_8046980();
     void sub_8046A10();
-    int sub_8046A90(int mode, int relative, u16 target, u16 speed);
-    int sub_8046B30(int mode, int relative, u16 target, u16 speed);
-    int sub_8046BC8(int mode, int relative, u16 target, u16 speed);
-    int sub_8046C78(int mode, int relative, u16 target, u16 speed);
+    int sub_8046A90(int mode, int relative, s16 target, u16 speed);
+    int sub_8046B30(int mode, int relative, s16 target, u16 speed);
+    int sub_8046BC8(int mode, int relative, s16 target, u16 speed);
+    int sub_8046C78(int mode, int relative, s16 target, u16 speed);
     void sub_8046D18();
     void sub_8047154(int animation, int arg2);
     void sub_8047258(int slot);

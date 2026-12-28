@@ -57874,8 +57874,8 @@ _08079D0C:
 	.byte 0x00, 0x00
 _08079D14: .4byte 0x00004029
 _08079D18: .4byte sub_8079018
-	thumb_func_start sub_8079D1C
-sub_8079D1C:
+	thumb_func_start __4WIPEUcPcUcUsPUsiiPFPs_v
+__4WIPEUcPcUcUsPUsiiPFPs_v:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0x0
 	ldr r0, [sp, #0x014]

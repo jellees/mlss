@@ -120,7 +120,7 @@ void Process::executeAll() {
     }
 }
 
-bool32 Process::exists(Process* process) {
+bool Process::exists(Process* process) {
     Process* curProcess = gGameState.startProcessLink;
 
     while (curProcess != NULL) {

@@ -21903,7 +21903,7 @@ _0810647E:
 	movs r1, #0x07
 	adds r2, r4, #0x0
 	movs r3, #0x0F
-	bl sub_8079D1C
+	bl __4WIPEUcPcUcUsPUsiiPFPs_v
 	str r0, [r5, #0x00]
 	ldr r0, _081064F4 @ =0x08106689
 	str r0, [r6, #0x04]

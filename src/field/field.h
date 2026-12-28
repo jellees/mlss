@@ -408,7 +408,7 @@ class FieldManager : public Process {
     void sub_8026C78();
     void sub_8026E94();
     void sub_8027030(int mode, int arg2, u16 arg3, u16 arg4, u16 arg5);
-    void sub_8027168(int mode, int arg2, u16 x, u16 y);
+    void sub_8027168(int mode, int arg2, s16 x, s16 y);
     bool sub_8027378();
     void sub_80273E4();
     void sub_8027558();

@@ -31,7 +31,7 @@ class Process {
     void enable();
     void disable();
     static void executeAll();
-    static bool32 exists(Process* process);
+    static bool exists(Process* process);
     static void enableAll();
     static void disableAll();
 };
@@ -63,7 +63,7 @@ struct Process {
 // C declarations of the members of class Process, bound to the mangled names.
 struct Process* process_add(struct Process* process, u8 priority, char* label) asm("__7ProcessUcPc");
 void process_execute_all(void) asm("executeAll__7Process");
-bool32 process_exists(struct Process* process) asm("exists__7ProcessP7Process");
+bool process_exists(struct Process* process) asm("exists__7ProcessP7Process");
 void process_enable_all(void) asm("enableAll__7Process");
 void process_disable_all(void) asm("disableAll__7Process");
 void process_enable(struct Process* process) asm("enable__7Process");

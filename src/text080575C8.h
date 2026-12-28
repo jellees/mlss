@@ -86,7 +86,9 @@ class S_MP : public Process {
     void sub_805A1A8();
     void sub_805B154();
     void sub_805B31C();
+    void sub_805B490(u16 arg0);
     void sub_805B590();
+    void sub_805B618(u16 arg0);
     void sub_805B7F0();
     void sub_805B8BC();
     void sub_805B9D4();
@@ -107,6 +109,8 @@ class S_MP : public Process {
     void sub_8058898(u16 layer, s16 x, s16 y, u16 tile);
     u8 sub_8057C9C(s16 x, s16 y);
     void sub_805C6B8();
+    void sub_805C78C(u8 arg0, u8 arg1);
+    void sub_805C7B4(u8 arg0);
 };
 
 // "TMAP": map of the suitcase menu, laid out like S_MP up to the layer positions.

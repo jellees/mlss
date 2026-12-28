@@ -15552,7 +15552,7 @@ sub_8142658:
 	adds r0, r4, #0x0
 	movs r1, #0x02
 	movs r2, #0x00
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	adds r0, r4, #0x0
 	bl sub_8046D18__11FieldObject
 	movs r0, #0xEB
@@ -16635,7 +16635,7 @@ sub_8142EFC:
 	adds r0, r4, #0x0
 	movs r1, #0x02
 	movs r2, #0x00
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	adds r0, r4, #0x0
 	bl sub_8046D18__11FieldObject
 	ldrb r0, [r5, #0x00]
@@ -36718,13 +36718,13 @@ sub_814D1F8:
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r5, #0x0
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	str r4, [sp, #0x000]
 	adds r0, r6, #0x0
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r5, #0x0
-	bl sub_8046B30__11FieldObjectiiUsUs
+	bl sub_8046B30__11FieldObjectiisUs
 	adds r0, r6, #0x0
 	bl sub_8046D18__11FieldObject
 	ldr r0, _0814D294 @ =0x0814D299
@@ -39678,7 +39678,7 @@ sub_814EC48:
 	adds r0, r4, #0x0
 	movs r1, #0x02
 	movs r2, #0x00
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	adds r0, r4, #0x0
 	bl sub_8046D18__11FieldObject
 	ldrb r0, [r5, #0x00]
@@ -39747,7 +39747,7 @@ sub_814ECE0:
 	movs r1, #0x02
 	movs r2, #0x00
 	movs r3, #0x10
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	adds r0, r4, #0x0
 	bl sub_8046D18__11FieldObject
 	ldrb r0, [r5, #0x00]
@@ -40644,13 +40644,13 @@ _0814F3D4:
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r6, #0x0
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	ldr r0, [r7, #0x00]
 	str r4, [sp, #0x000]
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r6, #0x0
-	bl sub_8046B30__11FieldObjectiiUsUs
+	bl sub_8046B30__11FieldObjectiisUs
 	ldr r0, [r7, #0x00]
 	bl sub_8046D18__11FieldObject
 	ldr r0, [r7, #0x00]
@@ -40746,13 +40746,13 @@ _0814F48C:
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r4, #0x0
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	ldr r0, [r7, #0x00]
 	str r5, [sp, #0x000]
 	movs r1, #0x02
 	movs r2, #0x00
 	adds r3, r4, #0x0
-	bl sub_8046B30__11FieldObjectiiUsUs
+	bl sub_8046B30__11FieldObjectiisUs
 	ldr r0, [r7, #0x00]
 	bl sub_8046D18__11FieldObject
 	ldr r0, [r7, #0x00]
@@ -40906,7 +40906,7 @@ _0814F614:
 	movs r1, #0x02
 	movs r2, #0x00
 	movs r3, #0x05
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	movs r0, #0x03
 	bl sub_8150244
 	lsls r0, r0, #0x10
@@ -40920,7 +40920,7 @@ _0814F614:
 	movs r1, #0x02
 	movs r2, #0x00
 	movs r3, #0x05
-	bl sub_8046B30__11FieldObjectiiUsUs
+	bl sub_8046B30__11FieldObjectiisUs
 	movs r1, #0xE8
 	lsls r1, r1, #0x01
 	add r1, r9
@@ -42771,7 +42771,7 @@ sub_81504F4:
 	movs r1, #0x02
 	movs r2, #0x00
 	movs r3, #0x10
-	bl sub_8046A90__11FieldObjectiiUsUs
+	bl sub_8046A90__11FieldObjectiisUs
 	adds r0, r4, #0x0
 	bl sub_8046D18__11FieldObject
 	adds r0, r4, #0x0

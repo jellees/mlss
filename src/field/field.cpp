@@ -1081,8 +1081,8 @@ void FieldManager::update() {
                 if (brothersTogether) {
                     follower->z = leader->z;
                     follower->height = leader->height;
-                    if ((u8)follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256,
-                                                  leader->z / 256, walkSpeed)) {
+                    if (follower->sub_8045A94(1, 0, leader->x / 256, leader->y / 256, leader->z / 256,
+                                              walkSpeed)) {
                         while (getDistance(follower, leader) > 0x1000 || sub_802DC0C(follower)) {
                             follower->sub_80461B4(objects);
                             if (!follower->sub_8047B78()) {
@@ -2553,13 +2553,9 @@ void FieldManager::sub_8027030(int mode, int arg2, u16 arg3, u16 arg4, u16 arg5)
     field_FC_3 = mode;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8027168__12FieldManageriiUsUs.s\"");
-#else
 // Called by script opcode 44 (sub_80F0A30). Like sub_8027030, for modes 6 and 7: starts a "WIPE"
 // transition centered on (x, y).
-void FieldManager::sub_8027168(int mode, int arg2, u16 x, u16 y) {
+void FieldManager::sub_8027168(int mode, int arg2, s16 x, s16 y) {
     s16 dx;
     s16 dy;
     struct struc_839EC80* buffer;
@@ -2588,17 +2584,11 @@ void FieldManager::sub_8027168(int mode, int arg2, u16 x, u16 y) {
             field_102 = x;
             field_104 = y;
             field_108 = mode;
-            dx = x;
-            if (dx <= 0x77) {
-                dx = 0xF0 - dx;
-            }
-            dy = y;
-            if (dy <= 0x4F) {
-                dy = 0xA0 - dy;
-            }
+            dx = x < 120 ? 240 - x : x;
+            dy = y < 80 ? 160 - y : y;
             field_106 = ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
-            field_318 = sub_8079D1C(operator new(0x44, 0, "WIPE", 0), 1, "WIPE", mode + 8, arg2,
-                                    &field_102, 3, 0x3E, sub_80292A0);
+            field_318 =
+                new (0, "WIPE", 0) WIPE(1, "WIPE", mode + 8, arg2, &field_102, 3, 0x3E, sub_80292A0);
             field_128 = 0;
             break;
     }
@@ -2611,24 +2601,19 @@ void FieldManager::sub_8027168(int mode, int arg2, u16 x, u16 y) {
     buffer->field_1_0 = 1;
     field_FC_3 = mode;
 }
-#endif
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8027378__12FieldManager.s\"");
-#else
 // Whether the transition started by sub_8027030 or sub_8027168 is still running.
 bool FieldManager::sub_8027378() {
     if (field_FC_3 <= 2) {
         return sub_8116620(field_314);
     } else if (field_FC_3 >= 3 && field_FC_3 <= 5) {
-        return ((u8*)field_1FC)[0xA];
+        return field_1FC->field_A;
     } else if (field_FC_3 >= 6 && field_FC_3 <= 7) {
-        // The original only truncates this result to a byte instead of testing it.
-        return Process::exists(field_318);
+        bool running = Process::exists(field_318);
+
+        return running;
     }
 }
-#endif
 
 void FieldManager::sub_80273E4() {
     int i;
@@ -3556,7 +3541,7 @@ void FieldManager::sub_80291EC(int mode, int arg2, u16 arg3, u16 low, u16 high) 
                 low & 1 ? dword_3000E04 : 0);
 }
 
-// Called by the "WIPE" process when it ends. wipeParameters is the pointer given to sub_8079D1C:
+// Called by the "WIPE" process when it ends. wipeParameters is the pointer given to WIPE:
 // &FieldManager::field_102, so index 3 is field_108 (the wipe mode).
 void sub_80292A0(s16* wipeParameters) {
     gGameState.field_888_6 = 0;
