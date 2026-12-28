@@ -1,22 +1,115 @@
 #include "global.h"
 #include "common.h"
 
-struct SoundInfo_0 {
-    u16 field_0;
-    u8 field_2;
-    u8 field_3;
-    u8* field_4;
-    u16 field_8;
-    u8 field_A;
-    u8 field_B;
-    u8 field_C;
-    u8 field_D;
-    u8 field_E;
-    u8 field_F;
-    s8 field_10;
+// 3 players, 12 channels
+// 36 total channels
+// Channels 0-7 are PCM
+// Channels 8-11 are PSG
+
+#define TRACK_FLAGS_ACTIVE  (1 << 0)
+#define TRACK_FLAGS_INIT    (1 << 1)
+#define TRACK_FLAGS_UNK0004 (1 << 2)
+#define TRACK_FLAGS_UNK0008 (1 << 3)
+#define TRACK_FLAGS_UNK0010 (1 << 4)
+#define TRACK_FLAGS_UNK0020 (1 << 5)
+#define TRACK_FLAGS_EXTEND  (1 << 6)
+#define TRACK_FLAGS_PLAYING (1 << 7)
+#define TRACK_FLAGS_UNK0100 (1 << 8)
+#define TRACK_FLAGS_UNK0200 (1 << 9)
+#define TRACK_FLAGS_UNK0400 (1 << 10)
+#define TRACK_FLAGS_UNK0800 (1 << 11)
+#define TRACK_FLAGS_UNK1000 (1 << 12)
+#define TRACK_FLAGS_UNK2000 (1 << 13)
+#define TRACK_FLAGS_UNK4000 (1 << 14)
+#define TRACK_FLAGS_UNK8000 (1 << 15)
+
+#define EVENT_QUEUE_SIZE 8
+
+enum PcmChannelId {
+    PCM_CHANNEL_0,
+    PCM_CHANNEL_1,
+    PCM_CHANNEL_2,
+    PCM_CHANNEL_3,
+    PCM_CHANNEL_4,
+    PCM_CHANNEL_5,
+    PCM_CHANNEL_6,
+    PCM_CHANNEL_7,
+
+    PCM_CHANNEL_COUNT
+};
+
+enum PsgChannelId {
+    PSG_CHANNEL_PULSE_1,
+    PSG_CHANNEL_PULSE_2,
+    PSG_CHANNEL_WAVE,
+    PSG_CHANNEL_NOISE,
+
+    PSG_CHANNEL_COUNT
+};
+
+#define TRACK_COUNT (PCM_CHANNEL_COUNT + PSG_CHANNEL_COUNT)
+
+enum PlayerId {
+    PLAYER_SFX,
+    PLAYER_BGM,
+    PLAYER_FANFARE,
+
+    PLAYER_COUNT
+};
+
+enum ChannelFunc {
+    CHANNEL_SET_INSTRUMENT,
+    CHANNEL_SET_INSTRUMENT_1,
+    CHANNEL_SET_VOLUME,
+    CHANNEL_SET_PAN,
+    CHANNEL_SET_PITCH,
+    CHANNEL_SET_EXTEND,
+    CHANNEL_SET_MAIN,
+
+    CHANNEL_FUNC_COUNT
+};
+
+enum EventTypes {
+    EVENT_PLAY_BGM,
+    EVENT_STOP_BGM,
+    EVENT_RESUME_BGM,
+    EVENT_UNUSED_3,
+    EVENT_UNUSED_4,
+    EVENT_PLAY_SFX,
+    EVENT_STOP_SFX,
+    EVENT_STOP_ALL_SFX,
+    EVENT_SET_PLAYER_DIVISOR,
+    EVENT_SET_PLAYER_VOLUME,
+
+    EVENT_COUNT
+};
+
+enum AdsrStates {
+    ADSR_STATE_OFF,
+    ADSR_STATE_START,
+    ADSR_STATE_ATTACK,
+    ADSR_STATE_DECAY,
+    ADSR_STATE_SUSTAIN,
+    ADSR_STATE_START_RELEASE,
+    ADSR_STATE_RELEASE
+};
+
+struct TrackData {
+    u16 flags;
+    u8 bpm;
+    u8 bpmRemainer;
+    u8* trackStart;
+    u16 trackOffset;
+    u8 rest;
+    u8 note;
+    u8 instrument;
+    u8 volume;
+    u8 pan;
+    u8 pitchRange;
+    s8 pitch;
     s8 field_11;
-    u8 field_12;
-    u8 field_13;
+    u8 track;
+    u8 player;
     u8 field_14;
     u8 field_15;
     u8 field_16;
@@ -28,316 +121,313 @@ struct SoundInfo_0 {
     u8 field_1C[4];
 };
 
-struct SoundInfo_4C8 {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-    u8 field_4;
-    u8 field_5;
-    u8 field_6;
-    u8 field_7;
-    u16 field_8;
-    u8 field_A;
+struct PsgChannel {
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
+    u8 volume;
+    u8 adsrLength;
+    u8 duty;
+    u8 adsrState;
+    u16 frequency; // technically is the rate, but used to calculate frequency (f = 131072/(2048-r) Hz)
+    u8 adsrVol;
 };
 
 struct SoundInfo {
-    struct SoundInfo_0 field_0[3][0xC];
-    u16 field_480[8];
-    s16 field_490;
-    s16 field_492;
-    u8 field_494[3];
-    u16 field_498[6]; // TODO: only first three elements accessible?
-    s32 field_4A4[3];
-    u16 field_4B0[12];
-    struct SoundInfo_4C8 field_4C8[4];
-    u8 field_4F8;
+    struct TrackData playerTracks[PLAYER_COUNT][TRACK_COUNT];
+    u16 eventQueue[EVENT_QUEUE_SIZE];
+    s16 eventCurrent;
+    s16 eventIndex;
+    u8 playerFlags[PLAYER_COUNT];
+    u16 playerVolume[PLAYER_COUNT];
+    u16 unused_49E[PLAYER_COUNT];
+    s32 playerDivisors[PLAYER_COUNT];
+    u16 trackSequence[TRACK_COUNT];
+    struct PsgChannel psgChannels[PSG_CHANNEL_COUNT];
+    u8 wavetable;
 };
 
-struct Unk_03001B50 {
-    u8 field_0;
-    u16 field_2;
-    s32 field_4;
-    u8 field_8;
-    u8 field_9;
-    u16 field_A;
-    u8 field_C;
-    u8 field_D;
-    u8 field_E;
-    u8 field_F;
+struct PcmChannel {
+    u8 flags;
+    u8 adsrVol;
+    u16 sample;
+    s32 samplePlayback;
+    u8 rightVol;
+    u8 leftVol;
+    u16 noteFixed;
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
 };
-extern struct Unk_03001B50 gUnk_03001B50[];
+extern struct PcmChannel pcmChannels[PCM_CHANNEL_COUNT];
 
-struct Instrument {
-    u8 field_0;
-    u8 field_1;
-    u16 field_2;
-    u8 field_4;
-    u8 field_5;
-    u8 field_6;
-    u8 field_7;
+struct InstrumentRegion {
+    u8 lowNote;
+    u8 highNote;
+    u16 sample;
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
 };
-extern const struct Instrument dInstruments[];
+extern const struct InstrumentRegion dInstruments[];
 
 extern const u16* dSongs[];
 extern const u16* dSoundEffects[];
 extern const u16 dWavePatterns[];
 
-struct Instrument* sub_819A8EC(s32 arg0, s32 arg1);
+struct InstrumentRegion* SoundEngineGetInstrument(s32 instrument, s32 note);
 
-void sub_819A694(struct SoundInfo_0* arg0) {
-    arg0->field_0 &= ~0x3000;
-    arg0->field_17 = arg0->field_16;
+void sub_819A694(struct TrackData* trackData) {
+    trackData->flags &= ~(TRACK_FLAGS_UNK1000 | TRACK_FLAGS_UNK2000);
+    trackData->field_17 = trackData->field_16;
 }
 
-void sub_819A6A8(struct SoundInfo_0* arg0, void (*const* arg1)(struct SoundInfo_0*)) {
-    if (arg0->field_17 != 0) {
-        arg0->field_17 -= 1;
+void sub_819A6A8(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*)) {
+    if (trackData->field_17 != 0) {
+        trackData->field_17 -= 1;
         return;
     }
 
-    arg0->field_17 = arg0->field_15;
-    if (arg0->field_0 & 0x1000) {
-        arg0->field_0 ^= 0x2000;
-        arg1[2](arg0);
+    trackData->field_17 = trackData->field_15;
+    if (trackData->flags & TRACK_FLAGS_UNK1000) {
+        trackData->flags ^= TRACK_FLAGS_UNK2000;
+        trackFunc[CHANNEL_SET_VOLUME](trackData);
     } else {
-        arg0->field_0 |= 0x1000;
+        trackData->flags |= TRACK_FLAGS_UNK1000;
     }
 }
 
-s32 sub_819A6EC(struct SoundInfo_0* arg0) {
-    if (arg0->field_0 & 0x1000) {
-        if (arg0->field_0 & 0x2000) {
-            return -arg0->field_14;
+s32 sub_819A6EC(struct TrackData* trackData) {
+    if (trackData->flags & TRACK_FLAGS_UNK1000) {
+        if (trackData->flags & TRACK_FLAGS_UNK2000) {
+            return -trackData->field_14;
         } else {
-            return arg0->field_14;
+            return trackData->field_14;
         }
     }
     return 0;
 }
 
-void sub_819A718(struct SoundInfo_0* arg0) {
-    arg0->field_0 &= ~0x600;
-    arg0->field_1B = arg0->field_1A;
+void sub_819A718(struct TrackData* trackData) {
+    trackData->flags &= ~(TRACK_FLAGS_UNK0200 | TRACK_FLAGS_UNK0400);
+    trackData->field_1B = trackData->field_1A;
 }
 
-void sub_819A72C(struct SoundInfo_0* arg0, void (*const* arg1)(struct SoundInfo_0*)) {
-    if (arg0->field_1B != 0) {
-        arg0->field_1B -= 1;
+void sub_819A72C(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*)) {
+    if (trackData->field_1B != 0) {
+        trackData->field_1B -= 1;
         return;
     }
 
-    arg0->field_1B = arg0->field_19;
-    if (arg0->field_0 & 0x200) {
-        arg0->field_0 ^= 0x400;
-        arg1[4](arg0);
+    trackData->field_1B = trackData->field_19;
+    if (trackData->flags & TRACK_FLAGS_UNK0200) {
+        trackData->flags ^= TRACK_FLAGS_UNK0400;
+        trackFunc[CHANNEL_SET_PITCH](trackData);
     } else {
-        arg0->field_0 |= 0x200;
+        trackData->flags |= TRACK_FLAGS_UNK0200;
     }
 }
 
-s32 sub_819A770(struct SoundInfo_0* arg0) {
-    if (arg0->field_0 & 0x200) {
-        if (arg0->field_0 & 0x400) {
-            return -arg0->field_18;
+s32 sub_819A770(struct TrackData* trackData) {
+    if (trackData->flags & TRACK_FLAGS_UNK0200) {
+        if (trackData->flags & TRACK_FLAGS_UNK0400) {
+            return -trackData->field_18;
         } else {
-            return arg0->field_18;
+            return trackData->field_18;
         }
     }
     return 0;
 }
 
 // https://decomp.me/scratch/CNFcB
-void sub_819A79C(struct SoundInfo_0* arg0) {
-    u16 var_r4;
-    // struct Unk_03001B50 *temp_r0;
-    u16* temp_r0;
+void PCMFuncPitch(struct TrackData* trackData) {
+    u16 noteFixed;
+    u16* trackNoteFixed;
 
-    var_r4 = arg0->field_B << 8;
-    var_r4 += (2 * arg0->field_10 * arg0->field_F);
-    var_r4 += arg0->field_11;
-    if (arg0->field_0 & 0x100) {
-        var_r4 += sub_819A770(arg0);
+    noteFixed = trackData->note << 8;
+    noteFixed += (2 * trackData->pitch * trackData->pitchRange);
+    noteFixed += trackData->field_11;
+    if (trackData->flags & TRACK_FLAGS_UNK0100) {
+        noteFixed += sub_819A770(trackData);
     }
-    // *((arg0->field_12 * 0x8) + &gUnk_03001B50->field_A) = var_r4;
-    // gUnk_03001B50[arg0->field_12].field_A = var_r4;
-    // temp_r0 = &gUnk_03001B50[arg0->field_12];
-    // temp_r0->field_A = var_r4;
-    temp_r0 = &gUnk_03001B50[arg0->field_12].field_A;
-    *temp_r0 = var_r4;
+
+    trackNoteFixed = &pcmChannels[trackData->track].noteFixed;
+    *trackNoteFixed = noteFixed;
 }
 
-void sub_819A7EC(struct SoundInfo_0* arg0) {
-    struct Instrument* temp_r0;
-    struct Unk_03001B50* temp_r4;
+void PCMFuncInstrument(struct TrackData* trackData) {
+    struct InstrumentRegion* region;
+    struct PcmChannel* pcmChannel;
 
-    temp_r4 = &gUnk_03001B50[arg0->field_12];
-    temp_r4->field_0 = 0;
-    temp_r0 = sub_819A8EC(arg0->field_C, arg0->field_B);
-    if (temp_r0 != NULL) {
-        sub_819A79C(arg0);
-        temp_r4->field_2 = temp_r0->field_2;
-        temp_r4->field_C = temp_r0->field_4;
-        temp_r4->field_D = temp_r0->field_5;
-        temp_r4->field_E = temp_r0->field_6;
-        temp_r4->field_F = temp_r0->field_7;
-        temp_r4->field_4 = 0;
-        temp_r4->field_0 = 0x80;
+    pcmChannel = &pcmChannels[trackData->track];
+    pcmChannel->flags = 0;
+    region = SoundEngineGetInstrument(trackData->instrument, trackData->note);
+    if (region != NULL) {
+        PCMFuncPitch(trackData);
+        pcmChannel->sample = region->sample;
+        pcmChannel->attack = region->attack;
+        pcmChannel->decay = region->decay;
+        pcmChannel->sustain = region->sustain;
+        pcmChannel->release = region->release;
+        pcmChannel->samplePlayback = 0;
+        pcmChannel->flags = TRACK_FLAGS_PLAYING;
     }
 }
 
-void sub_819A834(struct SoundInfo_0* arg0) {
-    s32 var_r4;
-    u8 var_r6;
-    u8 var_r7;
-    s32 var_r1;
-    s32 var_r2;
+void PCMFuncVolume(struct TrackData* trackData) {
+    s32 volume;
+    u8 leftPan;
+    u8 rightPan;
+    s32 rightVol;
+    s32 leftVol;
 
-    if (arg0->field_E < 0x80) {
-        var_r7 = 0x7F;
-        var_r6 = arg0->field_E;
+    if (trackData->pan < 128) {
+        rightPan = 127;
+        leftPan = trackData->pan;
     } else {
-        var_r7 = 0xFF - arg0->field_E;
-        var_r6 = 0x7F;
+        rightPan = 255 - trackData->pan;
+        leftPan = 127;
     }
 
-    var_r4 = arg0->field_D;
-    if (arg0->field_0 & 0x800) {
-        var_r4 += sub_819A6EC(arg0);
-        if (var_r4 < 0) {
-            var_r4 = 0;
-        } else if (var_r4 > 0xFF) {
-            var_r4 = 0xFF;
+    volume = trackData->volume;
+    if (trackData->flags & TRACK_FLAGS_UNK0800) {
+        volume += sub_819A6EC(trackData);
+        if (volume < 0) {
+            volume = 0;
+        } else if (volume > 255) {
+            volume = 255;
         }
     }
 
-    var_r4 = (var_r4 * ((SOUND_INFO_PTR->field_498[arg0->field_13] >> 8) + 1)) >> 8;
-    var_r1 = (var_r7 * (var_r4 + 1)) >> 8;
-    var_r2 = (var_r6 * (var_r4 + 1)) >> 8;
-    gUnk_03001B50[arg0->field_12].field_8 = var_r1;
-    gUnk_03001B50[arg0->field_12].field_9 = var_r2;
+    volume = (volume * ((SOUND_INFO_PTR->playerVolume[trackData->player] >> 8) + 1)) >> 8;
+    rightVol = (rightPan * (volume + 1)) >> 8;
+    leftVol = (leftPan * (volume + 1)) >> 8;
+    pcmChannels[trackData->track].rightVol = rightVol;
+    pcmChannels[trackData->track].leftVol = leftVol;
 }
 
-void sub_819A8C0(struct SoundInfo_0* arg0) {
-    gUnk_03001B50[arg0->field_12].field_0 |= 0x40;
+void PCMFuncExtend(struct TrackData* trackData) {
+    pcmChannels[trackData->track].flags |= 0x40;
 }
 
-void sub_819A8D8(struct SoundInfo_0* arg0) {
-    sub_819A79C(arg0);
-    sub_819A834(arg0);
+void PCMFuncMain(struct TrackData* trackData) {
+    PCMFuncPitch(trackData);
+    PCMFuncVolume(trackData);
 }
 
 // clang-format off
-void (*const dUnk_0821C98C[7])(struct SoundInfo_0*) = {
-    sub_819A7EC,
-    sub_819A7EC,
-    sub_819A834,
-    sub_819A834,
-    sub_819A79C,
-    sub_819A8C0,
-    sub_819A8D8
+void (*const dPcmFuncs[CHANNEL_FUNC_COUNT])(struct TrackData*) = {
+    PCMFuncInstrument,
+    PCMFuncInstrument,
+    PCMFuncVolume,
+    PCMFuncVolume,
+    PCMFuncPitch,
+    PCMFuncExtend,
+    PCMFuncMain
 };
 // clang-format on
 
-struct Instrument* sub_819A8EC(s32 arg0, s32 arg1) {
-    struct Instrument* var_r1;
-    struct Instrument* temp_r2;
+struct InstrumentRegion* SoundEngineGetInstrument(s32 instrument, s32 note) {
+    struct InstrumentRegion* region;
+    struct InstrumentRegion* regionEnd;
     u16* entry;
 
-    entry = (u16*)dInstruments;
-    var_r1 = (struct Instrument*)((u8*)dInstruments + entry[arg0]);
-    arg0++;
-    temp_r2 = (struct Instrument*)((u8*)dInstruments + entry[arg0]);
+    entry = (void*)dInstruments;
+    region = (struct InstrumentRegion*)((void*)dInstruments + entry[instrument]);
+    instrument++;
+    regionEnd = (struct InstrumentRegion*)((void*)dInstruments + entry[instrument]);
 
-    while (var_r1 != temp_r2) {
-        if ((var_r1->field_0 <= arg1) && (var_r1->field_1 >= arg1)) {
-            return var_r1;
+    while (region != regionEnd) {
+        if ((region->lowNote <= note) && (region->highNote >= note)) {
+            return region;
         }
-        var_r1 += 1;
+        region++;
     }
 
     return NULL;
 }
 
-void sub_819A928(void) {
+void SoundEngineResetPSG(void) {
     REG_NR50 = 0x77; // Sound 1-4 Master Volume Left and Right 100%
     REG_NR52 = SOUND_MASTER_ENABLE | SOUND_1_ON | SOUND_2_ON | SOUND_3_ON | SOUND_4_ON;
     REG_SOUNDCNT_H = (REG_SOUNDCNT_H & ~3) | SOUND_CGB_MIX_FULL; // Sound 1-4 100% Volume
     REG_NR14 = 0x80;                                             // Restart Sound
-    SOUND_INFO_PTR->field_4F8 = 0xFF;
+    SOUND_INFO_PTR->wavetable = 0xFF;
 }
 
 // clang-format off
-const u16 dUnk_0821C9A8[102] = {
-	0x07D3, 0x0763, 0x06F9, 0x0695, 0x0636, 0x05DD, 0x0589, 0x0539,
-	0x04EE, 0x04A7, 0x0464, 0x0425, 0x03E9, 0x03B1, 0x037C, 0x034A,
-	0x031B, 0x02EE, 0x02C4, 0x029C, 0x0277, 0x0253, 0x0232, 0x0212,
-	0x01F4, 0x01D8, 0x01BE, 0x01A5, 0x018D, 0x0177, 0x0162, 0x014E,
-	0x013B, 0x0129, 0x0119, 0x0109, 0x00FA, 0x00EC, 0x00DF, 0x00D2,
-	0x00C6, 0x00BB, 0x00B1, 0x00A7, 0x009D, 0x0094, 0x008C, 0x0084,
-	0x007D, 0x0076, 0x006F, 0x0069, 0x0063, 0x005D, 0x0058, 0x0053,
-	0x004E, 0x004A, 0x0046, 0x0042, 0x003E, 0x003B, 0x0037, 0x0034,
-	0x0031, 0x002E, 0x002C, 0x0029, 0x0027, 0x0025, 0x0023, 0x0021,
-	0x001F, 0x001D, 0x001B, 0x001A, 0x0018, 0x0017, 0x0016, 0x0014,
-	0x0013, 0x0012, 0x0011, 0x0010, 0x000F, 0x000E, 0x000D, 0x000D,
-	0x000C, 0x000B, 0x000A, 0x0009, 0x0008, 0x0007, 0x0006, 0x0005,
+const u16 dPCMFrequencyTable[] = {
+	0x07D3, 0x0763, 0x06F9, 0x0695, 0x0636, 0x05DD,
+    0x0589, 0x0539, 0x04EE, 0x04A7, 0x0464, 0x0425,
+    0x03E9, 0x03B1, 0x037C, 0x034A, 0x031B, 0x02EE,
+    0x02C4, 0x029C, 0x0277, 0x0253, 0x0232, 0x0212,
+	0x01F4, 0x01D8, 0x01BE, 0x01A5, 0x018D, 0x0177,
+    0x0162, 0x014E, 0x013B, 0x0129, 0x0119, 0x0109,
+    0x00FA, 0x00EC, 0x00DF, 0x00D2, 0x00C6, 0x00BB,
+    0x00B1, 0x00A7, 0x009D, 0x0094, 0x008C, 0x0084,
+	0x007D, 0x0076, 0x006F, 0x0069, 0x0063, 0x005D,
+    0x0058, 0x0053, 0x004E, 0x004A, 0x0046, 0x0042,
+    0x003E, 0x003B, 0x0037, 0x0034, 0x0031, 0x002E,
+    0x002C, 0x0029, 0x0027, 0x0025, 0x0023, 0x0021,
+	0x001F, 0x001D, 0x001B, 0x001A, 0x0018, 0x0017,
+    0x0016, 0x0014, 0x0013, 0x0012, 0x0011, 0x0010,
+    0x000F, 0x000E, 0x000D, 0x000D, 0x000C, 0x000B,
+    0x000A, 0x0009, 0x0008, 0x0007, 0x0006, 0x0005,
 	0x0004, 0x0003, 0x0002, 0x0001, 0x0000, 0x0000
 };
 // clang-format on
 
-u16 sub_819A96C(u16 arg0) {
-    s32 temp_r3;
-    u16 temp_r1;
-    u32 temp_r4;
+u16 PCMGetFrequency(u16 noteFixed) {
+    s32 note;
+    u16 frequency;
+    u32 pitch;
 
-    temp_r3 = (arg0 >> 8);
-    temp_r4 = arg0 & 0xFF;
+    note = (noteFixed >> 8);
+    pitch = noteFixed & 0xFF;
 
-    temp_r3 -= 0x24;
-    if (temp_r3 < 0) {
+    note -= 36;
+    if (note < 0) {
         return 0;
     }
 
-    temp_r1 = dUnk_0821C9A8[temp_r3];
-    return 0x800 - (temp_r1 + (((dUnk_0821C9A8[temp_r3 + 1] - temp_r1) * temp_r4) >> 8));
+    frequency = dPCMFrequencyTable[note];
+    return 0x800 - (frequency + (((dPCMFrequencyTable[note + 1] - frequency) * pitch) >> 8));
 }
 
 // clang-format off
-const u8 dUnk_0821CA74[60] = {
-	0xD7, 0xD6, 0xD5, 0xD4,
-	0xC7, 0xC6, 0xC5, 0xC4,
-	0xB7, 0xB6, 0xB5, 0xB4,
-	0xA7, 0xA6, 0xA5, 0xA4,
-	0x97, 0x96, 0x95, 0x94,
-	0x87, 0x86, 0x85, 0x84,
-	0x77, 0x76, 0x75, 0x74,
-	0x67, 0x66, 0x65, 0x64,
-	0x57, 0x56, 0x55, 0x54,
-	0x47, 0x46, 0x45, 0x44,
-	0x37, 0x36, 0x35, 0x34,
-	0x27, 0x26, 0x25, 0x24,
-	0x17, 0x16, 0x15, 0x14,
-	0x07, 0x06, 0x05, 0x04,
-	0x03, 0x02, 0x01, 0x00
+const u8 dPSGFrequencyTable[] = {
+	0xD7, 0xD6, 0xD5, 0xD4, 0xC7, 0xC6,
+    0xC5, 0xC4, 0xB7, 0xB6, 0xB5, 0xB4,
+	0xA7, 0xA6, 0xA5, 0xA4, 0x97, 0x96,
+    0x95, 0x94, 0x87, 0x86, 0x85, 0x84,
+	0x77, 0x76, 0x75, 0x74, 0x67, 0x66,
+    0x65, 0x64, 0x57, 0x56, 0x55, 0x54,
+	0x47, 0x46, 0x45, 0x44, 0x37, 0x36,
+    0x35, 0x34, 0x27, 0x26, 0x25, 0x24,
+	0x17, 0x16, 0x15, 0x14, 0x07, 0x06,
+    0x05, 0x04, 0x03, 0x02, 0x01, 0x00
 };
 // clang-format on
 
-u8 sub_819A9B4(s32 arg0) {
-    if (arg0 < 0x15) {
-        return 0xD7;
+u8 PSGGetFrequency(s32 note) {
+    if (note < 21) {
+        return 215;
     }
-    if (arg0 > 0x50) {
+    if (note > 80) {
         return 0;
     }
-    return dUnk_0821CA74[arg0 - 0x15];
+    return dPSGFrequencyTable[note - 21];
 }
 
-void sub_819A9DC(s32 arg0) {
+void SoundEngineLoadWave(s32 wave) {
     const u16* pWavePatterns;
     vu16* pWaveRam;
 
-    pWavePatterns = &dWavePatterns[arg0 * 8];
-    REG_NR30 = 0xC0;
+    pWavePatterns = &dWavePatterns[wave * 8];
+    REG_NR30 = 0xC0; // Bank 0 off, Bank 1 on, Channel 3 on
     pWaveRam = (vu16*)REG_ADDR_WAVE_RAM0;
     *pWaveRam++ = *pWavePatterns++;
     *pWaveRam++ = *pWavePatterns++;
@@ -348,180 +438,190 @@ void sub_819A9DC(s32 arg0) {
     *pWaveRam++ = *pWavePatterns++;
     *pWaveRam++ = *pWavePatterns++;
 
-    REG_NR30 = 0x80;
+    REG_NR30 = 0x80; // Bank 0 On, Bank 1 off, Channel 3 On
 }
 
-void sub_819AA38(struct SoundInfo_0* arg0) {
-    u16 var_r4;
+void PSGFuncPitch(struct TrackData* trackData) {
+    u16 noteFixed;
 
-    var_r4 = arg0->field_B << 8;
-    var_r4 += arg0->field_10 * arg0->field_F;
-    var_r4 += arg0->field_11;
-    if (arg0->field_0 & 0x100) {
-        var_r4 += sub_819A770(arg0);
+    noteFixed = trackData->note << 8;
+    noteFixed += trackData->pitch * trackData->pitchRange;
+    noteFixed += trackData->field_11;
+    if (trackData->flags & TRACK_FLAGS_UNK0100) {
+        noteFixed += sub_819A770(trackData);
     }
 
-    SOUND_INFO_PTR->field_4C8[arg0->field_12 & 3].field_8 = sub_819A96C(var_r4);
+    SOUND_INFO_PTR->psgChannels[trackData->track & 3].frequency = PCMGetFrequency(noteFixed);
 }
 
-void sub_819AA9C(struct SoundInfo_0* arg0) {
-    SOUND_INFO_PTR->field_4C8[3].field_8 = sub_819A9B4(arg0->field_B);
+void PSGFuncNoisePitch(struct TrackData* trackData) {
+    SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_NOISE].frequency = PSGGetFrequency(trackData->note);
 }
 
-void sub_819AAC0(struct SoundInfo_0* arg0) {
-    SOUND_INFO_PTR->field_4C8[arg0->field_12 & 3].field_7 = 5;
+void PSGFuncExtend(struct TrackData* trackData) {
+    SOUND_INFO_PTR->psgChannels[trackData->track & 3].adsrState = ADSR_STATE_START_RELEASE;
 }
 
-void sub_819AAE4(struct SoundInfo_0* arg0) {
-    struct Instrument* temp_r0;
-    struct SoundInfo_4C8* temp_r1;
+void PSGFuncInstrument(struct TrackData* trackData) {
+    struct InstrumentRegion* region;
+    struct PsgChannel* psgChannel;
 
-    temp_r0 = sub_819A8EC(arg0->field_C, arg0->field_B);
-    if (temp_r0 != NULL) {
-        temp_r1 = &SOUND_INFO_PTR->field_4C8[arg0->field_12 & 3];
-        temp_r1->field_0 = temp_r0->field_4;
-        temp_r1->field_1 = temp_r0->field_5;
-        temp_r1->field_2 = temp_r0->field_6;
-        temp_r1->field_3 = temp_r0->field_7;
-        temp_r1->field_6 = temp_r0->field_2;
-        temp_r1->field_7 = 1;
+    region = SoundEngineGetInstrument(trackData->instrument, trackData->note);
+    if (region != NULL) {
+        psgChannel = &SOUND_INFO_PTR->psgChannels[trackData->track & 3];
+        psgChannel->attack = region->attack;
+        psgChannel->decay = region->decay;
+        psgChannel->sustain = region->sustain;
+        psgChannel->release = region->release;
+        psgChannel->duty = region->sample;
+        psgChannel->adsrState = ADSR_STATE_START;
     }
 }
 
-void sub_819AB30(struct SoundInfo_0* arg0) {
-    struct Instrument* temp_r0;
+void PSGFuncWaveInstrument(struct TrackData* trackData) {
+    struct InstrumentRegion* region;
 
-    temp_r0 = sub_819A8EC(arg0->field_C, arg0->field_B);
-    if (temp_r0 != NULL) {
-        if (SOUND_INFO_PTR->field_4F8 != temp_r0->field_2) {
-            SOUND_INFO_PTR->field_4F8 = temp_r0->field_2;
-            sub_819A9DC(SOUND_INFO_PTR->field_4F8);
+    region = SoundEngineGetInstrument(trackData->instrument, trackData->note);
+    if (region != NULL) {
+        if (SOUND_INFO_PTR->wavetable != region->sample) {
+            SOUND_INFO_PTR->wavetable = region->sample;
+            SoundEngineLoadWave(SOUND_INFO_PTR->wavetable);
         }
-        SOUND_INFO_PTR->field_4C8[2].field_7 = 1;
+        SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_WAVE].adsrState = ADSR_STATE_START;
     }
 }
 
-void sub_819AB78(struct SoundInfo_0* arg0) {
-    u8 temp_r3;
-    u8 var_r1;
+void PSGFuncPan(struct TrackData* trackData) {
+    u8 enabled;
+    u8 state;
     u8 nr51;
 
-    temp_r3 = 1 << (arg0->field_12 & 3);
+    enabled = 1 << (trackData->track & 3);
     nr51 = REG_NR51;
-    var_r1 = nr51 & ~(temp_r3 | (temp_r3 << 4));
-    if (arg0->field_E <= 0x80) {
-        var_r1 |= temp_r3;
+    state = nr51 & ~(enabled | (enabled << 4));
+    if (trackData->pan <= 128) {
+        state |= enabled;
     }
-    if (arg0->field_E >= 0x7F) {
-        var_r1 |= (temp_r3 << 4);
+    if (trackData->pan >= 127) {
+        state |= (enabled << 4);
     }
-    REG_NR51 = var_r1;
+    REG_NR51 = state;
 }
 
-void sub_819ABB8(struct SoundInfo_0* arg0) {
-    SOUND_INFO_PTR->field_4C8[arg0->field_12 & 3].field_4 =
-        (((SOUND_INFO_PTR->field_498[arg0->field_13] >> 8) + 1) * arg0->field_D) >> 12;
+void PSGFuncVolume(struct TrackData* trackData) {
+    SOUND_INFO_PTR->psgChannels[trackData->track & 3].volume =
+        (((SOUND_INFO_PTR->playerVolume[trackData->player] >> 8) + 1) * trackData->volume) >> 12;
 }
 
-void sub_819ABF8(struct SoundInfo_0* arg0) {
-    sub_819AA38(arg0);
-    sub_819ABB8(arg0);
-    sub_819AB78(arg0);
+void PSGFuncMain(struct TrackData* trackData) {
+    PSGFuncPitch(trackData);
+    PSGFuncVolume(trackData);
+    PSGFuncPan(trackData);
 }
 
 // clang-format off
-void (*const dUnk_0821CAB0[4][7])(struct SoundInfo_0*) = {
-    [0] = {
-        sub_819AAE4,
-        sub_819AAE4,
-        sub_819ABB8,
-        sub_819AB78,
-        sub_819AA38,
-        sub_819AAC0,
-        sub_819ABF8,
+void (*const dPsgFuncs[PSG_CHANNEL_COUNT][CHANNEL_FUNC_COUNT])(struct TrackData*) = {
+    [PSG_CHANNEL_PULSE_1] = {
+        PSGFuncInstrument,
+        PSGFuncInstrument,
+        PSGFuncVolume,
+        PSGFuncPan,
+        PSGFuncPitch,
+        PSGFuncExtend,
+        PSGFuncMain,
     },
-    [1] = {
-        sub_819AAE4,
-        sub_819AAE4,
-        sub_819ABB8,
-        sub_819AB78,
-        sub_819AA38,
-        sub_819AAC0,
-        sub_819ABF8,
+    [PSG_CHANNEL_PULSE_2] = {
+        PSGFuncInstrument,
+        PSGFuncInstrument,
+        PSGFuncVolume,
+        PSGFuncPan,
+        PSGFuncPitch,
+        PSGFuncExtend,
+        PSGFuncMain,
     },
-    [2] = {
-        sub_819AB30,
-        sub_819AB30,
-        sub_819ABB8,
-        sub_819AB78,
-        sub_819AA38,
-        sub_819AAC0,
-        sub_819ABF8,
+    [PSG_CHANNEL_WAVE] = {
+        PSGFuncWaveInstrument,
+        PSGFuncWaveInstrument,
+        PSGFuncVolume,
+        PSGFuncPan,
+        PSGFuncPitch,
+        PSGFuncExtend,
+        PSGFuncMain,
     },
-    [3] = {
-        sub_819AAE4,
-        sub_819AAE4,
-        sub_819ABB8,
-        sub_819AB78,
-        sub_819AA9C,
-        sub_819AAC0,
-        sub_819ABF8,
+    [PSG_CHANNEL_NOISE] = {
+        PSGFuncInstrument,
+        PSGFuncInstrument,
+        PSGFuncVolume,
+        PSGFuncPan,
+        PSGFuncNoisePitch,
+        PSGFuncExtend,
+        PSGFuncMain,
     }
 };
 
-void (*const* dUnk_08A80688[0xC])(struct SoundInfo_0*) = {
-    dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C,
-    dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C, dUnk_0821C98C,
-    dUnk_0821CAB0[0], dUnk_0821CAB0[1], dUnk_0821CAB0[2], dUnk_0821CAB0[3]
+void (*const* TrackFunc[TRACK_COUNT])(struct TrackData*) = {
+    [PCM_CHANNEL_0] = dPcmFuncs,
+    [PCM_CHANNEL_1] = dPcmFuncs,
+    [PCM_CHANNEL_2] = dPcmFuncs,
+    [PCM_CHANNEL_3] = dPcmFuncs,
+    [PCM_CHANNEL_4] = dPcmFuncs,
+    [PCM_CHANNEL_5] = dPcmFuncs,
+    [PCM_CHANNEL_6] = dPcmFuncs,
+    [PCM_CHANNEL_7] = dPcmFuncs,
+    [PCM_CHANNEL_COUNT + PSG_CHANNEL_PULSE_1] = dPsgFuncs[PSG_CHANNEL_PULSE_1],
+    [PCM_CHANNEL_COUNT + PSG_CHANNEL_PULSE_2] = dPsgFuncs[PSG_CHANNEL_PULSE_2],
+    [PCM_CHANNEL_COUNT + PSG_CHANNEL_WAVE]    = dPsgFuncs[PSG_CHANNEL_WAVE],
+    [PCM_CHANNEL_COUNT + PSG_CHANNEL_NOISE]   = dPsgFuncs[PSG_CHANNEL_NOISE]
 };
 // clang-format on
 
-u8 sub_819AC14(s32 arg0) {
-    s32 temp_r1;
-    s32 var_r4;
-    u8 temp_r3;
+u8 SoundEngineGetPSGEnvelope(s32 channel) {
+    s32 maskedVol;
+    s32 result;
+    u8 adsrVol;
 
-    temp_r3 = SOUND_INFO_PTR->field_4C8[arg0].field_A;
-    var_r4 = temp_r3 >> 4;
-    if (!(temp_r3 & 0xF)) {
-        return var_r4;
+    adsrVol = SOUND_INFO_PTR->psgChannels[channel].adsrVol;
+    result = adsrVol >> 4;
+    if (!(adsrVol & 15)) {
+        return result;
     }
 
-    temp_r1 = temp_r3 & 7;
-    if (temp_r3 & 8) {
-        var_r4 += SOUND_INFO_PTR->field_4C8[arg0].field_5 / temp_r1;
-        if (var_r4 > 0xF) {
-            var_r4 = 0xF;
+    maskedVol = adsrVol & 7;
+    if (adsrVol & 8) {
+        result += SOUND_INFO_PTR->psgChannels[channel].adsrLength / maskedVol;
+        if (result > 15) {
+            result = 15;
         }
     } else {
-        var_r4 -= SOUND_INFO_PTR->field_4C8[arg0].field_5 / temp_r1;
-        if (var_r4 < 0) {
-            var_r4 = 0;
+        result -= SOUND_INFO_PTR->psgChannels[channel].adsrLength / maskedVol;
+        if (result < 0) {
+            result = 0;
         }
     }
-    return var_r4;
+    return result;
 }
 
 // fakematch(?): https://decomp.me/scratch/ggM4u
-void sub_819AC84(s32 arg0) {
-    u32 temp_r1_3;
-    u32 temp_r1_4;
-    struct SoundInfo_4C8* temp_r5;
-    u8 temp_r4;
+// some states use pulse 1 instead of the current channel. bug?
+void SoundEngineUpdatePSG(s32 channel) {
+    u32 sustainVol;
+    u32 releaseVol;
+    struct PsgChannel* psgChannel;
+    u8 envelopeVol;
     // clang-format off
-    vu16* dUnk_0821CB20[4] = {
+    vu16* dPSGFrequencyReg[PSG_CHANNEL_COUNT] = {
         (vu16*)REG_ADDR_SOUND1CNT_X,
         (vu16*)REG_ADDR_SOUND2CNT_H,
         NULL,
         (vu16*)REG_ADDR_SOUND4CNT_H
     };
-    vu8* dUnk_0821CB30[4] = {
+    vu8* dPSGVolumeReg[PSG_CHANNEL_COUNT] = {
         (vu8*)REG_ADDR_NR12,
         (vu8*)REG_ADDR_NR22,
         NULL,
         (vu8*)REG_ADDR_NR42
     };
-    vu8* dUnk_0821CB40[4] = {
+    vu8* dPSGDutyReg[PSG_CHANNEL_COUNT] = {
         (vu8*)REG_ADDR_NR11,
         (vu8*)REG_ADDR_NR21,
         NULL,
@@ -529,548 +629,559 @@ void sub_819AC84(s32 arg0) {
     };
     // clang-format on
 
-    temp_r5 = &SOUND_INFO_PTR->field_4C8[arg0];
-    if (temp_r5->field_A != 0) {
-        if (temp_r5->field_5 != 0xFF) {
-            temp_r5->field_5 += 1;
+    psgChannel = &SOUND_INFO_PTR->psgChannels[channel];
+    if (psgChannel->adsrVol != 0) {
+        if (psgChannel->adsrLength != 255) {
+            psgChannel->adsrLength++;
         }
     }
 
-    switch (temp_r5->field_7) {
-        case 0:
+    switch (psgChannel->adsrState) {
+        case ADSR_STATE_OFF:
             break;
-        case 1:
-            temp_r5->field_7 += 1;
-            if (temp_r5->field_0 != 0xFF) {
-                temp_r5->field_5 = 0;
-                *dUnk_0821CB30[arg0] = temp_r5->field_A = ((0xFF - temp_r5->field_0) >> 5) | 8;
-                *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[0].field_8 | 0x8000;
-                if (dUnk_0821CB40[arg0] != NULL) {
-                    *dUnk_0821CB40[arg0] = temp_r5->field_6 << 6;
+        case ADSR_STATE_START:
+            psgChannel->adsrState++;
+            if (psgChannel->attack != 255) {
+                psgChannel->adsrLength = 0;
+                *dPSGVolumeReg[channel] = psgChannel->adsrVol = ((255 - psgChannel->attack) >> 5) | 8;
+                *dPSGFrequencyReg[channel] =
+                    SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_PULSE_1].frequency | 0x8000;
+                if (dPSGDutyReg[channel] != NULL) {
+                    *dPSGDutyReg[channel] = psgChannel->duty << 6;
                 }
                 break;
             }
             goto block_12;
-        case 2:
-            temp_r4 = sub_819AC14(arg0);
-            if (temp_r4 < temp_r5->field_4) {
-                *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8;
+        case ADSR_STATE_ATTACK:
+            envelopeVol = SoundEngineGetPSGEnvelope(channel);
+            if (envelopeVol < psgChannel->volume) {
+                *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency;
                 break;
             }
         block_12:
-            temp_r5->field_5 = 0;
-            *dUnk_0821CB30[arg0] = temp_r5->field_A =
-                ((0xFF - temp_r5->field_1) >> 5) | (temp_r5->field_4 << 4);
-            *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8 | 0x8000;
-            if (dUnk_0821CB40[arg0] != NULL) {
-                *dUnk_0821CB40[arg0] = temp_r5->field_6 << 6;
+            psgChannel->adsrLength = 0;
+            *dPSGVolumeReg[channel] = psgChannel->adsrVol =
+                ((255 - psgChannel->decay) >> 5) | (psgChannel->volume << 4);
+            *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency | 0x8000;
+            if (dPSGDutyReg[channel] != NULL) {
+                *dPSGDutyReg[channel] = psgChannel->duty << 6;
             }
-            temp_r5->field_7 += 1;
+            psgChannel->adsrState++;
             break;
-        case 3:
-            temp_r4 = sub_819AC14(arg0);
-            temp_r1_3 = (u32)(temp_r5->field_4 * temp_r5->field_2) >> 8;
-            if (temp_r4 > temp_r1_3) {
-                *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8;
+        case ADSR_STATE_DECAY:
+            envelopeVol = SoundEngineGetPSGEnvelope(channel);
+            sustainVol = (u32)(psgChannel->volume * psgChannel->sustain) >> 8;
+            if (envelopeVol > sustainVol) {
+                *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency;
                 break;
             }
-            temp_r5->field_5 = 0;
-            *dUnk_0821CB30[arg0] = temp_r5->field_A = temp_r1_3 << 4;
-            *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8 | 0x8000;
-            temp_r5->field_7 += 1;
+            psgChannel->adsrLength = 0;
+            *dPSGVolumeReg[channel] = psgChannel->adsrVol = sustainVol << 4;
+            *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency | 0x8000;
+            psgChannel->adsrState++;
             break;
-        case 4:
-            *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8;
+        case ADSR_STATE_SUSTAIN:
+            *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency;
             break;
-        case 5:
-            temp_r4 = sub_819AC14(arg0);
-            temp_r5->field_5 = 0;
-            temp_r1_4 = (0xFF - temp_r5->field_3) >> 5;
-            if ((temp_r1_4 == 0) || (temp_r4 == 0)) {
-                *dUnk_0821CB30[arg0] = 0;
-                temp_r5->field_7 = 0;
+        case ADSR_STATE_START_RELEASE:
+            envelopeVol = SoundEngineGetPSGEnvelope(channel);
+            psgChannel->adsrLength = 0;
+            releaseVol = (255 - psgChannel->release) >> 5;
+            if ((releaseVol == 0) || (envelopeVol == 0)) {
+                *dPSGVolumeReg[channel] = 0;
+                psgChannel->adsrState = 0;
                 break;
             }
-            *dUnk_0821CB30[arg0] = temp_r5->field_A = (temp_r4 << 4) | temp_r1_4;
-            *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[0].field_8 | 0x8000;
-            temp_r5->field_7 += 1;
+            *dPSGVolumeReg[channel] = psgChannel->adsrVol = (envelopeVol << 4) | releaseVol;
+            *dPSGFrequencyReg[channel] =
+                SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_PULSE_1].frequency | 0x8000;
+            psgChannel->adsrState++;
             break;
-        case 6:
-            temp_r4 = sub_819AC14(arg0);
-            if (temp_r4 != 0) {
-                *dUnk_0821CB20[arg0] = SOUND_INFO_PTR->field_4C8[arg0].field_8;
+        case ADSR_STATE_RELEASE:
+            envelopeVol = SoundEngineGetPSGEnvelope(channel);
+            if (envelopeVol != 0) {
+                *dPSGFrequencyReg[channel] = SOUND_INFO_PTR->psgChannels[channel].frequency;
                 break;
             }
-            *dUnk_0821CB30[arg0] = temp_r5->field_A = 0;
-            temp_r5->field_7 = 0;
+            *dPSGVolumeReg[channel] = psgChannel->adsrVol = 0;
+            psgChannel->adsrState = ADSR_STATE_OFF;
             break;
     }
 }
 
-// clang-format off
-const u8 dUnk_0821CB50[] = {
-    0x60, 0x40, 0x80, 0x20
+const u8 dPSGWaveVolume[] = {
+    3 << 5, // 25% volume
+    2 << 5, // 50% volume
+    4 << 5, // 75% volume
+    1 << 5  // 100% volume
 };
-// clang-format on
 
-void sub_819AF18(void) {
-    struct SoundInfo_4C8* temp_r3;
+void SoundEngineUpdateWave(void) {
+    struct PsgChannel* psgChannel;
 
-    temp_r3 = &SOUND_INFO_PTR->field_4C8[2];
-    switch (temp_r3->field_7) {
-        case 0:
+    psgChannel = &SOUND_INFO_PTR->psgChannels[PSG_CHANNEL_WAVE];
+    switch (psgChannel->adsrState) {
+        case ADSR_STATE_OFF:
             break;
-        case 1:
-            REG_SOUND3CNT_X = temp_r3->field_8 | 0x8000;
-            REG_SOUND3CNT_H = dUnk_0821CB50[temp_r3->field_4 >> 2] << 8;
-            temp_r3->field_7 = temp_r3->field_7 + 1;
+        case ADSR_STATE_START:
+            REG_SOUND3CNT_X = psgChannel->frequency | 0x8000;
+            REG_SOUND3CNT_H = dPSGWaveVolume[psgChannel->volume >> 2] << 8;
+            psgChannel->adsrState = psgChannel->adsrState + 1;
             break;
-        case 2:
-            REG_SOUND3CNT_X = temp_r3->field_8;
+        case ADSR_STATE_ATTACK:
+            REG_SOUND3CNT_X = psgChannel->frequency;
             break;
-        case 5:
+        case ADSR_STATE_START_RELEASE:
             REG_NR32 = 0;
-            temp_r3->field_7 = 0;
+            psgChannel->adsrState = ADSR_STATE_OFF;
             break;
     }
 }
 
-void sub_819AF88(void) {
-    sub_819AC84(0);
-    sub_819AC84(1);
-    sub_819AF18();
-    sub_819AC84(3);
+void SoundEnginePSGHandler(void) {
+    SoundEngineUpdatePSG(PSG_CHANNEL_PULSE_1);
+    SoundEngineUpdatePSG(PSG_CHANNEL_PULSE_2);
+    SoundEngineUpdateWave();
+    SoundEngineUpdatePSG(PSG_CHANNEL_NOISE);
 }
 
-void nullsub_7(struct SoundInfo_0* arg0) {
+void MutedFunc(struct TrackData* trackData) {
     return;
 }
 
-void sub_819AFA8(struct SoundInfo* arg0) {
-    s32 var_r1;
-    s32 var_r3;
+void SoundEngineInit(struct SoundInfo* soundInfo) {
+    s32 track;
+    s32 player;
 
-    SOUND_INFO_PTR = arg0;
-    sub_819A928();
-    SOUND_INFO_PTR->field_490 = SOUND_INFO_PTR->field_492 = 0;
-    SOUND_INFO_PTR->field_494[0] = 1;
-    SOUND_INFO_PTR->field_494[1] = 0;
-    SOUND_INFO_PTR->field_494[2] = 0;
-    SOUND_INFO_PTR->field_4A4[0] = 0x4B;
+    SOUND_INFO_PTR = soundInfo;
+    SoundEngineResetPSG();
+    SOUND_INFO_PTR->eventCurrent = SOUND_INFO_PTR->eventIndex = 0;
+    SOUND_INFO_PTR->playerFlags[PLAYER_SFX] = 1;
+    SOUND_INFO_PTR->playerFlags[PLAYER_BGM] = 0;
+    SOUND_INFO_PTR->playerFlags[PLAYER_FANFARE] = 0;
+    SOUND_INFO_PTR->playerDivisors[PLAYER_SFX] = 75;
 
-    for (var_r3 = 0; var_r3 < 3; var_r3++) {
-        SOUND_INFO_PTR->field_498[var_r3] = 0xFFFF;
-        for (var_r1 = 0; var_r1 < 0xC; var_r1++) {
-            SOUND_INFO_PTR->field_0[var_r3][var_r1].field_0 = 0;
-            SOUND_INFO_PTR->field_0[var_r3][var_r1].field_12 = var_r1;
-            SOUND_INFO_PTR->field_0[var_r3][var_r1].field_13 = var_r3;
+    for (player = 0; player < PLAYER_COUNT; player++) {
+        SOUND_INFO_PTR->playerVolume[player] = 0xFFFF;
+        for (track = 0; track < TRACK_COUNT; track++) {
+            SOUND_INFO_PTR->playerTracks[player][track].flags = 0;
+            SOUND_INFO_PTR->playerTracks[player][track].track = track;
+            SOUND_INFO_PTR->playerTracks[player][track].player = player;
         }
     }
 }
 
-void sub_819B040(struct SoundInfo_0* arg0, u8* arg1) {
-    arg0->field_0 = 0x83;
-    arg0->field_4 = arg1;
-    arg0->field_8 = 0;
-    arg0->field_2 = 0x78;
-    arg0->field_3 = 0;
-    arg0->field_C = 0;
-    arg0->field_E = 0x7F;
-    arg0->field_A = 1;
-    arg0->field_D = 0xC8;
-    arg0->field_10 = 0;
-    arg0->field_F = 2;
-    arg0->field_11 = 0;
+void SoundEnginePlayTrack(struct TrackData* trackData, void* start) {
+    trackData->flags = (TRACK_FLAGS_ACTIVE | TRACK_FLAGS_INIT | TRACK_FLAGS_PLAYING);
+    trackData->trackStart = start;
+    trackData->trackOffset = 0;
+    trackData->bpm = 120;
+    trackData->bpmRemainer = 0;
+    trackData->instrument = 0;
+    trackData->pan = 127;
+    trackData->rest = 1;
+    trackData->volume = 200;
+    trackData->pitch = 0;
+    trackData->pitchRange = 2;
+    trackData->field_11 = 0;
 }
 
-void sub_819B070(s32 arg0, struct SoundInfo_0* arg1) {
-    if (!(arg1->field_0 & 2)) {
-        if (arg1->field_0 & 0x80) {
-            dUnk_08A80688[arg1->field_12][5](arg1);
+void SoundEngineResetTrack(s32 track, struct TrackData* trackData) {
+    if (!(trackData->flags & TRACK_FLAGS_INIT)) {
+        if (trackData->flags & TRACK_FLAGS_PLAYING) {
+            TrackFunc[trackData->track][CHANNEL_SET_EXTEND](trackData);
         }
-        arg1->field_0 |= 2;
+        trackData->flags |= TRACK_FLAGS_INIT;
     }
 }
 
-void sub_819B0AC(s32 arg0) {
-    s32 var_r5;
-    struct SoundInfo_0* var_r4;
+void EventStopBgm(s32 player) {
+    s32 track;
+    struct TrackData* trackData;
 
-    var_r5 = 0;
-    var_r4 = &SOUND_INFO_PTR->field_0[arg0][0];
-    while (var_r5 < 0xC) {
-        if (var_r4->field_0 & 1) {
-            sub_819B070(var_r5, var_r4);
+    track = 0;
+    trackData = &SOUND_INFO_PTR->playerTracks[player][0];
+    while (track < TRACK_COUNT) {
+        if (trackData->flags & TRACK_FLAGS_ACTIVE) {
+            SoundEngineResetTrack(track, trackData);
         }
-        var_r5 += 1;
-        var_r4 += 1;
+        track++;
+        trackData++;
     }
-    SOUND_INFO_PTR->field_494[arg0] &= ~1;
+    SOUND_INFO_PTR->playerFlags[player] &= ~1;
 }
 
-void sub_819B0F8(s32 arg0, s32 arg1) {
-    SOUND_INFO_PTR->field_4A4[arg0] = arg1;
+void EventSetDivisor(s32 player, s32 divisor) {
+    SOUND_INFO_PTR->playerDivisors[player] = divisor;
 }
 
-void sub_819B110(s32 arg0, s32 arg1) {
-    u16 var_r6;
-    s32 var_r7;
-    struct SoundInfo_0* var_r4;
-    const u16* temp_r5;
-    const u16* var_r5;
+void EventPlayBgm(s32 player, s32 songId) {
+    u16 trackBit;
+    s32 track;
+    struct TrackData* trackData;
+    const void* songOffset;
+    const u16* trackOffset;
 
-    sub_819B0AC(arg0);
-    sub_819B0F8(arg0, 0x4B);
-    SOUND_INFO_PTR->field_494[arg0] |= 1;
-    SOUND_INFO_PTR->field_494[arg0] &= ~2;
-    var_r5 = dSongs[arg1];
-    temp_r5 = dSongs[arg1];
-    var_r4 = &SOUND_INFO_PTR->field_0[arg0][0];
-    var_r6 = *var_r5++;
-    var_r7 = 0;
-    while (var_r7 < 0xC) {
-        if (var_r6 & 1) {
-            sub_819B040(var_r4, (u8*)temp_r5 + *var_r5++);
+    EventStopBgm(player);
+    EventSetDivisor(player, 75);
+    SOUND_INFO_PTR->playerFlags[player] |= 1;
+    SOUND_INFO_PTR->playerFlags[player] &= ~2;
+    trackOffset = dSongs[songId];
+    songOffset = dSongs[songId];
+    trackData = &SOUND_INFO_PTR->playerTracks[player][0];
+    trackBit = *trackOffset++;
+    track = 0;
+    while (track < TRACK_COUNT) {
+        if (trackBit & 1) {
+            SoundEnginePlayTrack(trackData, (void*)songOffset + *trackOffset++);
         } else {
-            var_r4->field_0 = 0;
+            trackData->flags = 0;
         }
-        var_r4 += 1;
-        var_r6 >>= 1;
-        var_r7 += 1;
+        trackData++;
+        trackBit >>= 1;
+        track++;
     }
 }
 
-void sub_819B19C(s32 arg0) {
-    SOUND_INFO_PTR->field_494[arg0] |= 1;
+void EventResumeBgm(s32 player) {
+    SOUND_INFO_PTR->playerFlags[player] |= 1;
 }
 
-void sub_819B1B8(s32 arg0, s32 arg1) {
-    s32 var_r4;
-    struct SoundInfo_0* temp_r2;
+void EventSetPlayerVolume(s32 player, s32 volume) {
+    s32 track;
+    struct TrackData* trackData;
 
-    SOUND_INFO_PTR->field_498[arg0] = arg1 * 0x101;
-    if (SOUND_INFO_PTR->field_494[arg0] & 1) {
-        for (var_r4 = 0; var_r4 < 0xC; var_r4++) {
-            temp_r2 = &SOUND_INFO_PTR->field_0[arg0][var_r4];
-            if ((temp_r2->field_0 & 1) && !(temp_r2->field_0 & 2)) {
-                dUnk_08A80688[var_r4][2](temp_r2);
+    SOUND_INFO_PTR->playerVolume[player] = volume * 257;
+    if (SOUND_INFO_PTR->playerFlags[player] & 1) {
+        for (track = 0; track < TRACK_COUNT; track++) {
+            trackData = &SOUND_INFO_PTR->playerTracks[player][track];
+            if ((trackData->flags & TRACK_FLAGS_ACTIVE) && !(trackData->flags & TRACK_FLAGS_INIT)) {
+                TrackFunc[track][CHANNEL_SET_VOLUME](trackData);
             }
         }
     }
 }
 
-void sub_819B22C(s32 arg0) {
-    u16 var_r5;
-    s32 var_r7;
-    struct SoundInfo_0* var_r6;
-    const u16* temp_r4;
-    const u16* var_r4;
+void EventPlaySfx(s32 sfxId) {
+    u16 trackBits;
+    s32 track;
+    struct TrackData* trackData;
+    const void* sfxOffset;
+    const u16* trackOffset;
 
-    var_r4 = dSoundEffects[arg0];
-    temp_r4 = dSoundEffects[arg0];
-    var_r5 = *var_r4++;
-    var_r6 = &SOUND_INFO_PTR->field_0[0][0];
-    var_r7 = 0;
-    while (var_r7 < 0xC) {
-        if (var_r5 & 1) {
-            sub_819B040(var_r6, (u8*)temp_r4 + *var_r4++);
-            SOUND_INFO_PTR->field_4B0[var_r7] = arg0;
+    trackOffset = dSoundEffects[sfxId];
+    sfxOffset = dSoundEffects[sfxId];
+    trackBits = *trackOffset++;
+    trackData = &SOUND_INFO_PTR->playerTracks[PLAYER_SFX][0];
+    track = 0;
+    while (track < TRACK_COUNT) {
+        if (trackBits & 1) {
+            SoundEnginePlayTrack(trackData, (void*)sfxOffset + *trackOffset++);
+            SOUND_INFO_PTR->trackSequence[track] = sfxId;
         }
-        var_r7 += 1;
-        var_r6 += 1;
-        var_r5 >>= 1;
+        track++;
+        trackData++;
+        trackBits >>= 1;
     }
 }
 
-void sub_819B290(s32 arg0) {
-    s32 var_r5;
-    struct SoundInfo_0* var_r4;
+void EventStopSfx(s32 sfxId) {
+    s32 track;
+    struct TrackData* trackData;
 
-    var_r5 = 0;
-    var_r4 = &SOUND_INFO_PTR->field_0[0][0];
-    while (var_r5 < 0xC) {
-        if ((var_r4->field_0 & 1) && (SOUND_INFO_PTR->field_4B0[var_r5] == arg0)) {
-            sub_819B070(var_r5, var_r4);
-            var_r4->field_0 &= ~1;
+    track = 0;
+    trackData = &SOUND_INFO_PTR->playerTracks[PLAYER_SFX][0];
+    while (track < TRACK_COUNT) {
+        if ((trackData->flags & TRACK_FLAGS_ACTIVE)
+            && (SOUND_INFO_PTR->trackSequence[track] == sfxId)) {
+            SoundEngineResetTrack(track, trackData);
+            trackData->flags &= ~TRACK_FLAGS_ACTIVE;
         }
-        var_r5 += 1;
-        var_r4 += 1;
+        track++;
+        trackData++;
     }
 }
 
-void sub_819B2E0(void) {
-    s32 var_r5;
-    struct SoundInfo_0* var_r4;
+void EventStopAllSfx(void) {
+    s32 track;
+    struct TrackData* trackData;
 
-    var_r5 = 0;
-    var_r4 = &SOUND_INFO_PTR->field_0[0][0];
-    while (var_r5 < 0xC) {
-        if (var_r4->field_0 & 1) {
-            sub_819B070(var_r5, var_r4);
-            var_r4->field_0 &= ~1;
+    track = 0;
+    trackData = &SOUND_INFO_PTR->playerTracks[PLAYER_SFX][0];
+    while (track < TRACK_COUNT) {
+        if (trackData->flags & TRACK_FLAGS_ACTIVE) {
+            SoundEngineResetTrack(track, trackData);
+            trackData->flags &= ~TRACK_FLAGS_ACTIVE;
         }
-        var_r5 += 1;
-        var_r4 += 1;
+        track++;
+        trackData++;
     }
 }
 
-void sub_819B31C(void) {
-    while (SOUND_INFO_PTR->field_490 != SOUND_INFO_PTR->field_492) {
-        u16 temp_r3 = SOUND_INFO_PTR->field_480[SOUND_INFO_PTR->field_490];
-        SOUND_INFO_PTR->field_490 = (SOUND_INFO_PTR->field_490 + 1) & 7;
-        switch (temp_r3 >> 12) {
-            case 0:
-                sub_819B110((temp_r3 >> 8) & 0xF, temp_r3 & 0xFF);
+void SoundEngineEventHandler(void) {
+    while (SOUND_INFO_PTR->eventCurrent != SOUND_INFO_PTR->eventIndex) {
+        u16 event = SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->eventCurrent];
+        SOUND_INFO_PTR->eventCurrent = (SOUND_INFO_PTR->eventCurrent + 1) & 7;
+        switch (event >> 12) {
+            case EVENT_PLAY_BGM:
+                EventPlayBgm((event >> 8) & 0xF, event & 0xFF);
                 break;
-            case 1:
-                sub_819B0AC((temp_r3 >> 8) & 0xF);
+            case EVENT_STOP_BGM:
+                EventStopBgm((event >> 8) & 0xF);
                 break;
-            case 2:
-                sub_819B19C((temp_r3 >> 8) & 0xF);
+            case EVENT_RESUME_BGM:
+                EventResumeBgm((event >> 8) & 0xF);
                 break;
-            case 9:
-                sub_819B1B8((temp_r3 >> 8) & 0xF, temp_r3 & 0xFF);
+            case EVENT_SET_PLAYER_VOLUME:
+                EventSetPlayerVolume((event >> 8) & 0xF, event & 0xFF);
                 break;
-            case 5:
-                sub_819B22C(temp_r3 & 0xFFF);
+            case EVENT_PLAY_SFX:
+                EventPlaySfx(event & 0xFFF);
                 break;
-            case 6:
-                sub_819B290(temp_r3 & 0xFFF);
+            case EVENT_STOP_SFX:
+                EventStopSfx(event & 0xFFF);
                 break;
-            case 7:
-                sub_819B2E0();
+            case EVENT_STOP_ALL_SFX:
+                EventStopAllSfx();
                 break;
-            case 8:
-                sub_819B0F8((temp_r3 >> 8) & 0xF, temp_r3 & 0xFF);
+            case EVENT_SET_PLAYER_DIVISOR:
+                EventSetDivisor((event >> 8) & 0xF, event & 0xFF);
                 break;
         }
     }
 }
 
-s32 sub_819B418(u16 arg0) {
-    SOUND_INFO_PTR->field_480[SOUND_INFO_PTR->field_492] = arg0;
-    SOUND_INFO_PTR->field_492 = (SOUND_INFO_PTR->field_492 + 1) & 7;
+s32 SoundEngineQueueEvent(u16 event) {
+    SOUND_INFO_PTR->eventQueue[SOUND_INFO_PTR->eventIndex] = event;
+    SOUND_INFO_PTR->eventIndex = (SOUND_INFO_PTR->eventIndex + 1) & 7;
     return 0;
 }
 
 // fakematches: https://decomp.me/scratch/XOXbl
-void sub_819B450(struct SoundInfo_0* arg0, void (*const* arg1)(struct SoundInfo_0*), s32 arg2) {
+void SoundEngineParse(struct TrackData* trackData, void (*const* trackFunc)(struct TrackData*),
+                      s32 bpmDivisor) {
     s32 var_r1;
     s32 var_r8;
-    u8 temp_r4;
-    u8 temp_r6;
+    u8 noteByte;
+    u8 command;
 
-    if (arg0->field_0 & 0x80) {
-        if (arg0->field_0 & 0x100) {
-            sub_819A72C(arg0, arg1);
+    if (trackData->flags & TRACK_FLAGS_PLAYING) {
+        if (trackData->flags & TRACK_FLAGS_UNK0100) {
+            sub_819A72C(trackData, trackFunc);
         }
-        if (arg0->field_0 & 0x800) {
-            sub_819A6A8(arg0, arg1);
+        if (trackData->flags & TRACK_FLAGS_UNK0800) {
+            sub_819A6A8(trackData, trackFunc);
         }
     }
 
-    var_r1 = arg0->field_3 + arg0->field_2;
+    var_r1 = trackData->bpmRemainer + trackData->bpm;
     var_r8 = 0;
-    while (var_r1 > arg2) {
-        var_r8 += 1;
-        var_r1 -= arg2;
+    while (var_r1 > bpmDivisor) {
+        var_r8++;
+        var_r1 -= bpmDivisor;
     }
-    arg0->field_3 = var_r1;
+    trackData->bpmRemainer = var_r1;
     if (var_r8 == 0) {
         return;
     }
 
-loop_9:
-    var_r8 -= arg0->field_A;
+process_rest:
+    var_r8 -= trackData->rest;
     if (var_r8 < 0) {
-        arg0->field_A = -var_r8;
+        trackData->rest = -var_r8;
         return;
     }
 
-here:
-    if ((arg0->field_0 & 0xC0) == 0x80) {
-        arg0->field_0 &= ~0xC0;
-        arg1[5](arg0);
-        if (arg0->field_0 & 0x20) {
-            arg0->field_A = arg0->field_4[arg0->field_8++];
-            goto loop_9;
+process_flags:
+    if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING)) == TRACK_FLAGS_PLAYING) {
+        trackData->flags &= ~(TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING);
+        trackFunc[CHANNEL_SET_EXTEND](trackData);
+        if (trackData->flags & TRACK_FLAGS_UNK0020) {
+            trackData->rest = trackData->trackStart[trackData->trackOffset++];
+            goto process_rest;
         }
     }
 
-loop_14:
-    temp_r6 = arg0->field_4[arg0->field_8++];
-    switch (temp_r6 - 0xE0) {
-        default:
-            temp_r4 = arg0->field_4[arg0->field_8++];
-            arg0->field_B = temp_r4 & 0x7F;
-            if (arg0->field_0 & 0x40) {
-                arg1[4](arg0);
-                arg0->field_0 &= ~0x40;
+process_command:
+    command = trackData->trackStart[trackData->trackOffset++];
+    switch (command) {
+        default: // play note
+            noteByte = trackData->trackStart[trackData->trackOffset++];
+            trackData->note = noteByte & 0x7F;
+            if (trackData->flags & TRACK_FLAGS_EXTEND) {
+                trackFunc[CHANNEL_SET_PITCH](trackData);
+                trackData->flags &= ~TRACK_FLAGS_EXTEND;
             } else {
-                if (arg0->field_0 & 0x800) {
-                    sub_819A694(arg0);
+                if (trackData->flags & TRACK_FLAGS_UNK0800) {
+                    sub_819A694(trackData);
                 }
-                if (arg0->field_0 & 0x100) {
-                    sub_819A718(arg0);
+                if (trackData->flags & TRACK_FLAGS_UNK0100) {
+                    sub_819A718(trackData);
                 }
-                arg1[4](arg0);
-                arg1[0](arg0);
-                arg0->field_0 |= 0x80;
+                trackFunc[CHANNEL_SET_PITCH](trackData);
+                trackFunc[CHANNEL_SET_INSTRUMENT](trackData);
+                trackData->flags |= TRACK_FLAGS_PLAYING;
             }
 
-            if (temp_r6 == 0) {
-                arg0->field_0 |= 0x40;
-                if (!(temp_r4 & 0x80)) {
-                    goto loop_14;
+            if (command == 0) {
+                trackData->flags |= TRACK_FLAGS_EXTEND;
+                if (!(noteByte & 0x80)) {
+                    goto process_command;
                 }
-                arg0->field_A = arg0->field_4[arg0->field_8++];
+                trackData->rest = trackData->trackStart[trackData->trackOffset++];
             } else {
-                if (temp_r4 & 0x80) {
-                    arg0->field_0 |= 0x20;
+                if (noteByte & 0x80) {
+                    trackData->flags |= TRACK_FLAGS_UNK0020;
                 }
-                arg0->field_A = temp_r6;
+                trackData->rest = command;
             }
-            goto loop_9;
-        case 0:
-            arg0->field_18 = arg0->field_4[arg0->field_8++];
-            arg0->field_19 = arg0->field_4[arg0->field_8++];
-            arg0->field_1A = arg0->field_4[arg0->field_8++];
-            goto loop_14;
-        case 1:
-            arg0->field_0 |= 0x100;
-            goto loop_14;
-        case 2:
-            arg0->field_0 &= ~0x100;
-            goto loop_14;
-        case 3:
-            arg0->field_14 = arg0->field_4[arg0->field_8++];
-            arg0->field_15 = arg0->field_4[arg0->field_8++];
-            arg0->field_16 = arg0->field_4[arg0->field_8++];
-            goto loop_14;
-        case 4:
-            arg0->field_0 |= 0x800;
-            goto loop_14;
-        case 5:
-            arg0->field_0 &= ~0x800;
-            goto loop_14;
-        case 16:
-            arg0->field_C = arg0->field_4[arg0->field_8++];
-            goto loop_14;
-        case 25:
-            arg0->field_2 = arg0->field_4[arg0->field_8++];
-            goto loop_14;
-        case 17:
-            arg0->field_D = arg0->field_4[arg0->field_8++];
-            arg1[2](arg0);
-            goto loop_14;
-        case 18:
-            arg0->field_E = arg0->field_4[arg0->field_8++];
-            arg1[3](arg0);
-            goto loop_14;
-        case 19:
-            arg0->field_11 = arg0->field_4[arg0->field_8++];
-            goto loop_14;
-        case 20:
-            arg0->field_F = arg0->field_4[arg0->field_8++];
-            arg1[4](arg0);
-            goto loop_14;
-        case 21:
-            arg0->field_10 = arg0->field_4[arg0->field_8++];
-            arg1[4](arg0);
-            goto loop_14;
-        case 22:
-            arg0->field_A = arg0->field_4[arg0->field_8++];
-            goto loop_9;
-        case 23:
+            goto process_rest;
+        case 0xE0: // unused?
+            trackData->field_18 = trackData->trackStart[trackData->trackOffset++];
+            trackData->field_19 = trackData->trackStart[trackData->trackOffset++];
+            trackData->field_1A = trackData->trackStart[trackData->trackOffset++];
+            goto process_command;
+        case 0xE1: // unused?
+            trackData->flags |= TRACK_FLAGS_UNK0100;
+            goto process_command;
+        case 0xE2: // unused?
+            trackData->flags &= ~TRACK_FLAGS_UNK0100;
+            goto process_command;
+        case 0xE3: // unused?
+            trackData->field_14 = trackData->trackStart[trackData->trackOffset++];
+            trackData->field_15 = trackData->trackStart[trackData->trackOffset++];
+            trackData->field_16 = trackData->trackStart[trackData->trackOffset++];
+            goto process_command;
+        case 0xE4: // unused?
+            trackData->flags |= TRACK_FLAGS_UNK0800;
+            goto process_command;
+        case 0xE5: // unused?
+            trackData->flags &= ~TRACK_FLAGS_UNK0800;
+            goto process_command;
+        case 0xF0: // set instrument
+            trackData->instrument = trackData->trackStart[trackData->trackOffset++];
+            goto process_command;
+        case 0xF9: // set bpm
+            trackData->bpm = trackData->trackStart[trackData->trackOffset++];
+            goto process_command;
+        case 0xF1: // set volume
+            trackData->volume = trackData->trackStart[trackData->trackOffset++];
+            trackFunc[CHANNEL_SET_VOLUME](trackData);
+            goto process_command;
+        case 0xF2: // set pan
+            trackData->pan = trackData->trackStart[trackData->trackOffset++];
+            trackFunc[CHANNEL_SET_PAN](trackData);
+            goto process_command;
+        case 0xF3: // unused?
+            trackData->field_11 = trackData->trackStart[trackData->trackOffset++];
+            goto process_command;
+        case 0xF4: // set pitch range
+            trackData->pitchRange = trackData->trackStart[trackData->trackOffset++];
+            trackFunc[CHANNEL_SET_PITCH](trackData);
+            goto process_command;
+        case 0xF5: // set pitch
+            trackData->pitch = trackData->trackStart[trackData->trackOffset++];
+            trackFunc[CHANNEL_SET_PITCH](trackData);
+            goto process_command;
+        case 0xF6: // rest
+            trackData->rest = trackData->trackStart[trackData->trackOffset++];
+            goto process_rest;
+        case 0xF7: // unused?
             // TODO: is the goto fake?
-            goto here;
-            if ((arg0->field_0 & 0xC0) == 0x80) {
-                arg0->field_0 &= ~0xC0;
-                arg1[5](arg0);
-                if (arg0->field_0 & 0x20) {
-                    arg0->field_A = arg0->field_4[arg0->field_8++];
-                    goto loop_9;
+            goto process_flags;
+            if ((trackData->flags & (TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING))
+                == TRACK_FLAGS_PLAYING) {
+                trackData->flags &= ~(TRACK_FLAGS_EXTEND | TRACK_FLAGS_PLAYING);
+                trackFunc[CHANNEL_SET_EXTEND](trackData);
+                if (trackData->flags & TRACK_FLAGS_UNK0020) {
+                    trackData->rest = trackData->trackStart[trackData->trackOffset++];
+                    goto process_rest;
                 }
             }
-            goto loop_14;
-        case 24:
-            arg0->field_8 += (arg0->field_4[arg0->field_8++] | (arg0->field_4[arg0->field_8++] << 8));
-            goto loop_14;
-        case 8:
-        case 9:
-        case 10:
-        case 11: {
-            s32 var2 = arg0->field_4[arg0->field_8++];
-            s32 var = arg0->field_4[arg0->field_8++] | (arg0->field_4[arg0->field_8++] << 8);
-            arg0->field_1C[temp_r6 & 3] += 1;
-            if (var2 < arg0->field_1C[temp_r6 & 3]) {
-                arg0->field_8 += var;
+            goto process_command;
+        case 0xF8: // jump
+            trackData->trackOffset += (trackData->trackStart[trackData->trackOffset++]
+                                       | (trackData->trackStart[trackData->trackOffset++] << 8));
+            goto process_command;
+        case 0xE8: // unused?
+        case 0xE9:
+        case 0xEA:
+        case 0xEB: {
+            s32 var2 = trackData->trackStart[trackData->trackOffset++];
+            s32 var = trackData->trackStart[trackData->trackOffset++]
+                      | (trackData->trackStart[trackData->trackOffset++] << 8);
+            trackData->field_1C[command & 3] += 1;
+            if (var2 < trackData->field_1C[command & 3]) {
+                trackData->trackOffset += var;
             } else {
-                arg0->field_1C[temp_r6 & 3] = 0;
+                trackData->field_1C[command & 3] = 0;
             }
         }
-            goto loop_14;
-        case 12:
-        case 13:
-        case 14:
-        case 15: {
-            s32 var2 = arg0->field_4[arg0->field_8++];
-            s32 var = arg0->field_4[arg0->field_8++] | (arg0->field_4[arg0->field_8++] << 8);
-            arg0->field_1C[temp_r6 & 3] += 1;
-            if (var2 >= arg0->field_1C[temp_r6 & 3]) {
-                arg0->field_8 += var;
-                arg0->field_1C[temp_r6 & 3] = 0;
+            goto process_command;
+        case 0xEC: // unused?
+        case 0xED:
+        case 0xEE:
+        case 0xEF: {
+            s32 var2 = trackData->trackStart[trackData->trackOffset++];
+            s32 var = trackData->trackStart[trackData->trackOffset++]
+                      | (trackData->trackStart[trackData->trackOffset++] << 8);
+            trackData->field_1C[command & 3] += 1;
+            if (var2 >= trackData->field_1C[command & 3]) {
+                trackData->trackOffset += var;
+                trackData->field_1C[command & 3] = 0;
             }
         }
-            goto loop_14;
-        case 31:
-            if (arg0->field_0 & 0x80) {
-                arg1[5](arg0);
+            goto process_command;
+        case 0xFF: // end
+            if (trackData->flags & TRACK_FLAGS_PLAYING) {
+                trackFunc[CHANNEL_SET_EXTEND](trackData);
             }
-            arg0->field_0 = 0;
+            trackData->flags = 0;
             return;
     }
 }
 
 // clang-format off
-void (*const dUnk_0821CB54[7])(struct SoundInfo_0*) = {
-    nullsub_7,
-    nullsub_7,
-    nullsub_7,
-    nullsub_7,
-    nullsub_7,
-    nullsub_7,
+void (*const dChannelFuncMuted[CHANNEL_FUNC_COUNT])(struct TrackData*) = {
+    MutedFunc,
+    MutedFunc,
+    MutedFunc,
+    MutedFunc,
+    MutedFunc,
+    MutedFunc,
     NULL,
 };
 // clang-format on
 
-void sub_819B864(void) {
-    void (*const* temp_r5)(struct SoundInfo_0*);
-    s32 var_r2;
-    s32 var_r6;
-    u32 var_r9;
-    struct SoundInfo_0* temp_r4;
+void SoundEngineTrackHandler(void) {
+    void (*const* trackFunc)(struct TrackData*);
+    s32 player;
+    s32 track;
+    u32 trackBits;
+    struct TrackData* trackData;
 
-    var_r9 = 0;
-    for (var_r2 = 0; var_r2 < 3; var_r2++) {
-        if (SOUND_INFO_PTR->field_494[var_r2] & 1) {
-            for (var_r6 = 0; var_r6 < 12; var_r6++) {
-                temp_r4 = &SOUND_INFO_PTR->field_0[var_r2][var_r6];
-                if (temp_r4->field_0 & 1) {
-                    if (var_r9 & (1 << var_r6)) {
-                        temp_r4->field_0 |= 2;
-                        sub_819B450(temp_r4, dUnk_0821CB54, SOUND_INFO_PTR->field_4A4[var_r2]);
+    trackBits = 0;
+    for (player = 0; player < PLAYER_COUNT; player++) {
+        if (SOUND_INFO_PTR->playerFlags[player] & 1) {
+            for (track = 0; track < TRACK_COUNT; track++) {
+                trackData = &SOUND_INFO_PTR->playerTracks[player][track];
+                if (trackData->flags & TRACK_FLAGS_ACTIVE) {
+                    if (trackBits & (1 << track)) {
+                        // don't output sound if track is playing in earlier player
+                        trackData->flags |= TRACK_FLAGS_INIT;
+                        SoundEngineParse(trackData, dChannelFuncMuted,
+                                         SOUND_INFO_PTR->playerDivisors[player]);
                     } else {
-                        var_r9 |= (1 << var_r6);
-                        temp_r5 = dUnk_08A80688[var_r6];
-                        if (temp_r4->field_0 & 2) {
-                            temp_r4->field_0 &= ~2;
-                            temp_r5[6](temp_r4);
-                            if (temp_r4->field_0 & 0x80) {
-                                temp_r5[0](temp_r4);
+                        trackBits |= (1 << track);
+                        trackFunc = TrackFunc[track];
+                        if (trackData->flags & TRACK_FLAGS_INIT) {
+                            trackData->flags &= ~TRACK_FLAGS_INIT;
+                            trackFunc[CHANNEL_SET_MAIN](trackData);
+                            if (trackData->flags & TRACK_FLAGS_PLAYING) {
+                                trackFunc[CHANNEL_SET_INSTRUMENT](trackData);
                             }
                         }
-                        sub_819B450(temp_r4, temp_r5, SOUND_INFO_PTR->field_4A4[var_r2]);
+                        SoundEngineParse(trackData, trackFunc, SOUND_INFO_PTR->playerDivisors[player]);
                     }
                 }
             }
@@ -1078,77 +1189,78 @@ void sub_819B864(void) {
     }
 }
 
-void sub_819B95C(void) {
-    sub_819B31C();
-    sub_819B864();
-    sub_819AF88();
+void SoundEngineUpdate(void) {
+    SoundEngineEventHandler();
+    SoundEngineTrackHandler();
+    SoundEnginePSGHandler();
 }
 
-s32 sub_819B970(s32 arg0, s32 arg1) {
-    return sub_819B418((arg0 << 8) | arg1);
+s32 SoundEnginePlayBgm(s32 player, s32 songId) {
+    return SoundEngineQueueEvent((player << 8) | (EVENT_PLAY_BGM << 12) | songId);
 }
 
-s32 sub_819B984(s32 arg0) {
-    return sub_819B418((arg0 << 8) | 0x1000);
+s32 SoundEngineStopBgm(s32 player) {
+    return SoundEngineQueueEvent((player << 8) | (EVENT_STOP_BGM << 12));
 }
 
-s32 sub_819B99C(s32 arg0) {
-    return sub_819B418((arg0 << 8) | 0x2000);
+s32 SoundEngineResumeBgm(s32 player) {
+    return SoundEngineQueueEvent((player << 8) | (EVENT_RESUME_BGM << 12));
 }
 
-s32 sub_819B9B4(s32 arg0, s32 arg1) {
-    return sub_819B418(~0x6FFF | (arg0 << 8) | arg1);
+s32 SoundEngineSetPlayerVolume(s32 player, s32 volume) {
+    return SoundEngineQueueEvent((player << 8) | (EVENT_SET_PLAYER_VOLUME << 12) | volume);
 }
 
-s32 sub_819B9D0(s32 arg0) {
-    return sub_819B418(arg0 | 0x5000);
+s32 SoundEnginePlaySfx(s32 sfxId) {
+    return SoundEngineQueueEvent(sfxId | (EVENT_PLAY_SFX << 12));
 }
 
-s32 sub_819B9E8(s32 arg0) {
-    return sub_819B418(arg0 | 0x6000);
+s32 SoundEngineStopSfx(s32 sfxId) {
+    return SoundEngineQueueEvent(sfxId | (EVENT_STOP_SFX << 12));
 }
 
-s32 sub_819BA00(void) {
-    return sub_819B418(0x7000);
+s32 SoundEngineStopAllSfx(void) {
+    return SoundEngineQueueEvent((EVENT_STOP_ALL_SFX << 12));
 }
 
-s32 sub_819BA10(s32 arg0, s32 arg1) {
-    return sub_819B418(~0x7FFF | (arg0 << 8) | arg1);
+s32 SoundEngineSetDivisor(s32 player, s32 divisor) {
+    return SoundEngineQueueEvent((player << 8) | (EVENT_SET_PLAYER_DIVISOR << 12) | divisor);
 }
 
-s32 sub_819BA2C(void) {
-    s32 var_r3;
-    s32 var_r4;
-    s32 var_r6;
+s32 SoundEngineGetPlayersActive(void) {
+    s32 player;
+    s32 track;
+    s32 playerBits;
 
-    var_r6 = 0;
-    for (var_r3 = 0; var_r3 < 3; var_r3++) {
-        if (SOUND_INFO_PTR->field_494[var_r3] & 1) {
-            for (var_r4 = 0; var_r4 < 0xC; var_r4++) {
-                if (SOUND_INFO_PTR->field_0[var_r3][var_r4].field_0 & 1) {
-                    var_r6 |= 1 << var_r3;
+    playerBits = 0;
+    for (player = 0; player < PLAYER_COUNT; player++) {
+        if (SOUND_INFO_PTR->playerFlags[player] & 1) {
+            for (track = 0; track < TRACK_COUNT; track++) {
+                if (SOUND_INFO_PTR->playerTracks[player][track].flags & TRACK_FLAGS_ACTIVE) {
+                    playerBits |= 1 << player;
                     break;
                 }
             }
         }
     }
-    return var_r6;
+    return playerBits;
 }
 
-s32 sub_819BABC(s32 arg0) {
-    s32 var_r3;
-    s32 var_r6;
+s32 SoundEngineGetSFXTracks(s32 sfxId) {
+    s32 track;
+    s32 trackBits;
 
-    var_r6 = 0;
-    if (SOUND_INFO_PTR->field_494[0] & 1) {
-        for (var_r3 = 0; var_r3 < 0xC; var_r3++) {
-            if (SOUND_INFO_PTR->field_0[0][var_r3].field_0 & 1) {
-                if (SOUND_INFO_PTR->field_4B0[var_r3] != arg0) {
+    trackBits = 0;
+    if (SOUND_INFO_PTR->playerFlags[PLAYER_SFX] & 1) {
+        for (track = 0; track < TRACK_COUNT; track++) {
+            if (SOUND_INFO_PTR->playerTracks[PLAYER_SFX][track].flags & TRACK_FLAGS_ACTIVE) {
+                if (SOUND_INFO_PTR->trackSequence[track] != sfxId) {
+                    // Likely bug, should be continue
                     break;
                 }
-                var_r6 |= 1 << var_r3;
+                trackBits |= 1 << track;
             }
         }
     }
-    return var_r6;
+    return trackBits;
 }

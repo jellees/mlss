@@ -131,7 +131,7 @@ struct GameState {
     u16 sfxVolFadeTarget;
     s16 sfxVolFadeStep;
     u16 bgmSongId[2];
-    u16 bgmVol[2]; // Q8.8
+    u16 bgmVol[2];      // Q8.8
     u16 bgmSavedVol[2]; // Q8.8
     u16 field_8A4[2];
     u8 bgmVolFadeDuration[2];
@@ -149,7 +149,7 @@ struct GameState {
     void (*vBlankFunc)();
     void (*field_8C8)();
     void (*field_8CC)();
-    struct Random *random;
+    struct Random* random;
 };
 
 // RoomHeader::flags
@@ -461,7 +461,7 @@ struct Equipment {
 
 struct struc_83BF370 {
     struct ItemText** texts; // One per language
-    u8 field_4;    // Sprite (drawEffectPreview, 0: none)
+    u8 field_4;              // Sprite (drawEffectPreview, 0: none)
     u8 field_5;
     u8 pad6[2];
 };
@@ -675,19 +675,19 @@ void sub_81151E4(void*, u8, u16, u16, u16, u16, int, int);
 u8 sub_8116620(void*);
 void sub_819A43C(void);
 struct SoundInfo;
-void sub_819AFA8(struct SoundInfo* arg0);
-s32 sub_819B970(s32, s32);
-s32 sub_819B9B4(s32, s32);
-s32 sub_819BA10(s32, s32);
-s32 sub_819BABC(s32);
-s32 sub_819BA00(void);
-s32 sub_819B9E8(s32);
-s32 sub_819B9D0(s32);
-s32 sub_819BA2C(void);
-s32 sub_819B984(s32);
-s32 sub_819B99C(s32);
+void SoundEngineInit(struct SoundInfo* arg0);
+s32 SoundEnginePlayBgm(s32, s32);
+s32 SoundEngineSetPlayerVolume(s32, s32);
+s32 SoundEngineSetDivisor(s32, s32);
+s32 SoundEngineGetSFXTracks(s32);
+s32 SoundEngineStopAllSfx(void);
+s32 SoundEngineStopSfx(s32);
+s32 SoundEnginePlaySfx(s32);
+s32 SoundEngineGetPlayersActive(void);
+s32 SoundEngineStopBgm(s32);
+s32 SoundEngineResumeBgm(s32);
 void sub_819A600(void);
-void sub_819B95C(void);
+void SoundEngineUpdate(void);
 void sub_819A5D2(void);
 u32** sub_81980C8(int);
 void sub_8199E48(void*, int, int, int, u32*, u8, int, u8);
