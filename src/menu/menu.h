@@ -145,7 +145,7 @@ class Menu : public Process {
     u8 field_156; // 1: fading, 2: fade paused near its end, 3: fading back (0: no fade)
     u8 pad157;
     struct MenuEventData* field_158; // "MEVD"
-    void* field_15C;
+    struct struc_80E94AC* field_15C;
     u8 pad160[4];
     s16 field_164;
     u8 pad166;

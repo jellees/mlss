@@ -8,6 +8,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "game_mode.h"
+#include "event/message_window.h"
 #include "menu/menu.h"
 #include "assets/localization/menu_text.h"
 #include "menu/load_menu.h"
@@ -440,8 +441,8 @@ void LoadMenu::update() {
                 break;
             }
             dword_3001034(0, this->field_58, 0xF20);
-            sub_80E9384(this->field_60,
-                        (int)this->field_58 - *(u32*)(this->field_160->field_28->field_4 + 0x194));
+            this->field_60->sub_80E9384((int)this->field_58
+                                        - *(u32*)(this->field_160->field_28->field_4 + 0x194));
             dword_3001034(0, this->field_54, 0x800);
             *(u16*)0x2000080 = 0;
             gGameState.field_2 = 1;
@@ -963,16 +964,16 @@ void LoadMenu::sub_8127238() {
         sub_8018218(this->field_5C, (u8*)this->field_5C - TMEV_BASE(this), 0x8A0, 0x20, 0);
     } else if (this->field_EE == 2) {
         dword_3001034(0, this->field_58, 0xF20);
-        sub_80E9384(this->field_60, (int)this->field_58 - TMEV_BASE(this));
+        this->field_60->sub_80E9384((int)this->field_58 - TMEV_BASE(this));
         dword_3001034(0, this->field_5C, 0x8A0);
-        sub_80E9384(this->field_60, (int)this->field_5C - TMEV_BASE(this));
+        this->field_60->sub_80E9384((int)this->field_5C - TMEV_BASE(this));
         dword_3001034(0, this->field_54, 0x800);
     } else if (this->field_EE == 3) {
-        this->field_58 = (u8*)sub_80E9414(this->field_60, 0xF20) + TMEV_BASE(this);
+        this->field_58 = (u8*)this->field_60->sub_80E9414(0xF20) + TMEV_BASE(this);
         dword_3001034(0, this->field_58, 0xF20);
         sub_8127DB4(this->field_54, 0x20, 0x20, 11, 11,
                     sub_8127E38((u32)this->field_58 - TMEV_BASE(this)) | 0xE000, 1);
-        this->field_5C = (u8*)sub_80E9414(this->field_60, 0x8A0) + TMEV_BASE(this);
+        this->field_5C = (u8*)this->field_60->sub_80E9414(0x8A0) + TMEV_BASE(this);
         dword_3001034(0, this->field_5C, 0x8A0);
         sub_8127DB4(this->field_54, 0x20, 0x78, 0x17, 3,
                     sub_8127E38((u32)this->field_5C - TMEV_BASE(this)) | 0xE000, 1);

@@ -25,7 +25,7 @@ class LoadMenu : public Process {
     void* field_54;
     void* field_58;
     void* field_5C;
-    void* field_60;
+    struct struc_80E94AC* field_60;
     struct struc_15 field_64;
     u8 pad78[0x3C];
     struct struc_15 field_B4;

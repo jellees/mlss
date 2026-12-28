@@ -145,17 +145,12 @@ void struc_3000FCC::sub_80E5AA0(u8 bg, u8 palette, u16* tilemap, u8 arg4, u16 ar
 // Opens window index at (x, y) with texts[language] (texts is a u8** table per language), width
 // and height in tiles (width 0 = the text's own width). Frame style flags & 7 (2 rounds the size
 // up), arg8 is the sound effect index (word_83B9512).
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80E5BCC__13struc_3000FCCUcssUcUcUsUsUci.s\"");
-#else
 void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags,
                                 u8 arg8, s32 texts) {
     u8* text;
     struc_3000FCCEntry* entry;
-    int columns;
-    int rows;
     u8* tiles;
+    u32 size;
 
     if (width == 0) {
         width = sub_80E9310((u8**)texts) >> 16;
@@ -193,16 +188,15 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     entry->field_43_0 = 0;
     entry->field_42_7 = 0;
     entry->field_44 = entry->field_48 = 0;
-    columns = width + 1;
-    rows = height + 1;
-    tiles = entry->tiles = (u8*)sub_80E9414(field_0, columns * rows * 32) + field_4->field_194;
-    dword_3001034(0, tiles, columns * rows * 32);
-    sub_80E8FB8(entry, x, y, columns, rows);
+    size = (width + 1) * (height + 1) * 32;
+    tiles = entry->tiles = (u8*)field_0->sub_80E9414(size) + field_4->field_194;
+    dword_3001034(0, tiles, size);
+    sub_80E8FB8(entry, x, y, width + 1, height + 1);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
     x %= 8;
     y %= 8;
-    sub_8199D78(&entry->printer, tiles, columns, x + 16, 24 - x, 0, 0, 6, 1, field_4->field_1B6_13);
+    sub_8199D78(&entry->printer, tiles, width + 1, x + 16, 24 - x, 0, 0, 6, 1, field_4->field_1B6_13);
     sub_8199D5C(&entry->printer, 0, y + 9 + (height - 4 <= 5 ? byte_83B9530[height - 4] : 3),
                 (int)text);
     field_4->field_1B4 |= field_4->field_1B2 |= 1 << index;
@@ -220,27 +214,24 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
             sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
-            dword_3001034(0, tiles, columns * rows * 32);
+            dword_3001034(0, tiles, (width + 1) * 4 * (height + 1) * 8);
             break;
     }
     if ((field_4->field_1B3 >> index) & 1) {
-        sub_8018218(tiles, tiles - field_4->field_194, columns * rows * 32, 0x20, 0);
+        sub_8018218(tiles, tiles - field_4->field_194, (width + 1) * 4 * (height + 1) * 8, 0x20, 0);
     } else {
-        DmaCopy32(3, tiles, tiles - field_4->field_194, columns * rows * 32);
+        DmaSet(3, tiles, tiles - field_4->field_194,
+               0x84000000 | ((u32)((width + 1) * 4 * (height + 1) * 8) >> 2));
     }
 }
-#endif
 
 // Like sub_80E5BCC for a single text (no language table): opens window index at (x, y) with text,
 // width 0 = the text's own width.
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80E5FB0__13struc_3000FCCUcssUcUcUsUsUcPUc.s\"");
-#else
 void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16 arg6, u16 flags,
                                 u8 arg8, u8* text) {
     struc_3000FCCEntry* entry;
     u8* tiles;
+    u32 size;
 
     if (width == 0) {
         width = sub_80E92AC(text, 0) >> 16;
@@ -273,9 +264,9 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     entry->field_43_0 = 0;
     entry->field_42_7 = 0;
     entry->field_44 = entry->field_48 = 0;
-    tiles = entry->tiles =
-        (u8*)sub_80E9414(field_0, (width + 1) * (height + 1) * 32) + field_4->field_194;
-    dword_3001034(0, tiles, (width + 1) * (height + 1) * 32);
+    size = (width + 1) * (height + 1) * 32;
+    tiles = entry->tiles = (u8*)field_0->sub_80E9414(size) + field_4->field_194;
+    dword_3001034(0, tiles, size);
     sub_80E8FB8(entry, x, y, width + 1, height + 1);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
@@ -299,16 +290,16 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
             sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
-            dword_3001034(0, tiles, (height + 1) * 4 * ((width + 1) * 8));
+            dword_3001034(0, tiles, (width + 1) * 4 * (height + 1) * 8);
             break;
     }
     if ((field_4->field_1B3 >> index) & 1) {
-        sub_8018218(tiles, tiles - field_4->field_194, (height + 1) * 4 * ((width + 1) * 8), 0x20, 0);
+        sub_8018218(tiles, tiles - field_4->field_194, (width + 1) * 4 * (height + 1) * 8, 0x20, 0);
     } else {
-        DmaCopy32(3, tiles, tiles - field_4->field_194, (height + 1) * 4 * ((width + 1) * 8));
+        DmaSet(3, tiles, tiles - field_4->field_194,
+               0x84000000 | ((u32)((width + 1) * 4 * (height + 1) * 8) >> 2));
     }
 }
-#endif
 
 // Updates the open windows once per frame: the choice cursor (dword_3000FB8) and the text printers,
 // which print characters and handle control codes (sub_8199624 returns 0xFF00 | code for them).
@@ -669,7 +660,7 @@ void struc_3000FCC::sub_80E6E68() {
         y = entry->y >> 3;
         right = entry->width + x + 1;
         bottom = entry->height + y + 1;
-        sub_80E9384(field_0, (int)(entry->tiles - field_4->field_194));
+        field_0->sub_80E9384((int)(entry->tiles - field_4->field_194));
         entry->tiles = NULL;
         for (row = y; row < bottom; row++) {
             for (column = x; column < right; column++) {
@@ -709,7 +700,7 @@ void struc_3000FCC::sub_80E6FB8(u16 index) {
     y = entry->y >> 3;
     right = entry->width + x + 1;
     bottom = entry->height + y + 1;
-    sub_80E9384(field_0, (int)(entry->tiles - field_4->field_194));
+    field_0->sub_80E9384((int)(entry->tiles - field_4->field_194));
     entry->tiles = NULL;
     for (row = y; row < bottom; row++) {
         for (column = x; column < right; column++) {
@@ -1724,5 +1715,130 @@ void struc_3000FCC::sub_80E9330(u16 index) {
         entry->field_42_2 = 0;
     } else {
         entry->field_42_3++;
+    }
+}
+
+void struc_80E94AC::sub_80E9384(u32 address) {
+    struc_80E94ACEntry* previous;
+    struc_80E94ACEntry* entry;
+    struc_80E94ACEntry* next;
+
+    previous = NULL;
+    entry = field_0;
+    while (entry != NULL && entry->address != address) {
+        previous = entry;
+        entry = entry->next;
+    }
+    if (entry == NULL) {
+        while (1) {
+        }
+    }
+    if (previous != NULL) {
+        previous->next = entry->next;
+    } else {
+        field_0 = entry->next;
+    }
+
+    previous = NULL;
+    next = field_4;
+    while (next != NULL && next->address <= address) {
+        previous = next;
+        next = previous->next;
+    }
+    if (previous != NULL) {
+        previous->next = entry;
+    } else {
+        field_4 = entry;
+    }
+    entry->next = next;
+
+    if (next != NULL && entry->address + entry->size == next->address) {
+        entry->size += next->size;
+        entry->next = next->next;
+        next->next = field_8;
+        field_8 = next;
+    }
+    if (previous != NULL && previous->address + previous->size == entry->address) {
+        previous->size += entry->size;
+        previous->next = entry->next;
+        entry->next = field_8;
+        field_8 = entry;
+    }
+}
+
+void* struc_80E94AC::sub_80E9414(u32 size) {
+    struc_80E94ACEntry* larger;
+    struc_80E94ACEntry* previous;
+    struc_80E94ACEntry* entry;
+
+    if (field_8 == NULL) {
+        return NULL;
+    }
+    larger = NULL;
+    previous = NULL;
+    for (entry = field_4; entry != NULL; entry = entry->next) {
+        if (entry->size > size) {
+            if (larger == NULL) {
+                larger = entry;
+            }
+        } else if (entry->size == size) {
+            if (previous != NULL) {
+                previous->next = entry->next;
+            } else {
+                field_4 = entry->next;
+            }
+            entry->next = field_0;
+            field_0 = entry;
+            return (void*)entry->address;
+        }
+        previous = entry;
+    }
+    if (larger != NULL) {
+        entry = field_8;
+        entry->size = size;
+        larger->size -= size;
+        entry->address = larger->address + larger->size;
+        field_8 = entry->next;
+        entry->next = field_0;
+        field_0 = entry;
+        return (void*)entry->address;
+    } else {
+        return NULL;
+    }
+}
+
+struc_80E94AC::~struc_80E94AC() {
+    if (field_C != NULL) {
+        heap_free(field_C);
+        field_C = NULL;
+    }
+}
+
+struc_80E94AC::struc_80E94AC(void* tiles, int size, int count) {
+    struc_80E94ACEntry* entry;
+
+    field_C = NULL;
+    field_0 = NULL;
+    if (size != 0 && count != 0) {
+        field_C = (struc_80E94ACEntry*)heap_alloc(1, count * sizeof(struc_80E94ACEntry), "AMBW");
+        dword_3001034(0, field_C, count * sizeof(struc_80E94ACEntry));
+        field_4 = field_C;
+        field_4->next = NULL;
+        field_C->address = (u32)tiles;
+        field_C->size = size;
+        count--;
+        if (count == 0) {
+            field_8 = NULL;
+        } else {
+            count--;
+            entry = &field_C[count];
+            field_8 = entry;
+            while (count != 0) {
+                count--;
+                entry->next = &field_C[count];
+                entry = entry->next;
+            }
+            entry->next = NULL;
+        }
     }
 }

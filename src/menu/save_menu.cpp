@@ -7,6 +7,7 @@
 #include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
+#include "event/message_window.h"
 #include "menu/menu.h"
 #include "assets/localization/menu_text.h"
 #include "menu/save_menu.h"
@@ -1078,16 +1079,16 @@ void SaveMenu::sub_8129C98() {
         }
     } else if (this->field_67 == 2) {
         dword_3001034(0, this->field_120, 0xF20);
-        sub_80E9384(this->field_6C, (int)this->field_120 - SAVE_TMEV_BASE(this));
+        this->field_6C->sub_80E9384((int)this->field_120 - SAVE_TMEV_BASE(this));
         dword_3001034(0, this->field_124, 0x8A0);
-        sub_80E9384(this->field_6C, (int)this->field_124 - SAVE_TMEV_BASE(this));
+        this->field_6C->sub_80E9384((int)this->field_124 - SAVE_TMEV_BASE(this));
         dword_3001034(0, this->field_C8, 0x800);
     } else if (this->field_67 == 3) {
-        this->field_120 = (u8*)sub_80E9414(this->field_6C, 0xF20) + SAVE_TMEV_BASE(this);
+        this->field_120 = (u8*)this->field_6C->sub_80E9414(0xF20) + SAVE_TMEV_BASE(this);
         dword_3001034(0, this->field_120, 0xF20);
         sub_8127DB4(this->field_C8, 0x20, 0x20, 11, 11,
                     sub_8127E38((u32)this->field_120 - SAVE_TMEV_BASE(this)) | 0xE000, 1);
-        this->field_124 = (u8*)sub_80E9414(this->field_6C, 0x8A0) + SAVE_TMEV_BASE(this);
+        this->field_124 = (u8*)this->field_6C->sub_80E9414(0x8A0) + SAVE_TMEV_BASE(this);
         dword_3001034(0, this->field_124, 0x8A0);
         sub_8127DB4(this->field_C8, 0x20, 0x78, 0x17, 3,
                     sub_8127E38((u32)this->field_124 - SAVE_TMEV_BASE(this)) | 0xE000, 1);

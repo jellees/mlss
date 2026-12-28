@@ -38,7 +38,7 @@ class SaveMenu : public Process {
     u8 field_68;
     u8 field_69;
     u8 pad6A[2];
-    void* field_6C;
+    struct struc_80E94AC* field_6C;
     struct LoadMenuEntry entry;
     struct KeyInput* input;
     int field_90;

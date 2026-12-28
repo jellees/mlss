@@ -91,15 +91,23 @@ struct struc_3000FBC {
 
 // "AMCW". Gets the tile area of struc_3000FCC's constructor; keeps count 12-byte entries ("AMBW"),
 // the first of which covers the whole area.
+struct struc_80E94ACEntry {
+    struct struc_80E94ACEntry* next;
+    u32 address; // Of the tiles
+    u32 size;
+};
+
 class struc_80E94AC {
   public:
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    void* field_C; // "AMBW"
+    struct struc_80E94ACEntry* field_0; // Tiles in use
+    struct struc_80E94ACEntry* field_4; // Free tiles, sorted by address
+    struct struc_80E94ACEntry* field_8; // Unused entries
+    struct struc_80E94ACEntry* field_C; // "AMBW"
 
     struc_80E94AC(void* tiles, int size, int count); // 0x080E94AC
     ~struc_80E94AC();                                // 0x080E9484
+    void sub_80E9384(u32 address);
+    void* sub_80E9414(u32 size);
 };
 
 // Most likely the text box manager.

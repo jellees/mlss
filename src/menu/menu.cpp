@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "event/event.h"
+#include "event/message_window.h"
 #include "menu/menu.h"
 #include "asm_processes.h"
 #include "background_task.h"
@@ -2972,10 +2973,10 @@ void Menu::sub_811EE20() {
                 sub_8018218(field_24C, field_24C - TMEV_BASE, 27 * 3 * TILE_SIZE_4BPP, 32, 0);
             } else if (field_152 == 2) {
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_24C - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_24C = (u8*)field_15C->sub_80E9414(27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
@@ -2986,10 +2987,10 @@ void Menu::sub_811EE20() {
         case 6:
             if (field_152 == 2) {
                 dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 48, 8, 18, 9, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 18 * 9 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
@@ -3103,17 +3104,17 @@ void Menu::sub_811EE20() {
                 }
             } else if (field_152 == 2) {
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_24C - TMEV_BASE);
                 dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_24C = (u8*)field_15C->sub_80E9414(27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(18 * 9 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 18 * 9 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 18 * 9 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 48, 8, 18, 9, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
@@ -3129,18 +3130,18 @@ void Menu::sub_811EE20() {
         case 8:
             if (field_152 == 2) {
                 dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 88, 0, 17, 12, 0, 0);
                 dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_254 - TMEV_BASE);
                 sub_8127DB4(field_220, 16, 120, 26, 2, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 17 * 12 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
-                field_254 = (u8*)sub_80E9414(field_15C, 26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_254 = (u8*)field_15C->sub_80E9414(26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_254 - TMEV_BASE), 26 * 2 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
@@ -3353,24 +3354,24 @@ void Menu::sub_811EE20() {
                 }
             } else if (field_152 == 2) {
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_24C - TMEV_BASE);
                 dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_254 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_254 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_24C = (u8*)field_15C->sub_80E9414(27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(17 * 12 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 17 * 12 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 17 * 12 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 88, 0, 17, 12, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
                             1);
-                field_254 = (u8*)sub_80E9414(field_15C, 26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_254 = (u8*)field_15C->sub_80E9414(26 * 2 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_254, 26 * 2 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_254 - TMEV_BASE), 26 * 2 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 120, 26, 2, sub_8127E38((u32)field_254 - TMEV_BASE) | 0xE000,
@@ -3386,10 +3387,10 @@ void Menu::sub_811EE20() {
         case 10:
             if (field_152 == 2) {
                 dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 sub_8127DB4(field_220, 8, 88, 15, 6, 0, 0);
             } else if (field_152 == 3) {
-                field_250 = (u8*)sub_80E9414(field_15C, 15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 15 * 6 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
@@ -3433,17 +3434,17 @@ void Menu::sub_811EE20() {
                 sub_8018218(field_250, field_250 - TMEV_BASE, 15 * 6 * TILE_SIZE_4BPP, 32, 0);
             } else if (field_152 == 2) {
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_24C - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_24C - TMEV_BASE);
                 dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
-                sub_80E9384(field_15C, (int)field_250 - TMEV_BASE);
+                field_15C->sub_80E9384((int)field_250 - TMEV_BASE);
                 dword_3001034(0, field_220, 0x800);
             } else if (field_152 == 3) {
-                field_24C = (u8*)sub_80E9414(field_15C, 27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_24C = (u8*)field_15C->sub_80E9414(27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_24C, 27 * 3 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_24C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 16, 136, 27, 3, sub_8127E38((u32)field_24C - TMEV_BASE) | 0xE000,
                             1);
-                field_250 = (u8*)sub_80E9414(field_15C, 15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
+                field_250 = (u8*)field_15C->sub_80E9414(15 * 6 * TILE_SIZE_4BPP) + TMEV_BASE;
                 dword_3001034(0, field_250, 15 * 6 * TILE_SIZE_4BPP);
                 dword_3001034(0, (void*)(field_250 - TMEV_BASE), 15 * 6 * TILE_SIZE_4BPP);
                 sub_8127DB4(field_220, 8, 88, 15, 6, sub_8127E38((u32)field_250 - TMEV_BASE) | 0xE000,
