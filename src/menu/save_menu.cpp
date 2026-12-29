@@ -271,7 +271,7 @@ void SaveMenu::update() {
             } else {
                 this->field_94 = sub_8127ECC(0x2C, &size);
             }
-            CpuCopy32(this->field_94, (void*)0x2000080, size);
+            CpuCopy32(this->field_94, (void*)BUFFER_BG_PLTT, size);
             gGameState.field_2 = 0xFFFF;
             BUFFER_REG_BG0VOFS = 0;
             BUFFER_REG_BG0HOFS = 0;
@@ -450,7 +450,7 @@ void SaveMenu::update() {
                 break;
             }
             option = this->field_AD & 0x7F;
-            *(u16*)0x2000080 = 0;
+            BUFFER_BACKDROP_COLOR = RGB_BLACK;
             gGameState.field_2 = 1;
             gGameState.enabledKeys = this->field_A6;
             this->input->repeatDelay = this->field_A8;

@@ -927,6 +927,10 @@ extern s16 word_83A06E0[][2];
 extern s16 word_8198504[];
 extern s16 word_8198584[];
 extern struct Item dItems[];
+extern s16 word_83C05F0[]; // Item lists of the shops
+extern s16 word_83C0618[];
+extern s16 word_83C066A[];
+extern s16 word_83C0684[];
 extern u32* dSpriteTiles[11];
 extern struct KeyItem dKeyItems[]; // ITEM_LIST_KEY_ITEMS_SIZE entries
 extern struct Bean dBeans[];

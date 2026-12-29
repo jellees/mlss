@@ -1,11 +1,17 @@
 #include "global.h"
 #include "common.h"
 #include "main.h"
+#include "background_task.h"
+#include "decompress.h"
 #include "sprite.h"
 #include "heap.h"
 #include "asm_processes.h"
 #include "event/menu_event_script.h"
+#include "event/message_window.h"
+#include "event/event.h"
 #include "menu/shop.h"
+#include "menu/text08127BC8.h"
+#include "music_player.h"
 #include "assets/localization/shop_text.h"
 
 // Texts per language and shop
@@ -84,4 +90,456 @@ Shop::~Shop() {
     fade = NULL;
     delete shdr;
     shdr = NULL;
+}
+
+#define VRAM_ALIGN_800(offset)                                                                         \
+    if (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(offset,    \
+                                                                                            0x800)) {  \
+        offset = (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))( \
+                      offset, 0x800)                                                                   \
+                  << 11)                                                                               \
+                 + 0x800;                                                                              \
+    }
+
+void Shop::update() {
+    switch (state) {
+        case 0:
+            gGameState.field_884 = 0;
+            field_B8 = 0;
+            field_B9 = 0;
+
+            if (field_BD == 0) {
+                field_BA = 0;
+            } else {
+                field_BA = 1;
+            }
+
+            field_C0 = 0;
+            field_C1 = 0;
+            field_A8 = 0;
+            field_AC = 0;
+            field_AE = 0;
+            field_C4 = 0;
+            field_C5 = 0;
+            field_B2 = 0;
+            field_C2 = 1;
+
+            if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x237 + field_BE)) {
+                field_BF = 1;
+                CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x237 + field_BE, 0);
+            } else {
+                field_BF = 0;
+            }
+
+            field_B4 = 0;
+            field_B6 = 3;
+            field_B0 = 0;
+
+            if (field_BD == 0) {
+                field_40 = new (1, "SLSI", 1) u8[0x100];
+                field_54 = new (1, "SLSP", 1) u16[0x100];
+                field_58 = new (1, "SLSC", 1) u16[0x100];
+                sub_812F2F8();
+                sub_812F1E4();
+            } else {
+                int end = -1;
+                int separator = end;
+                s16* lists[4] = { word_83C05F0, word_83C0618, word_83C066A, word_83C0684 };
+                int i;
+
+                for (i = 5; i > 0; i--) {
+                    if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x227 + i)) {
+                        if (i == 5) {
+                            end = -100;
+                        } else {
+                            end = -(i + 1);
+                        }
+                        break;
+                    }
+                }
+
+                i = 0;
+                while (lists[field_BE][i] != end) {
+                    if (lists[field_BE][i] > -1) {
+                        field_A8++;
+
+                        if (field_BE & 1) {
+                            if (lists[field_BE][i] >> 7 == 1) {
+                                field_AC++;
+                            } else {
+                                field_AE++;
+                            }
+                        }
+                    } else {
+                        separator = lists[field_BE][i];
+                    }
+
+                    i++;
+                    if (lists[field_BE][i] < end) {
+                        break;
+                    }
+                }
+
+                if (field_BE & 1) {
+                    int badge = 0;
+                    int pants = 0;
+                    int isNew = 0;
+
+                    field_44 = new (1, "SLBB", 1) u8[field_A8];
+                    field_48 = new (1, "SLWB", 1) u8[field_A8];
+                    field_4C = new (1, "SLBC", 1) u16[field_A8];
+                    field_50 = new (1, "SLWC", 1) u16[field_A8];
+
+                    for (i = 0; lists[field_BE][i] != end; i++) {
+                        if (lists[field_BE][i] > -1) {
+                            if (lists[field_BE][i] >> 7 == 1) {
+                                field_44[badge] = lists[field_BE][i] & 0x7F;
+                                field_4C[badge] = sub_812EF44(dBadges[field_44[badge]].field_4,
+                                                              dBadges[field_44[badge]].field_E, 3, 0);
+
+                                if (isNew) {
+                                    field_44[badge] |= 0x80;
+                                }
+
+                                badge++;
+                            } else {
+                                field_48[pants] = lists[field_BE][i] & 0x7F;
+                                field_50[pants] = sub_812EF44(dPants[field_48[pants]].field_4,
+                                                              dPants[field_48[pants]].field_E,
+                                                              dPants[field_48[pants]].field_11, 0);
+
+                                if (isNew) {
+                                    field_48[pants] |= 0x80;
+                                }
+
+                                pants++;
+                            }
+                        } else {
+                            if (lists[field_BE][i] < end) {
+                                break;
+                            }
+
+                            if (end != -1 && lists[field_BE][i] == separator && field_BF) {
+                                isNew = 1;
+                            }
+                        }
+                    }
+                } else {
+                    int item = 0;
+                    int isNew = 0;
+
+                    field_40 = new (1, "SLIB", 1) u8[field_A8];
+                    field_58 = new (1, "SLIC", 1) u16[field_A8];
+
+                    for (i = 0; lists[field_BE][i] != end; i++) {
+                        if (lists[field_BE][i] > -1) {
+                            field_40[item] = lists[field_BE][i] & 0x7F;
+                            field_58[item] = sub_812EF44(dItems[field_40[item]].field_A,
+                                                         dItems[field_40[item]].field_3, 3, 0);
+
+                            if (isNew) {
+                                field_40[item] |= 0x80;
+                            }
+
+                            item++;
+                        } else {
+                            if (lists[field_BE][i] < end) {
+                                break;
+                            }
+
+                            if (end != -1 && lists[field_BE][i] == separator && field_BF) {
+                                isNew = 1;
+                            }
+                        }
+                    }
+
+                    field_B0 = sub_812EF44(0, dItems[field_40[field_C4 & 0x7F] & 0x7F].field_3, 3, 0);
+                }
+            }
+
+            field_C6 = 0;
+            field_38 = new (1, "SMSB", 1) u16[0x400];
+            sub_8018218(field_38, (void*)(VRAM + 0xD000), 0x800, 32, 1);
+            state = 1;
+            break;
+
+        case 1:
+            gBackgroundTask = NULL;
+            gGameState.field_884 = 0;
+            field_98 = sub_8127ECC(0, 0);
+            field_94 = getDecompressedSize(field_98);
+            field_9C = heap_alloc(1, field_94, "WORK");
+            gDecompress(field_98, field_9C);
+            field_98 = sub_8127ECC(gGameState.field_8C0 + 1, 0);
+            sub_8127E50(field_98, (u8*)field_9C + 0x1400, 0);
+            state = 2;
+            break;
+
+        case 2:
+            CpuCopy32(field_9C, (void*)0x6010400, field_94);
+            heap_free(field_9C);
+            state = 3;
+            break;
+
+        case 3:
+            sprite_context_init(field_94 + 0x400, 0, 0, 0);
+            state = 4;
+            break;
+
+        case 4:
+            sub_812CDA0();
+            state = 5;
+            break;
+
+        case 5:
+            tmev = new (0, "TMEV", 0) Tmev(7, "TMEV");
+            tmev->parentProcess = this;
+            dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
+            field_34 =
+                tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00, field_38, 0, 0x7000, 0xF, 1);
+            field_B8 = 3;
+            sub_812E0D0();
+            state = 6;
+            break;
+
+        case 6:
+            field_A4 = 0;
+            field_98 = sub_8127ECC(49, 0);
+            field_A0 = getDecompressedSize(field_98);
+            field_9C = heap_alloc(1, field_A0, "WORK");
+            gDecompress(field_98, field_9C);
+            state = 7;
+            break;
+
+        case 7:
+            CpuCopy32(field_9C, (void*)(VRAM + field_A4), field_A0);
+            heap_free(field_9C);
+            field_A4 += field_A0;
+            VRAM_ALIGN_800(field_A4);
+            state = 8;
+            break;
+
+        case 8: {
+            u8 ids[9] = { 52, 53, 54, 55, 56, 57, 58, 59, 60 };
+
+            for (int i = 0; i < 9; i++) {
+                field_98 = sub_8127ECC(ids[i], 0);
+                field_7C[i] = field_A4;
+                dword_3001034(0, (void*)(VRAM + field_A4), 0x800);
+                field_A0 = sub_8127E50(field_98, (void*)(VRAM + field_A4), 0);
+                field_A4 += field_A0;
+                VRAM_ALIGN_800(field_A4);
+            }
+
+            state = 9;
+            break;
+        }
+
+        case 9: {
+            int size;
+
+            if (gGameState.isGameBoyPlayer == false) {
+                field_98 = sub_8127ECC(50, &size);
+            } else {
+                field_98 = sub_8127ECC(51, &size);
+            }
+
+            CpuCopy32(field_98, (void*)BUFFER_BG_PLTT, size);
+            gGameState.field_2 = 0xFFFF;
+            BUFFER_REG_BG0VOFS = BUFFER_REG_BG1HOFS = 0;
+            BUFFER_REG_BG1VOFS = BUFFER_REG_BG2HOFS = 0;
+            BUFFER_REG_BG2VOFS = BUFFER_REG_BG3HOFS = 0;
+            BUFFER_REG_BG3VOFS = BUFFER_REG_BG3VOFS = 0;
+            BUFFER_REG_BG0CNT = BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26);
+            BUFFER_REG_BG3CNT = BGCNT_SCREENBASE((field_7C[0] >> 11) & 0x1F) | BGCNT_PRIORITY(2);
+
+            if (field_BD == 0) {
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE((field_7C[8] >> 11) & 0x1F) | BGCNT_PRIORITY(2);
+                field_A6 = 0x1D40;
+            } else if (field_BE & 1) {
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE((field_7C[2] >> 11) & 0x1F) | BGCNT_PRIORITY(2);
+                BUFFER_REG_BG1CNT = BGCNT_SCREENBASE((field_7C[6] >> 11) & 0x1F) | BGCNT_PRIORITY(2);
+                field_A6 = 0x1F40;
+            } else {
+                BUFFER_REG_BG2CNT = BGCNT_SCREENBASE((field_7C[1] >> 11) & 0x1F) | BGCNT_PRIORITY(2);
+                field_A6 = 0x1D40;
+            }
+
+            BUFFER_REG_DISPCNT = field_A6;
+            state = 10;
+            break;
+        }
+
+        case 10:
+            if (gDecompressJobCount == 0) {
+                gBackgroundTask = runDecompressJobs;
+                field_B8 = 1;
+                state = 11;
+            }
+            break;
+
+        case 11:
+            sub_812F550();
+            state = 12;
+            break;
+
+        case 12:
+            if (!sub_812F510()) {
+                if (field_BD == 0) {
+                    state = 13;
+                } else if (field_BE & 1) {
+                    state = 15;
+                } else {
+                    state = 14;
+                }
+            }
+            break;
+
+        case 13:
+            switch (sub_812B9A0()) {
+                case 1:
+                    break;
+
+                case 2:
+                    state = 16;
+                    break;
+            }
+            break;
+
+        case 14: {
+            u8 result = 0;
+
+            if (field_BB == 1) {
+                if (!sub_801B1C8(field_28, &field_68, &field_6C)) {
+                    sprite_set_animation(field_30, 6);
+                    sprite_show(field_30);
+                    field_30->animationEndAction = 2;
+                    field_B8 = 1;
+                    field_BB = 2;
+
+                    if (dword_3000FF4->field_8A[field_40[field_C4 & 0x7F] & 0x7F] == 0xFF) {
+                        dword_3000FF4->field_8A[field_40[field_C4 & 0x7F] & 0x7F] = field_C2;
+                    } else {
+                        dword_3000FF4->field_8A[field_40[field_C4 & 0x7F] & 0x7F] += field_C2;
+                    }
+
+                    dword_3000FF4->field_88 -= field_B2 * field_C2;
+                    field_C4 &= 0x7F;
+                    field_C2 = 1;
+                    MusicPlayerPlaySfx(103, -1);
+                }
+            } else if (field_BB == 2) {
+                if (field_30->animationComplete) {
+                    field_BB = 0;
+                    sprite_show(field_2C);
+                    field_2C->xPosition = 36;
+                    field_2C->yPosition = field_C5 * 11 + 28;
+                }
+            } else {
+                result = sub_812BFB4();
+            }
+
+            switch (result) {
+                case 1:
+                    break;
+
+                case 2:
+                    state = 16;
+                    break;
+            }
+            break;
+        }
+
+        case 15: {
+            u8 result = 0;
+
+            if (field_BB == 1) {
+                if (!sub_801B1C8(field_28, &field_68, &field_6C)) {
+                    u8 sizes[2] = { 46, 44 };
+                    u8* counts[2] = { dword_3000FF4->field_F2, dword_3000FF4->field_BA };
+                    u8* order[2] = { dword_3000FF4->field_172, dword_3000FF4->field_13A };
+
+                    sprite_set_animation(field_30, 6);
+                    sprite_show(field_30);
+
+                    if (field_BC != 0xFF) {
+                        field_30->xPosition = 20;
+                        field_30->yPosition = 76;
+                    } else {
+                        field_30->xPosition = 192;
+                        field_30->yPosition = 44;
+                    }
+
+                    field_30->animationEndAction = 2;
+                    field_B8 = 1;
+                    field_B9 = 1;
+                    field_BB = 2;
+
+                    if (counts[field_C0 & 0x7F][field_40[field_C4 & 0x7F] & 0x7F] == 0xFF) {
+                        counts[field_C0 & 0x7F][field_40[field_C4 & 0x7F] & 0x7F] = 1;
+
+                        for (int i = 0; i < sizes[field_C0 & 0x7F]; i++) {
+                            if (order[field_C0 & 0x7F][i] == 0xFF) {
+                                order[field_C0 & 0x7F][i] = field_40[field_C4 & 0x7F] & 0x7F;
+                                break;
+                            }
+                        }
+                    } else {
+                        counts[field_C0 & 0x7F][field_40[field_C4 & 0x7F] & 0x7F]++;
+                    }
+
+                    dword_3000FF4->field_88 -= field_58[field_C4 & 0x7F];
+
+                    if (field_BC != 0xFF) {
+                        sub_8117778(field_C0 & 0x7F, field_40[field_C4 & 0x7F] & 0x7F, field_BC, 0);
+                        field_40[field_C4 & 0x7F] &= 0x7F;
+                    }
+
+                    MusicPlayerPlaySfx(103, -1);
+                }
+            } else if (field_BB == 2) {
+                if (field_30->animationComplete) {
+                    field_C6 = 0;
+                    field_C4 &= 0x7F;
+                    BUFFER_REG_BG1CNT =
+                        BGCNT_SCREENBASE(field_7C[field_C1 + 4] >> 11) | BGCNT_PRIORITY(2);
+                    field_BB = 0;
+                    sprite_show(field_2C);
+                    field_2C->xPosition = 36;
+                    field_2C->yPosition = field_C5 * 11 + 12;
+                    field_B8 = 1;
+                    field_B9 = 1;
+                }
+            } else {
+                result = sub_812C350();
+            }
+
+            switch (result) {
+                case 1:
+                    break;
+
+                case 2:
+                    state = 16;
+                    break;
+            }
+            break;
+        }
+
+        case 16:
+            sub_812F528();
+            state = 17;
+            break;
+
+        case 17:
+            if (!sub_812F510()) {
+                BUFFER_BACKDROP_COLOR = RGB_BLACK;
+                gGameState.field_2 = 1;
+                gGameState.enabledKeys = enabledKeys;
+                input->repeatDelay = repeatDelay;
+                input->repeatInterval = repeatInterval;
+                delete this;
+                parentProcess->enable();
+            }
+            break;
+    }
 }

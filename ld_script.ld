@@ -176,7 +176,6 @@ SECTIONS
         src/menu/text08127BC8.o(.rodata);
         src/menu/save_menu.o(.rodata);
         src/menu/shop.o(.rodata);
-        asm/menu/shop.o(.rodata);
         src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
         src/text0819A694.o(.rodata);

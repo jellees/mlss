@@ -184,7 +184,7 @@ void LoadMenu::update() {
             } else {
                 this->field_C8 = sub_8127ECC(0x2C, &this->field_D4);
             }
-            CpuCopy32(this->field_C8, (void*)0x2000080, this->field_D4);
+            CpuCopy32(this->field_C8, (void*)BUFFER_BG_PLTT, this->field_D4);
             gGameState.field_2 = 0xFFFF;
             BUFFER_REG_BG0CNT = BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26);
             BUFFER_REG_BG3CNT = BGCNT_SCREENBASE((this->field_DA >> 11) & 0x1F) | BGCNT_PRIORITY(2);
@@ -440,7 +440,7 @@ void LoadMenu::update() {
             this->field_60->sub_80E9384((int)this->field_58
                                         - this->field_160->field_28->field_4->field_194);
             dword_3001034(0, this->field_54, 0x800);
-            *(u16*)0x2000080 = 0;
+            BUFFER_BACKDROP_COLOR = RGB_BLACK;
             gGameState.field_2 = 1;
             this->input->repeatDelay = this->field_F7;
             this->input->repeatInterval = this->field_F8;
