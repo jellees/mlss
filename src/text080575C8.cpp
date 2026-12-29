@@ -763,94 +763,80 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
 }
 #endif
 
-// https://decomp.me/scratch/esGEK
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8058ED0__4S_MPUsss.s\"");
-#else
 void S_MP::sub_8058ED0(u16 layer, s16 x, s16 y) {
     u16* cells = (u16*)mpcl;
+    u16 column;
+    u16 row;
     u16 top;
     u16 bottom;
     u16 top2;
     u16 bottom2;
     u16 stride;
-    s16 start;
     u16 base;
     u16 i;
-    int row;
 
     field_579 = 1;
-    start = x;
+    column = x & 15;
     row = y & 15;
-    top = layer * 0x800 + row * 2 * 32;
+    top = layer * 0x800 + row * 64;
     bottom = layer * 0x800 + (row * 2 + 1) * 32;
-    top2 = layer * 0x800 + row * 2 * 32 + 0x400;
+    top2 = layer * 0x800 + row * 64 + 0x400;
     bottom2 = layer * 0x800 + (row * 2 + 1) * 32 + 0x400;
 
-    if (word_83AAE08[roomId].layers[2 - layer] == 0xFFFF) {
-        return;
-    }
+    if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
+        stride = field_2A[layer];
+        if (x < 0) {
+            x = 0;
+        }
 
-    stride = field_2A[layer];
-    if (x < 0) {
-        start = 0;
-    }
-    base = layer * 0x800 + y * stride + start;
-    for (i = 0; i < 18; i++) {
-        u16 column = start + i;
+        base = layer * 0x800 + y * stride + x;
 
-        if (column & 0x10) {
-            column &= 15;
-            column *= 2;
-            ((u16*)mapw)[top2 + column] = cells[((u16*)mpdw)[base + i] * 4];
-            ((u16*)mapw)[top2 + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
-            ((u16*)mapw)[bottom2 + column] = cells[((u16*)mpdw)[base + i] * 4 + 2];
-            ((u16*)mapw)[bottom2 + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
-        } else {
-            column &= 15;
-            column *= 2;
-            ((u16*)mapw)[top + column] = cells[((u16*)mpdw)[base + i] * 4];
-            ((u16*)mapw)[top + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
-            ((u16*)mapw)[bottom + column] = cells[((u16*)mpdw)[base + i] * 4 + 2];
-            ((u16*)mapw)[bottom + column + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
+        for (i = 0; i < 18; i++) {
+            column = i + x;
+
+            if (column & 0x10) {
+                column &= 15;
+                ((u16*)mapw)[top2 + (column << 1)] = cells[((u16*)mpdw)[base + i] * 4];
+                ((u16*)mapw)[top2 + (column << 1) + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
+                ((u16*)mapw)[bottom2 + (column << 1)] = cells[((u16*)mpdw)[base + i] * 4 + 2];
+                ((u16*)mapw)[bottom2 + (column << 1) + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
+            } else {
+                column &= 15;
+                ((u16*)mapw)[top + (column << 1)] = cells[((u16*)mpdw)[base + i] * 4];
+                ((u16*)mapw)[top + (column << 1) + 1] = cells[((u16*)mpdw)[base + i] * 4 + 1];
+                ((u16*)mapw)[bottom + (column << 1)] = cells[((u16*)mpdw)[base + i] * 4 + 2];
+                ((u16*)mapw)[bottom + (column << 1) + 1] = cells[((u16*)mpdw)[base + i] * 4 + 3];
+            }
         }
     }
-}
-#endif
-
-// https://decomp.me/scratch/hfZdo
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_805905C__4S_MPUsss.s\"");
-#else
-static inline u16 sub_80590EE(u16 value) {
-    return value;
 }
 
 void S_MP::sub_805905C(u16 layer, s16 x, s16 y) {
     u16* cells = (u16*)mpcl;
+    u16 column;
+    s16 row;
     u16 left;
     u16 right;
     u16 stride;
-    s16 start;
     u16 index;
     u16 i;
-    u16 column;
 
     field_579 = 1;
     column = x & 15;
-    start = y;
+    row = y & 15;
     left = layer * 0x800 + column * 2;
     right = layer * 0x800 + column * 2 + 0x400;
 
     if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
-        if (y < 0) {
-            start = 0;
-        }
         stride = field_2A[layer];
-        index = layer * 0x800 + start * stride + x;
+        if (y < 0) {
+            y = 0;
+        }
+
+        index = layer * 0x800 + y * stride + x;
+
         for (i = 0; i < 13; i++) {
-            u16 tileY = i + start;
-            int row = (sub_80590EE(tileY) & 15) * 64;
+            row = ((i + y) & 15) << 6;
 
             if (x & 0x10) {
                 ((u16*)mapw)[right + row] = cells[((u16*)mpdw)[index] * 4];
@@ -863,11 +849,11 @@ void S_MP::sub_805905C(u16 layer, s16 x, s16 y) {
                 ((u16*)mapw)[left + row + 32] = cells[((u16*)mpdw)[index] * 4 + 2];
                 ((u16*)mapw)[left + row + 33] = cells[((u16*)mpdw)[index] * 4 + 3];
             }
+
             index += stride;
         }
     }
 }
-#endif
 
 void S_MP::sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
     u16 stride;

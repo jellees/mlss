@@ -229,7 +229,7 @@ class Menu : public Process {
     void sub_811E7E4();
     void sub_811EE20();
     int sub_8120B80();
-    void sub_8120C54(u8 index, int mode, int relative, int x, int y, u16 speed);
+    void sub_8120C54(u8 index, int mode, int relative, int x, int y, s16 speed);
     u8 sub_8120E90(u8 index);
     void sub_81210D4();
     void sub_812182C(u16* tilemap, int x, int y, int width, int height, u16 tile, u8 increment);

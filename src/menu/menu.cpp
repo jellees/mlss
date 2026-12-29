@@ -3490,7 +3490,7 @@ int Menu::sub_8120B80() {
     BUFFER_REG_BG0VOFS = vofs;
 }
 
-void Menu::sub_8120C54(u8 index, int mode, int relative, int x, int y, u16 speed) {
+void Menu::sub_8120C54(u8 index, int mode, int relative, int x, int y, s16 speed) {
     x <<= 8;
     y <<= 8;
     if (relative == 1) {
@@ -3512,7 +3512,6 @@ void Menu::sub_8120C54(u8 index, int mode, int relative, int x, int y, u16 speed
     int angle = ArcTan2(dy, dx);
     field_158[index].field_34 = angle / 256 + ((angle / 128) & 1);
     if (mode == 1) {
-        //! Possible fake match: the s16 copy of speed makes the test truncate it again.
         s16 signedSpeed = speed;
         u16 value = signedSpeed ? signedSpeed : field_158[index].field_3A;
         int velocity = (s16)value;

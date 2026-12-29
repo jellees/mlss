@@ -6,6 +6,7 @@
 #include "field/field.h"
 #include "field/field_object.h"
 #include "event/event.h"
+#include "event/field_event_script.h"
 #include "event/text080E9D50.h"
 #include "event/menu_event_script.h"
 #include "event/message_window.h"
@@ -627,6 +628,205 @@ s8 Tmev::sub_80FA078(EventThread* script, s32* arguments) {
             }
             break;
     }
+
+    return TRUE;
+}
+
+u8 Tmev::sub_80FA104(EventThread* script, s32* arguments) {
+    Sprite* sprite;
+
+    sub_80F9544(arguments[0]);
+    ((Menu*)parentProcess)->sub_8121910(arguments[0], arguments[1]);
+    ((Menu*)parentProcess)->sub_81218E4(arguments[0], arguments[2], 0);
+    sub_80F95FC(arguments[0]);
+
+    sprite = ((Menu*)parentProcess)->field_158[arguments[0]].field_0;
+    sprite->paused = FALSE;
+    sprite->hFlip = arguments[3];
+
+    return sub_80EA60C(script, sprite, arguments[4], 0);
+}
+
+s8 Tmev::sub_80FA180(EventThread* script, s32* arguments) {
+    int mode = (arguments[1] >> 1) & 3;
+    int relative = arguments[1] & 1;
+    u8 index = field_24->field_9A0 - 1;
+
+    if (arguments[0]) {
+        arguments[2] <<= 4;
+        arguments[3] <<= 4;
+    }
+
+    if (mode == 1) {
+        if (arguments[4] & 0x40) {
+            arguments[4] = (arguments[4] & 0xF) << 4;
+        } else {
+            arguments[4] <<= 8;
+        }
+
+        if (arguments[4]) {
+            ((Menu*)parentProcess)->field_158[index].field_3A = arguments[4];
+        }
+    }
+
+    ((Menu*)parentProcess)
+        ->sub_8120C54(index, mode, relative, arguments[2], arguments[3], arguments[4]);
+    script->flags |= 2;
+
+    return FALSE;
+}
+
+s8 Tmev::sub_80FA220(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+    int x;
+    int y;
+
+    if (arguments[0] & 2) {
+        arguments[1] <<= 4;
+        arguments[2] <<= 4;
+
+        if ((arguments[0] & 1) == 0) {
+            arguments[1] += 8;
+            arguments[2] += 8;
+        }
+    }
+
+    if (arguments[0] & 1) {
+        x = ((Menu*)parentProcess)->field_158[index].field_14;
+        y = ((Menu*)parentProcess)->field_158[index].field_18;
+    } else {
+        x = y = 0;
+    }
+
+    ((Menu*)parentProcess)->field_158[index].field_14 = (arguments[1] << 8) + x;
+    ((Menu*)parentProcess)->field_158[index].field_18 = (arguments[2] << 8) + y;
+    ((Menu*)parentProcess)->field_158[index].field_0->xPosition = arguments[1] + x / 256;
+    ((Menu*)parentProcess)->field_158[index].field_0->yPosition = arguments[2] + y / 256;
+
+    return FALSE;
+}
+
+s8 Tmev::sub_80FA2F0(struc_3000FCC* windows, EventThread* script, s32* arguments) {
+    int x = ((Menu*)parentProcess)->field_158[arguments[1]].field_14 / 256;
+    int y = ((Menu*)parentProcess)->field_158[arguments[1]].field_18 / 256;
+    u8 objectHeight = ((Menu*)parentProcess)->field_158[arguments[1]].field_3D;
+    s16 tailX = x;
+    u8 height = word_83BA4B4[(u8)arguments[2]];
+    u16 flags = (arguments[3] & 0x1F) | ((arguments[3] << 1) & 0x3C0) | ((arguments[3] << 2) & 0x800);
+    u16 columns;
+    u8 width;
+    s16 tailOffset;
+
+    if ((flags & 3) == 2) {
+        if (height <= 3) {
+            height = 4;
+        } else {
+            height = (height + 1) & ~1;
+        }
+    }
+
+    if ((flags & 0x300) == 0) {
+        u8 side = 2;
+
+        if (y - objectHeight - (s16)(height + 3) * 8 < 0) {
+            side = 1;
+        }
+
+        flags |= (side << 8) & 0x300;
+    } else if (flags & 0x40) {
+        s16 dx = (flags & 0x80) ? -24 : 24;
+
+        tailX += dx;
+    }
+
+    if ((flags & 0x300) == 0x200) {
+        y -= (height + 2) * 8 + objectHeight + 13;
+    } else {
+        y -= 2;
+    }
+
+    if (y < 0) {
+        y = 0;
+        if (flags & 0x100) {
+            y = 16;
+            flags |= 0x40;
+        }
+    } else if (y + height * 8 + 20 >= 160) {
+        y = 144 - height * 8;
+        if (flags & 0x200) {
+            y -= 16;
+            flags |= 0x40;
+        }
+    }
+
+    columns = (arguments[2] >> 8) & 0xFF;
+    if (columns == 0) {
+        columns = (field_28->sub_80E9310((u8**)arguments[5]) >> 16) & 0xFF;
+    }
+
+    if ((flags & 3) == 2) {
+        columns = (columns + 2) / 3 * 3;
+        if (columns & 1) {
+            x += 4;
+        }
+    }
+
+    width = columns;
+    if (width == 0) {
+        width = columns = 2;
+    }
+
+    if (x < 0) {
+        tailX = 32;
+        flags = (flags & ~0x80) | 0x40;
+    } else if (x >= 240) {
+        tailX = 208;
+        flags |= 0xC0;
+    }
+
+    x -= columns * 4 + 16;
+    if (x + 24 > tailX) {
+        x = tailX - 24;
+    } else if (x + columns * 8 + 8 < tailX) {
+        x = tailX - (columns * 8 + 8);
+    }
+
+    if (tailX < 24) {
+        if (flags & 0x80 && flags & 0x40) {
+            tailX += 48;
+        } else {
+            tailX = 24;
+        }
+
+        x = 0;
+        flags = (flags & ~0x80) | 0x40;
+        if (x < tailX - columns * 2 - 24) {
+            x = tailX - columns * 2 - 24;
+        }
+    } else if (tailX >= 216) {
+        if (!(flags & 0x80) && flags & 0x40) {
+            tailX -= 48;
+        } else {
+            tailX = 216;
+        }
+
+        x = 208 - columns * 8;
+        flags |= 0xC0;
+        if (x > tailX - 24) {
+            x = tailX - 24;
+        }
+    }
+
+    if (x < 0) {
+        x = (flags & 3) == 2 ? tailX % 8 : 0;
+    } else if (x + columns * 8 + 32 > 240) {
+        x = 208 - columns * 8 + ((flags & 3) == 2 ? tailX % 8 - 8 : 0);
+    }
+
+    tailOffset = tailX - x;
+    flags -= 0x100;
+    field_28->sub_80E5BCC(arguments[0], x, y, width, height, tailOffset, flags, arguments[4],
+                          arguments[5]);
 
     return TRUE;
 }
