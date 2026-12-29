@@ -2202,22 +2202,21 @@ void FieldManager::showItemPopOut(int x, int y, int z, int height, int type, boo
     }
 }
 
-// Only the order of two instructions differs: in the first branch, the original shifts arg3 before
-// loading the table address and adding 12 (pointer arithmetic gives that order for the second table).
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/showItemName__12FieldManageriiii.s\"");
-#else
 void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
-    u8* text = 0;
+    char* text = NULL;
     u8* dst;
     const u8* src;
 
     if (arg2 >= 4 && arg2 <= 11) {
+        //! Possible fake match
+        struct Item* item = &dItems[arg3];
         text = dItems[arg3].texts[gGameState.field_8C0]->name;
-    } else if (arg2 > 11) {
-        text = *(dBeans + arg3)->field_0[gGameState.field_8C0];
+    } else if (arg2 >= 12) {
+        struct Bean* bean = &dBeans[arg3];
+        text = dBeans[arg3].texts[gGameState.field_8C0]->name;
     }
-    if (text != 0) {
+
+    if (text != NULL) {
         evts->sub_80F032C();
         dst = field_1C->field_27C;
         src = dItemNamePrefix;
@@ -2241,7 +2240,6 @@ void FieldManager::showItemName(int arg1, int arg2, int arg3, int arg4) {
         field_10A = 20;
     }
 }
-#endif
 
 void FieldManager::sub_80264F4(u16 arg1) {
     u8 buffer[4];

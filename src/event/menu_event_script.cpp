@@ -1,3 +1,5 @@
+#pragma implementation "menu_event_script.h"
+
 #include "global.h"
 #include "common.h"
 #include "decompress.h"
@@ -12,6 +14,41 @@
 #include "event/menu_event_script.h"
 #include "event/message_window.h"
 #include "menu/menu.h"
+
+inline Tmev::Tmev(u8 priority, char* label) : Process(priority, label) {
+    field_28 = NULL;
+    field_20 = NULL;
+    field_24 = (TmevData*)heap_alloc(1, sizeof(TmevData), "AMEW");
+    dword_3001034(0, field_24, sizeof(TmevData));
+
+    CommonEvent::instance->hasResultVariable = off_83B9704[2];
+    CommonEvent::instance->argumentCount = off_83B98C4[2];
+    CommonEvent::instance->argumentSizes = off_83B9D00[2];
+    CommonEvent::instance->argumentSigns = off_83BA13C[2];
+    CommonEvent::instance->argumentPropertyIndex = off_83BA4A8[2];
+}
+
+inline Tmev::~Tmev() {
+    sub_80FAEFC();
+
+    if (field_20 != NULL) {
+        delete field_20;
+        field_20 = NULL;
+    }
+
+    if (field_28 != NULL) {
+        delete field_28;
+        field_28 = NULL;
+    }
+
+    heap_free(field_24);
+
+    CommonEvent::instance->hasResultVariable = off_83B9704[0];
+    CommonEvent::instance->argumentCount = off_83B98C4[0];
+    CommonEvent::instance->argumentSizes = off_83B9D00[0];
+    CommonEvent::instance->argumentSigns = off_83BA13C[0];
+    CommonEvent::instance->argumentPropertyIndex = off_83BA4A8[0];
+}
 
 void Tmev::update() {
     TmevData* data = field_24;
@@ -1117,4 +1154,89 @@ bool Tmev::sub_80FAD6C(EventThread* script) {
     }
 
     return true;
+}
+
+void Tmev::sub_80FADD4() {
+    s16 i;
+    Sprite** sprite;
+
+    for (i = field_24->field_9A2_1, sprite = field_24->sprites; i > 0; i--, sprite++) {
+        if (*sprite != NULL) {
+            sprite_destroy(*sprite);
+            *sprite = NULL;
+        }
+    }
+
+    field_24->field_9A2_1 = 0;
+    field_24->field_9A2_0 = 0;
+}
+
+void Tmev::sub_80FAE34() {
+    s16 i;
+    EventThread* script;
+
+    for (i = 13, script = field_24->scripts; i > 0; script++, i--) {
+        dword_3001034(0, script, sizeof(*script));
+    }
+}
+
+void Tmev::sub_80FAE64(EventThread* script, u8 index) {
+    Sprite* sprite = ((Menu*)parentProcess)->field_158[index].field_0;
+
+    sprite->animationEndAction = 1;
+
+    if (sprite->animationComplete) {
+        if (--script->waitFrames == 0) {
+            sprite->paused = TRUE;
+            script->flags ^= 0x20;
+        }
+
+        sprite->animationEndAction = 0;
+    }
+}
+
+void Tmev::sub_80FAEC4(EventThread* script, u8 index) {
+    if (((Menu*)parentProcess)->sub_8120E90(index) == 1) {
+        script->flags ^= 2;
+    }
+}
+
+u8 Tmev::sub_80FAEEC() {
+    return field_24->field_9A1;
+}
+
+void Tmev::sub_80FAEFC() {
+    sub_80F94A8();
+    sub_80FADD4();
+    CommonEvent::instance->savedFlags[56] &= ~1;
+}
+
+void Tmev::sub_80FAF28() {
+    if (field_24->field_9A3_0) {
+        s16 i;
+        MenuEventData* object;
+
+        for (i = 12, object = ((Menu*)parentProcess)->field_158; i > 0; object++, i--) {
+            if (object->field_0 != NULL) {
+                object->field_0->speed = 0;
+            }
+        }
+    }
+
+    sub_80FAE34();
+}
+
+void Tmev::sub_80FAF78() {
+    sub_80FAE34();
+    sub_80F94A8();
+}
+
+void Tmev::sub_80FAF8C(u8* position) {
+    startScript(&field_24->scripts[0], position, NULL, 1, 0xFF);
+    field_24->field_9A1 = 2;
+}
+
+void Tmev::sub_80FAFBC() {
+    field_28->sub_80E6FB8(4);
+    field_28->sub_80E7118(0x10);
 }

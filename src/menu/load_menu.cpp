@@ -55,9 +55,7 @@ LoadMenu::~LoadMenu() {
     gGameState.field_888_3 = 0;
     gGameState.field_888_6 = 0;
 
-    if (this->field_160) {
-        sub_80FAFD8(this->field_160, 3);
-    }
+    delete this->field_160;
 
     sprite_context_release();
 
@@ -209,10 +207,7 @@ void LoadMenu::update() {
                 this->field_F2 = 1;
                 break;
             }
-            //! Possible fake match.
-            if (this->field_160)
-                ;
-            this->field_160 = (struct Tmev*)sub_80FB080(operator new(0x2C, 0, "TMEV", 0), 7, "TMEV");
+            this->field_160 = new (0, "TMEV", 0) Tmev(7, "TMEV");
             this->field_160->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x20);
             this->field_60 = this->field_160->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,

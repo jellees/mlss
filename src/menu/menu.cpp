@@ -122,9 +122,7 @@ Menu::~Menu() {
         delete field_28;
     }
 
-    if (tmev) {
-        sub_80FAFD8(tmev, 3);
-    }
+    delete tmev;
 
     sprite_context_release();
 
@@ -421,7 +419,7 @@ void Menu::update() {
             break;
 
         case 5:
-            tmev = (Tmev*)sub_80FB080(operator new(0x2C, 0, "TMEV", 0), 7, "TMEV");
+            tmev = new (0, "TMEV", 0) Tmev(7, "TMEV");
             tmev->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
             field_15C =
@@ -534,7 +532,7 @@ void Menu::update() {
                 state = 14;
                 field_152 = 1;
                 if (field_151 != 0xFF) {
-                    sub_80FAF8C(tmev, stru_83BA9F0[field_151].field_0);
+                    tmev->sub_80FAF8C(stru_83BA9F0[field_151].field_0);
                     state = 19;
                 }
             }
@@ -585,9 +583,9 @@ void Menu::update() {
             break;
 
         case 19:
-            if (sub_80FAEEC(tmev) == 1) {
+            if (tmev->sub_80FAEEC() == 1) {
                 state = 14;
-                sub_80FAF8C(tmev, stru_83BA9F0[field_151].field_4);
+                tmev->sub_80FAF8C(stru_83BA9F0[field_151].field_4);
             }
             break;
 
@@ -634,8 +632,8 @@ u8 Menu::sub_8118FEC() {
             }
         }
     } else {
-        if (field_151 != 0xFF && sub_80FAEEC(tmev) == 0) {
-            sub_80FAF28(tmev);
+        if (field_151 != 0xFF && tmev->sub_80FAEEC() == 0) {
+            tmev->sub_80FAF28();
             return 2;
         }
         switch (field_14F) {

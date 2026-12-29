@@ -123,7 +123,7 @@ _._4Shop:
 	cmp r0, #0x00
 	beq _0812AAAC
 	movs r1, #0x03
-	bl sub_80FAFD8
+	bl _._4Tmev
 _0812AAAC:
 	ldr r0, [r4, #0x38]
 	cmp r0, #0x00

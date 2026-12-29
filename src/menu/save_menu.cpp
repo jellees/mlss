@@ -59,9 +59,7 @@ SaveMenu::~SaveMenu() {
     gGameState.field_888_3 = 0;
     gGameState.field_888_6 = 0;
 
-    if (this->tmev) {
-        sub_80FAFD8(this->tmev, 3);
-    }
+    delete this->tmev;
 
     sprite_context_release();
 
@@ -217,7 +215,7 @@ void SaveMenu::update() {
             this->state = 5;
             break;
         case 5:
-            this->tmev = (struct Tmev*)sub_80FB080(operator new(0x2C, 0, "TSEV", 0), 7, "TSEV");
+            this->tmev = new (0, "TSEV", 0) Tmev(7, "TSEV");
             this->tmev->parentProcess = this;
             dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
             this->field_6C = this->tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
