@@ -84,6 +84,7 @@ class Shop : public Process {
     u8 sub_812BFB4();
     u8 sub_812C350();
     void sub_812CDA0();
+    u16* sub_812CF54(u16* oam);
     void sub_812E0D0();
     u16 sub_812EF44(u16 arg1, u8 arg2, u8 arg3, u8 arg4);
     void sub_812F1E4();

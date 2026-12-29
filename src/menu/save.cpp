@@ -332,13 +332,14 @@ void Save::sub_8123BA8(int arg0) {
     }
 }
 
-//! The gotos are needed: with break instead, the loops are not unrolled like in the original
 u16 Save::sub_8123DC4(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8 written = 0xFF;
     u8* data;
+    int i;
     int tries;
+    u16 result;
 
     if (block == 0) {
         size = 8;
@@ -361,47 +362,44 @@ u16 Save::sub_8123DC4(u16 block, u16 size) {
     REG_JOYCNT &= ~0x40;
     REG_IF = ie;
 
-    {
-        int i;
-
-        data = (u8*)gSaveData + block * 8;
-        for (i = 0; i < size / 8; i++) {
-            for (tries = 0; tries < 5; tries++) {
-                if (EEPROMWrite1(block + i, (u16*)data) == 0) {
-                    break;
-                }
-            }
-            if (tries == 5) {
-                goto end;
-            }
-            data += 8;
-            if (block + i + 1 == (stru_3000D40.slot + 1) * (sizeof(struct SaveSlot) / 8) + 2) {
-                written = i + 1;
+    data = (u8*)gSaveData + block * 8;
+    for (i = 0; i < size / 8; i++) {
+        for (tries = 0; tries < 5; tries++) {
+            result = EEPROMWrite1(block + i, (u16*)data);
+            if (result == 0) {
                 break;
             }
+        }
+        if (tries == 5) {
+            break;
+        }
+        data += 8;
+        if (block + i + 1 == (stru_3000D40.slot + 1) * (sizeof(struct SaveSlot) / 8) + 2) {
+            written = i + 1;
+            break;
         }
     }
     if (tries != 5) {
-        int i;
+        int j;
 
         data = (u8*)gSaveData + block * 8;
-        for (i = 0; i < size / 8; i++) {
+        for (j = 0; j < size / 8; j++) {
             for (tries = 0; tries < 5; tries++) {
-                if (EEPROMCompare(block + i, (u16*)data) == 0) {
+                result = EEPROMCompare(block + j, (u16*)data);
+                if (result == 0) {
                     break;
                 }
             }
             if (tries == 5) {
-                goto end;
+                break;
             }
             data += 8;
-            if (block + i + 1 == (stru_3000D40.slot + 1) * (sizeof(struct SaveSlot) / 8) + 2) {
+            if (block + j + 1 == (stru_3000D40.slot + 1) * (sizeof(struct SaveSlot) / 8) + 2) {
                 break;
             }
         }
     }
 
-end:
     REG_DISPSTAT = dispstat;
     REG_IME = 0;
     REG_IE = ie;
@@ -453,18 +451,14 @@ void Save::sub_812418C(void) {
     DmaStop(2);
 }
 
-// https://decomp.me/scratch/TODO
-// Only differs in the write loop's entry test: the original folds i = 0 into it (cmp r1, #0; beq),
-// mine compares the counter register (cmp sl, r1; bge). The permuter found nothing in 200k iterations.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8124270.s\"");
-#else
-//! The gotos are needed: with break instead, the loops are not unrolled like in the original
 u16 Save::sub_8124270(u16 block, u16 size) {
     vu16 ie;
     vu16 dispstat;
     u8* data;
+    int i;
+    int j;
     int tries;
+    u16 result;
 
     ie = REG_IE;
     dispstat = REG_DISPSTAT;
@@ -483,51 +477,43 @@ u16 Save::sub_8124270(u16 block, u16 size) {
     REG_KEYCNT &= ~0x4000;
     REG_JOYCNT &= ~0x40;
 
-    {
-        int i;
-
-        data = (u8*)gSaveData + block * 8;
-        for (i = 0; i < size / 8; i++) {
-            for (tries = 0; tries < 5; tries++) {
-                if (EEPROMWrite1(block + i, (u16*)data) == 0) {
-                    break;
-                }
-            }
-            if (tries == 5) {
-                goto verify;
-            }
-            data += 8;
-            if (block + i + 1 == 0x400) {
+    result = 0;
+    data = (u8*)gSaveData + block * 8;
+    for (i = 0; i < size / 8; i++) {
+        for (tries = 0; tries < 5; tries++) {
+            result = EEPROMWrite1(block + i, (u16*)data);
+            if (result == 0) {
                 break;
             }
+        }
+        if (tries == 5) {
+            break;
+        }
+        data += 8;
+        if (block + i + 1 == 0x400) {
+            break;
         }
     }
     //! \bug Inverted check: the blocks are only verified when writing failed
-    if (tries != 5) {
-        goto end;
-    }
-verify:
-    {
-        int i;
-
+    if (tries == 5) {
         data = (u8*)gSaveData + block * 8;
-        for (i = 0; i < size / 8; i++) {
+        for (j = 0; j < size / 8; j++) {
             for (tries = 0; tries < 5; tries++) {
-                if (EEPROMCompare(block + i, (u16*)data) == 0) {
+                result = EEPROMCompare(block + j, (u16*)data);
+                if (result == 0) {
                     break;
                 }
             }
             if (tries == 5) {
-                goto end;
+                break;
             }
             data += 8;
-            if (block + i + 1 == 0x400) {
+            if (block + j + 1 == 0x400) {
                 break;
             }
         }
     }
 
-end:
     REG_DISPSTAT = dispstat;
     REG_IME = 0;
     REG_IE = ie;
@@ -544,7 +530,6 @@ end:
     }
     return block;
 }
-#endif
 
 int Save::sub_812454C(void) {
     vu16 ie;
@@ -624,20 +609,15 @@ int Save::sub_812454C(void) {
     return 1;
 }
 
-// https://decomp.me/scratch/TODO
-// Only differs in the write loop's registers: the original puts the counter in r2 and the shifted
-// block number in r3, mine the other way around. Declaration order, types and the permuter didn't help.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8124740.s\"");
-#else
 u8 Save::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     vu16 ie;
     vu16 dispstat;
     u8 unused[2];
     u8 flags;
     u8* data;
-    int tries;
     u16 block;
+    int tries;
+    int i;
 
     if (noPause == 0) {
         flags = sub_81237B0(unused);
@@ -664,26 +644,20 @@ u8 Save::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     ((u8*)score)[7] = calcChecksum((u8*)score, 7);
 
     block = 0x3FF;
-    {
-        int i;
-
-        data = (u8*)score;
-        for (i = 0; i < 1; i++) {
-            for (tries = 0; tries < 5; tries++) {
-                if (EEPROMWrite1(block + i, (u16*)data) == 0) {
-                    break;
-                }
-            }
-            if (tries == 5) {
+    data = (u8*)score;
+    for (i = 0; i < 1; i++) {
+        for (tries = 0; tries < 5; tries++) {
+            if (EEPROMWrite1(block + i, (u16*)data) == 0) {
                 break;
             }
-            data += 8;
         }
+        if (tries == 5) {
+            break;
+        }
+        data += 8;
     }
     //! \bug Inverted check: the block is only verified when writing failed
     if (tries == 5) {
-        int i;
-
         data = (u8*)score;
         for (i = 0; i < 1; i++) {
             for (tries = 0; tries < 5; tries++) {
@@ -713,7 +687,6 @@ u8 Save::sub_8124740(struct struc_203FFF8* score, u8 noPause) {
     }
     return 1;
 }
-#endif
 
 bool Save::sub_8124978(int arg0, u8 value) {
     vu16 ie;

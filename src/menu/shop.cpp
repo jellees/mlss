@@ -11,6 +11,7 @@
 #include "event/event.h"
 #include "field/field.h"
 #include "menu/shop.h"
+#include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "music_player.h"
 #include "assets/localization/shop_text.h"
@@ -1181,4 +1182,402 @@ u8 Shop::sub_812C350() {
     }
 
     return 0;
+}
+
+void Shop::sub_812CDA0() {
+    field_2C = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 0));
+    sprite_set_animation(field_2C, 0);
+    sprite_show(field_2C);
+
+    if (field_BD == 0 || (field_BE & 1) == 0) {
+        field_2C->xPosition = 36;
+        field_2C->yPosition = field_C4 * 11 + 28;
+    } else {
+        field_2C->xPosition = 36;
+        field_2C->yPosition = field_C0 * 24 + 43;
+    }
+
+    field_2C->priority0 = 0;
+    field_2C->priority1 = 0;
+    field_2C->priority2 = 0;
+    field_2C->priority3 = 0;
+    field_2C->field_E = 0xEFFF;
+    field_2C->field_10_1 = 0;
+    field_2C->callbackEveryFrame = false;
+    field_2C->field_28_13 = 0;
+
+    field_30 = sprite_create(SPRITE_BANK_MENU, SPRITE_ID(SPRITE_BANK_MENU, 0));
+    sprite_set_animation(field_30, 6);
+    field_30->xPosition = 192;
+    field_30->yPosition = 44;
+    field_30->field_E = 0xEFFF;
+    field_30->priority0 = 0;
+    field_30->priority1 = 0;
+    field_30->priority2 = 0;
+    field_30->priority3 = 0;
+    field_30->field_10_1 = 0;
+    field_30->callbackEveryFrame = false;
+    field_30->field_28_13 = 0;
+    field_30->animationEndAction = 2;
+
+    sprites_update();
+    sprites_draw();
+    gOamNodesSort(gSpriteContext.oamNodes, gSpriteContext.oamNodes + OAM_NODE_COUNT - 1);
+}
+
+u16* Shop::sub_812CF54(u16* oam) {
+    if (field_BB == 1) {
+        u16 tile;
+
+        if (field_BD != 0) {
+            if (field_BE & 1) {
+                if (field_C0 & 0x7F) {
+                    tile = 474;
+                } else {
+                    tile = dPants[field_40[field_C4 & 0x7F] & 0x7F].field_11 + 474;
+                }
+            } else {
+                tile = dItems[field_40[field_C4 & 0x7F] & 0x7F].field_1 + 456;
+            }
+        }
+
+        oam = MenuGraphics::drawSprite(oam, field_68 >> 8, field_6C >> 8, 0, 0, 0, tile, 2, 2, 0, 0);
+    }
+
+    if (field_BD == 0 || (field_BE & 1) == 0 || (field_C0 & 0x80)) {
+        oam = MenuGraphics::drawSprite(oam, 165, 13, 0, 1, 1, 324, 1, 0, 0, 0);
+
+        if (field_BD == 0) {
+            oam = MenuGraphics::drawNumber(9, IWRAM_DIV(field_54[field_C4 & 0x7F], 4), oam, 168, 8, 3,
+                                           -1, -1);
+            oam = MenuGraphics::drawNumber(18, field_B0, oam, 191, 5, 3, 6, 6);
+            oam = MenuGraphics::drawSprite(oam, 200, 16, 0, 1, 0, 245, 2, 1, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, 210, 12, 0, 0, 0, 242, 2, 1, 0, 0);
+
+            for (int i = 0; i < 2; i++) {
+                if ((field_B6 >> i) & 1) {
+                    oam = MenuGraphics::drawSprite(oam, i * 3 + 217, i * 8 + 8, 0, 1, 0, i * 2 + 604, 2,
+                                                   2, 0, 0);
+                }
+            }
+        } else {
+            if (field_BE & 1) {
+                oam = MenuGraphics::drawNumber(9,
+                                               (field_C0 & 0x7F)
+                                                   ? dBadges[field_40[field_C4 & 0x7F] & 0x7F].field_4
+                                                   : dPants[field_40[field_C4 & 0x7F] & 0x7F].field_4,
+                                               oam, 168, 8, 3, -1, -1);
+            } else {
+                oam = MenuGraphics::drawNumber(9, dItems[field_40[field_C4 & 0x7F] & 0x7F].field_A, oam,
+                                               168, 8, 3, -1, -1);
+            }
+
+            oam = MenuGraphics::drawNumber(18, field_B0, oam, 191, 5, 3, 6, 6);
+            oam = MenuGraphics::drawSprite(oam, 200, 16, 0, 1, 0, 243, 2, 1, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, 210, 12, 0, 0, 0, 242, 2, 1, 0, 0);
+
+            for (int i = 0; i < 2; i++) {
+                if ((field_B6 >> i) & 1) {
+                    oam = MenuGraphics::drawSprite(oam, i * 3 + 217, i * 8 + 8, 0, 1, 0, i * 2 + 604, 2,
+                                                   2, 0, 0);
+                }
+            }
+        }
+
+        if (field_BD == 0 || (field_BE & 1) == 0) {
+            if (field_C5 < 2) {
+                oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 1, 1, 632, 2, 0, 0, 0);
+            } else if (field_C5 < 4) {
+                oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 2, 2, 636, 2, 0, 0, 0);
+            } else {
+                oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 2, 2, 644, 2, 0, 0, 0);
+                oam = MenuGraphics::drawSprite(oam, 160, 56, 0, 0, 1, 652, 2, 0, 0, 0);
+            }
+        } else if (field_C5 == 0) {
+            oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 1, 1, 342, 2, 0, 0, 0);
+        } else if (field_C5 < 3) {
+            oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 1, 1, 632, 2, 0, 0, 0);
+        } else if (field_C5 < 5) {
+            oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 2, 2, 636, 2, 0, 0, 0);
+        } else {
+            oam = MenuGraphics::drawSprite(oam, 160, 24, 0, 2, 2, 644, 2, 0, 0, 0);
+            oam = MenuGraphics::drawSprite(oam, 160, 56, 0, 0, 1, 652, 2, 0, 0, 0);
+        }
+    }
+
+    if (field_BD != 0) {
+        if (field_BE & 1) {
+            if (field_C0 & 0x80) {
+                oam = MenuGraphics::drawSprite(oam, 8, 67, 0, 2, 2, (field_C0 & 0x7F) * 8 + 608, 2, 2,
+                                               0, 0);
+            } else {
+                oam = MenuGraphics::drawSprite(oam, 24, 32, 0, 2, 2, 608, 2, 2, 0, 0);
+                oam = MenuGraphics::drawSprite(oam, 24, 58, 0, 2, 2, 616, 2, 2, 0, 0);
+            }
+        } else {
+            oam = MenuGraphics::drawSprite(oam, 0, 0, 0, 0, 2, 544, 1, 2, 0, 0);
+        }
+    }
+
+    if ((field_BD == 0 || (field_BE & 1) == 0 || (field_C0 & 0x80)) && field_A8 > 6) {
+        for (int i = 0; i < 2; i++) {
+            oam = MenuGraphics::drawSprite(oam, 80, i * 72 + ((field_C0 & 0x80) == 0 ? 16 : 0), 0, 0, 0,
+                                           103, 0, 2, 0, i);
+        }
+    }
+
+    if (field_BD == 0) {
+        int index = (field_C4 & 0x7F) - field_C5;
+
+        if (index < 0) {
+            index = field_A8 + (field_C4 & 0x7F) - field_C5;
+        }
+
+        for (int i = 0; i < (field_A8 > 5 ? 6 : field_A8); i++) {
+            int item = field_40[index];
+            int wornBy = 0;
+            u16 tile;
+
+            if (index < field_AA) {
+                tile = dItems[item].field_2 + 460;
+            } else if (field_AA <= index && index < field_AA + field_AE && field_AE != 0) {
+                if (item == dword_3000FF4->field_0[0].pants
+                    && item == dword_3000FF4->field_0[1].pants) {
+                    wornBy = 3;
+                } else if (item == dword_3000FF4->field_0[0].pants) {
+                    wornBy = 1;
+                } else if (item == dword_3000FF4->field_0[1].pants) {
+                    wornBy = 2;
+                }
+
+                tile = dPants[item].field_11 + 474;
+            } else if (field_AA + field_AE <= index && index < field_A8 && field_AC != 0) {
+                if (item == dword_3000FF4->field_0[0].badge
+                    && item == dword_3000FF4->field_0[1].badge) {
+                    wornBy = 3;
+                } else if (item == dword_3000FF4->field_0[0].badge) {
+                    wornBy = 1;
+                } else if (item == dword_3000FF4->field_0[1].badge) {
+                    wornBy = 2;
+                }
+
+                tile = 474;
+            }
+
+            oam = MenuGraphics::drawNumber(17, field_58[index], oam, 136, i * 11 + 20, 3, -1, -1);
+            oam = MenuGraphics::drawSprite(oam, 28, i * 11 + 24, 0, 0, 0, tile, 2, 2, 0, 0);
+
+            if (wornBy == 3) {
+                for (int j = 0; j < 2; j++) {
+                    oam = MenuGraphics::drawSprite(oam, j * 6 + 14, i * 11 + 24, 0, 0, 0, j + 240, 2, 2,
+                                                   0, 0);
+                }
+            } else if (wornBy != 0) {
+                oam = MenuGraphics::drawSprite(oam, 20, i * 11 + 24, 0, 0, 0, wornBy + 239, 2, 2, 0, 0);
+            }
+
+            index++;
+
+            if (index >= field_A8) {
+                index = 0;
+            }
+        }
+    } else if (field_BE & 1) {
+        if (field_C0 & 0x80) {
+            int index = (field_C4 & 0x7F) - field_C5;
+
+            if (index < 0) {
+                index = field_A8 + (field_C4 & 0x7F) - field_C5;
+            }
+
+            for (int i = 0; i < (field_A8 > 5 ? 6 : field_A8); i++) {
+                int item = field_40[index] & 0x7F;
+                int wornBy = 0;
+                u16 price;
+                u16 tile;
+
+                if (field_C0 & 0x7F) {
+                    if (item == dword_3000FF4->field_0[0].badge
+                        && item == dword_3000FF4->field_0[1].badge) {
+                        wornBy = 3;
+                    } else if (item == dword_3000FF4->field_0[0].badge) {
+                        wornBy = 1;
+                    } else if (item == dword_3000FF4->field_0[1].badge) {
+                        wornBy = 2;
+                    }
+
+                    price = field_58[index];
+                    tile = 474;
+                } else {
+                    if (item == dword_3000FF4->field_0[0].pants
+                        && item == dword_3000FF4->field_0[1].pants) {
+                        wornBy = 3;
+                    } else if (item == dword_3000FF4->field_0[0].pants) {
+                        wornBy = 1;
+                    } else if (item == dword_3000FF4->field_0[1].pants) {
+                        wornBy = 2;
+                    }
+
+                    price = field_58[index];
+                    tile = dPants[item].field_11 + 474;
+                }
+
+                oam = MenuGraphics::drawNumber(17, price, oam, 136, i * 11 + 4, 3, -1, -1);
+                oam = MenuGraphics::drawSprite(oam, 28, i * 11 + 8, 0, 0, 0, tile, 2, 2, 0, 0);
+
+                if (wornBy == 3) {
+                    for (int j = 0; j < 2; j++) {
+                        oam = MenuGraphics::drawSprite(oam, j * 6 + 14, i * 11 + 8, 0, 0, 0, j + 240, 2,
+                                                       2, 0, 0);
+                    }
+                } else if (wornBy != 0) {
+                    oam = MenuGraphics::drawSprite(oam, 20, i * 11 + 8, 0, 0, 0, wornBy + 239, 2, 2, 0,
+                                                   0);
+                }
+
+                if (field_40[index] & 0x80) {
+                    oam = MenuGraphics::drawSprite(oam, 12, i * 11 + 8, 0, 1, 0, 247, 2, 2, 0, 0);
+                }
+
+                index++;
+
+                if (index >= field_A8) {
+                    index = 0;
+                }
+            }
+        }
+    } else {
+        int index = (field_C4 & 0x7F) - field_C5;
+
+        if (index < 0) {
+            index = field_A8 + (field_C4 & 0x7F) - field_C5;
+        }
+
+        for (int i = 0; i < (field_A8 > 5 ? 6 : field_A8); i++) {
+            int item = field_40[index] & 0x7F;
+
+            oam = MenuGraphics::drawNumber(17, field_58[index], oam, 136, i * 11 + 20, 3, -1, -1);
+            oam = MenuGraphics::drawSprite(oam, 28, i * 11 + 24, 0, 0, 0, dItems[item].field_1 + 456, 2,
+                                           2, 0, 0);
+
+            if (field_40[index] & 0x80) {
+                oam = MenuGraphics::drawSprite(oam, 12, i * 11 + 24, 0, 1, 0, 247, 2, 2, 0, 0);
+            }
+
+            index++;
+
+            if (index >= field_A8) {
+                index = 0;
+            }
+        }
+    }
+
+    oam = MenuGraphics::drawNumber(16, dword_3000FF4->field_88, oam, 192, 72, 4, -1, 7);
+
+    if (field_BD != 0) {
+        if (field_BE & 1) {
+            if (field_C0 & 0x80) {
+                u8* counts[2] = { dword_3000FF4->field_F2, dword_3000FF4->field_BA };
+
+                if (field_C0 & 0x7F) {
+                    oam = MenuGraphics::drawSprite(oam, 192, 44, 0, 0, 0, 474, 2, 2, 0, 0);
+                } else {
+                    oam = MenuGraphics::drawSprite(
+                        oam, 192, 44, 0, 0, 0, dPants[field_40[field_C4 & 0x7F] & 0x7F].field_11 + 474,
+                        2, 2, 0, 0);
+                }
+
+                if (counts[field_C0 & 0x7F][field_40[field_C4 & 0x7F] & 0x7F] == 0xFF) {
+                    oam = MenuGraphics::drawNumber(9, 0, oam, 192, 48, 2, -1, -1);
+                } else {
+                    oam = MenuGraphics::drawNumber(
+                        9, counts[field_C0 & 0x7F][field_40[field_C4 & 0x7F] & 0x7F], oam, 192, 48, 2,
+                        -1, -1);
+                }
+            }
+        } else {
+            oam = MenuGraphics::drawSprite(oam, 192, 44, 0, 0, 0,
+                                           dItems[field_40[field_C4 & 0x7F] & 0x7F].field_1 + 456, 2, 2,
+                                           0, 0);
+
+            if (dword_3000FF4->field_8A[field_40[field_C4 & 0x7F] & 0x7F] == 0xFF) {
+                oam = MenuGraphics::drawNumber(9, 0, oam, 192, 48, 2, -1, -1);
+            } else {
+                oam = MenuGraphics::drawNumber(
+                    9, dword_3000FF4->field_8A[field_40[field_C4 & 0x7F] & 0x7F], oam, 192, 48, 2, -1,
+                    -1);
+            }
+        }
+    } else {
+        int item = field_40[field_C4 & 0x7F] & 0x7F;
+        u16 tile;
+        u8 count;
+
+        if ((field_C4 & 0x7F) < field_AA) {
+            tile = dItems[item].field_2 + 460;
+            count = dword_3000FF4->field_8A[item];
+        } else if (field_AA <= (field_C4 & 0x7F) && (field_C4 & 0x7F) < field_AA + field_AE
+                   && field_AE != 0) {
+            tile = dPants[item].field_11 + 474;
+            count = dword_3000FF4->field_F2[item];
+        } else if (field_AA + field_AE <= (field_C4 & 0x7F) && (field_C4 & 0x7F) < field_A8
+                   && field_AC != 0) {
+            tile = 474;
+            count = dword_3000FF4->field_BA[item];
+        }
+
+        oam = MenuGraphics::drawSprite(oam, 192, 44, 0, 0, 0, tile, 2, 2, 0, 0);
+        oam = MenuGraphics::drawNumber(9, count, oam, 192, 48, 2, -1, -1);
+    }
+
+    if ((field_C4 & 0x80) && ((field_BE & 1) == 0 || field_BD == 0)) {
+        oam = MenuGraphics::drawNumber(9, field_C2, oam, 156, 104, 3, -1, -1);
+        oam = MenuGraphics::drawSprite(oam, 179, 109, 0, 0, 0, 76, 1, 0, 0, 0);
+
+        if (field_C3 > 1) {
+            for (int i = 0; i < 2; i++) {
+                oam = MenuGraphics::drawSprite(oam, 164, i * 19 + 100, 0, 0, 0, 103, 0, 2, 0, i);
+            }
+        }
+
+        if (field_BD == 0) {
+            oam = MenuGraphics::drawNumber(8, field_B2 * field_C2, oam, 187, 104, 4, -1, -1);
+        } else {
+            oam = MenuGraphics::drawNumber(8, field_B2 * field_C2, oam, 187, 104, 4, -1, -1);
+        }
+    }
+
+    if (field_BD != 0 && (field_BE & 1) && (field_C4 & 0x80) == 0) {
+        if (field_C0 & 0x80) {
+            u8 equipped[2] = {
+                dword_3000FF4->field_0[field_C1].pants,
+                dword_3000FF4->field_0[field_C1].badge,
+            };
+
+            if ((field_C0 & 0x7F) == 0) {
+                oam = MenuGraphics::drawSprite(oam, 8, 100, 0, 1, 2, 192, 2, 2, 0, 0);
+                oam = MenuGraphics::drawSprite(oam, 112, 100, 0, 1, 2, 216, 2, 2, 0, 0);
+                oam = MenuGraphics::drawNumber(9, dword_3000FF4->field_0[field_C1].maxHp, oam, 40, 100,
+                                               3, -1, -1);
+                oam = MenuGraphics::drawNumber(9, dword_3000FF4->field_0[field_C1].def, oam, 144, 100,
+                                               3, -1, -1);
+                oam = MenuGraphics::drawPantsPreview(oam, field_C1, equipped[field_C0 & 0x7F],
+                                                     field_40[field_C4 & 0x7F] & 0x7F, 1);
+            } else if ((field_C0 & 0x7F) == 1) {
+                oam = MenuGraphics::drawSprite(oam, 8, 100, 0, 1, 2, 200, 2, 2, 0, 0);
+                oam = MenuGraphics::drawSprite(oam, 112, 100, 0, 1, 2, 208, 2, 2, 0, 0);
+                oam = MenuGraphics::drawNumber(9, dword_3000FF4->field_0[field_C1].maxBp, oam, 40, 100,
+                                               3, -1, -1);
+                oam = MenuGraphics::drawNumber(9, dword_3000FF4->field_0[field_C1].pow, oam, 144, 100,
+                                               3, -1, -1);
+                oam = MenuGraphics::drawBadgePreview(oam, field_C1, equipped[field_C0 & 0x7F],
+                                                     field_40[field_C4 & 0x7F] & 0x7F, 1);
+            }
+        }
+
+        oam = MenuGraphics::drawSprite(oam, 28, 70, 0, 0, 1, 334, 1, 0, 0, 0);
+        oam = MenuGraphics::drawSprite(oam, 108, 70, 0, 0, 1, 338, 1, 0, 0, 0);
+    }
+
+    return oam;
 }
