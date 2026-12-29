@@ -12,7 +12,7 @@ class struc_80E94AC;
 // "AMEW", 0x9A8 bytes.
 struct TmevData {
     struct EventThread scripts[13];
-    u8 pad_888[0x80];
+    Sprite* sprites[32];
     u32 engineRegisters[ENGINE_REGISTER_COUNT];
     u32 engineFlags[1];
     u8 field_9A0;

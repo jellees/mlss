@@ -7,6 +7,14 @@
 #include "process.h"
 #include "text080575C8.h"
 
+static inline void sub_8057D88(u8* flag) {
+    *flag = 1;
+}
+
+static inline void sub_8057D96(DecompressJobStatus status) {
+    stru_3000DC0.status = status;
+}
+
 S_MP::S_MP(u8 priority, char* label, u16 roomId, s16 scrollX, s16 scrollY, Process* panm)
     : Process(priority, label) {
     s16 i;
@@ -287,15 +295,10 @@ void S_MP::update() {
     field_599 = 0;
 
     switch (field_1C) {
-        case -5: {
-            //! Possible fake match: a plain `field_579 = 1` is a read-modify-write whose 0 mask CSE
-            //! keeps for the job status across the call, and without the status local the zero is
-            //! loaded after the job address.
-            u8* flag = &field_579;
-            *flag = 1;
+        case -5:
+            sub_8057D88(&field_579);
             sub_8059F80();
-            DecompressJobStatus status = DECOMPRESS_JOB_DONE;
-            stru_3000DC0.status = status;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4]];
                 stru_3000DC0.dest = cmpw;
@@ -304,14 +307,13 @@ void S_MP::update() {
             }
             field_1C++;
             break;
-        }
 
         case -4:
             if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
             CpuFastSet(cmpw, (void*)(VRAM + 0x4000), 0x800);
-            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4 + 1] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 1]];
                 stru_3000DC0.dest = cmpw;
@@ -326,7 +328,7 @@ void S_MP::update() {
                 break;
             }
             CpuFastSet(cmpw, (void*)(VRAM + 0x6000), 0x800);
-            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4 + 2] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 2]];
                 stru_3000DC0.dest = cmpw;
@@ -861,13 +863,14 @@ void S_MP::sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
     if (word_83AAE08[roomId].layers[2 - layer] != 0xFFFF) {
         stride = field_2A[layer];
         if (y < 0) {
-            y += field_48[layer];
-        } else if (y >= field_48[layer]) {
-            y -= field_48[layer];
+            row = y + field_48[layer];
+        } else {
+            if (y >= field_48[layer]) {
+                y -= field_48[layer];
+            }
+            row = y;
         }
-        //! Possible fake match: copy of y after the wrap (gets the hoisted sign extension of y after
-        //! the one of screenY).
-        row = y;
+
         if (x < 0) {
             x += field_42[layer];
         } else if (x >= field_42[layer]) {
@@ -885,6 +888,7 @@ void S_MP::sub_8059190(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
 void S_MP::sub_80592C8(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
     u16 stride;
     u16 i;
+    s16 column;
 
     field_579 = 1;
 
@@ -900,11 +904,12 @@ void S_MP::sub_80592C8(u16 layer, s16 x, s16 y, s16 screenX, s16 screenY) {
         } else if (x >= field_42[layer]) {
             x -= field_42[layer];
         }
+        //! Possible fake match: copy of x (gets the hoisted sign extension of x after the MPDW
+        //! address).
+        column = x;
+
         for (i = 0; i < 13; i++) {
             s16 row = (s16)(i + y) % field_48[layer];
-            //! Possible fake match: copy of x (gets the hoisted sign extension of x after the MPDW
-            //! address).
-            s16 column = x;
 
             sub_8058898(layer, screenX, screenY + i,
                         ((u16*)mpdw)[layer * 0x800 + row * stride + column]);
@@ -1046,12 +1051,9 @@ void Tmap::update() {
     u8 index = stru_3000DE8.imageIndex;
 
     switch (field_1C) {
-        case -5: {
+        case -5:
             sub_8059D8C();
-            //! Possible fake match: without the status local the zero is loaded after the job
-            //! address (as in S_MP::update).
-            DecompressJobStatus status = DECOMPRESS_JOB_DONE;
-            stru_3000DC0.status = status;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4]];
                 stru_3000DC0.dest = mmcp;
@@ -1060,13 +1062,12 @@ void Tmap::update() {
             }
             field_1C++;
             break;
-        }
 
         case -4:
             if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
-            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4 + 1] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 1]];
                 stru_3000DC0.dest = mmcp + 0x2000;
@@ -1080,7 +1081,7 @@ void Tmap::update() {
             if (stru_3000DC0.status != DECOMPRESS_JOB_DONE) {
                 break;
             }
-            stru_3000DC0.status = DECOMPRESS_JOB_DONE;
+            sub_8057D96(DECOMPRESS_JOB_DONE);
             if (byte_83AAA6C[index * 4 + 2] != 0xFF) {
                 stru_3000DC0.src = archive + offsets[byte_83AAA6C[index * 4 + 2]];
                 stru_3000DC0.dest = mmcp + 0x4000;

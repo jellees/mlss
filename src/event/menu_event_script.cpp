@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "decompress.h"
 #include "heap.h"
 #include "sprite.h"
 #include "asm_processes.h"
@@ -925,4 +926,195 @@ u8 Tmev::sub_80FA7C4(EventThread* script, s32* arguments) {
     field_24->field_9A1 = 1;
 
     return commandReturn(script);
+}
+
+s8 Tmev::sub_80FA7E4(EventThread* script) {
+    if (field_24->field_9A2_0 | gDecompressJobCount) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA818(EventThread* script, s32* arguments) {
+    Sprite* sprite = sprite_create(0, arguments[0]);
+
+    sprite_set_animation(sprite, 0);
+    field_24->sprites[field_24->field_9A2_1++] = sprite;
+    field_24->field_9A2_0 = 1;
+
+    return FALSE;
+}
+
+s8 Tmev::sub_80FA8A4(EventThread* script, s32* arguments) {
+    ((Menu*)parentProcess)
+        ->sub_81218E4(arguments[0], ((Menu*)parentProcess)->field_158[arguments[0]].field_0->field_24,
+                      arguments[1]);
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->hFlip = arguments[2];
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->paused = TRUE;
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA908(EventThread* script, s32* arguments) {
+    ((Menu*)parentProcess)->sub_81218E4(arguments[0], arguments[1], arguments[2]);
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->hFlip = arguments[3];
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->paused = TRUE;
+
+    return TRUE;
+}
+
+u8 Tmev::sub_80FA960(EventThread* script, s32* arguments) {
+    Sprite* sprite;
+
+    ((Menu*)parentProcess)->sub_81218E4(arguments[0], arguments[1], 0);
+
+    sprite = ((Menu*)parentProcess)->field_158[arguments[0]].field_0;
+    sprite->hFlip = arguments[2];
+    sprite->paused = FALSE;
+
+    return sub_80EA60C(script, sprite, arguments[3], 0);
+}
+
+s8 Tmev::sub_80FA9C4(EventThread* script, s32* arguments) {
+    sub_80F9544(arguments[0]);
+    ((Menu*)parentProcess)->sub_8121910(arguments[0], arguments[1]);
+    ((Menu*)parentProcess)->sub_81218E4(arguments[0], arguments[2], arguments[3]);
+    sub_80F95FC(arguments[0]);
+
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->hFlip = arguments[4];
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_0->paused = TRUE;
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FAA34(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+
+    ((Menu*)parentProcess)->sub_81218E4(index, arguments[0], arguments[1]);
+    ((Menu*)parentProcess)->field_158[index].field_0->hFlip = arguments[2];
+    ((Menu*)parentProcess)->field_158[index].field_0->paused = TRUE;
+
+    return TRUE;
+}
+
+u8 Tmev::sub_80FAAA0(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+    Sprite* sprite;
+
+    ((Menu*)parentProcess)->sub_81218E4(index, arguments[0], 0);
+
+    sprite = ((Menu*)parentProcess)->field_158[index].field_0;
+    sprite->paused = FALSE;
+    sprite->hFlip = arguments[1];
+
+    return sub_80EA60C(script, sprite, arguments[2], 0);
+}
+
+s8 Tmev::sub_80FAB18(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+
+    sub_80F9544(index);
+    ((Menu*)parentProcess)->sub_8121910(index, arguments[0]);
+    ((Menu*)parentProcess)->sub_81218E4(index, arguments[1], arguments[2]);
+    sub_80F95FC(index);
+
+    ((Menu*)parentProcess)->field_158[index].field_0->hFlip = arguments[3];
+    ((Menu*)parentProcess)->field_158[index].field_0->paused = TRUE;
+
+    return TRUE;
+}
+
+u8 Tmev::sub_80FAB9C(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+    Sprite* sprite;
+
+    sub_80F9544(index);
+    ((Menu*)parentProcess)->sub_8121910(index, arguments[0]);
+    ((Menu*)parentProcess)->sub_81218E4(index, arguments[1], 0);
+    sub_80F95FC(index);
+
+    sprite = ((Menu*)parentProcess)->field_158[index].field_0;
+    sprite->paused = FALSE;
+    sprite->hFlip = arguments[2];
+
+    return sub_80EA60C(script, sprite, arguments[3], 0);
+}
+
+s8 Tmev::sub_80FAC30(EventThread* script, s32* arguments) {
+    startScript(&dword_3000FD0->scripts[3], (u8*)arguments[1], NULL, 1, 0xFF);
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FAC5C(EventThread* script, s32* arguments) {
+    EventThread* target = field_24->scripts + arguments[0] + 1;
+    Sprite* sprite = ((Menu*)parentProcess)->field_158[arguments[0]].field_0;
+
+    target->flags = 0;
+    target->position = target->endPosition;
+    sprite->animationEndAction = 1;
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FACA4(EventThread* script, s32* arguments) {
+    ((Menu*)parentProcess)->field_158[arguments[0]].field_3C_0 = arguments[1];
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FACCC(EventThread* script, s32* arguments, u8 index) {
+    EventThread* target = &field_24->scripts[1];
+    u8 count = 12;
+    s16 i;
+
+    if (arguments[0] == 0) {
+        target += arguments[1];
+        count = 1;
+    }
+
+    for (i = count; i > 0; i--, target++) {
+        if (target->flags & 1 && target->parentIndex == index) {
+            script->position = script->commandPosition;
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FAD2C(EventThread* script, s32* arguments) {
+    EventThread* target = field_24->scripts + arguments[1] + 1;
+
+    switch (arguments[0]) {
+        case 0:
+            target->flags |= 4;
+            break;
+
+        case 1:
+            target->flags &= ~4;
+            break;
+    }
+
+    return TRUE;
+}
+
+bool Tmev::sub_80FAD6C(EventThread* script) {
+    s32 arguments[13];
+
+    if (!(script->flags & 1)) {
+        return false;
+    }
+
+    while (!sub_80F9668(script)) {
+        CommonEvent::readCommand(script, arguments, CommonEvent::instance, field_24->engineRegisters,
+                                 field_24->engineFlags, NULL);
+        if (!executeNextCommand(script, arguments)) {
+            break;
+        }
+    }
+
+    return true;
 }
