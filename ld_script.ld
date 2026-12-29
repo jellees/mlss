@@ -89,6 +89,7 @@ SECTIONS
         src/menu/load_menu.o(.text);
         src/menu/text08127BC8.o(.text);
         src/menu/save_menu.o(.text);
+        src/menu/shop.o(.text);
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);

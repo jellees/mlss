@@ -3,216 +3,6 @@
 	.syntax unified
 	.text
 
-	thumb_func_start __4ShopUcPciii
-__4ShopUcPciii:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0x0
-	adds r4, r3, #0x0
-	ldr r6, [sp, #0x010]
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	bl __7ProcessUcPc
-	ldr r0, _0812AA5C @ =0x08CDC3F8
-	str r0, [r5, #0x18]
-	movs r0, #0x80
-	lsls r0, r0, #0x12
-	movs r1, #0x00
-	strh r1, [r0, #0x00]
-	adds r0, #0x50
-	strh r1, [r0, #0x00]
-	ldr r2, _0812AA60 @ =0x03000388
-	str r2, [r5, #0x3C]
-	ldrh r1, [r2, #0x3C]
-	lsls r0, r1, #0x16
-	lsrs r0, r0, #0x16
-	adds r3, r5, #0x0
-	adds r3, #0x8E
-	strh r0, [r3, #0x00]
-	ldr r3, _0812AA64 @ =0x000003FF
-	adds r0, r3, #0x0
-	orrs r1, r0
-	strh r1, [r2, #0x3C]
-	ldr r0, [r5, #0x3C]
-	ldrb r1, [r0, #0x08]
-	adds r0, r5, #0x0
-	adds r0, #0x90
-	strb r1, [r0, #0x00]
-	ldr r0, [r5, #0x3C]
-	ldrb r0, [r0, #0x09]
-	adds r1, r5, #0x0
-	adds r1, #0x91
-	strb r0, [r1, #0x00]
-	ldr r1, [r5, #0x3C]
-	movs r0, #0x0A
-	strb r0, [r1, #0x08]
-	ldr r1, [r5, #0x3C]
-	movs r0, #0x08
-	strb r0, [r1, #0x09]
-	adds r0, r5, #0x0
-	adds r0, #0xBD
-	strb r4, [r0, #0x00]
-	adds r0, #0x01
-	strb r6, [r0, #0x00]
-	ldr r6, _0812AA68 @ =0x08211A90
-	movs r0, #0x1C
-	movs r1, #0x00
-	adds r2, r6, #0x0
-	movs r3, #0x01
-	bl __nw__FUliPcUc
-	adds r4, r0, #0x0
-	movs r1, #0x08
-	adds r2, r6, #0x0
-	bl __7ProcessUcPc
-	ldr r0, _0812AA6C @ =0x08CDC408
-	str r0, [r4, #0x18]
-	str r4, [r5, #0x1C]
-	ldr r4, _0812AA70 @ =0x08211A98
-	movs r0, #0x5C
-	movs r1, #0x00
-	adds r2, r4, #0x0
-	movs r3, #0x01
-	bl __nw__FUliPcUc
-	movs r1, #0x08
-	adds r2, r4, #0x0
-	movs r3, #0x08
-	bl init_ybpa_process_8114B4C
-	str r0, [r5, #0x20]
-	ldr r2, _0812AA74 @ =0x08211AA0
-	movs r0, #0x10
-	movs r1, #0x00
-	movs r3, #0x01
-	bl __nw__FUliPcUc
-	bl sub_801B75C
-	str r0, [r5, #0x28]
-	ldr r0, [r5, #0x1C]
-	str r5, [r0, #0x14]
-	ldr r0, [r5, #0x20]
-	str r5, [r0, #0x14]
-	adds r0, r5, #0x0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-_0812AA5C: .4byte 0x08CDC3F8
-_0812AA60: .4byte 0x03000388
-_0812AA64: .4byte 0x000003FF
-_0812AA68: .4byte 0x08211A90
-_0812AA6C: .4byte 0x08CDC408
-_0812AA70: .4byte 0x08211A98
-_0812AA74: .4byte 0x08211AA0
-	thumb_func_start _._4Shop
-_._4Shop:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0x0
-	adds r6, r1, #0x0
-	ldr r0, _0812AAD8 @ =0x08CDC3F8
-	str r0, [r4, #0x18]
-	movs r0, #0x80
-	lsls r0, r0, #0x12
-	movs r1, #0x00
-	strh r1, [r0, #0x00]
-	adds r0, #0x48
-	strh r1, [r0, #0x00]
-	adds r0, #0x02
-	strh r1, [r0, #0x00]
-	adds r0, #0x06
-	strh r1, [r0, #0x00]
-	ldr r0, _0812AADC @ =0x0600D000
-	bl sub_80184F4__FPv
-	bl sprite_context_release__Fv
-	ldr r0, [r4, #0x24]
-	cmp r0, #0x00
-	beq _0812AAAC
-	movs r1, #0x03
-	bl _._4Tmev
-_0812AAAC:
-	ldr r0, [r4, #0x38]
-	cmp r0, #0x00
-	beq _0812AAB6
-	bl __builtin_vec_delete
-_0812AAB6:
-	adds r0, r4, #0x0
-	adds r0, #0xBD
-	ldrb r0, [r0, #0x00]
-	cmp r0, #0x00
-	bne _0812AAE0
-	ldr r0, [r4, #0x58]
-	cmp r0, #0x00
-	beq _0812AACA
-	bl __builtin_vec_delete
-_0812AACA:
-	ldr r0, [r4, #0x54]
-	cmp r0, #0x00
-	beq _0812AAD4
-	bl __builtin_vec_delete
-_0812AAD4:
-	ldr r0, [r4, #0x40]
-	b _0812AB0E
-_0812AAD8: .4byte 0x08CDC3F8
-_0812AADC: .4byte 0x0600D000
-_0812AAE0:
-	adds r0, r4, #0x0
-	adds r0, #0xBE
-	ldrb r1, [r0, #0x00]
-	movs r0, #0x01
-	ands r0, r1
-	cmp r0, #0x00
-	beq _0812AB18
-	ldr r0, [r4, #0x50]
-	cmp r0, #0x00
-	beq _0812AAF8
-	bl __builtin_vec_delete
-_0812AAF8:
-	ldr r0, [r4, #0x4C]
-	cmp r0, #0x00
-	beq _0812AB02
-	bl __builtin_vec_delete
-_0812AB02:
-	ldr r0, [r4, #0x48]
-	cmp r0, #0x00
-	beq _0812AB0C
-	bl __builtin_vec_delete
-_0812AB0C:
-	ldr r0, [r4, #0x44]
-_0812AB0E:
-	cmp r0, #0x00
-	beq _0812AB2C
-	bl __builtin_vec_delete
-	b _0812AB2C
-_0812AB18:
-	ldr r0, [r4, #0x58]
-	cmp r0, #0x00
-	beq _0812AB22
-	bl __builtin_vec_delete
-_0812AB22:
-	ldr r0, [r4, #0x40]
-	cmp r0, #0x00
-	beq _0812AB2C
-	bl __builtin_vec_delete
-_0812AB2C:
-	ldr r0, [r4, #0x28]
-	bl __builtin_delete
-	movs r5, #0x00
-	str r5, [r4, #0x28]
-	ldr r0, [r4, #0x20]
-	cmp r0, #0x00
-	beq _0812AB42
-	movs r1, #0x03
-	bl sub_81166AC
-_0812AB42:
-	str r5, [r4, #0x20]
-	ldr r0, [r4, #0x1C]
-	cmp r0, #0x00
-	beq _0812AB50
-	movs r1, #0x03
-	bl _._7Process
-_0812AB50:
-	str r5, [r4, #0x1C]
-	adds r0, r4, #0x0
-	adds r1, r6, #0x0
-	bl _._7Process
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
 	thumb_func_start sub_812AB60
 sub_812AB60:
 	push {r4, r5, r6, r7, lr}
@@ -7812,8 +7602,7 @@ _0812F584: .4byte 0x0000FFFF
 	.section .rodata
 	.align 2, 0
 
-	.byte 0x53, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x00, 0x46, 0x41, 0x44, 0x45, 0x00, 0x00, 0x00, 0x00
-	.byte 0x42, 0x53, 0x50, 0x4C, 0x00, 0x00, 0x00, 0x00, 0x53, 0x4C, 0x53, 0x49, 0x00, 0x00, 0x00, 0x00
+	.byte 0x53, 0x4C, 0x53, 0x49, 0x00, 0x00, 0x00, 0x00
 	.byte 0x53, 0x4C, 0x53, 0x50, 0x00, 0x00, 0x00, 0x00, 0x53, 0x4C, 0x53, 0x43, 0x00, 0x00, 0x00, 0x00
 	.byte 0xF0, 0x05, 0x3C, 0x08, 0x18, 0x06, 0x3C, 0x08, 0x6A, 0x06, 0x3C, 0x08, 0x84, 0x06, 0x3C, 0x08
 	.byte 0x53, 0x4C, 0x42, 0x42, 0x00, 0x00, 0x00, 0x00, 0x53, 0x4C, 0x57, 0x42, 0x00, 0x00, 0x00, 0x00
@@ -7825,5 +7614,9 @@ _0812F584: .4byte 0x0000FFFF
 	.section .gnu.linkonce.d.asm_shop, "aw"
 	.align 2, 0
 
+	.global _vt.4Shop
+_vt.4Shop:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x61, 0xAB, 0x12, 0x08
+	.global _vt.12ShopRenderer
+_vt.12ShopRenderer:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xF4, 0x12, 0x08
