@@ -639,10 +639,6 @@ void S_MP::sub_8058898(u16 layer, s16 x, s16 y, u16 tile) {
     ((u16*)mapw)[bottom + 1] = cells[tile * 4 + 3];
 }
 
-// https://decomp.me/scratch/ouLqS
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8058944__4S_MPUsss.s\"");
-#else
 void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
     s16 oldTileX;
     s16 oldTileY;
@@ -653,9 +649,8 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
     s16 newScreenX;
     s16 newScreenY;
     s16 i;
-    u8 wrap = layerFlags[layer] & 0x40;
 
-    if (wrap == 0) {
+    if (!(layerFlags[layer] & 0x40)) {
         oldTileX = layerX[layer] >> 4;
         oldTileY = layerY[layer] >> 4;
         layerX[layer] += x;
@@ -666,6 +661,7 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
         } else if (layerX[layer] > width[layer] - 240) {
             layerX[layer] = width[layer] - 240;
         }
+
         if (layerY[layer] < 0) {
             layerY[layer] = 0;
         } else if (layerY[layer] > height[layer] - 160) {
@@ -723,6 +719,7 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
         } else if (layerX[layer] >= width[layer]) {
             layerX[layer] -= width[layer];
         }
+
         if (layerY[layer] < 0) {
             layerY[layer] += height[layer];
         } else if (layerY[layer] >= height[layer]) {
@@ -734,13 +731,13 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
 
         if (x > 0 && newScreenX != oldScreenX) {
             for (i = 0; i < x / 16 + 1; i++) {
-                sub_80592C8(layer, (16 + oldTileX + i) % field_42[layer], newTileY - 1,
-                            16 + oldScreenX + i, newScreenY - 1);
+                sub_80592C8(layer, (oldTileX + 16 + i) % field_42[layer], newTileY - 1,
+                            oldScreenX + 16 + i, newScreenY - 1);
             }
         } else if (x < 0 && newScreenX != oldScreenX) {
-            u16 count = -x;
+            x = -x;
 
-            for (i = 0; i < (s16)count / 16 + 1; i++) {
+            for (i = 0; i < x / 16 + 1; i++) {
                 sub_80592C8(layer, (oldTileX - 1 - i) % field_42[layer], newTileY - 1,
                             oldScreenX - 1 - i, newScreenY - 1);
             }
@@ -748,20 +745,19 @@ void S_MP::sub_8058944(u16 layer, s16 x, s16 y) {
 
         if (y > 0 && newScreenY != oldScreenY) {
             for (i = 0; i < y / 16 + 1; i++) {
-                sub_8059190(layer, newTileX - 1, (i + 11 + oldTileY) % field_48[layer], newScreenX - 1,
+                sub_8059190(layer, newTileX - 1, (oldTileY + 11 + i) % field_48[layer], newScreenX - 1,
                             oldScreenY + i + 11);
             }
         } else if (y < 0 && newScreenY != oldScreenY) {
-            u16 count = -y;
+            y = -y;
 
-            for (i = 0; i < (s16)count / 16 + 1; i++) {
+            for (i = 0; i < y / 16 + 1; i++) {
                 sub_8059190(layer, newTileX - 1, (oldTileY - 1 - i) % field_48[layer], newScreenX - 1,
                             oldScreenY - i - 1);
             }
         }
     }
 }
-#endif
 
 void S_MP::sub_8058ED0(u16 layer, s16 x, s16 y) {
     u16* cells = (u16*)mpcl;

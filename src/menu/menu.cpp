@@ -3826,7 +3826,7 @@ void Menu::sub_81218D4() {
     sprite_show(arrowSprite);
 }
 
-int Menu::sub_81218E0() {
+u8 Menu::sub_81218E0() {
     return 0;
 }
 

@@ -236,7 +236,7 @@ class Menu : public Process {
     u16 sub_81218B0(void* tiles);
     void sub_81218C8();
     void sub_81218D4();
-    int sub_81218E0();
+    u8 sub_81218E0();
     void sub_81218E4(u8 index, int animation, int frame);
     void sub_8121910(u8 index, int spriteId);
     u8 sub_8121970();

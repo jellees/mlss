@@ -50,6 +50,7 @@ class Tmev : public Process, public EventBase {
     s8 sub_80FA600(EventThread* script, s32* arguments);
     s8 sub_80FA6BC(EventThread* script);
     s8 sub_80FA6DC(EventThread* script, s32* arguments);
+    s8 sub_80FA700(EventThread* script);
     s8 sub_80FA734(EventThread* script, s32* arguments);
     s8 sub_80FA7A0(EventThread* script, s32* arguments);
     u8 sub_80FA7C4(EventThread* script, s32* arguments);

@@ -830,3 +830,99 @@ s8 Tmev::sub_80FA2F0(struc_3000FCC* windows, EventThread* script, s32* arguments
 
     return TRUE;
 }
+
+s8 Tmev::sub_80FA600(EventThread* script, s32* arguments) {
+    u8 objectIndex = field_24->field_9A0 - 1;
+    int x;
+    int y;
+    u8 index;
+
+    x = y = 0;
+
+    if (arguments[2]) {
+        x = ((Menu*)parentProcess)->field_158[objectIndex].field_14 / 256;
+        y = ((Menu*)parentProcess)->field_158[objectIndex].field_18 / 256
+            - ((Menu*)parentProcess)->field_158[objectIndex].field_3D;
+    }
+
+    if (arguments[5] == 0xFF) {
+        arguments[5] = byte_83B950C[arguments[1]];
+    }
+
+    index = field_20->sub_80E8878(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4],
+                                  arguments[5]);
+
+    if (index != 0x3F) {
+        struc_3000FC8Entry* entry = &field_20->entries[index];
+
+        entry->field_8 = x;
+        entry->field_A = y;
+        field_20->sub_80E8E78(index);
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA6BC(EventThread* script) {
+    if (((Menu*)parentProcess)->sub_81219C4()) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA6DC(EventThread* script, s32* arguments) {
+    if (arguments[0] & 1) {
+        ((Menu*)parentProcess)->sub_81219EC();
+    } else {
+        ((Menu*)parentProcess)->sub_8121A20();
+    }
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA700(EventThread* script) {
+    if (((Menu*)parentProcess)->sub_81218E0() != 1) {
+        script->position = script->commandPosition;
+        return FALSE;
+    }
+
+    field_24->field_9A1 = 2;
+
+    return TRUE;
+}
+
+s8 Tmev::sub_80FA734(EventThread* script, s32* arguments) {
+    u8 index = field_24->field_9A0 - 1;
+    s32 x;
+    s32 y;
+    s32 z;
+
+    sub_80EA6D4(arguments, &x, &y, &z);
+    arguments += 3;
+    ((Menu*)parentProcess)->sub_8120C54(index, arguments[0] & 3, 1, x, y, arguments[1]);
+    script->flags |= 2;
+
+    return FALSE;
+}
+
+s8 Tmev::sub_80FA7A0(EventThread* script, s32* arguments) {
+    switch (arguments[0]) {
+        case 0:
+            ((Menu*)parentProcess)->sub_81218C8();
+            break;
+
+        case 1:
+            ((Menu*)parentProcess)->sub_81218D4();
+            break;
+    }
+
+    return TRUE;
+}
+
+u8 Tmev::sub_80FA7C4(EventThread* script, s32* arguments) {
+    field_24->field_9A1 = 1;
+
+    return commandReturn(script);
+}
