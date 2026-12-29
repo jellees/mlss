@@ -856,15 +856,11 @@ void Save::sub_8124C44(u8* buffer, u16 size) {
     REG_IE = ie;
 }
 
-// https://decomp.me/scratch/TODO
-// Only differs in the buffer address for EEPROMCompare: the original keeps the address in r3 for
-// EEPROMWrite1 and recomputes it (add r1, sp, #4) after the call, mine CSEs it into r4 for both calls.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8124D84.s\"");
-#else
 u16 Save::sub_8124D84(int arg0, int arg1, u16 block) {
     vu16 ie;
     u16 buffer[4];
+    u16* data;
+    u16* src;
     int i;
 
     ie = REG_IE;
@@ -876,14 +872,14 @@ u16 Save::sub_8124D84(int arg0, int arg1, u16 block) {
         byte_3001004 = sub_81237B0(byte_3001006);
     }
 
-    {
-        u16* data = buffer;
-
-        for (i = sizeof(buffer) - 2; i >= 0; i -= 2) {
-            *data++ = 0;
-        }
+    data = src = buffer;
+    for (i = 0; i < 8; i += 2) {
+        *data++ = 0;
     }
-    EEPROMWrite1(block, buffer);
+    //! Possible fake match.
+    data = buffer;
+    data = src;
+    EEPROMWrite1(block, data);
     EEPROMCompare(block, buffer);
 
     if (block + 1 == 0x400) {
@@ -894,7 +890,6 @@ u16 Save::sub_8124D84(int arg0, int arg1, u16 block) {
     REG_IE = ie;
     return block + 1;
 }
-#endif
 
 bool Save::sub_8124E9C(u8* buffer) {
     vu16 ie;

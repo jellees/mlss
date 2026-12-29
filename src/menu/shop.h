@@ -40,7 +40,7 @@ class Shop : public Process {
     u8 pad5C[0xC];
     int field_68;
     int field_6C;
-    u8 pad70[0xC];
+    s16 field_70[6]; // Three points (x, y) for sub_801B748
     u16 field_7C[9]; // Tilemaps (offsets in VRAM)
     u16 enabledKeys;
     u8 repeatDelay;
@@ -53,7 +53,7 @@ class Shop : public Process {
     u16 field_A4;
     u16 field_A6;
     u16 field_A8;
-    u8 padAA[2];
+    u16 field_AA;
     u16 field_AC;
     u16 field_AE;
     u16 field_B0;
@@ -71,7 +71,7 @@ class Shop : public Process {
     u8 field_C0;
     u8 field_C1;
     u8 field_C2;
-    u8 padC3;
+    u8 field_C3;
     u8 field_C4;
     u8 field_C5;
     u8 field_C6;
