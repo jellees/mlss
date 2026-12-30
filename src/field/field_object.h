@@ -224,7 +224,9 @@ class FieldObject {
     u32 previousDirection : 3; // method5's copy of direction (0x28 bytes later)
     u32 field_4C_3 : 4;
     u32 field_4C_7 : 2;
-    u32 field_4C_9 : 7;
+    u32 field_4C_9 : 2;
+    u32 field_4C_11 : 4;
+    u32 field_4C_15 : 1;
     u32 field_4E_0 : 2;
     u32 field_4E_2 : 2;
     u32 field_4E_4 : 2;

@@ -98,6 +98,8 @@ SECTIONS
         src/field_object_behavior0813E974.o(.text);
         src/field_object_behavior08145060.o(.text);
         asm/field_object_behavior.o(.text);
+        src/field_object_behavior0814B5F4.o(.text);
+        asm/field_object_behavior0814DCC4.o(.text);
         asm/text0815085C.o(.text);
         src/random.o(.text);
         asm/text0819A204.o(.text);
@@ -225,7 +227,7 @@ SECTIONS
         src/menu/save.o(.data);
         src/menu/shop.o(.data);
         asm/data083C0D98.o(.data);
-        asm/field_object_behavior.o(.data);
+        asm/field_object_behavior0814DCC4.o(.data);
         asm/data083CA090.o(.data);
         asm/sprites/field_brothers_header.o(.data);
         asm/sprites/field_characters_header.o(.data);
