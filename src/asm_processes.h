@@ -7,25 +7,6 @@
 // members or vtables (those are in the ROM with the asm code).
 #pragma interface
 
-// Process at FieldManager::field_310, implemented in asm (update at 0x0803EA00; its vtable
-// 0x08CDBDC8 belongs to that file).
-class FieldProcess803EA00 : public Process {
-  public:
-    FieldProcess803EA00(u8 priority, char* label) : Process(priority, label) {
-    }
-    ~FieldProcess803EA00() {
-    }
-    virtual void update();
-};
-
-// "FMDR": process at FieldManager::field_30C, implemented in asm (update at 0x0803F4FC).
-class FMDR : public Process {
-  public:
-    FMDR(u8 priority, char* label) : Process(priority, label) {
-    }
-    virtual void update();
-};
-
 // "PANM"/"FADE": screen fade process, implemented in asm (constructor 0x08114B4C).
 class PANM : public Process {
   public:

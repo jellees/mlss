@@ -54,7 +54,7 @@ SECTIONS
         src/sprite.o(.text);
         src/field/field.o(.text);
         src/field/text0803C8A4.o(.text);
-        asm/text0803EA00.o(.text);
+        src/text0803EA00.o(.text);
         src/field/field_object.o(.text);
         src/field/field_player_character.o(.text);
         src/field/field_monster.o(.text);
@@ -273,7 +273,7 @@ SECTIONS
         src/game_boy_player.o(.gnu.linkonce.d.*);
         asm/vtables08CDBD88.o(.gnu.linkonce.d.*);
         src/field/field.o(.gnu.linkonce.d.*);
-        asm/vtables08CDBDC8.o(.gnu.linkonce.d.*);
+        src/text0803EA00.o(.gnu.linkonce.d.*);
         src/field/field_object.o(.gnu.linkonce.d.*);
         src/field/field_player_character.o(.gnu.linkonce.d.*);
         src/field/field_monster.o(.gnu.linkonce.d.*);

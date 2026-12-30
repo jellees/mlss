@@ -11,7 +11,7 @@
 FieldPlayerCharacter::FieldPlayerCharacter(int roomId, int index) : FieldObject(roomId, index) {
     field_355 = 0;
     field_33C_0 = -1;
-    field_33D_0 = 0x7F;
+    field_33D_0 = -1;
     field_33E = -1;
     field_346 = 14;
     field_347 = 7;
