@@ -138,6 +138,10 @@ s8 sub_813AC5C(FieldManager* fieldManager, FieldObject* object, FieldObject* oth
 bool8 sub_813ADF0(FieldObject* object);
 u8 sub_813AEAC(FieldObject* object, FieldObject* other, u16 distance, s8 arg3, s8 arg4, u16 flags,
                u16 offset);
+void sub_813AF94(FieldObject* object, s8 (*move)(FieldObject* object, u16 distance, s32 speed));
+bool8 sub_813B040(s16* bounds, FieldObject* object, FieldObject* other);
+s32 sub_813B138(FieldObject* object, FieldObject* other);
+s32 sub_813B178(FieldObject* object, FieldObject* other);
 u8 sub_813B564(FieldObject* object);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);

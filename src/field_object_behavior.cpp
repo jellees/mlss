@@ -2341,3 +2341,67 @@ u8 sub_813AEAC(FieldObject* object, FieldObject* other, u16 distance, s8 arg3, s
 
     return directions ? directions : 0xFF;
 }
+
+void sub_813AF94(FieldObject* object, s8 (*move)(FieldObject* object, u16 distance, s32 speed)) {
+    FieldObjectEventA8* work = &object->script.field_A8;
+
+    s16 distance = *(work->values_81370C4.field_30 + sub_81368C4(2));
+    s16 speed = *(work->parameters.field_0 + sub_81368C4(4));
+
+    move(object, distance, speed);
+    object->sprite->speed = *(work->parameters.field_8 + sub_81368C4(4));
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
+    object->field_214_0 = 3;
+}
+
+bool8 sub_813B040(s16* bounds, FieldObject* object, FieldObject* other) {
+    s32 x = IWRAM_DIV(object->x, 256);
+    s32 y = IWRAM_DIV(object->y, 256);
+    s32 z = IWRAM_DIV(object->z, 256);
+    s32 otherX = IWRAM_DIV(other->x, 256);
+    s32 otherY = IWRAM_DIV(other->y, 256);
+    s32 otherZ = IWRAM_DIV(other->z, 256);
+
+    if (x - bounds[0] <= otherX && x + bounds[1] >= otherX && y - bounds[3] <= otherY
+        && y + bounds[2] >= otherY && z - bounds[5] <= otherZ && z + bounds[4] >= otherZ) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+s32 sub_813B138(FieldObject* object, FieldObject* other) {
+    s32 x = object->x - other->x;
+    s32 y = object->y - other->y;
+    s32 z = (object->z + object->height) - (other->z + other->height);
+
+    return ((int (*)(int))dword_3001038)(x * x + y * y + z * z);
+}
+
+s32 sub_813B178(FieldObject* object, FieldObject* other) {
+    s32 x = object->x - other->x;
+    s32 y = object->y - other->y;
+
+    return ((int (*)(int))dword_3001038)(x * x + y * y);
+}
+
+void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (--object->script.field_17A == 0) {
+        object->script.field_17E_0 = 1;
+        object->script.field_17E_1 = 0;
+        handlers->field_0 = object->script.handlers.field_C;
+        handlers->field_0(fieldManager, object, handlers);
+    }
+}
+
+void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+
+    if (--script->field_17A == 0) {
+        script->field_17E_0 = 1;
+        script->field_17E_1 = 0;
+        handlers->field_0 = script->handlers.field_C;
+    }
+}

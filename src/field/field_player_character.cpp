@@ -775,10 +775,6 @@ u8* FieldPlayerCharacter::sub_8049FF4(u8* data) {
     return NULL;
 }
 
-// https://decomp.me/scratch/jzB50
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/findWarp__20FieldPlayerCharacterP4WarpPiT2bT4.s\"");
-#else
 // Finds the warp in warps whose rectangle this player character stands in.
 struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* outY, bool grounded,
                                             bool filtered) {
@@ -792,6 +788,8 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
     int ceiling;
     int objectTop;
     u8* directions;
+    int width;
+    int i;
 
     if (grounded && height != 0) {
         return NULL;
@@ -799,8 +797,9 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
     if (warps == NULL) {
         return NULL;
     }
-    left = x - ((field_346 / 2) << 8);
-    right = left + ((field_346 - 1) << 8);
+    width = field_346;
+    left = x - ((width / 2) << 8);
+    right = left + ((width - 1) << 8);
     //! \bug top is used before it is set.
     if (left < 0 || top < 0) {
         return NULL;
@@ -838,7 +837,6 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
             bottom = top;
             break;
         case 2:
-        case 8:
             left = right;
             top = bottom;
             break;
@@ -851,6 +849,10 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
             break;
         case 5:
             right = left;
+            break;
+        case 8:
+            left = right;
+            top = bottom;
             break;
         case 10:
             left = right;
@@ -870,16 +872,20 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
             if (filtered) {
                 u8 warpDirection = warps->direction;
 
-                if (directions[0] != warpDirection && directions[1] != warpDirection
-                    && directions[2] != warpDirection) {
-                    goto next;
+                for (i = 0; i < 3; i++) {
+                    if (directions[i] == warpDirection) {
+                        *outX = x - (warps->left << 12);
+                        *outY = y - (warps->top << 12);
+                        return warps;
+                    }
                 }
+            } else {
+                *outX = x - (warps->left << 12);
+                *outY = y - (warps->top << 12);
+                return warps;
             }
-            *outX = x - (warps->left << 12);
-            *outY = y - (warps->top << 12);
-            return warps;
         }
-    next:
+
         if (warps->last) {
             break;
         }
@@ -888,7 +894,6 @@ struct Warp* FieldPlayerCharacter::findWarp(struct Warp* warps, int* outX, int* 
 
     return NULL;
 }
-#endif
 
 void FieldPlayerCharacter::method11() {
     u8 flags;

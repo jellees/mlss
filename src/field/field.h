@@ -36,10 +36,10 @@ enum FieldMode {
 };
 
 struct Warp {
-    u8 left;
-    u8 top;
-    u8 right;
-    u8 bottom;
+    u32 left : 8;
+    u32 top : 8;
+    u32 right : 8;
+    u32 bottom : 8;
     u16 isAbsolute : 1;
     u16 direction : 3;
     u16 fromLedge : 1;
@@ -287,8 +287,8 @@ class FieldManager : public Process {
     u16 field_274;
     s16 field_276;
     s16 field_278;
-    u16 field_27A;
-    u16 field_27C;
+    s16 field_27A;
+    s16 field_27C;
     s16 field_27E;
     s16 field_280;
     u16 field_282;

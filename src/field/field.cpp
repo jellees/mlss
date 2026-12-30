@@ -3065,38 +3065,42 @@ void FieldManager::sub_8028248() {
     }
 }
 
-// https://decomp.me/scratch/4UywW
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80284B0__12FieldManagerii.s\"");
-#else
 void FieldManager::sub_80284B0(int index, int arg2) {
     if (index >= 0) {
-        u16 oldX = field_27A;
-        u16 oldY = field_27C;
+        int oldX = (u16)field_27A;
+        int oldY = (u16)field_27C;
         FieldObject* object = objects[index];
-        u16 screenX = object->x / 256 - oldX;
-        u16 screenY = (object->y - object->z - object->height) / 256 - oldY;
+        s16 screenX = object->x / 256 - oldX;
+        s16 screenY = (object->y - object->z - object->height) / 256 - oldY;
         int floor;
-        s16 y;
 
-        if ((s16)screenX < field_28A || (s16)screenX > field_28B) {
-            field_27A = (s16)screenX + oldX - 120;
+        if (screenX < field_28A || screenX > field_28B) {
+            field_27A = screenX + oldX - 120;
         }
-        if ((s16)screenY < field_28C || (s16)screenY > field_28D) {
-            field_27C = (s16)screenY + field_27C - 96;
+        if (screenY < field_28C || screenY > field_28D) {
+            field_27C = screenY + field_27C - 96;
         }
         sub_80286AC(-1);
 
         if (arg2) {
             field_304->sub_805952C(field_27A, field_27C);
-        } else if ((s16)oldX != (s16)field_27A || (s16)oldY != (s16)field_27C) {
-            u16 dx = oldX - field_27A;
-            u16 dy = oldY - field_27C;
+        } else {
+            u16 newX = field_27A;
 
-            if ((s16)dx < -0x1F || (s16)dx > 0x1F || (s16)dy < -0x1F || (s16)dy > 0x1F) {
-                field_304->sub_805952C(field_27A, field_27C);
-            } else {
-                field_304->sub_8057C9C(field_27A, field_27C);
+            if ((s16)oldX != field_27A || (s16)oldY != field_27C) {
+                //! Possible fake match: the separate movedX and movedY (assigning the differences to dx
+                //! and dy directly changes the registers).
+                int movedX = (s16)oldX - newX;
+                s16 dx = movedX;
+                u16 newY = field_27C;
+                int movedY = (s16)oldY - newY;
+                s16 dy = movedY;
+
+                if (dx >= 32 || dx <= -32 || dy >= 32 || dy <= -32) {
+                    field_304->sub_805952C(field_27A, field_27C);
+                } else {
+                    field_304->sub_8057C9C(field_27A, field_27C);
+                }
             }
         }
 
@@ -3109,14 +3113,12 @@ void FieldManager::sub_80284B0(int index, int arg2) {
         if (object->height < 0) {
             floor += object->height;
         }
-        y = (object->y - floor) / 256;
-        field_278 = y;
-        field_276 = y - (object->z + object->height - floor) / 256;
+        field_278 = (object->y - floor) / 256;
+        field_276 = field_278 - (object->z + object->height - floor) / 256;
     }
     field_27E = field_27A + field_12E;
     field_280 = field_27C + field_130;
 }
-#endif
 
 // https://decomp.me/scratch/TODO
 #ifndef NONMATCHING
@@ -3197,14 +3199,14 @@ void FieldManager::sub_80286AC(int index) {
         }
     }
 
-    if ((s16)field_27A < 0) {
+    if (field_27A < 0) {
         field_27A = 0;
-    } else if ((s16)field_27A > field_286 - 240) {
+    } else if (field_27A > field_286 - 240) {
         field_27A = field_286 - 240;
     }
-    if ((s16)field_27C < 0) {
+    if (field_27C < 0) {
         field_27C = 0;
-    } else if ((s16)field_27C > field_288 - 160) {
+    } else if (field_27C > field_288 - 160) {
         field_27C = field_288 - 160;
     }
 }
@@ -3262,8 +3264,8 @@ void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other)
 
 void FieldManager::sub_8028AFC(int mode, int relative, int x, int y, s16 speed) {
     if (relative == 1) {
-        x += (s16)field_27A;
-        y += (s16)field_27C;
+        x += field_27A;
+        y += field_27C;
     }
     if (x < 0) {
         x = 0;
@@ -3303,13 +3305,13 @@ void FieldManager::sub_8028C40() {
         field_27C = field_2EE + (field_2F4 - field_2EE) * field_2FA / field_2FC;
 
         done = 0;
-        if ((field_2F2 >= field_2EC && field_2F2 <= (s16)field_27A)
-            || (field_2F2 <= field_2EC && field_2F2 >= (s16)field_27A)) {
+        if ((field_2F2 >= field_2EC && field_2F2 <= field_27A)
+            || (field_2F2 <= field_2EC && field_2F2 >= field_27A)) {
             field_27A = field_2F2;
             done = 1;
         }
-        if ((field_2F4 >= field_2EE && field_2F4 <= (s16)field_27C)
-            || (field_2F4 <= field_2EE && field_2F4 >= (s16)field_27C)) {
+        if ((field_2F4 >= field_2EE && field_2F4 <= field_27C)
+            || (field_2F4 <= field_2EE && field_2F4 >= field_27C)) {
             field_27C = field_2F4;
             done |= 2;
         }
