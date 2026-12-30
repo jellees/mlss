@@ -195,10 +195,12 @@ struct struc_83AAE08 {
 
 struct struc_83AFC5C {
     u8 field_0;
-    u8 field_1;
+    u8 field_1; // Index into word_83AFEC0
     u8 field_2;
-    u8 field_3;
-    u8 pad4[3];
+    u8 field_3; // Index into word_83AFF3C
+    u8 field_4; // Index into stru_83B283C and stru_83B00E4
+    u8 field_5; // Index into stru_83B79C4
+    u8 pad6;
     u8 field_7; // Bits 4-5: field_28/field_2A rate, bits 0-1: which one is 4 instead
     u8 field_8; // High nibble: field_24 / 32, low nibble: field_26 / 16
     u8 field_9; // BG0 (high nibble) and BG1 (low nibble) priority index
@@ -215,16 +217,110 @@ struct struc_83AAC4C {
     u16 field_2;
 };
 
-struct struc_83B7108Entry {
-    u8 pad_0[0x10];
-    u16 field_10_0 : 15; // Flag index - 0x720 (sub_80F0B0C)
+// One change to a room's map: rectangles of metatiles (and collision cells) to overwrite.
+struct TileMod {
+    // Per layer (NULL: none): x << 8 | y, width << 8 | height, then the metatiles (0: keep)
+    u16* layers[3];
+    u8* collision; // NULL or x, y, width, height, then the MIDS cells
+    u32 flag : 15;       // Saved flag - 0x720, set once the change is applied (0x7FFF: none)
+    u32 playerId : 8;    // See S_MP::sub_805C908
+    u32 collisionId : 8; // See S_MP::sub_805C8A4 (Coldef::tileFlags)
+    u32 last : 1;
 };
-
 // Tile mods table (stru_83B7108): field_4 = dword_89744D0 file
 struct struc_83B7108 {
-    struct struc_83B7108Entry* field_0;
+    struct TileMod* mods;
     u16 field_4;
     u16 field_6;
+};
+
+struct TileAnimationFrame {
+    u16 file;     // dword_8940C9C file
+    u16 duration; // Bit 15: last frame
+};
+// Animated tiles of a room (stru_83B283C lists)
+struct TileAnimationData {
+    u32 flags : 8; // 0x40: not started with the room (see S_MP::sub_805B490), 0x80: last entry
+    u32 mode : 2;  // 0: loop, 1: back and forth, 2: once
+    u32 tile : 10;
+    u32 tileCount : 5;
+    struct TileAnimationFrame* frames;
+};
+// State of an animation (0x4C bytes)
+struct TileAnimation {
+    u8 state; // High nibble: 0 off, 1 waiting, 2 show the next frame; low nibble: mode
+    u16 tile;
+    u8 tileCount;
+    u8 timer;
+    s8 frameCount;
+    s8 frame;
+    u8 direction; // Odd: backwards (mode 1)
+    u16 files[16];
+    u16 durations[16];
+};
+
+// Animated map parts of the struc_8CDC2A8 maps (stru_83B00E4 lists)
+struct MapAnimationFrame {
+    u8 duration;    // Bit 7: last frame
+    u16* layers[2]; // As TileMod::layers
+};
+struct MapAnimationData {
+    u8 field_0; // Bit 7: last entry
+    struct MapAnimationFrame* frames;
+};
+// State of an animated map part (0x98 bytes)
+struct MapAnimation {
+    u8 active;
+    u8 field_1;
+    u8 frame;
+    u8 timer;
+    u8 frameCount;
+    u8 pad5;
+    u8 durations[16];
+    u16* layer0[16];
+    u16* layer1[16];
+};
+
+// Palette animations of a room (stru_83B79C4 lists)
+struct PaletteAnimationData {
+    u8 field_0_0 : 6;
+    u8 skip : 1; // Not started with the room (see S_MP::sub_805C7B4)
+    u8 last : 1;
+    u8 id;
+    u8 pad2[2];
+};
+
+// Blending of a room (stru_83B78AC)
+struct BlendingStep {
+    u32 eva : 5;
+    u32 evb : 5;
+    u32 duration : 8;
+    u32 last : 1;
+};
+struct BlendingData {
+    u16 target1 : 6;
+    u16 target2 : 6;
+    u16 mode : 4;
+    struct BlendingStep* steps; // NULL: no blending
+};
+
+// Wavy layer of a room (stru_83B8658), copied to the fields at S_MP::waveLayer
+struct WaveData {
+    u16 layer : 2;
+    u16 mode : 1;
+    u16 speed : 4;
+    u16 amplitude : 4;
+    u16 frequency : 5;
+    u8 firstLine;
+    u8 lastLine;
+};
+
+// Transitions of S_FX (stru_83A7894)
+struct struc_83A7894 {
+    u32 fill;   // Initial contents of the tiles
+    u8* map;    // 15x10 tiles, the top left quarter of the screen
+    u8* pixels; // 2 bits per pixel, 8 rows of 16 steps
+    u8 field_C; // Whether BG0CNT is restored at the end
 };
 
 enum SpriteBank {
@@ -626,8 +722,6 @@ void sub_801B5A0(void*, int, int, int, int, int, int, int, int, int);
 void sub_801B390(void*, u8, int*, int*, int*);
 void sub_8116654(void*, u8);
 u16 sub_8116A2C(u16, u8, u8);
-void sub_805C8A4(void*, int);
-void sub_805C908(void*, u16);
 struct Coldef* sub_803FBA4(void* map, int x, int y, int* floor, int* ceiling, int* top, bool arg6,
                            bool arg7);
 void sub_8116680(void*, u8);
@@ -700,15 +794,14 @@ u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
-void sub_805C73C(struct Process*, u32);
-void get_field_object_count(u16 roomId, u8* count);
-void init_fobj_with_data_80FB128(u16 roomId, u8 index, void* object);
+u8 get_field_object_count(u16 roomId, u8* count);
+struct FieldObject* init_fobj_with_data_80FB128(u16 roomId, u8 index, struct FieldObject* object);
 u8 get_field_object_type(u16 roomId, u8 index);
 u8 sub_80FB6D4(u16 roomId, u8* arg1, void* object);
-void sub_80FB448(u8 arg0, void* owner, void* object);
+void sub_80FB448(u8 index, struct FieldObject* source, struct FieldObject* object);
 // Writes a brother index (enum Brother) to brother; returns 0 without writing it.
 u8 sub_80FBD44(struct FieldManager* fieldManager, u8* brother);
-u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, u16 arg3, u16 arg4);
+u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, s16 arg3, s16 arg4);
 u8 sub_80FBDE0(s16* bounds, struct FieldObject* object, s16 maxZ, s16 minZ);
 void sub_80FC1F8(void);
 // Functions of off_83BA4BC
@@ -739,9 +832,6 @@ void sub_80298B0(void);
 void init_btl_process_80FC25C(void*, u8, char*, void*);
 void sub_8029888(void (*)(void), int);
 void sub_8029910(void);
-void sub_805BFF0(struct Process*);
-void sub_805BED8(struct Process*);
-void sub_805C9DC(void*, u8);
 void sub_80292A0(s16*);
 void sub_801BD50(int);
 void sub_81230D0(u8 brother);
@@ -782,8 +872,10 @@ extern u8 byte_3000C24;
 extern u16 word_83B8F24[]; // EVTS::sub_80EF618: two 16-color window palettes
 extern u8 byte_83B950C[];  // Default last argument of script_cmd_show_reaction_bubble per bubble
 extern void (*dword_3000D80[2])(void);
-extern u32 dword_3000E00;
-extern u32 dword_3000E04;
+extern u16* dword_3000E00; // "GRDS": backdrop color per scanline (struc_8CDC2B8)
+extern u16* dword_3000E04; // "GRDT": the copy that is shown
+extern u16* dword_3000E08; // "RSTS": x and y scroll per scanline (S_MP::sub_805C14C)
+extern u16* dword_3000E0C; // "RSTT": the copy that is shown
 extern struct BGBM* dword_3000D88; // FieldManager::sub_803E070: "BGBM"
 extern s16* dword_3000D8C;         // FieldManager::sub_803E070: "PBUF", transformed vertices
 extern u8* dword_3000D90;          // FieldManager::sub_803E070: "SBUF", face draw order
@@ -863,6 +955,18 @@ extern struct Coldef* dword_83AADD0[];      // Per RoomHeader::field_6: collisio
 extern u32 dword_89744D0[];                 // Archive (S_MP::sub_80587BC, tile mods)
 extern struct struc_83AAC4C stru_83AAC4C[]; // Per RoomHeader::tilesetIndex: dword_86FFC20 files
 extern struct struc_83B7108 stru_83B7108[]; // Per RoomHeader::tileModsIndex
+extern struct TileAnimationData* stru_83B283C[];    // Per RoomHeader::tileAnimationIndex
+extern struct PaletteAnimationData* stru_83B79C4[]; // Per RoomHeader::paletteAnimationIndex
+extern struct BlendingData stru_83B78AC[];          // Per RoomHeader::blendingIndex
+extern struct WaveData stru_83B8658[];              // Per RoomHeader::field_B & 0x1F
+extern struct MapAnimationData* stru_83B00E4[];     // Per stru_83AFC5C::field_4
+extern u16 word_83B79F0[]; // struc_8CDC2B8: 3 gradient lines per room (first 0xFF: none)
+extern u16 word_83AFEC0[][2];       // Per stru_83AFC5C::field_1: dword_8A2711C file
+extern u16 word_83AFF3C[][2];       // Per stru_83AFC5C::field_3: dword_8A46198 files
+extern struct struc_83A7894 stru_83A7894[]; // Per S_FX::type
+extern u32 dword_8940C9C[];                 // Archive of animated tiles
+extern u32 dword_8A2711C[];                 // Archive (struc_8CDC2A8 "BBCL" data)
+extern u32 dword_8A46198[];                 // Archive (struc_8CDC2A8 "BBMD" data)
 extern u32 dword_8A57994[];                 // Archive of menu graphics: offsets from its start
 extern int loc_8198220();
 extern int loc_8198220_2();

@@ -5,6 +5,7 @@
 #include "field/field_player_character.h"
 
 class S_FX;
+class struc_8CDC2B8;
 class FieldProcess803EA00;
 class PANM;
 class S_MP;
@@ -368,7 +369,7 @@ class FieldManager : public Process {
     u8 field_2FE;
     u8 pad_2FF[0x5];
     S_MP* field_304;
-    Process* field_308;
+    struc_8CDC2B8* field_308;
     Process* field_30C;
     FieldProcess803EA00* field_310;
     PANM* field_314;

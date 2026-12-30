@@ -50,16 +50,4 @@ class WIPE : public Process {
     virtual void update();
 };
 
-// "S_FX": map effect owned by the FieldManager (field_1FC), implemented in asm/text0805A230.s.
-class S_FX {
-  public:
-    u8 pad0[0xA];
-    u8 field_A;
-    u8 padB;
-
-    S_FX();
-    ~S_FX();
-    void sub_805CB54();
-};
-
 #endif
