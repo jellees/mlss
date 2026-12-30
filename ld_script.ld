@@ -82,6 +82,9 @@ SECTIONS
         src/event/battle_ai_4.o(.text);
         src/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
+        src/event/battle_status.o(.text);
+        src/event/battle_menu.o(.text);
+        asm/text0810A648.o(.text);
         src/menu/text08116A2C.o(.text);
         src/menu/menu.o(.text);
         src/menu/text08121B5C.o(.text);
