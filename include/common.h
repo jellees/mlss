@@ -794,14 +794,14 @@ u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
 s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
-void get_field_object_count(u16 roomId, u8* count);
-void init_fobj_with_data_80FB128(u16 roomId, u8 index, void* object);
+u8 get_field_object_count(u16 roomId, u8* count);
+struct FieldObject* init_fobj_with_data_80FB128(u16 roomId, u8 index, struct FieldObject* object);
 u8 get_field_object_type(u16 roomId, u8 index);
 u8 sub_80FB6D4(u16 roomId, u8* arg1, void* object);
-void sub_80FB448(u8 arg0, void* owner, void* object);
+void sub_80FB448(u8 index, struct FieldObject* source, struct FieldObject* object);
 // Writes a brother index (enum Brother) to brother; returns 0 without writing it.
 u8 sub_80FBD44(struct FieldManager* fieldManager, u8* brother);
-u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, u16 arg3, u16 arg4);
+u8 sub_80FBB50(s16* bounds, struct FieldObject* object, struct FieldObject* other, s16 arg3, s16 arg4);
 u8 sub_80FBDE0(s16* bounds, struct FieldObject* object, s16 maxZ, s16 minZ);
 void sub_80FC1F8(void);
 // Functions of off_83BA4BC

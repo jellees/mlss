@@ -213,7 +213,7 @@ struct MapEventInfoEntry320Part {
     s16 field_6;
     s16 field_8;
     s16 field_A;
-    u8 field_C;
+    s8 field_C; // Object index, -1: a brother (see MapEventInfoEntry320::field_B_1)
     u8 pad_D[0x3];
 };
 
@@ -225,7 +225,7 @@ struct MapEventInfoEntry320 {
     u8 field_9;
     u8 field_A;
     u8 field_B_0 : 1;
-    u8 field_B_1 : 1;
+    u8 field_B_1 : 1; // Part field_C = -1: the leader if set, else any brother (sub_80FBD44)
     struct MapEventInfoEntry320Part parts[2];
 };
 

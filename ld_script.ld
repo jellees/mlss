@@ -77,6 +77,7 @@ SECTIONS
         src/event/field_event_script.o(.text);
         asm/event/battle_ai.o(.text);
         src/event/menu_event_script.o(.text);
+        src/field/field_object_data.o(.text);
         asm/text080FB128.o(.text);
         asm/menu/text08116A2C.o(.text);
         src/menu/menu.o(.text);
