@@ -382,3 +382,184 @@ extern "C" u8 sub_80FBC14(s16* bounds, FieldObject* object, FieldObject* other, 
     }
     return 1;
 }
+
+extern "C" {
+
+// Writes a brother index to brother; returns 0 without writing it.
+u8 sub_80FBD44(FieldManager* fieldManager, u8* brother) {
+    FieldPlayerCharacter* player =
+        (FieldPlayerCharacter*)*(fieldManager->objects + fieldManager->leadingBrother);
+
+    if (!(player->field_20C_0 & player->field_352_3 & player->blocksObjects)) {
+        player = (FieldPlayerCharacter*)*(fieldManager->objects + !fieldManager->leadingBrother);
+        if (!(player->field_20C_0 & player->field_352_3)) {
+            return 0;
+        }
+        *brother = !fieldManager->leadingBrother;
+    } else {
+        *brother = fieldManager->leadingBrother;
+    }
+    return 1;
+}
+
+u8 sub_80FBDE0(s16* bounds, FieldObject* object, s16 maxZ, s16 minZ) {
+    s16 x = object->x / 256;
+    s16 y = object->y / 256;
+    s16 height = (object->z + object->height) / 256;
+
+    if (x < bounds[0] || x > bounds[1] || y < bounds[3] || y > bounds[2] || height < minZ) {
+        return 0;
+    }
+    if (height > maxZ) {
+        return 0;
+    }
+    return 1;
+}
+
+u8 sub_80FBE5C(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    if (entry->object->script.field_17E_0) {
+        return 1;
+    }
+    return 0;
+}
+
+u8 sub_80FBE7C(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    FieldObject* object = entry->object;
+
+    if (object->script.field_17E_2 & object->script.field_17E_3) {
+        return 0;
+    }
+    return 1;
+}
+
+u8 sub_80FBEA0(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    FieldObject* object = entry->object;
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBC14((s16*)part, object, *(fieldManager->objects + brother), part->field_8,
+                           part->field_A);
+    }
+    return sub_80FBC14((s16*)part, object, *(fieldManager->objects + part->field_C), part->field_8,
+                       part->field_A);
+}
+
+u8 sub_80FBF10(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    FieldObject* object = entry->object;
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBC14((s16*)part, object, *(fieldManager->objects + brother), 0x7FFF, 0x7FFF);
+    }
+    return sub_80FBC14((s16*)part, object, *(fieldManager->objects + part->field_C), 0x7FFF,
+                       0x7FFF);
+}
+
+u8 sub_80FBF7C(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    FieldObject* object = entry->object;
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBB50((s16*)part, object, *(fieldManager->objects + brother), part->field_8,
+                           part->field_A);
+    }
+    return sub_80FBB50((s16*)part, object, *(fieldManager->objects + part->field_C), part->field_8,
+                       part->field_A);
+}
+
+u8 sub_80FBFEC(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    FieldObject* object = entry->object;
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBB50((s16*)part, object, *(fieldManager->objects + brother), 0x7FFF, 0x7FFF);
+    }
+    return sub_80FBB50((s16*)part, object, *(fieldManager->objects + part->field_C), 0x7FFF,
+                       0x7FFF);
+}
+
+u8 sub_80FC058(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBDE0((s16*)part, *(fieldManager->objects + brother), part->field_8,
+                           part->field_A);
+    }
+    return sub_80FBDE0((s16*)part, *(fieldManager->objects + part->field_C), part->field_8,
+                       part->field_A);
+}
+
+u8 sub_80FC0C0(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    u8 brother;
+
+    if (part->field_C < 0) {
+        if (entry->field_B_1) {
+            brother = fieldManager->leadingBrother;
+        } else if (!sub_80FBD44(fieldManager, &brother)) {
+            return 0;
+        }
+        return sub_80FBDE0((s16*)part, *(fieldManager->objects + brother), 0x7FFF, 0);
+    }
+    return sub_80FBDE0((s16*)part, *(fieldManager->objects + part->field_C), 0x7FFF, 0);
+}
+
+u8 sub_80FC128(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+
+    return sub_80FBDE0((s16*)part, entry->object, part->field_8, part->field_A);
+}
+
+u8 sub_80FC148(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    FieldObject* object = entry->object;
+
+    return sub_80FBDE0((s16*)&entry->parts[0], object, 0x7FFF, 0);
+}
+
+u8 sub_80FC164(FieldManager* fieldManager, MapEventInfoEntry320* entry) {
+    FieldObject* object = entry->object;
+    MapEventInfoEntry320Part* part = &entry->parts[0];
+    u8 index;
+
+    if (part->field_C >= 0) {
+        index = part->field_C;
+    } else {
+        index = fieldManager->leadingBrother;
+    }
+    if (object->field_0 == index) {
+        return 1;
+    }
+    return 0;
+}
+
+} // extern "C"
