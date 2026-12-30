@@ -440,6 +440,8 @@ class FieldObject {
     void sub_8047D84(u8 arg);
     void sub_8040790();
     void sub_8040804(bool mode, int animation, int flag);
+    u16 sub_813A1C2();
+    u16 sub_813A23A();
     virtual ~FieldObject() {
     }
     virtual void createSprite(u16* arg1, u16* arg2, void* arg3);

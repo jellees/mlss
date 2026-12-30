@@ -9,6 +9,9 @@
 #include "field_object_behavior.h"
 #include "random.h"
 
+#define IWRAM_DIV(a, b)                                                                                \
+    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
+
 void sub_81368AC(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEvent* script = &object->script;
@@ -1811,4 +1814,157 @@ s8 sub_8139F08(FieldManager* fieldManager, FieldObject* object, int margin) {
         }
     }
     return result;
+}
+
+u8 sub_8139FB0(FieldManager* fieldManager, FieldObject* object, u16 flags, u16 offset, u16 mode) {
+    s16 bounds[8];
+
+    if (mode == 0) {
+        return FALSE;
+    }
+
+    sub_8139D44(bounds, object, flags, offset);
+
+    switch (mode) {
+        case 1:
+            if (!sub_80FBC14(bounds, object, fieldManager->leader, bounds[4], bounds[5])) {
+                return FALSE;
+            }
+            break;
+
+        case 2:
+            if (!sub_80FBC14(bounds, object, fieldManager->follower, bounds[4], bounds[5])) {
+                return FALSE;
+            }
+            break;
+
+        case 3:
+            if (!sub_80FBC14(bounds, object, fieldManager->leader, bounds[4], bounds[5])
+                && !sub_80FBC14(bounds, object, fieldManager->follower, bounds[4], bounds[5])) {
+                return FALSE;
+            }
+            break;
+
+        case 4:
+            if (!sub_80FBC14(bounds, object, fieldManager->leader, bounds[4], bounds[5])
+                || !sub_80FBC14(bounds, object, fieldManager->follower, bounds[4], bounds[5])) {
+                return FALSE;
+            }
+            break;
+    }
+
+    return TRUE;
+}
+
+u8 sub_813A068(FieldManager* fieldManager, FieldObject* object, s32 x, s32 y, s32 z, u8 arg5,
+               u16* arg6) {
+    if (sub_813B920(fieldManager, x, y, z, object->field_27A, arg5, arg6)) {
+        return TRUE;
+    }
+
+    if (sub_813B920(fieldManager, x - IWRAM_DIV(object->field_278, 2), y - object->field_27C, z,
+                    object->field_27A, arg5, arg6)) {
+        return TRUE;
+    }
+
+    if (sub_813B920(fieldManager, x + IWRAM_DIV(object->field_278, 2), y - object->field_27C, z,
+                    object->field_27A, arg5, arg6)) {
+        return TRUE;
+    }
+
+    if (sub_813B920(fieldManager, x - IWRAM_DIV(object->field_278, 2), y, z, object->field_27A, arg5,
+                    arg6)) {
+        return TRUE;
+    }
+
+    return sub_813B920(fieldManager, x + IWRAM_DIV(object->field_278, 2), y, z, object->field_27A, arg5,
+                       arg6);
+}
+
+//! Possible fake match. Check if this is a fake match later.
+inline u16 FieldObject::sub_813A1C2() {
+    return field_272;
+}
+
+inline u16 FieldObject::sub_813A23A() {
+    return field_274;
+}
+
+u8 sub_813A1A4(FieldObject* object, FieldObject* other) {
+    u8 result = FALSE;
+    u16 radius = IWRAM_DIV(object->sub_813A1C2(), 2);
+    u16 otherRadius = IWRAM_DIV(other->sub_813A1C2(), 2);
+    bool overlapsX =
+        object->x + radius >= other->x - otherRadius && object->x - radius <= other->x + otherRadius;
+
+    if (overlapsX) {
+        bool overlapsY =
+            object->y >= other->y - other->field_276 && object->y - object->field_276 <= other->y;
+
+        if (overlapsY) {
+            s32 bottom = object->z + object->height;
+            s32 otherBottom = other->z + other->height;
+            u16 height = object->sub_813A23A();
+            u16 otherHeight = other->sub_813A23A();
+            bool overlapsZ = bottom + height >= otherBottom && bottom <= otherBottom + otherHeight;
+
+            if (overlapsZ) {
+                result = TRUE;
+            }
+        }
+    }
+
+    return result;
+}
+
+void sub_813A284(FieldObject* object, s32 x, s32 y, s32 speed, bool relative) {
+    FieldObjectEvent* script = &object->script;
+
+    if (relative) {
+        x += object->x;
+        y += object->y;
+    }
+
+    object->field_2BC = object->x;
+    object->field_2C0 = object->y;
+    object->field_2CC = x;
+    object->field_2D0 = y;
+
+    x -= object->x;
+    y -= object->y;
+    x = IWRAM_DIV(x, 16);
+    y = IWRAM_DIV(y, 16);
+    script->field_168 = ((int (*)(int))dword_3001038)(x * x + y * y) << 4;
+    script->field_174 = IWRAM_DIV(script->field_168, speed);
+    object->field_2DE = script->field_174;
+
+    if (object->field_2DE) {
+        object->velocityX = IWRAM_DIV(x << 4, object->field_2DE);
+        object->velocityY = IWRAM_DIV(y << 4, object->field_2DE);
+    } else {
+        object->velocityX = object->velocityY = 0;
+    }
+}
+
+void sub_813A394(FieldObject* object, s32 z, s32 speed, bool relative) {
+    FieldObjectEvent* script = &object->script;
+
+    if (relative) {
+        z += object->z + object->height;
+    }
+
+    object->field_2C4 = object->z + object->height;
+    object->field_2D4 = z;
+
+    z -= object->field_2C4;
+    z = IWRAM_DIV(z, 16);
+    script->field_168 = ((int (*)(int))dword_3001038)(z * z) << 4;
+    script->field_174 = IWRAM_DIV(script->field_168, speed);
+    object->field_2DE = script->field_174;
+
+    if (object->field_2DE) {
+        object->field_2DC = IWRAM_DIV(z << 4, object->field_2DE);
+    } else {
+        object->field_2DC = 0;
+    }
 }

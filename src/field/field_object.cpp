@@ -257,11 +257,6 @@ void FieldObject::sub_8040790() {
     sprite_change(sprite, 0, field_218, field_214_17 != 0, -1, -1, -1, field_21E);
 }
 
-// https://decomp.me/scratch/TODO
-// Only the registers of the sprite / size values in the field_48 block differ.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8040804__11FieldObjectbii.s\"");
-#else
 void FieldObject::sub_8040804(bool mode, int animation, int flag) {
     struct SpriteInfo* entry;
     u8 value;
@@ -277,12 +272,13 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
     if (animation == -1) {
         animation = value & 0x7F;
     }
+
     if (flag == -1) {
         flag = value >> 7;
     }
     sprite_set_animation(sprite, animation, mode == 1 ? -1 : 0);
     if (mode == 1 && sprite->field_48 != 0) {
-        int size = getDecompressedSize(sprite->field_48->src) >> 5;
+        int size = getDecompressedSize(sprite->field_48->src) / 32;
 
         if (size > sprite->field_28_0) {
             sprite->field_28_0 = size;
@@ -295,6 +291,7 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
     sprite->speed = field_239;
     if (spriteActive) {
         int endAction = sprite->animationEndAction;
+
         sprite_restore(sprite);
         sprite->animationEndAction = endAction;
 
@@ -304,7 +301,6 @@ void FieldObject::sub_8040804(bool mode, int animation, int flag) {
     }
     sub_80415A0();
 }
-#endif
 
 //! Possible fake match: the `& 1` on the savedPaused copy only places the constant 1 (used for
 //! spriteStateSaved) where the original has it.

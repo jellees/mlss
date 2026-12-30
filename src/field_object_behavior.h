@@ -122,6 +122,12 @@ void sub_8139CAC(s16* values, FieldObject* object, u16 flags, u16 offset);
 void sub_8139D44(s16* values, FieldObject* object, u16 flags, u16 offset);
 s8 sub_8139E88(FieldManager* fieldManager, FieldObject* object, int margin);
 s8 sub_8139F08(FieldManager* fieldManager, FieldObject* object, int margin);
+u8 sub_8139FB0(FieldManager* fieldManager, FieldObject* object, u16 flags, u16 offset, u16 mode);
+u8 sub_813A068(FieldManager* fieldManager, FieldObject* object, s32 x, s32 y, s32 z, u8 arg5,
+               u16* arg6);
+u8 sub_813A1A4(FieldObject* object, FieldObject* other);
+void sub_813A284(FieldObject* object, s32 x, s32 y, s32 speed, bool relative);
+void sub_813A394(FieldObject* object, s32 z, s32 speed, bool relative);
 u8 sub_813A5C8(FieldObject* object, u16 distance, s16 arg2);
 u8 sub_813B564(FieldObject* object);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
@@ -129,6 +135,7 @@ void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
 void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813B380(FieldManager* fieldManager, FieldObject* object);
+u8 sub_813B920(FieldManager* fieldManager, s32 x, s32 y, s32 z, s32 height, u8 arg5, u16* arg6);
 }
 
 #endif
