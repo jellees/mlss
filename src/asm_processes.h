@@ -39,6 +39,16 @@ class PANM : public Process {
     virtual void update();
 };
 
+// "EDMP": map shown behind the ending (constructor 0x0805CCE0).
+class EndingMap : public Process {
+  public:
+    s16 field_1C; // 0: ready for the next map
+    u8 pad_1E[0xA3E];
+
+    EndingMap(u8 priority, char* label, u16 mapId, u16 arg4, u16 arg5, Process* panm) asm("sub_805CCE0");
+    virtual void update();
+};
+
 // "WIPE": screen wipe process, implemented in asm (constructor 0x08079D1C). release is called with
 // shape when the wipe ends.
 class WIPE : public Process {
