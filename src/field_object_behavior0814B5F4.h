@@ -76,7 +76,7 @@ HANDLER(sub_814A184);
 HANDLER(sub_814A428);
 void sub_814B4C8(FieldManager* fieldManager, FieldObject* object, u8 arg);
 
-// asm/field_object_behavior0814DCC4.s
+// field_object_behavior0814DCC4.cpp
 u8 sub_814DCC4(FieldObject* object);
 HANDLER(sub_814DCFC);
 HANDLER(sub_814DD14);
