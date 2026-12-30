@@ -278,7 +278,9 @@ struct struc_3000FD8_2D8 {
     s8 field_3;
     u8 field_4;
     u8 field_5_0 : 2; // Set by YBAI::sub_80F83A0
-    u8 field_5_2 : 6;
+    u8 field_5_2 : 2;
+    u8 field_5_4 : 1;
+    u8 field_5_5 : 3;
     u16 field_6;
     u16 field_8;
     u16 field_A;

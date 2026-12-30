@@ -81,6 +81,7 @@ SECTIONS
         src/event/battle_ai_4.o(.text);
         src/event/menu_event_script.o(.text);
         src/field/field_object_data.o(.text);
+        src/event/battle_process.o(.text);
         asm/text080FB128.o(.text);
         src/event/battle_status.o(.text);
         src/event/battle_menu.o(.text);

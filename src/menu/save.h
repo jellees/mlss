@@ -31,7 +31,8 @@ struct SaveSlotData {
     u32 field_0_30 : 2;
     struct SaveSlotPlayer field_4[2];
     struct struc_3000FF4 field_1C; // Copy of *dword_3000FF4
-    u8 pad1D8[0x514];
+    u8 savedFlags[0x36C]; // Copy of CommonEvent::savedFlags
+    u8 variables[0x1A8];  // Copy of CommonEvent::halfwordVariables and savedByteVariables
     u32 field_6EC;
 };
 
