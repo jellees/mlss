@@ -2355,7 +2355,7 @@ _080FC35A:
 	cmp r0, #0x00
 	beq _080FC370
 	movs r1, #0x03
-	bl sub_80F2130
+	bl _._4YBAI
 _080FC370:
 	ldr r0, [r4, #0x00]
 	movs r1, #0x93
