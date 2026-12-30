@@ -1,9 +1,6 @@
 #ifndef FIELD_OBJECT_BEHAVIOR_H
 #define FIELD_OBJECT_BEHAVIOR_H
 
-// Behaviors of field objects (FieldObjectEvent::behavior, installed by script commands 133/134 from
-// off_83C9FC0) and their helpers.
-
 class FieldObject;
 class FieldMonster;
 struct FieldManager;

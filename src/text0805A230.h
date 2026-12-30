@@ -3,14 +3,12 @@
 
 #include "process.h"
 
-// File at 0x0805A230 (name unknown), mostly still in asm/text0805A230.s.
 #pragma interface
 
-// Process with vtable 0x08CDC2A8 (name unknown); created by sub_8082D74.
 class struc_8CDC2A8 : public Process {
   public:
     s16 field_1C;
-    u16 field_1E; // Index into stru_83AFC5C
+    u16 field_1E;
     u16 field_20;
     u16 field_22;
     u16 field_24;
@@ -25,10 +23,10 @@ class struc_8CDC2A8 : public Process {
     s16 field_32;
     s16 field_34;
     s16 field_36;
-    u8* bbmw; // "BBMW"
-    u8* bbmd; // "BBMD"
-    u8* bbcm; // "BBCM"
-    u8* bbcl; // "BBCL"
+    u8* bbmw;
+    u8* bbmd;
+    u8* bbcm;
+    u8* bbcl;
     u8 pad48[0x720];
     void* field_768;
 

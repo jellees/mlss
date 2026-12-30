@@ -8,23 +8,20 @@
 
 #define SPRITE_DRAW_ROUTINES_COUNT 6
 
-// The sprite heap's block types
 enum SpriteHeapBlockType {
     SPRITE_HEAP_FREE,
     SPRITE_HEAP_SPRITE,
-    SPRITE_HEAP_TILES,    // Tile buffer (sub_80213A0)
-    SPRITE_HEAP_TILE_MAP, // Tile map (sub_80214A4)
+    SPRITE_HEAP_TILES,
+    SPRITE_HEAP_TILE_MAP,
 };
 
-// Sprite heap block header. The heap grows down from gSpriteHeap; a block's data is the size - 16 bytes
-// just below its header (right after the next block's header).
 struct SpriteHeapBlock {
-    struct SpriteHeapBlock* previous; // The block above
-    struct SpriteHeapBlock* next;     // The block below
-    int size;                         // Including the header
-    u8 type;                          // SpriteHeapBlockType
+    struct SpriteHeapBlock* previous;
+    struct SpriteHeapBlock* next;
+    int size;
+    u8 type;
     u8 bank;
-    u16 index; // In the bank
+    u16 index;
 };
 
 OamNodesSortRoutine gOamNodesSort;
@@ -132,7 +129,6 @@ u8* dSpritePaletteCounts[11] = {
     dBank10SpritePaletteCounts,
 };
 
-// Copies the ARM routines and the sprite routines selected by flags (bit i = routine i) to IWRAM.
 static void sprite_routines_copy(u8 flags) {
     int i;
 
@@ -268,8 +264,6 @@ enum {
     TILE_INFO_OFFSET,
 };
 
-// Fills tileMap (Sprite::field_44): byte 0 = 1 (built), then stride bytes per frame with the tile index
-// of each of its records remapped to the packed tile order.
 void sub_801E3EC(u8* tileMap, u8* file) {
     u8* base = file - (file[0] | (file[1] << 8));
     int stride = (file[6] & 0x7F) + 1;
@@ -641,7 +635,6 @@ struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg
     return arg1;
 }
 
-// Sprite routine 0 (dSpriteDrawRoutines[0]): adds one OAM entry per object of the frame.
 static struct OamNode* sub_801EEBC(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     u16 palettes[16];
@@ -818,7 +811,6 @@ static struct OamNode* sub_801EEBC(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Sprite routine 1 (dSpriteDrawRoutines[1]): like routine 0, with 5-byte frame objects.
 static struct OamNode* sub_801F370(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     u16 palettes[16];
@@ -985,7 +977,6 @@ static struct OamNode* sub_801F370(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Sprite routine 2 (dSpriteDrawRoutines[2]): 4-byte frame objects without their own affine mode.
 static struct OamNode* sub_801F7D0(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     u16 palettes[16];
@@ -1124,7 +1115,6 @@ static struct OamNode* sub_801F7D0(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Sprite routine 3 (dSpriteDrawRoutines[3]): like routine 2, with one palette for the whole sprite.
 static struct OamNode* sub_801FBAC(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     int palette = 0;
@@ -1264,7 +1254,6 @@ static struct OamNode* sub_801FBAC(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Sprite routine 4 (dSpriteDrawRoutines[4]): 3-byte frame objects, one palette for the whole sprite.
 static struct OamNode* sub_801FFA8(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     int palette = 0;
@@ -1406,8 +1395,6 @@ static struct OamNode* sub_801FFA8(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Sprite routine 5 (dSpriteDrawRoutines[5]): like routine 4, with an 8-bit tile and no flip bit per
-// object.
 static struct OamNode* sub_802039C(struct OamNode* oam, struct Sprite* sprite, u8** cursor, int count,
                                    u8* tiles, s8* matrices, int matrix, u8* depth) {
     int palette = 0;
@@ -1548,8 +1535,6 @@ static struct OamNode* sub_802039C(struct OamNode* oam, struct Sprite* sprite, u
     return oam;
 }
 
-// Thumb version of arm_80008B8 (gOamNodesCopy): copies attributes 0-2 of the used nodes after head to
-// dest.
 u16* oam_nodes_copy(struct OamNode* head, u16* dest) {
     while ((head = head->next) != 0) {
         if (!head->unused) {
@@ -1564,7 +1549,6 @@ u16* oam_nodes_copy(struct OamNode* head, u16* dest) {
     return dest;
 }
 
-// Thumb version of arm_8000850 (gOamNodesSort): insertion sort of the list by field_8, up to end.
 void oam_nodes_sort(struct OamNode* head, struct OamNode* end) {
     struct OamNode* node = head->next;
 
@@ -1593,7 +1577,6 @@ void oam_nodes_sort(struct OamNode* head, struct OamNode* end) {
     } while (node != end);
 }
 
-// Thumb version of arm_80008F0 (gOamNodesReset): resets a pool of count nodes, all but the head unused.
 void oam_nodes_reset(struct OamNode* head, int count) {
     count--;
     head->sortKey = 0;
@@ -1605,7 +1588,6 @@ void oam_nodes_reset(struct OamNode* head, int count) {
     }
 }
 
-// Links a pool of count nodes into a list; all nodes start unused with the highest sort key.
 void oam_nodes_init(struct OamNode* node, int count) {
     struct OamNode* previous = 0;
 
@@ -1625,7 +1607,6 @@ void oam_nodes_init(struct OamNode* node, int count) {
     node[-1].next = 0;
 }
 
-// Queues the upload of the sprite's tiles (field_50 to field_4C) as a background job.
 void sub_80208E0(struct Sprite* sprite) {
     struct DecompressJob* job = sprite->field_48;
 
@@ -1635,7 +1616,6 @@ void sub_80208E0(struct Sprite* sprite) {
     job->onFinished = NULL;
 }
 
-// Frees the IWRAM routines copied by sprite_routines_copy.
 static void sprite_routines_free(void) {
     int i;
 
@@ -1656,8 +1636,6 @@ static void sprite_routines_free(void) {
     byte_3000D70 = 0;
 }
 
-// Sets up the sprite system: clears gSpriteContext, copies the sprite routines selected by flags to
-// IWRAM and allocates the pool of OAM sort nodes.
 void sprite_context_init(u16 arg0, u8 arg1, u8 arg2, u8 flags) {
     struct SpriteContext* context = &gSpriteContext;
     struct SpriteHeapBlock* heap = &gSpriteHeap;
@@ -1689,8 +1667,6 @@ void sprite_context_init(u16 arg0, u8 arg1, u8 arg2, u8 flags) {
     oam_nodes_init(context->oamNodes, OAM_NODE_COUNT);
 }
 
-// Builds the OAM list for the frame: gives every shown sprite its affine matrices and VRAM tiles
-// (shared with an earlier sprite that looks the same) and draws it.
 void sprites_draw(void) {
     struct SpriteContext* context = &gSpriteContext;
     struct Sprite* sprite = context->field_30;
@@ -1788,7 +1764,6 @@ void sprites_draw(void) {
     context->field_38 = oam;
 }
 
-// Shows a hidden sprite again and reloads its palettes.
 void sprite_show(struct Sprite* sprite) {
     if (sprite->hidden) {
         sprite->hidden = false;
@@ -1805,7 +1780,6 @@ void sprite_show(struct Sprite* sprite) {
     }
 }
 
-// Hides a sprite: frees its palette slots and removes it from the sprite list.
 void sprite_remove(struct Sprite* sprite) {
     struct SpriteContext* context;
 
@@ -1840,8 +1814,6 @@ void sprite_remove(struct Sprite* sprite) {
     }
 }
 
-// Creates a sprite and adds it to the end of the sprite list. id -1 makes an empty sprite; ids and
-// palettes with bits 12-15 set select the bank (bits 12-15 minus 1) themselves.
 struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, int vramTileCount,
                              int bufferSize, int palette) {
     struct Sprite* sprite;
@@ -1980,7 +1952,6 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, in
     return sprite;
 }
 
-// Gives an existing sprite new graphics (see sprite_create for the parameters).
 void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap, int tileCount,
                    int vramTileCount, int bufferSize, int palette) {
     struct SpriteInfo* info;
@@ -2091,7 +2062,6 @@ void sprite_change(struct Sprite* sprite, int bank, int id, int useTileMap, int 
                 flag, 1);
 }
 
-// Destroys a sprite: hides it, removes it from the sprite list and frees it.
 void sprite_destroy(struct Sprite* sprite) {
     struct SpriteContext* context;
 
@@ -2126,8 +2096,6 @@ void sprite_destroy(struct Sprite* sprite) {
     context->field_1--;
 }
 
-// Loads a sprite's tiles into a shared buffer (or finds the buffer loaded before) with a background
-// job. Returns 0 for sprites without such tiles, and for an existing buffer unless arg3 is set.
 struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
     struct SpriteInfo* info;
     int animationIndex;
@@ -2174,8 +2142,6 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
     return 0;
 }
 
-// Returns a sprite's tile map: the one in its animation file, or one built by sub_801E3EC in a shared
-// buffer (0 for an existing buffer unless arg3 is set).
 void* sub_80214A4(int bank, int id, int size, u8 arg3) {
     struct SpriteInfo* info;
     int animationIndex;
@@ -2220,9 +2186,6 @@ void* sub_80214A4(int bank, int id, int size, u8 arg3) {
 #ifndef NONMATCHING
 asm_unified(".include \"asm/nonmatching/sub_8021574__FiiiiiPvi.s\"");
 #else
-// Finds or loads a palette in the 16 OBJ palette slots (gSpriteContext.field_C, from field_4 on).
-// Returns 2 if it is already loaded, 1 if the requested slot is taken or the slots run out, else 0;
-// *mask gets the slots.
 int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask, int slot) {
     struct SpriteContext* context = &gSpriteContext;
     u16 free = 0;
@@ -2300,7 +2263,6 @@ int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask,
 }
 #endif
 
-// Frees every palette slot that holds the same palette as slot index; returns the freed slots.
 u16 sub_802191C(int index) {
     struct SpriteContext* context = &gSpriteContext;
     u16* slots = context->field_C;
@@ -2328,8 +2290,6 @@ u16 sub_802191C(int index) {
     return result;
 }
 
-// Finds another sprite that shares something with sprite: 0 tiles, 1 animation, 2 palette (shown
-// sprites only), 3 VRAM tiles, 4 tiles without a tile buffer.
 struct Sprite* sub_8021A18(struct Sprite* sprite, int type) {
     struct Sprite* other = gSpriteContext.field_30;
 
@@ -2371,7 +2331,6 @@ struct Sprite* sub_8021A18(struct Sprite* sprite, int type) {
     return 0;
 }
 
-// An inlined copy of sprite_heap_search (calling it doesn't match sub_8021AC8).
 static inline void* sprite_heap_search_inline(int type, u8 bank, u16 index) {
     struct SpriteHeapBlock* block = gSpriteContext.field_2C;
 
@@ -2384,8 +2343,6 @@ static inline void* sprite_heap_search_inline(int type, u8 bank, u16 index) {
     return 0;
 }
 
-// Sets up a sprite's tiles (a shared or new tile buffer to decompress into, unless uncompressed),
-// tile map (shared or new for animations without one) and VRAM tiles (shared or newly reserved).
 void sub_8021AC8(struct Sprite* sprite, u8* tiles, u8* animation, void* palette, int tileSize,
                  int bufferSize, int uncompressed, int arg7) {
     if (!uncompressed) {
@@ -2448,8 +2405,6 @@ void sub_8021AC8(struct Sprite* sprite, u8* tiles, u8* animation, void* palette,
     sprite->field_58 = 0;
 }
 
-// Frees a sprite's heap tile buffer and tile map unless another sprite shares them (the sharer takes
-// them over), and gives back its VRAM tiles if they are the last ones allocated.
 void sub_8021C24(struct Sprite* sprite) {
     struct Sprite* other;
 
@@ -2534,7 +2489,6 @@ void* sprite_heap_alloc(int type, int size, u8 bank, u16 index) {
     return 0;
 }
 
-// Frees a sprite heap block and merges it with free neighbours.
 void sprite_heap_free(void* p) {
     if (p != 0) {
         struct SpriteHeapBlock* block = ((struct SpriteHeapBlock*)((u8*)p - 16))->previous;
@@ -2559,7 +2513,6 @@ void sprite_heap_free(void* p) {
     }
 }
 
-// Finds the data of the sprite heap block with this type, bank and index.
 void* sprite_heap_search(int type, u8 bank, u16 index) {
     struct SpriteHeapBlock* block = gSpriteContext.field_2C;
 
@@ -2572,7 +2525,6 @@ void* sprite_heap_search(int type, u8 bank, u16 index) {
     return 0;
 }
 
-// Frees every palette slot that holds this palette; returns the freed slots. Unreferenced.
 u16 sub_8021DD8(int bank, int palette) {
     struct SpriteContext* context = &gSpriteContext;
     u16* slots = context->field_C;
@@ -2594,7 +2546,6 @@ u16 sub_8021DD8(int bank, int palette) {
     return freed;
 }
 
-// Returns the dSpriteInfo entry of a sprite (bits 12-15 of id, if set, select the bank).
 struct SpriteInfo* sprite_get_info(int bank, int id) {
     if (id & 0xF000) {
         bank = (id >> 12) - 1;
@@ -2603,7 +2554,6 @@ struct SpriteInfo* sprite_get_info(int bank, int id) {
     return &dSpriteInfo[bank][id];
 }
 
-// Shows a hidden sprite, adding it back to the end of the sprite list if it isn't in it.
 void sprite_restore(struct Sprite* sprite) {
     if (sprite->hidden) {
         if (sprite->previous == sprite->next) {
@@ -2627,7 +2577,6 @@ void sprite_restore(struct Sprite* sprite) {
     }
 }
 
-// Hides a sprite and frees its palette slots, but keeps it in the sprite list.
 void sprite_hide(struct Sprite* sprite) {
     if (!sprite->hidden) {
         sprite->hidden = true;
@@ -2667,7 +2616,6 @@ void sprites_update(void) {
     }
 }
 
-// Shuts the sprite system down.
 void sprite_context_release(void) {
     delete[] gSpriteContext.oamNodes;
     sprite_routines_free();

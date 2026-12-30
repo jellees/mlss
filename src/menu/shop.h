@@ -8,7 +8,6 @@ class Tmev;
 
 #pragma interface
 
-// Renderer process of the shop ("SHDR").
 class ShopRenderer : public Process {
   public:
     ShopRenderer(u8 priority, char* label) : Process(priority, label) {
@@ -16,32 +15,31 @@ class ShopRenderer : public Process {
     virtual void update();
 };
 
-/**
- * The shop menu ("SHOP").
- */
 class Shop : public Process {
   public:
-    Process* shdr; // Renderer
+    Process* shdr;
     PANM* fade;
     Tmev* tmev;
-    void* field_28; // "BSPL", made by sub_801B75C
+    void* field_28;
     struct Sprite* field_2C;
     struct Sprite* field_30;
     struct struc_80E94AC* field_34;
-    u16* field_38; // "SMSB"
+    u16* field_38;
     struct KeyInput* input;
-    u8* field_40;  // "SLSI" or "SLIB"
-    u8* field_44;  // "SLBB"
-    u8* field_48;  // "SLWB"
-    u16* field_4C; // "SLBC"
-    u16* field_50; // "SLWC"
-    u16* field_54; // "SLSP"
-    u16* field_58; // "SLSC" or "SLIC"
-    u8 pad5C[0xC];
+    u8* field_40;
+    u8* field_44;
+    u8* field_48;
+    u16* field_4C;
+    u16* field_50;
+    u16* field_54;
+    u16* field_58;
+    u8* field_5C;
+    u8* field_60;
+    u8* field_64;
     int field_68;
     int field_6C;
-    s16 field_70[6]; // Three points (x, y) for sub_801B748
-    u16 field_7C[9]; // Tilemaps (offsets in VRAM)
+    s16 field_70[6];
+    u16 field_7C[9];
     u16 enabledKeys;
     u8 repeatDelay;
     u8 repeatInterval;
@@ -65,8 +63,8 @@ class Shop : public Process {
     u8 field_BA;
     u8 field_BB;
     u8 field_BC;
-    u8 field_BD; // arg3 of the constructor
-    u8 field_BE; // arg4 of the constructor
+    u8 field_BD;
+    u8 field_BE;
     u8 field_BF;
     u8 field_C0;
     u8 field_C1;

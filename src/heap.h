@@ -1,7 +1,6 @@
 #ifndef HEAP_H
 #define HEAP_H
 
-// Header of a heap block; the block's data follows it.
 struct HeapBlock {
     HeapBlock* previous;
     HeapBlock* next;

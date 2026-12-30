@@ -5,13 +5,8 @@
 
 class S_MP;
 
-// "SIGN": the map shown when the player reads a sign on the field (created by
-// FieldManager::startViewingSign). The screen fades to black, then into the map, which can be scrolled;
-// B fades back out.
 #pragma interface
 
-// "SBDR": the renderer of the sign (parentProcess is the Sign). Its update is the same as
-// CompanyIntroRenderer::update and the other renderers'.
 class SignRenderer : public Process {
   public:
     SignRenderer(u8 priority, char* label) : Process(priority, label) {
@@ -21,7 +16,6 @@ class SignRenderer : public Process {
     virtual void update();
 };
 
-// Entries of dSignMaps, terminated by room 0xFFFF.
 // Ok this is trippy so I should explain it here:
 // This struct is basically a conversion from the roomId you're in, to the roomId that has the map
 // graphics. So a map is basically just a normal room that only has graphics, the map that you can view.
@@ -38,19 +32,15 @@ class Sign : public Process {
     s16 scrollY;
     u16 width;
     u16 height;
-    u16 mapRoomId; // Room whose map is shown: 0x200 unless roomId is in dSignMaps
-    // Position of the sign ("you are here") on the map; the map opens centered on it.
-    // (120, 80) unless the room is in dSignMaps
+    u16 mapRoomId;
     u16 mapPositionX;
     u16 mapPositionY;
     u16 roomId;
-    // Scroll arrows: up (shown unless scrollY is 0), right (unless scrollX is width - 240), down
-    // (unless scrollY is height - 160) and left (unless scrollX is 0)
     struct Sprite* arrows[4];
-    struct Sprite* youAreHere; // Miniature sign board at mapPosition - scroll
-    SignRenderer* renderer;    // "SBDR"
-    S_MP* map;                 // "S_MP"
-    Process* panm;             // "PANM", made by init_ybpa_process_8114B4C
+    struct Sprite* youAreHere;
+    SignRenderer* renderer;
+    S_MP* map;
+    Process* panm;
 
     Sign(u8 priority, char* label, u16 roomId);
     ~Sign();

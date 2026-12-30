@@ -4,10 +4,8 @@
 #include "process.h"
 #include "asm_processes.h"
 
-// Map file at 0x080575C8-0x0805A22F (name unknown).
 #pragma interface
 
-// Process that owns an S_FX (vtable 0x08CDC298); nothing creates it.
 class struc_8CDC298 : public Process {
   public:
     u8 pad1C[4];
@@ -20,12 +18,10 @@ class struc_8CDC298 : public Process {
     virtual void update();
 };
 
-// "S_MP": a three-layer scrollable map (made by the sign). Layer 2 follows the scroll position;
-// layers 0 and 1 scroll at a rate relative to it (in quarters) plus an offset, unless locked.
 class S_MP : public Process {
   public:
     s16 field_1C;
-    u16 roomId; // Bit 15 is a flag; sub_8059EC8 loads the room header of roomId & 0x7FFF
+    u16 roomId;
     u16 field_20;
     s16 scrollX;
     s16 scrollY;
@@ -45,24 +41,24 @@ class S_MP : public Process {
     s16 field_6C[3];
     s16 offsetX[3];
     s16 offsetY[3];
-    s16 rateX[3]; // In quarters (4 = same speed as layer 2)
+    s16 rateX[3];
     s16 rateY[3];
-    u8 layerFlags[3]; // 0x80: locked to the scroll position
+    u8 layerFlags[3];
     u8 field_8D[3];
     u8 field_90[3];
-    u8* mapw; // "MAPW"
-    u8* mpdw; // "MPDW"
-    u8* mids; // "MIDS"
-    u8* midt; // "MIDT"
-    u8* cmpw; // "CMPW"
-    u8* mpcl; // "MPCL"
+    u8* mapw;
+    u8* mpdw;
+    u8* mids;
+    u8* midt;
+    u8* cmpw;
+    u8* mpcl;
     u8 padAC[0x4CC];
     u8 field_578;
-    u8 field_579; // Set when MAPW must be copied to VRAM
+    u8 field_579;
     u8 pad57A[2];
-    Process* panm; // 0x57C
+    Process* panm;
     u8 pad580[0x4];
-    u8 field_584; // Set while sub_805C6B8 has something to clean up
+    u8 field_584;
     u8 pad585[0x14];
     u8 field_599;
     u8 pad59A[2];
@@ -113,7 +109,6 @@ class S_MP : public Process {
     void sub_805C7B4(u8 arg0);
 };
 
-// "TMAP": map of the suitcase menu, laid out like S_MP up to the layer positions.
 class Tmap : public Process {
   public:
     s16 field_1C;
@@ -134,11 +129,11 @@ class Tmap : public Process {
     s16 field_5A[3];
     s16 field_60[3];
     u8 pad66[2];
-    u8* mmmw; // "MMMW"
-    u8* mmpd; // "MMPD", only while sub_8059DDC runs
-    u8* mmcp; // "MMCP"
-    u8* mmcl; // "MMCL", only while sub_8059DDC runs
-    u8* mmpl; // "MMPL"
+    u8* mmmw;
+    u8* mmpd;
+    u8* mmcp;
+    u8* mmcl;
+    u8* mmpl;
     u16 field_7C;
 
     Tmap(u8 priority, char* label, u16 roomId, u16 arg4);
@@ -154,7 +149,7 @@ class Tmap : public Process {
     u8 sub_8059EB0(u16 roomId);
 };
 
-struct Warp* sub_8059EF0(u16 roomId); // The room's warp list
+struct Warp* sub_8059EF0(u16 roomId);
 u16 sub_8059F00();
 
 #endif
