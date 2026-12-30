@@ -69827,7 +69827,7 @@ _08080608:
 	cmp r0, #0x00
 	beq _0808061A
 	movs r1, #0x03
-	bl sub_80F2130
+	bl _._4YBAI
 _0808061A:
 	ldr r4, [r7, #0x00]
 	adds r4, r4, r6
