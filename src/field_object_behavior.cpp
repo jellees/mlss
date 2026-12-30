@@ -1968,3 +1968,197 @@ void sub_813A394(FieldObject* object, s32 z, s32 speed, bool relative) {
         object->field_2DC = 0;
     }
 }
+
+void sub_813A44C(FieldObject* object, s32 x, s32 y, s32 z, s32 speed, bool relative) {
+    FieldObjectEvent* script = &object->script;
+
+    if (relative) {
+        x += object->x;
+        y += object->y;
+        z += object->z + object->height;
+    }
+
+    object->field_2BC = object->x;
+    object->field_2C0 = object->y;
+    object->field_2C4 = object->z + object->height;
+    object->field_2CC = x;
+    object->field_2D0 = y;
+    object->field_2D4 = z;
+
+    x -= object->x;
+    y -= object->y;
+    z -= object->z + object->height;
+    x = IWRAM_DIV(x, 16);
+    y = IWRAM_DIV(y, 16);
+    z = IWRAM_DIV(z, 16);
+    script->field_168 = ((int (*)(int))dword_3001038)(x * x + y * y + z * z) << 4;
+    script->field_174 = IWRAM_DIV(script->field_168, speed);
+    object->field_2DE = script->field_174;
+
+    if (object->field_2DE) {
+        object->velocityX = IWRAM_DIV(x << 4, object->field_2DE);
+        object->velocityY = IWRAM_DIV(y << 4, object->field_2DE);
+        object->field_2DC = IWRAM_DIV(z << 4, object->field_2DE);
+    } else {
+        object->velocityX = object->velocityY = object->field_2DC = 0;
+    }
+}
+
+s8 sub_813A5C8(FieldObject* object, u16 distance, s32 speed) {
+    s8 directions[4];
+    s16* bounds = (s16*)object->script.field_158[1];
+    s32 x = object->x;
+    s32 y = object->y;
+    s32 length = distance << 8;
+    s8 count = 0;
+
+    s32 left = x - length;
+    if (left > *bounds++ * 0x1000) {
+        directions[count++] = 0;
+    }
+
+    s32 top = y - length;
+    if (top > *bounds++ * 0x1000) {
+        directions[count++] = 1;
+    }
+
+    s32 right = x + length;
+    if (right < *bounds++ * 0x1000) {
+        directions[count++] = 2;
+    }
+
+    s32 bottom = y + length;
+    if (bottom < *bounds * 0x1000) {
+        directions[count++] = 3;
+    }
+
+    if (count == 0) {
+        return -1;
+    }
+
+    count = directions[sub_81368C4(count)];
+    //! Possible fake match: without this copy, speed and right swap their register and stack slot
+    s8 direction = count;
+    object->field_2BC = object->x;
+    object->field_2C0 = object->y;
+
+    switch (direction) {
+        case 0:
+            object->field_2CC = left;
+            object->field_2D0 = 0;
+            object->velocityX = object->field_2CC - object->field_2BC;
+            object->velocityX /= IWRAM_DIV(length, speed);
+            object->velocityY = 0;
+            break;
+
+        case 1:
+            object->field_2CC = 0;
+            object->field_2D0 = top;
+            object->velocityX = 0;
+            object->velocityY = object->field_2D0 - object->field_2C0;
+            object->velocityY /= IWRAM_DIV(length, speed);
+            break;
+
+        case 2:
+            object->field_2CC = right;
+            object->field_2D0 = 0;
+            object->velocityX = object->field_2CC - object->field_2BC;
+            object->velocityX /= IWRAM_DIV(length, speed);
+            object->velocityY = 0;
+            break;
+
+        case 3:
+            object->field_2CC = 0;
+            object->field_2D0 = bottom;
+            object->velocityX = 0;
+            object->velocityY = object->field_2D0 - object->field_2C0;
+            object->velocityY /= IWRAM_DIV(length, speed);
+            break;
+    }
+
+    if (object->velocityX | object->velocityY) {
+        object->angle = (sub_80E9594(object->velocityX, object->velocityY) + 0x10u) >> 8;
+    } else {
+        object->angle = 0xFF;
+    }
+
+    object->field_2DE = IWRAM_DIV(length, speed);
+    return count;
+}
+
+s8 sub_813A818(FieldObject* object, u16 distance, s32 speed) {
+    s8 directions[4];
+    s16* bounds = (s16*)object->script.field_158[1];
+    s32 x = object->x;
+    s32 y = object->y;
+    s32 length = distance << 8;
+    s32 minX = *bounds++ * 0x1000;
+    s32 minY = *bounds++ * 0x1000;
+    s32 maxX = *bounds++ * 0x1000;
+    s32 maxY = *bounds * 0x1000;
+    s8 count = 0;
+
+    if (x - length > minX) {
+        if (y - length > minY) {
+            directions[count++] = 0;
+        }
+
+        if (y + length < maxY) {
+            directions[count++] = 1;
+        }
+    }
+
+    if (x + length < maxX) {
+        if (y - length > minY) {
+            directions[count++] = 2;
+        }
+
+        if (y + length < maxY) {
+            directions[count++] = 3;
+        }
+    }
+
+    if (count == 0) {
+        return -1;
+    }
+
+    count = directions[sub_81368C4(count)];
+    object->field_2BC = object->x;
+    object->field_2C0 = object->y;
+
+    switch (count) {
+        case 0:
+            object->field_2CC = x - length;
+            object->field_2D0 = y - length;
+            break;
+
+        case 1:
+            object->field_2CC = x - length;
+            object->field_2D0 = y + length;
+            break;
+
+        case 2:
+            object->field_2CC = x + length;
+            object->field_2D0 = y - length;
+            break;
+
+        case 3:
+            object->field_2CC = x + length;
+            object->field_2D0 = y + length;
+            break;
+    }
+
+    object->velocityX = object->field_2CC - object->x;
+    object->velocityX /= IWRAM_DIV(length, speed);
+    object->velocityY = object->field_2D0 - object->y;
+    object->velocityY /= IWRAM_DIV(length, speed);
+
+    if (object->velocityX | object->velocityY) {
+        object->angle = (sub_80E9594(object->velocityX, object->velocityY) + 0x10u) >> 8;
+    } else {
+        object->angle = 0xFF;
+    }
+
+    object->field_2DE = IWRAM_DIV(length, speed);
+    return count;
+}

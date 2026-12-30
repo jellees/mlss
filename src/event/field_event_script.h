@@ -9,15 +9,8 @@ class FieldManager;
 class FieldObject;
 struct FieldObjectEvent;
 
-// Event script processes of the field (0x080EB248-0x080F1EE8). Their vtables are emitted by
-// src/event/field_event_script.cpp, in reverse declaration order.
 #pragma interface
 
-// Common base of EVTS and BEVS, which derive from it virtually: their offset 0 is the pointer to
-// this subobject (at +4), and their constructors take g++'s hidden __in_chrg argument. It doesn't
-// override anything, so g++ reuses Process's vtable for it (the constructors store _vt.7Process
-// after constructing it). EventBase is an empty second base at +0x1C (sizeof 1 without
-// -fnew-abi), so the command handlers get this + 0x1C.
 class FieldEventScript : public Process, public EventBase {
   public:
     FieldEventScript(u8 priority, char* label) : Process(priority, label) {
@@ -148,7 +141,6 @@ class FieldEventScript : public Process, public EventBase {
     s8 sub_80F1CF8(FieldObjectEvent* script, s32* arguments);
     bool sub_80EB838(FieldObject* object, FieldObjectEvent* script);
     void sub_80EB524(FieldObject* object, u8 type, int arg);
-    // Inline, in the .cpp
     bool sub_80F1E44(FieldObject* object, FieldObjectEvent* script);
     void sub_80F1E1C(FieldObject* object, EventThread* script);
     void sub_80F1DF8(FieldObject* object, EventThread* script);
@@ -157,22 +149,19 @@ class FieldEventScript : public Process, public EventBase {
     bool sub_80F1D34(FieldObject* object);
 };
 
-// "BEVS". Created by FieldManager's constructor (FieldManager::bevs).
 class BEVS : virtual public FieldEventScript {
   public:
-    BEVS(u8 priority, char* label); // 0x080F048C
-    ~BEVS();                        // 0x080F0420
-    virtual void update();          // 0x080EF34C
+    BEVS(u8 priority, char* label);
+    ~BEVS();
+    virtual void update();
     void sub_80F03C8();
 };
 
-// "EVTS": runs the scripts of the field objects. Created by FieldManager's constructor
-// (FieldManager::evts).
 class EVTS : virtual public FieldEventScript {
   public:
-    EVTS(u8 priority, char* label); // 0x080EF3FC
-    ~EVTS();                        // 0x080F034C
-    virtual void update();          // 0x080EF500
+    EVTS(u8 priority, char* label);
+    ~EVTS();
+    virtual void update();
     void sub_80EF618(u16 y, u8* text, u16 width);
     void sub_80EF70C();
     void sub_80EF79C(u8* script);
@@ -189,8 +178,6 @@ class EVTS : virtual public FieldEventScript {
     void sub_80F032C();
 };
 
-// A 0x20-byte entry of MapEventInfo::field_2A0, set up by sub_80EE624: a velocity (field_14/18,
-// 24.8 per frame) from the script's offsets (field_10/12) and accumulators (field_0-C).
 struct MapEventInfoEntry {
     s32 field_0;
     s32 field_4;
@@ -200,12 +187,10 @@ struct MapEventInfoEntry {
     s16 field_12;
     s32 field_14;
     s32 field_18;
-    u8 field_1C; // Script that set it up: slot 0-3 or field object index + 4
+    u8 field_1C;
     u8 pad_1D[0x3];
 };
 
-// One of the two 0x10-byte parts of a MapEventInfoEntry320 (set by sub_80EF220 and sub_80EF27C,
-// whose script arguments are optionally scaled by 16).
 struct MapEventInfoEntry320Part {
     s16 field_0;
     s16 field_2;
@@ -217,9 +202,8 @@ struct MapEventInfoEntry320Part {
     u8 pad_D[0x3];
 };
 
-// A 0x2C-byte entry of MapEventInfo::field_320.
 struct MapEventInfoEntry320 {
-    struct FieldObject* object; // Set by sub_80EF2EC when it's called for a field object
+    struct FieldObject* object;
     s32 field_4;
     u8 field_8;
     u8 field_9;
@@ -229,24 +213,20 @@ struct MapEventInfoEntry320 {
     struct MapEventInfoEntry320Part parts[2];
 };
 
-// Event state of the map ("MEVI", 0x560 bytes): the four global script threads and field state.
-// Allocated by the EVTS constructor (0x080EF3FC).
 struct MapEventInfo {
     struct EventThread scripts[4];
     struct MapEventInfoEntry field_2A0[4];
     struct MapEventInfoEntry320 field_320[9];
-    u16* field_4AC; // "AMSW", 0x800 bytes, allocated by EVTS::sub_80EFA14
-    // Script registers 16-52 (see CommonEvent::getRegister). [30] = Luigi leads, [31] (read as u8)
-    // = battle parameter used when opcode 152's argument is 0x3F, [32] = FieldManager::field_FA_5
+    u16* field_4AC;
     u32 engineRegisters[ENGINE_REGISTER_COUNT];
-    u8 field_544[2]; // Object indices, one per entry of field_550
-    u8 field_546[2]; // Angles
+    u8 field_544[2];
+    u8 field_546[2];
     u8 field_548;
-    s8 field_549;  // Set to 0x10 by EVTS::sub_80EF79C
-    u16 field_54A; // Bit mask of the field_320 entries set up by sub_80EF2EC
-    u16 field_54C; // Set by EVTS::sub_80EF874
+    s8 field_549;
+    u16 field_54A;
+    u16 field_54C;
     u8 pad_54E[0x2];
-    u32 field_550; // Bit mask
+    u32 field_550;
     u16 field_554[2];
     u16 field_558;
     u16 field_55A_0 : 1;
@@ -255,22 +235,21 @@ struct MapEventInfo {
     u16 field_55A_3 : 3;
     u16 field_55A_6 : 2;
     u16 field_55A_8 : 1;
-    u16 field_55A_9 : 4; // Bit mask of the field_2A0 entries in use (set by sub_80EE624)
+    u16 field_55A_9 : 4;
     u16 field_55A_13 : 2;
     u8 pad_55C;
-    s8 field_55D; // field_55D-field_55E are set by sub_80EE73C
+    s8 field_55D;
     u16 field_55E_0 : 6;
     u16 field_55E_6 : 7;
     u16 field_55E_13 : 2;
     u16 field_55E_15 : 1;
 };
 
-// Script command tables, indexed by engine (0 field, 1 battle, 2 menu).
-extern u8* off_83B9704[];  // CommonEvent::hasResultVariable
-extern u8* off_83B98C4[];  // CommonEvent::argumentCount
-extern u8* off_83B9D00[];  // CommonEvent::argumentSizes
-extern u8* off_83BA13C[];  // CommonEvent::argumentSigns
-extern u16* off_83BA4A8[]; // CommonEvent::argumentPropertyIndex
-extern u16 word_83BA4B4[]; // Text window heights
+extern u8* off_83B9704[];
+extern u8* off_83B98C4[];
+extern u8* off_83B9D00[];
+extern u8* off_83BA13C[];
+extern u16* off_83BA4A8[];
+extern u16 word_83BA4B4[];
 
 #endif

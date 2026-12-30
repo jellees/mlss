@@ -658,11 +658,6 @@ void FieldObject::sub_80415A0() {
     }
 }
 
-// https://decomp.me/scratch/TODO
-// Only the registers of size2 and size3 are swapped.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_804173C__11FieldObjectiUcUcUc.s\"");
-#else
 void FieldObject::sub_804173C(int set, u8 size1, u8 size2, u8 size3) {
     u8* entry = off_83A069C[sprite->bank];
 
@@ -670,24 +665,23 @@ void FieldObject::sub_804173C(int set, u8 size1, u8 size2, u8 size3) {
         entry += sprite->id * 7;
         if (set == 0) {
             field_272 = size1 ? size1 * 256 : ((((entry[0] >> 3) << 1) & 0x3F) + 2) * 256;
-            field_274 = size2 ? size2 * 256 : ((((entry[0] << 3) | (entry[1] >> 5)) & 0x3F) + 1) * 256;
-            field_276 = size3 ? size3 * 256 : ((((entry[1] << 1) | (entry[2] >> 7)) & 0x3F) + 1) * 256;
+            field_274 = size3 ? size3 * 256 : ((((entry[0] << 3) | (entry[1] >> 5)) & 0x3F) + 1) * 256;
+            field_276 = size2 ? size2 * 256 : ((((entry[1] << 1) | (entry[2] >> 7)) & 0x3F) + 1) * 256;
         } else {
             field_278 = size1 ? size1 * 256 : ((((entry[2] >> 2) << 1) & 0x3F) + 2) * 256;
-            field_27A = size2 ? size2 * 256 : ((((entry[2] << 4) | (entry[3] >> 4)) & 0x3F) + 1) * 256;
-            field_27C = size3 ? size3 * 256 : ((((entry[3] << 2) | (entry[4] >> 6)) & 0x3F) + 1) * 256;
+            field_27A = size3 ? size3 * 256 : ((((entry[2] << 4) | (entry[3] >> 4)) & 0x3F) + 1) * 256;
+            field_27C = size2 ? size2 * 256 : ((((entry[3] << 2) | (entry[4] >> 6)) & 0x3F) + 1) * 256;
         }
     } else if (set == 0) {
         field_272 = size1 ? size1 * 256 : 0x1000;
-        field_274 = size2 ? size2 * 256 : 0x2000;
-        field_276 = size3 ? size3 * 256 : 0x800;
+        field_274 = size3 ? size3 * 256 : 0x2000;
+        field_276 = size2 ? size2 * 256 : 0x800;
     } else {
         field_278 = size1 ? size1 * 256 : 0x1000;
-        field_27A = size2 ? size2 * 256 : 0x2000;
-        field_27C = size3 ? size3 * 256 : 0x800;
+        field_27A = size3 ? size3 * 256 : 0x2000;
+        field_27C = size2 ? size2 * 256 : 0x800;
     }
 }
-#endif
 
 void FieldObject::sub_80418E8(FieldObject** objects) {
     FieldObject* other;
