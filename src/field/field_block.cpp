@@ -68,9 +68,7 @@ FieldBlock::FieldBlock(u8* data, u16 dataIndex, int roomId, int index) : FieldOb
     field_214_17 = 0;
     initialDirection = 0;
     startScript = 0;
-    // Clears all three field_22C bitfields with a single word store; assigning them one by one gives
-    // three read-modify-writes. The original probably had a different type for this word.
-    *(u32*)((u8*)this + 0x22C) = 0;
+    field_22C = 0;
     field_20C_0 = 1;
     field_20C_24 = 0;
     field_214_0 = 1;

@@ -258,9 +258,7 @@ class FieldObject {
     u8 field_223;
     struct Coldef* field_224;
     u32 startScript;
-    u32 field_22C_0 : 10;
-    u32 field_22C_10 : 12;
-    u32 field_22C_22 : 10;
+    u32 field_22C;
     s32 field_230;
     s32 field_234;
     s8 field_238;
@@ -337,8 +335,7 @@ class FieldObject {
     u32 field_2B6_6 : 1;
     u32 field_2B6_7 : 1;
     u32 field_2B7_0 : 3;
-    u32 field_2B7_3 : 5;
-    u32 field_2B8_0 : 3;
+    s32 field_2B7_3 : 8;
     u32 field_2B8_3 : 5;
     u32 field_2B8_8 : 24;
     s32 field_2BC;

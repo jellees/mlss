@@ -2162,3 +2162,182 @@ s8 sub_813A818(FieldObject* object, u16 distance, s32 speed) {
     object->field_2DE = IWRAM_DIV(length, speed);
     return count;
 }
+
+s8 sub_813AA5C(FieldManager* fieldManager, FieldObject* object, FieldObject* other, u16 distance,
+               u16 speed, s8 arg5, s8 arg6, u16 flags, u16 offset) {
+    u8 direction = sub_813AEAC(object, other, distance, arg5, arg6, flags, offset);
+
+    if (direction != 0xFF) {
+        distance <<= 8;
+
+        if (direction & 10) {
+            if (direction & 5) {
+                if (sub_81368C4(100) & 1) {
+                    if (direction & 2) {
+                        sub_813A284(object, distance, 0, speed, TRUE);
+                        direction = 2;
+                    } else {
+                        sub_813A284(object, -distance, 0, speed, TRUE);
+                        direction = 0;
+                    }
+                } else {
+                    if (direction & 4) {
+                        sub_813A284(object, 0, distance, speed, TRUE);
+                        direction = 1;
+                    } else {
+                        sub_813A284(object, 0, -distance, speed, TRUE);
+                        direction = 3;
+                    }
+                }
+            } else {
+                if (direction & 2) {
+                    sub_813A284(object, distance, 0, speed, TRUE);
+                    direction = 2;
+                } else {
+                    sub_813A284(object, -distance, 0, speed, TRUE);
+                    direction = 0;
+                }
+            }
+        } else if (direction & 5) {
+            if (direction & 4) {
+                sub_813A284(object, 0, distance, speed, TRUE);
+                direction = 1;
+            } else {
+                sub_813A284(object, 0, -distance, speed, TRUE);
+                direction = 3;
+            }
+        }
+
+        object->angle = object->velocityX | object->velocityY
+                            ? (sub_80E9594(object->velocityX, object->velocityY) + 0x10u) >> 8
+                            : 0xFF;
+        object->direction =
+            object->velocityX | object->velocityY
+                ? ((sub_80E9594(object->velocityX, object->velocityY) + 0x1000) >> 13) & 7
+                : -1;
+    } else {
+        direction = sub_813A5C8(object, distance, speed);
+
+        object->angle = object->velocityX | object->velocityY
+                            ? (sub_80E9594(object->velocityX, object->velocityY) + 0x10u) >> 8
+                            : 0xFF;
+        object->direction =
+            object->velocityX | object->velocityY
+                ? ((sub_80E9594(object->velocityX, object->velocityY) + 0x1000) >> 13) & 7
+                : -1;
+    }
+
+    return direction;
+}
+
+s8 sub_813AC5C(FieldManager* fieldManager, FieldObject* object, FieldObject* other, u16 distance,
+               u16 speed, s8 arg5, s8 arg6, u16 flags, u16 offset) {
+    bool diagonal = TRUE;
+    u8 direction = sub_813AEAC(object, other, distance, arg5, arg6, flags, offset);
+
+    //! \bug direction can't be 2 or 8 and also 1 or 4, so diagonal is always FALSE. The bits should
+    //! have been tested with &.
+    if (direction == 0xFF) {
+        diagonal = FALSE;
+    } else if (direction != 2 && direction != 8) {
+        diagonal = FALSE;
+    } else if (direction != 1 && direction != 4) {
+        diagonal = FALSE;
+    }
+
+    if (diagonal) {
+        if (direction & 2) {
+            if (direction & 1) {
+                sub_813A284(object, distance, -distance, speed, TRUE);
+                direction = 0;
+            } else if (direction & 4) {
+                sub_813A284(object, distance, distance, speed, TRUE);
+                direction = 1;
+            }
+        } else if (direction & 8) {
+            if (direction & 1) {
+                sub_813A284(object, -distance, -distance, speed, TRUE);
+                direction = 3;
+            } else if (direction & 4) {
+                sub_813A284(object, -distance, distance, speed, TRUE);
+                direction = 2;
+            }
+        }
+    } else {
+        direction = sub_813A818(object, distance, speed);
+    }
+
+    object->angle = object->velocityX | object->velocityY
+                        ? (sub_80E9594(object->velocityX, object->velocityY) + 0x10u) >> 8
+                        : 0xFF;
+    object->direction = object->velocityX | object->velocityY
+                            ? ((sub_80E9594(object->velocityX, object->velocityY) + 0x1000) >> 13) & 7
+                            : -1;
+
+    return direction;
+}
+
+bool8 sub_813ADF0(FieldObject* object) {
+    s32 distance = IWRAM_DIV(object->field_2D4 - object->field_2C4, 4);
+
+    if (distance != 0) {
+        s32 length = ((int (*)(int))dword_3001038)(distance * distance);
+        object->height += IWRAM_DIV(object->field_2DC * distance, length);
+    }
+
+    object->field_2DC -= object->gravity < 0 ? -object->gravity : object->gravity;
+
+    if (object->gravity > 0) {
+        if (object->field_2DC <= 0 && object->height <= object->field_2C8) {
+            object->height = object->field_2C8;
+            return FALSE;
+        }
+    } else {
+        if (object->field_2DC <= 0 && object->height >= object->field_2C8) {
+            object->height = object->field_2C8;
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+u8 sub_813AEAC(FieldObject* object, FieldObject* other, u16 distance, s8 arg3, s8 arg4, u16 flags,
+               u16 offset) {
+    s16 values[8];
+    s32 length = distance << 8;
+    s8 random = sub_81368C4(100);
+    sub_8139BB0(values, object, flags, offset);
+
+    s32 minX = values[0] << 8;
+    s32 maxX = values[1] << 8;
+    s32 minY = values[3] << 8;
+    s32 maxY = values[2] << 8;
+    u16 directions = 0;
+
+    if (random < arg3) {
+        if (object->x >= other->x) {
+            if (object->x - length >= minX) {
+                directions = 8;
+            }
+        } else {
+            if (object->x + length <= maxX) {
+                directions = 2;
+            }
+        }
+    }
+
+    if (random < arg4) {
+        if (object->y >= other->y) {
+            if (object->y - length >= minY) {
+                directions |= 1;
+            }
+        } else {
+            if (object->y + length <= maxY) {
+                directions |= 4;
+            }
+        }
+    }
+
+    return directions ? directions : 0xFF;
+}

@@ -48,7 +48,8 @@ class FieldMonster : public FieldObject {
         delete field_344;
     }
     void sub_80507E0() {
-        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, field_22C_10 + 0x960, 0);
+        CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0,
+                             (field_22C >> 10 & 0xFFF) + 0x960, 0);
         if (field_33E_4) {
             field_344->field_20C_0 = 1;
             showSprite();

@@ -20,8 +20,7 @@ FieldObject::FieldObject(int roomId, int index) {
     field_210_3 = 1;
     field_210_6 = 1;
     field_2B5_0 = 0;
-    field_2B7_3 = 31;
-    field_2B8_0 = 7;
+    field_2B7_3 = -1;
     field_214_0 = 3;
     field_214_13 = 14;
     field_214_17 = 1;
@@ -2801,16 +2800,9 @@ bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, 
 }
 #endif
 
-// https://decomp.me/scratch/TODO
-// Only register and stack allocation differs (the original keeps `relative` in a register).
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8045F04__11FieldObjectiiiiiiiiUsUsUsUsUsii.s\"");
-#else
 bool FieldObject::sub_8045F04(int mode, int relative, int centerX, int centerY, int centerZ, int arg6,
                               int arg7, int arg8, u16 arg9, u16 arg10, u16 arg11, u16 angle, u16 speed,
                               int direction, int flags) {
-    int dz;
-
     if (mode == 4 && angle == 0) {
         return 0;
     }
@@ -2844,7 +2836,10 @@ bool FieldObject::sub_8045F04(int mode, int relative, int centerX, int centerY, 
         if (mode == 3) {
             int dx;
             int dy;
+            int dz;
             int radius;
+            int circumference;
+            int frames;
 
             if (speed == 0) {
                 speed = field_23E;
@@ -2854,35 +2849,23 @@ bool FieldObject::sub_8045F04(int mode, int relative, int centerX, int centerY, 
             dz = (field_2EC - field_2C4) * (256 - arg8) / 256;
             radius = ((int (*)(int))dword_3001038)(dx * dx + dy * dy + dz * dz);
             // 0x3243 is pi * 0x1000: the time for one turn is the circumference divided by the speed.
-            radius = (radius << 1) * 0x3243;
-            radius = ((int (*)(int, int))((u8*)dword_3001038
-                                          + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(radius, speed);
+            circumference = (radius << 1) * 0x3243;
+            frames = ((int (*)(int, int))(
+                (u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(circumference, speed);
             speed = ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                0x10000000, radius);
+                0x10000000, frames);
         }
         field_2F8 = speed * direction;
     }
     field_2DE = 0;
     field_2B5_0 = mode;
     field_2B7_3 = flags;
-    field_2B8_0 = (flags >> 5) & 7;
-    if (!field_20C_14 && airFrames == -1) {
-        dz = field_2C4 - centerZ;
-    } else {
-        dz = 0;
-    }
-    sub_801B5A0(field_1EC, field_2BC - centerX, field_2C0 - centerY, dz, arg6, arg7, arg8, arg9, arg10,
-                arg11);
+    sub_801B5A0(field_1EC, field_2BC - centerX, field_2C0 - centerY,
+                !field_20C_14 && airFrames == -1 ? field_2C4 - centerZ : 0, arg6, arg7, arg8, arg9,
+                arg10, arg11);
     return 1;
 }
-#endif
 
-// https://decomp.me/scratch/TODO
-// Mostly register allocation differs, plus how the packed object index (field_2B7_3 | field_2B8_0 << 5)
-// is computed: the original masks with a shared 7 where this extracts the bitfield with shifts.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80461B4__11FieldObjectPP11FieldObject.s\"");
-#else
 void FieldObject::sub_80461B4(FieldObject** objects) {
     if (!field_20C_0) {
         return;
@@ -2943,11 +2926,10 @@ void FieldObject::sub_80461B4(FieldObject** objects) {
                     field_2F4 = field_2F0;
                 }
                 sub_801B390(field_1EC, field_2F4 / 256, &offsetX, &offsetY, &offsetZ);
-                if ((s8)(field_2B8_0 << 5 | field_2B7_3) >= 0) {
-                    field_2E4 = objects[(s8)(field_2B8_0 << 5 | field_2B7_3)]->x;
-                    field_2E8 = objects[(s8)(field_2B8_0 << 5 | field_2B7_3)]->y;
-                    field_2EC = objects[(s8)(field_2B8_0 << 5 | field_2B7_3)]->z
-                                + objects[(s8)(field_2B8_0 << 5 | field_2B7_3)]->height;
+                if (field_2B7_3 >= 0) {
+                    field_2E4 = objects[field_2B7_3]->x;
+                    field_2E8 = objects[field_2B7_3]->y;
+                    field_2EC = objects[field_2B7_3]->z + objects[field_2B7_3]->height;
                 }
                 x = field_2E4 + offsetX;
                 y = field_2E8 + offsetY;
@@ -2990,7 +2972,6 @@ void FieldObject::sub_80461B4(FieldObject** objects) {
         updateAirborne();
     }
 }
-#endif
 
 void FieldObject::sub_80465D8() {
     if (field_20C_0) {

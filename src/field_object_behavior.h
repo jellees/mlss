@@ -131,6 +131,13 @@ void sub_813A394(FieldObject* object, s32 z, s32 speed, bool relative);
 void sub_813A44C(FieldObject* object, s32 x, s32 y, s32 z, s32 speed, bool relative);
 s8 sub_813A5C8(FieldObject* object, u16 distance, s32 speed);
 s8 sub_813A818(FieldObject* object, u16 distance, s32 speed);
+s8 sub_813AA5C(FieldManager* fieldManager, FieldObject* object, FieldObject* other, u16 distance,
+               u16 speed, s8 arg5, s8 arg6, u16 flags, u16 offset);
+s8 sub_813AC5C(FieldManager* fieldManager, FieldObject* object, FieldObject* other, u16 distance,
+               u16 speed, s8 arg5, s8 arg6, u16 flags, u16 offset);
+bool8 sub_813ADF0(FieldObject* object);
+u8 sub_813AEAC(FieldObject* object, FieldObject* other, u16 distance, s8 arg3, s8 arg4, u16 flags,
+               u16 offset);
 u8 sub_813B564(FieldObject* object);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);

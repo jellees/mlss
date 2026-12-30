@@ -2372,7 +2372,7 @@ void FieldManager::make_field_objects_80267C0(int roomId) {
                 FieldObject* object = new (1, "FRCK", 1) FieldObject(roomId, i);
 
                 if (CommonEvent::getFlag(CommonEvent::instance->fieldEngineFlags, 0,
-                                         object->field_22C_10 + 0x1160)
+                                         (object->field_22C >> 10 & 0xFFF) + 0x1160)
                     == 1) {
                     object->field_20C_0 = 0;
                     object->spriteActive = 0;
@@ -2735,25 +2735,19 @@ void FieldManager::sub_802772C() {
     createShop(field_12D_1, field_12D_2);
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(
-    ".include "
-    "\"asm/nonmatching/startEncounter__12FieldManageriP20FieldPlayerCharacterP12FieldMonsterb.s\"");
-#else
 // Called when a brother touches a FieldMonster (update__19FieldProcess803EA00). Prepares a battle
 // between player and monster.
 void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player, FieldMonster* monster,
                                   bool arg4) {
-    FieldStruct2* fmex;
+    ItemPopOut* itemPopOut;
     int i;
 
     MusicPlayerStopAllSfx();
     evts->sub_80F032C();
-    fmex = field_1C;
-    for (i = 0; i < ITEM_POP_OUT_COUNT; i++) {
-        if (!fmex->itemPopOuts[i].sprite->hidden) {
-            sprite_remove(fmex->itemPopOuts[i].sprite);
+    itemPopOut = field_1C->itemPopOuts;
+    for (i = 0; i < ITEM_POP_OUT_COUNT; i++, itemPopOut++) {
+        if (!itemPopOut->sprite->hidden) {
+            sprite_remove(itemPopOut->sprite);
         }
     }
     field_10A = 0;
@@ -2775,13 +2769,11 @@ void FieldManager::startEncounter(int firstStrike, FieldPlayerCharacter* player,
         }
         monster->field_344->field_214_0 = 0;
     }
-    field_2AA = monster->field_22C_0;
+    field_2AA = monster->field_22C & 0x3FF;
     MusicPlayerPlaySfx(dEncounterSounds[field_2A9_2 * 2 + player->objectIndex], -1);
-    field_2A9_6 = arg4;
-    field_2A9_7 = arg4;
+    field_2A9_7 = field_2A9_6 = arg4;
     startBattleTransition(0, 1);
 }
-#endif
 
 void FieldManager::setBattleParameters(int arg1, u8 monsterIndex, u8 arg3, int firstStrike, int arg5,
                                        int arg6, int arg7, int arg8, int arg9, int arg10) {
@@ -3264,7 +3256,7 @@ void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other)
         }
     }
 
-    evts->sub_80EF874(player->field_33C_0, *(u32*)((u8*)other + 0x22C), direction, arg5,
+    evts->sub_80EF874(player->field_33C_0, other->field_22C, direction, arg5,
                       (s8)player->field_344 != 0x10, (s8)player->field_344);
 }
 
@@ -5014,7 +5006,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
 
                         if (other->type == FIELD_OBJECT_TYPE_FBRL
                             || (other->type == FIELD_OBJECT_TYPE_FRCK
-                                && sub_803C544() > (*(u32*)((u8*)other + 0x22C) & 3))) {
+                                && sub_803C544() > (other->field_22C & 3))) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
                                 startTimedRumble(0, 15, 0);
@@ -5036,7 +5028,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
 
                         if (other->type == FIELD_OBJECT_TYPE_FBRL
                             || (other->type == FIELD_OBJECT_TYPE_FRCK
-                                && sub_803C544() > (*(u32*)((u8*)other + 0x22C) & 3))) {
+                                && sub_803C544() > (other->field_22C & 3))) {
                             player->field_353_2 = 1;
                             if (other->type == FIELD_OBJECT_TYPE_FRCK) {
                                 startTimedRumble(0, 15, 0);
