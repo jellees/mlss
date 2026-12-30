@@ -96,6 +96,7 @@ SECTIONS
         src/field_object_behavior.o(.text);
         src/field_object_movement.o(.text);
         src/field_object_behavior0813E974.o(.text);
+        src/field_object_behavior08145060.o(.text);
         asm/field_object_behavior.o(.text);
         asm/text0815085C.o(.text);
         src/random.o(.text);
