@@ -76,7 +76,10 @@ SECTIONS
         src/event/event.o(.text);
         src/event/text080E9D50.o(.text);
         src/event/field_event_script.o(.text);
-        asm/event/battle_ai.o(.text);
+        src/event/battle_ai_1.o(.text);
+        src/event/battle_ai_2.o(.text);
+        src/event/battle_ai_3.o(.text);
+        src/event/battle_ai_4.o(.text);
         src/event/menu_event_script.o(.text);
         asm/text080FB128.o(.text);
         asm/menu/text08116A2C.o(.text);
@@ -162,7 +165,10 @@ SECTIONS
         src/event/message_window.o(.rodata);
         src/event/event.o(.rodata);
         src/event/field_event_script.o(.rodata);
-        asm/event/battle_ai.o(.rodata);
+        src/event/battle_ai_1.o(.rodata);
+        src/event/battle_ai_2.o(.rodata);
+        src/event/battle_ai_3.o(.rodata);
+        src/event/battle_ai_4.o(.rodata);
         src/event/menu_event_script.o(.rodata);
         asm/rodata082001F8.o(.rodata);
         asm/menu/text08116A2C.o(.rodata);
@@ -289,7 +295,9 @@ SECTIONS
         asm/vtables08CDC2B8.o(.gnu.linkonce.d.*);
         asm/vtables08CDC2C8.o(.gnu.linkonce.d.*);
         src/event/field_event_script.o(.gnu.linkonce.d.*);
-        asm/event/battle_ai.o(.gnu.linkonce.d.*);
+        src/event/battle_ai_2.o(.gnu.linkonce.d.*);
+        src/event/battle_ai_3.o(.gnu.linkonce.d.*);
+        src/event/battle_ai_4.o(.gnu.linkonce.d.*);
         src/event/menu_event_script.o(.gnu.linkonce.d.*);
         asm/vtables08CDC338.o(.gnu.linkonce.d.*);
         src/menu/menu.o(.gnu.linkonce.d.*);
