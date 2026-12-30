@@ -54,7 +54,7 @@ typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class Fie
 struct FieldObjectBehaviorHandlers {
     FieldObjectBehaviorHandler field_0; // Called each frame
     FieldObjectBehaviorHandler field_4;
-    u8 pad_8[0x4];
+    FieldObjectBehaviorHandler field_8;
     FieldObjectBehaviorHandler field_C; // Set by sub_8136C3C, sub_8139758 and sub_805155C
 };
 
@@ -166,7 +166,20 @@ struct FieldObjectEvent : EventThread {
     u8 field_17E_3 : 1;
     u8 field_17E_4 : 1;
     u8 field_17E_5 : 1;
-    u8 pad_17F[0x15];
+    u8 pad_17F[1];
+    bool field_180_0 : 1;
+    bool field_180_1 : 1;
+    u8 field_180_2 : 1; // Cleared by sub_814B92C / sub_814BB24; bits 0 and 1 tested by sub_814BB80
+    u8 field_180_3 : 1;
+    u8 field_180_4 : 1;
+    u8 field_180_5 : 1;
+    u8 field_180_6 : 1;
+    u8 field_180_7 : 1;
+    u8 pad_181[3];
+    s32 field_184; // x, y, z and height saved when a move starts (sub_813B224, sub_813E7CC)
+    s32 field_188;
+    s32 field_18C;
+    s32 field_190;
 };
 
 class FieldObject {
