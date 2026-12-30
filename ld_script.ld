@@ -93,6 +93,8 @@ SECTIONS
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
         asm/text0812F5D8.o(.text);
+        src/model_3d.o(.text);
+        src/text08136708.o(.text);
         src/field_object_behavior.o(.text);
         asm/field_object_behavior.o(.text);
         asm/text0815085C.o(.text);
@@ -178,6 +180,9 @@ SECTIONS
         src/menu/shop.o(.rodata);
         src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
+        src/model_3d.o(.rodata);
+        src/text08136708.o(.rodata);
+        asm/rodata082125A0.o(.rodata);
         src/text0819A694.o(.rodata);
         asm/rodata0821CB70.o(.rodata);
         src/eeprom.o(.rodata);
@@ -297,6 +302,10 @@ SECTIONS
         src/menu/save_menu.o(.gnu.linkonce.d.*);
         asm/menu/shop.o(.gnu.linkonce.d.*);
         asm/vtables08CDC418.o(.gnu.linkonce.d.*);
+        src/model_3d.o(.gnu.linkonce.d.*);
+        src/text08136708.o(.gnu.linkonce.d._vt.13struc_8CDC490);
+        src/text08136708.o(.gnu.linkonce.d._vt.13struc_8CDC4A0);
+        asm/vtables08CDC4B0.o(.gnu.linkonce.d.*);
     }
 
     /* The embedded Mario Bros. ROM; the gap before it is zero-filled */
