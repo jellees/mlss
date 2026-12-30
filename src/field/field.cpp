@@ -15,6 +15,7 @@
 #include "event/field_event_script.h"
 #include "asm_processes.h"
 #include "text080575C8.h"
+#include "text080542C4.h"
 #include "field/field_monster.h"
 #include "field/field_sprite_layout.h"
 #include "field/field_block.h"
@@ -2989,7 +2990,7 @@ void FieldManager::sub_802814C() {
     if (result != 0) {
         disable();
         state = 2;
-        sub_8054378(operator new(0x68, 0, "OVER", 0), 8, "OVER", result);
+        new (0, "OVER", 0) GameOverMenu(8, "OVER", result);
     } else {
         delete this;
         sub_8123340();

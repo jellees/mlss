@@ -65,6 +65,7 @@ SECTIONS
         src/system_screens.o(.gnu.linkonce.t.*);
         src/system_screen_popups.o(.text);
         asm/text080542C4.o(.text);
+        src/text080542C4.o(.text);
         src/title_screen.o(.text);
         src/multiplayer_serial.o(.text);
         asm/text08057568.o(.text);
@@ -153,7 +154,7 @@ SECTIONS
         src/field/field_monster.o(.rodata);
         src/sign.o(.rodata);
         src/system_screens.o(.rodata);
-        asm/rodata081E273C.o(.rodata);
+        src/text080542C4.o(.rodata);
         src/title_screen.o(.rodata);
         src/text080575C8.o(.rodata);
         src/text0805A230.o(.rodata);
@@ -283,6 +284,8 @@ SECTIONS
         src/system_screens.o(.gnu.linkonce.d._vt.15SaveClearScreen);
         src/system_screens.o(.gnu.linkonce.d._vt.17SaveClearRenderer);
         asm/vtables08CDC1F8.o(.gnu.linkonce.d.*);
+        src/text080542C4.o(.gnu.linkonce.d._vt.12GameOverMenu);
+        src/text080542C4.o(.gnu.linkonce.d._vt.16GameOverRenderer);
         src/title_screen.o(.gnu.linkonce.d.*);
         src/text080575C8.o(.gnu.linkonce.d.*);
         src/text0805A230.o(.gnu.linkonce.d.*);
