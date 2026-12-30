@@ -1,0 +1,86 @@
+#ifndef FIELD_OBJECT_BEHAVIOR0814B5F4_H
+#define FIELD_OBJECT_BEHAVIOR0814B5F4_H
+
+#include "field_object_behavior08145060.h"
+
+// Behaviors of field objects (0x0814B5F4-0x0814DCC3).
+
+extern "C" {
+BEHAVIOR(sub_814B5F4);
+HANDLER(sub_814B67C);
+HANDLER(sub_814B6CC);
+HANDLER(sub_814B730);
+HANDLER(sub_814B7A4);
+HANDLER(sub_814B804);
+HANDLER(sub_814B848);
+HANDLER(sub_814B86C);
+BEHAVIOR(sub_814B8C8);
+HANDLER(sub_814B92C);
+HANDLER(sub_814B988);
+HANDLER(sub_814BA10);
+HANDLER(sub_814BA70);
+BEHAVIOR(sub_814BAC8);
+HANDLER(sub_814BB24);
+HANDLER(sub_814BB80);
+HANDLER(sub_814BC1C);
+HANDLER(sub_814BC68);
+BEHAVIOR(sub_814BCC0);
+HANDLER(sub_814BD08);
+HANDLER(sub_814BD90);
+HANDLER(sub_814BDFC);
+HANDLER(sub_814BE1C);
+HANDLER(sub_814BE88);
+HANDLER(sub_814BEA8);
+HANDLER(sub_814BF28);
+HANDLER(sub_814BFCC);
+void sub_814C04C(FieldObject* object);
+HANDLER(sub_814C0CC);
+HANDLER(sub_814C1AC);
+HANDLER(sub_814C298);
+HANDLER(sub_814C47C);
+HANDLER(sub_814C5C4);
+HANDLER(sub_814C6F8);
+HANDLER(sub_814C9E8);
+HANDLER(sub_814CB90);
+HANDLER(sub_814CC84);
+HANDLER(sub_814CDAC);
+HANDLER(sub_814CEE8);
+HANDLER(sub_814D068);
+HANDLER(sub_814D13C);
+HANDLER(sub_814D1F8);
+HANDLER(sub_814D298);
+HANDLER(sub_814D35C);
+HANDLER(sub_814D514);
+HANDLER(sub_814D670);
+HANDLER(sub_814D7A8);
+HANDLER(sub_814D838);
+void sub_814D968(FieldObject* object);
+void sub_814DA18(FieldManager* fieldManager, FieldObject* object);
+void sub_814DB34(FieldManager* fieldManager, FieldObject* object);
+void sub_814DB8C(FieldObject* object, u8 arg);
+HANDLER(sub_814DC6C);
+
+// asm/field_object_behavior.s
+HANDLER(sub_8148E98);
+HANDLER(sub_81494F4);
+HANDLER(sub_81495A4);
+HANDLER(sub_8149660);
+BEHAVIOR(sub_814979C);
+HANDLER(sub_81498DC);
+HANDLER(sub_814998C);
+u8 sub_8149AC8(FieldManager* fieldManager, FieldObject* object);
+HANDLER(sub_8149B80);
+HANDLER(sub_8149EF4);
+HANDLER(sub_814A0A4);
+HANDLER(sub_814A184);
+HANDLER(sub_814A428);
+void sub_814B4C8(FieldManager* fieldManager, FieldObject* object, u8 arg);
+
+// asm/field_object_behavior0814DCC4.s
+u8 sub_814DCC4(FieldObject* object);
+HANDLER(sub_814DCFC);
+HANDLER(sub_814DD14);
+HANDLER(sub_814DDF8);
+}
+
+#endif
