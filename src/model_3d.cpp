@@ -6,6 +6,107 @@
 #include "heap.h"
 #include "model_3d.h"
 
+#define SIN(angle) (word_8198504[(angle) & 0xFF] / 64)
+#define COS(angle) (word_8198584[(angle) & 0xFF] / 64)
+
+// sub_8134CAC
+Matrix3D operator*(const Matrix3D& a, const Matrix3D& b) {
+    return Matrix3D(a.m00 * b.m00 + a.m01 * b.m10 + a.m02 * b.m20 + a.m03 * b.m30,
+                    a.m00 * b.m01 + a.m01 * b.m11 + a.m02 * b.m21 + a.m03 * b.m31,
+                    a.m00 * b.m02 + a.m01 * b.m12 + a.m02 * b.m22 + a.m03 * b.m32,
+                    a.m00 * b.m03 + a.m01 * b.m13 + a.m02 * b.m23 + a.m03 * b.m33,
+                    a.m10 * b.m00 + a.m11 * b.m10 + a.m12 * b.m20 + a.m13 * b.m30,
+                    a.m10 * b.m01 + a.m11 * b.m11 + a.m12 * b.m21 + a.m13 * b.m31,
+                    a.m10 * b.m02 + a.m11 * b.m12 + a.m12 * b.m22 + a.m13 * b.m32,
+                    a.m10 * b.m03 + a.m11 * b.m13 + a.m12 * b.m23 + a.m13 * b.m33,
+                    a.m20 * b.m00 + a.m21 * b.m10 + a.m22 * b.m20 + a.m23 * b.m30,
+                    a.m20 * b.m01 + a.m21 * b.m11 + a.m22 * b.m21 + a.m23 * b.m31,
+                    a.m20 * b.m02 + a.m21 * b.m12 + a.m22 * b.m22 + a.m23 * b.m32,
+                    a.m20 * b.m03 + a.m21 * b.m13 + a.m22 * b.m23 + a.m23 * b.m33,
+                    a.m30 * b.m00 + a.m31 * b.m10 + a.m32 * b.m20 + a.m33 * b.m30,
+                    a.m30 * b.m01 + a.m31 * b.m11 + a.m32 * b.m21 + a.m33 * b.m31,
+                    a.m30 * b.m02 + a.m31 * b.m12 + a.m32 * b.m22 + a.m33 * b.m32,
+                    a.m30 * b.m03 + a.m31 * b.m13 + a.m32 * b.m23 + a.m33 * b.m33);
+}
+
+// Scales matrix.
+void sub_8135084(Matrix3D* matrix, s32 x, s32 y, s32 z) {
+    *matrix *= Matrix3D(x, 0, 0, 0,
+                        0, y, 0, 0,
+                        0, 0, z, 0,
+                        0, 0, 0, 0x100);
+}
+
+// Rotates matrix around the Z, X and Y axes, in that order.
+void sub_8135110(Matrix3D* matrix, s32 x, s32 y, s32 z) {
+    s32 sinX = SIN(x);
+    s32 cosX = COS(x);
+    s32 sinY = SIN(y);
+    s32 cosY = COS(y);
+    s32 sinZ = SIN(z);
+    s32 cosZ = COS(z);
+    Matrix3D rotationX(0x100, 0, 0, 0,
+                       0, cosX, sinX, 0,
+                       0, -sinX, cosX, 0,
+                       0, 0, 0, 0x100);
+    Matrix3D rotationY(cosY, 0, -sinY, 0,
+                       0, 0x100, 0, 0,
+                       sinY, 0, cosY, 0,
+                       0, 0, 0, 0x100);
+    Matrix3D rotationZ(cosZ, sinZ, 0, 0,
+                       -sinZ, cosZ, 0, 0,
+                       0, 0, 0x100, 0,
+                       0, 0, 0, 0x100);
+
+    *matrix *= rotationZ * rotationX * rotationY;
+}
+
+// Rotates matrix around the Y, X and Z axes, in that order.
+void sub_81352B4(Matrix3D* matrix, s32 x, s32 y, s32 z) {
+    s32 sinX = SIN(x);
+    s32 cosX = COS(x);
+    s32 sinY = SIN(y);
+    s32 cosY = COS(y);
+    s32 sinZ = SIN(z);
+    s32 cosZ = COS(z);
+    Matrix3D rotationX(0x100, 0, 0, 0,
+                       0, cosX, sinX, 0,
+                       0, -sinX, cosX, 0,
+                       0, 0, 0, 0x100);
+    Matrix3D rotationY(cosY, 0, -sinY, 0,
+                       0, 0x100, 0, 0,
+                       sinY, 0, cosY, 0,
+                       0, 0, 0, 0x100);
+    Matrix3D rotationZ(cosZ, sinZ, 0, 0,
+                       -sinZ, cosZ, 0, 0,
+                       0, 0, 0x100, 0,
+                       0, 0, 0, 0x100);
+
+    *matrix *= rotationY * rotationX * rotationZ;
+}
+
+// Translates matrix.
+void sub_8135458(Matrix3D* matrix, s32 x, s32 y, s32 z) {
+    *matrix *= Matrix3D(0x100, 0, 0, 0,
+                        0, 0x100, 0, 0,
+                        0, 0, 0x100, 0,
+                        x, y, z, 0x100);
+}
+
+// sub_81354E4
+Model3D::Model3D() {
+    parent = NULL;
+    next = NULL;
+    child = NULL;
+    setVector(scale, 0, 0, 0);
+    setVector(rotation, 0, 0, 0);
+    setVector(position, 0, 0, 0);
+    vertices = NULL;
+    polygons = NULL;
+    vertexCount = 0;
+    polygonCount = 0;
+}
+
 // sub_813556C
 Model3D::~Model3D() {
     if (next != NULL) {
