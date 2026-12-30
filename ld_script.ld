@@ -82,6 +82,7 @@ SECTIONS
         src/event/menu_event_script.o(.text);
         src/field/field_object_data.o(.text);
         src/event/battle_process.o(.text);
+        src/event/battle_turn.o(.text);
         asm/text080FB128.o(.text);
         src/event/battle_status.o(.text);
         src/event/battle_menu.o(.text);

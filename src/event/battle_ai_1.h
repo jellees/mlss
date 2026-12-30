@@ -426,8 +426,7 @@ struct struc_3000FD8 {
             u8 field_2C0_3 : 1;
             u8 field_2C0_4 : 1;
             u8 field_2C0_5 : 1;
-            u8 field_2C0_6 : 1;
-            u8 field_2C0_7 : 1;
+            u8 field_2C0_6 : 2;
         } field_2C0_bits;
     };
     u8 field_2C1_0 : 1;
