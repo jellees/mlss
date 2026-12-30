@@ -165,7 +165,7 @@ HANDLER(sub_813E618);
 HANDLER(sub_813E738);
 HANDLER(sub_813E7CC);
 
-// asm/field_object_behavior.s
+// field_object_behavior0813E974.cpp
 HANDLER(sub_813E974);
 HANDLER(sub_813EBA8);
 HANDLER(sub_813F6CC);
