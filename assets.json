@@ -77,6 +77,13 @@
         "size": 448
     },
     {
+        "path": "time_display/digits.4bpp.png",
+        "addr": {"us": "0x081E23CD"},
+        "size": 383,
+        "compressed": true,
+        "width": 2
+    },
+    {
         "path": "message_window/palette.pal",
         "addr": {"us": "0x083B8F24"},
         "size": 32
