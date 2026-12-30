@@ -508,7 +508,7 @@ struct struc_839EC80 {
     u16 field_12_9 : 7;
 };
 
-// Process at dword_3000D44 (implemented in asm, update near sub_801BC40).
+// Process at dword_3000D44 (class TimeDisplay in text0801B0B8.h).
 struct struc_3000D44 {
     u8 pad_0[0x20];
     u16 field_20;

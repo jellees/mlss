@@ -50,7 +50,7 @@ SECTIONS
         src/multi_sio.o(.text);
         src/game_boy_player.o(.text);
         src/game_mode.o(.text);
-        asm/text0801B0B8.o(.text);
+        src/text0801B0B8.o(.text);
         src/sprite.o(.text);
         src/field/field.o(.text);
         src/field/text0803C8A4.o(.text);
@@ -146,7 +146,7 @@ SECTIONS
         src/game_boy_player.o(.rodata);
         asm/rodata081E1EF4.o(.rodata);
         src/game_mode.o(.rodata);
-        asm/rodata081E23B8.o(.rodata);
+        src/text0801B0B8.o(.rodata);
         src/sprite.o(.rodata);
         src/field/field.o(.rodata);
         src/field/text0803C8A4.o(.rodata);
@@ -271,7 +271,9 @@ SECTIONS
     {
         asm/vtables08CDBD68.o(.gnu.linkonce.d.*);
         src/game_boy_player.o(.gnu.linkonce.d.*);
-        asm/vtables08CDBD88.o(.gnu.linkonce.d.*);
+        src/text0801B0B8.o(.gnu.linkonce.d._vt.14TriangleSprite);
+        src/text0801B0B8.o(.gnu.linkonce.d._vt.14BrightnessFade);
+        src/text0801B0B8.o(.gnu.linkonce.d._vt.11TimeDisplay);
         src/field/field.o(.gnu.linkonce.d.*);
         asm/vtables08CDBDC8.o(.gnu.linkonce.d.*);
         src/field/field_object.o(.gnu.linkonce.d.*);
