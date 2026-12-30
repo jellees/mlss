@@ -731,7 +731,6 @@ u8 sub_80FC164(struct FieldManager* fieldManager, struct MapEventInfoEntry320* e
 void sub_801BD30(void);
 void sub_801BC40(struct struc_3000D44*, u16, u8);
 void sub_801BBE4(struct struc_3000D44*, s8, s8, s8);
-void sub_8054378(void*, u8, char*, u8);
 void sub_8123340(void);
 u8* sub_80FB7E0(u16);
 u8* sub_80FB7F0(u16);
