@@ -12,9 +12,6 @@
 #include "random.h"
 #include "music_player.h"
 
-// Opens a window (sub_80E5BCC) for arguments[5] (texts per language). arguments[1] is the y position,
-// arguments[2] the height index (low byte, word_83BA4B4) and width (next byte, 0 = the text's own
-// width). The window is centred horizontally and kept on screen.
 s8 EventBase::sub_80E9D50(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     s32 y = arguments[1];
     u16 flags = ((arguments[3] << 8) & 0x800) | (arguments[3] & 3);
@@ -40,9 +37,6 @@ s8 EventBase::sub_80E9D50(struc_3000FCC* windows, EventThread* thread, s32* argu
     return true;
 }
 
-// Changes the two flags of the process at dword_3000D44 (arguments[0]): 0 clears bit 0 and 3 sets
-// bit 1, each disabling the process if neither bit is set afterwards; 1 sets bit 0 (and calls
-// sub_801BC40) and 2 clears bit 1, each enabling the process.
 s8 EventBase::sub_80E9E10(EventThread* thread, s32* arguments) {
     switch (*arguments) {
         case 0:
@@ -73,9 +67,6 @@ s8 EventBase::sub_80E9E10(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Raises (arguments[2] = 0) or lowers (1) field_E (arguments[1] = 0) or field_14 (1) of a brother's
-// struc_3000FF4_0 (arguments[0] = 0 or 1, or both if bit 1 is set) by arguments[3], up to its maximum
-// and down to 1 for field_E or 0 for field_14.
 s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
     s16 i;
     struc_3000FF4_0* entry;
@@ -191,9 +182,6 @@ s8 EventBase::sub_80E9EE0(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Sets (arguments[1] = 0) or clears one of the 9 flags (arguments[2]; 9-17 for the second brother) in
-// a brother's struc_3000FF4_0. Does nothing unless arguments[0] is 0. Only the first group matches as
-// a ternary (both branches share one store); the other two only match as if/else.
 s8 EventBase::sub_80EA064(EventThread* thread, s32* arguments) {
     if (*arguments++ == 0) {
         struc_3000FF4_0* entry = dword_3000FF4->field_0;
@@ -229,13 +217,6 @@ s8 EventBase::sub_80EA064(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Changes the inventory in the dword_3000FF4 block and stores whether it worked in the script
-// value arguments[0] (unless it is negative). arguments[1] is the mode:
-// 0: add (arguments[3] = 0, via sub_8122E30) or remove (1) arguments[4] of item arguments[2], whose
-//    bits 7-9 select the count array (category 5 is the bit array of mode 2 instead);
-// 1: add (arguments[3] = 0) or remove (1) arguments[4] coins (0-9999);
-// 2: set (arguments[3] = 0) or clear (1) bit arguments[2] of the bit array at 0xB2, if it isn't
-// already.
 //! \bug An unknown item category uses an unset count pointer, and an unknown operation in mode 1
 //! stores an unset value.
 //! Possible fake match: the goto from item category 5 into mode 2. The case bodies are laid out in
@@ -357,9 +338,6 @@ s8 EventBase::sub_80EA144(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Stores in the script value arguments[0] the coins (arguments[1] = 0xFF), the count of item
-// arguments[1] (bits 7-9 select the count array; 0xFF counts as 0) or, for item category 5, its bit
-// in the bit array at 0xB2.
 //! \bug An unknown item category stores an unset value.
 s8 EventBase::sub_80EA358(EventThread* thread, s32* arguments, u32* engineRegisters) {
     s32 destination = *arguments++;
@@ -404,10 +382,6 @@ s8 EventBase::sub_80EA358(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Steps the counter on top of the thread's counter stack: arguments[0] (without bits 3-4) 3 or 4
-// increments or decrements it before the test, 1 or 2 after it. If testCondition
-// (arguments[1], arguments[2], counter) holds, the thread jumps to arguments[3]. Bits 3-4 of
-// arguments[0] pop the counter: 2 when the condition holds, 3 when it doesn't.
 s8 EventBase::sub_80EA478(EventThread* thread, s32* arguments) {
     u8* depth = &thread->field_A6;
     s32* counter = thread->counters + *depth - 1;
@@ -473,8 +447,6 @@ void EventBase::setCurrentScript(EventThread* thread, u8* position, u8* end, u16
     thread->parentIndex = parentIndex;
 }
 
-// Clears the next script (setNextScript). With flag 8 set it first clears flag 4 of the waiting
-// thread.
 //! \bug Its callers pass the new script position as the waiting thread.
 void EventBase::clearNextScript(EventThread* thread, EventThread* waiting) {
     if (thread->flags & 8) {
@@ -486,22 +458,17 @@ void EventBase::clearNextScript(EventThread* thread, EventThread* waiting) {
     thread->nextFlags = 0;
 }
 
-// Replaces the next script (setNextScript).
 void EventBase::replaceNextScript(EventThread* thread, u8* position, u8* end, u16 flags,
                                   u8 parentIndex) {
     clearNextScript(thread, (EventThread*)position);
     setNextScript(thread, position, end, flags, parentIndex);
 }
 
-// Starts a script (setCurrentScript) and clears the next one.
 void EventBase::startScript(EventThread* thread, u8* position, u8* end, u16 flags, u8 parentIndex) {
     clearNextScript(thread, (EventThread*)position);
     setCurrentScript(thread, position, end, flags, parentIndex);
 }
 
-// Flips the sprite horizontally if flip is set. With frames set the thread waits that many frames
-// (waitFrames, flag 0x20) and the animation stops at its end, otherwise it loops. Returns whether
-// frames is 0.
 u8 EventBase::sub_80EA60C(EventThread* thread, Sprite* sprite, u8 frames, u8 flip) {
     sprite->hFlip ^= flip;
     if (frames) {
@@ -514,8 +481,6 @@ u8 EventBase::sub_80EA60C(EventThread* thread, Sprite* sprite, u8 frames, u8 fli
     return frames == 0;
 }
 
-// Direction (0-7, 0 = up, clockwise) from (x, y) to (targetX, targetY). The distances are halved until
-// they fit in 16 bits for sub_8199480.
 u8 EventBase::sub_80EA670(s32 x, s32 y, s32 targetX, s32 targetY) {
     bool negativeX;
     bool negativeY;
@@ -545,8 +510,6 @@ u8 EventBase::sub_80EA670(s32 x, s32 y, s32 targetX, s32 targetY) {
     return ((sub_8199480(x, y) + 0x50) / 32) & 7;
 }
 
-// Converts the direction arguments[0] (0-7, 0 = up, clockwise; 8 and 9 = up and down) and
-// distance arguments[1] into x, y and z offsets, in 1/16 pixels if arguments[2] is set.
 void EventBase::sub_80EA6D4(s32* arguments, s32* x, s32* y, s32* z) {
     *x = *y = *z = 0;
 
@@ -602,15 +565,12 @@ void EventBase::sub_80EA6D4(s32* arguments, s32* x, s32* y, s32* z) {
     }
 }
 
-// Counts down the thread's wait (field_9C) and clears flag 0x10 when it ends.
 void EventBase::sub_80EA778(EventThread* thread) {
     if (--thread->waitFrames == 0) {
         thread->flags &= ~0x10;
     }
 }
 
-// Compares left with right (operations 0-5: ==, !=, <, >, <=, >=) or tests them bitwise (8-10: left
-// | right, left & right, left ^ right; 11: !left; 12: ~left). Operations 6, 7 and above 12 are false.
 u8 EventBase::testCondition(u8 operation, s32 left, s32 right) {
     switch (operation) {
         case 0:
@@ -640,7 +600,6 @@ u8 EventBase::testCondition(u8 operation, s32 left, s32 right) {
     return false;
 }
 
-// Stores gGameState.field_8C0 in the script value arguments[0] if arguments[1] is 0.
 //! \bug Any other arguments[1] stores an unset value.
 s8 EventBase::sub_80EA854(EventThread* thread, s32* arguments, u32* engineRegisters) {
     u32 value;
@@ -652,7 +611,6 @@ s8 EventBase::sub_80EA854(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Calls startTimedRumble(arguments[1], arguments[2], arguments[3]) if arguments[0] is 0.
 s8 EventBase::sub_80EA88C(EventThread* thread, s32* arguments) {
     if (*arguments++ == 0) {
         startTimedRumble(arguments[0], arguments[1], arguments[2]);
@@ -660,7 +618,6 @@ s8 EventBase::sub_80EA88C(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Resets the game (arguments[0] = 0) or calls startRumble, stopRumble or hardStopRumble (1-3).
 s8 EventBase::sub_80EA8A4(EventThread* thread, s32* arguments) {
     switch (arguments[0]) {
         case 0:
@@ -682,7 +639,6 @@ s8 EventBase::sub_80EA8A4(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Jumps to arguments[2] if testCondition(arguments[0], arguments[1], compareValue) holds.
 s8 EventBase::commandCompareJump(EventThread* thread, s32* arguments) {
     if (testCondition(arguments[0], arguments[1], thread->compareValue)) {
         thread->position = (u8*)arguments[2];
@@ -690,7 +646,6 @@ s8 EventBase::commandCompareJump(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Pops the counter stack.
 s8 EventBase::sub_80EA904(EventThread* thread) {
     u8* depth = &thread->field_A6;
 
@@ -707,7 +662,6 @@ s8 EventBase::commandSetCompareValue(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Pushes arguments[0] on the counter stack.
 s8 EventBase::sub_80EA928(EventThread* thread, s32* arguments) {
     u8* depth = &thread->field_A6;
 
@@ -716,7 +670,6 @@ s8 EventBase::sub_80EA928(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Jumps to one of the arguments[0] positions after it, chosen at random (0 = don't jump).
 s8 EventBase::sub_80EA940(EventThread* thread, s32* arguments) {
     u8* position = (u8*)arguments[sub_81DD77C(arguments[0], genrand_int32()) + 1];
 
@@ -726,23 +679,17 @@ s8 EventBase::sub_80EA940(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Stores a random value below arguments[1] in the script value arguments[0].
 s8 EventBase::sub_80EA968(EventThread* thread, s32* arguments, u32* engineRegisters) {
     CommonEvent::setVariable(engineRegisters, thread->registers, 0, 0, arguments[0],
                              sub_81DD77C(arguments[1], genrand_int32()));
     return true;
 }
 
-// Sets the keys that play the buzzer when pressed in FIELD_MODE_NORMAL (GameMode::setBuzzerKeys).
 s8 EventBase::sub_80EA9A8(EventThread* thread, s32* arguments) {
     GameMode::setBuzzerKeys(arguments[0]);
     return true;
 }
 
-// Jumps to arguments[3] depending on the keys in gGameState.rawInput.repeated masked with arguments[2]:
-// arguments[1] 0 checks for none of them, 1 for all of them (switched on as operation 11 or 12 of
-// testCondition, !left and ~left). With bit 0 of arguments[0] set the jump
-// is taken when the check fails, otherwise when it holds.
 s8 EventBase::sub_80EA9B8(EventThread* thread, s32* arguments) {
     u16 keys = gGameState.rawInput.repeated;
     u32 expected = arguments[2];
@@ -770,7 +717,6 @@ s8 EventBase::sub_80EA9B8(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Like sub_80EA9B8, but with gGameState.rawInput.held, or rawInput.pressed if arguments[0] >> 1 is 0.
 s8 EventBase::sub_80EAA04(EventThread* thread, s32* arguments) {
     u16 keys = gGameState.rawInput.held;
     u32 expected;
@@ -803,15 +749,12 @@ s8 EventBase::sub_80EAA04(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Stores gGameState.rawInput.repeated in the script value arguments[0].
 s8 EventBase::sub_80EAA5C(EventThread* thread, s32* arguments, u32* engineRegisters) {
     CommonEvent::setVariable(engineRegisters, thread->registers, 0, 0, arguments[0],
                              gGameState.rawInput.repeated);
     return true;
 }
 
-// Stores gGameState.rawInput.pressed (arguments[1] = 0), rawInput.held (1) or 0 in the script value
-// arguments[0].
 s8 EventBase::sub_80EAA84(EventThread* thread, s32* arguments, u32* engineRegisters) {
     u16 keys = arguments[1];
 
@@ -826,22 +769,17 @@ s8 EventBase::sub_80EAA84(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Sets the key mask (gGameState.enabledKeys) to the keys not in arguments[0] and applies it
-// (sub_8018818).
 s8 EventBase::sub_80EAACC(EventThread* thread, s32* arguments) {
     gGameState.enabledKeys = ~arguments[0] & KEYS_MASK;
     sub_8018818();
     return true;
 }
 
-// Sets gGameState.field_78_10 to arguments[0].
 s8 EventBase::sub_80EAB00(EventThread* thread, s32* arguments) {
     gGameState.field_78_10 = arguments[0];
     return true;
 }
 
-// Sets the flags arguments[1] in gGameState.field_7C (arguments[0] = 0), or sets (1) or clears (2)
-// them in gGameState.field_7A.
 s8 EventBase::sub_80EAB20(EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
@@ -859,8 +797,6 @@ s8 EventBase::sub_80EAB20(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Jumps to arguments[4] if testCondition(arguments[0], arguments[1], arguments[2]) equals
-// arguments[3].
 s8 EventBase::commandConditionalJump(EventThread* thread, s32* arguments) {
     if (testCondition(arguments[0], arguments[1], arguments[2]) == arguments[3]) {
         thread->position = (u8*)arguments[4];
@@ -949,8 +885,6 @@ s8 EventBase::commandCalculate(EventThread* thread, s32* arguments, u32* engineR
     return true;
 }
 
-// Stores field_E (arguments[2] = 0), maxHp (1), field_14 (2) or maxBp (3) of brother
-// arguments[1]'s struc_3000FF4_0 in the script value arguments[0].
 //! \bug Any other arguments[2] stores an unset value.
 s8 EventBase::sub_80EAC78(EventThread* thread, s32* arguments, u32* engineRegisters) {
     s32 destination = *arguments++;
@@ -978,8 +912,6 @@ s8 EventBase::sub_80EAC78(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Stores field_22 (arguments[1] = 0), field_23 (1), field_25 (2) or field_24 (3) of dword_3000D44
-// in the script value arguments[0].
 s8 EventBase::sub_80EACDC(EventThread* thread, s32* arguments, u32* engineRegisters) {
     switch (arguments[1]) {
         case 0:
@@ -1005,14 +937,12 @@ s8 EventBase::sub_80EACDC(EventThread* thread, s32* arguments, u32* engineRegist
     return true;
 }
 
-// Sets field_26 and field_27 of dword_3000D44 to arguments[0] and arguments[1].
 s8 EventBase::sub_80EAD7C(EventThread* thread, s32* arguments) {
     dword_3000D44->field_26 = *arguments++;
     dword_3000D44->field_27 = *arguments;
     return true;
 }
 
-// Sets field_29 of dword_3000D44 to 1 if arguments[0] is 0, otherwise to -1.
 s8 EventBase::sub_80EAD98(EventThread* thread, s32* arguments) {
     if (arguments[0] == 0) {
         dword_3000D44->field_29 = 1;
@@ -1022,19 +952,15 @@ s8 EventBase::sub_80EAD98(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Calls sub_801BBE4 on dword_3000D44 with arguments[0-2].
 s8 EventBase::sub_80EADC4(EventThread* thread, s32* arguments) {
     sub_801BBE4(dword_3000D44, arguments[0], arguments[1], arguments[2]);
     return true;
 }
 
-// Uncalled.
 s8 EventBase::sub_80EADE8() {
     return true;
 }
 
-// Waits (repeats the command, returning false) while an active entry has the id arguments[0]
-// (0x3F: any id).
 s8 EventBase::sub_80EADEC(struc_3000FC8* entries, EventThread* thread, s32* arguments) {
     s16 i;
     struc_3000FC8Entry* entry;
@@ -1048,12 +974,10 @@ s8 EventBase::sub_80EADEC(struc_3000FC8* entries, EventThread* thread, s32* argu
     return true;
 }
 
-// Uncalled.
 s8 EventBase::sub_80EAE2C() {
     return true;
 }
 
-// Hides the first active entry with the id arguments[0] (sub_80E8EE0).
 s8 EventBase::sub_80EAE30(struc_3000FC8* entries, EventThread* thread, s32* arguments) {
     s16 i;
     struc_3000FC8Entry* entry;
@@ -1067,14 +991,12 @@ s8 EventBase::sub_80EAE30(struc_3000FC8* entries, EventThread* thread, s32* argu
     return true;
 }
 
-// Stores dword_3000FB8->field_30 in the script value arguments[0].
 s8 EventBase::sub_80EAE70(EventThread* thread, s32* arguments, u32* engineRegisters) {
     CommonEvent::setVariable(engineRegisters, thread->registers, 0, 0, arguments[0],
                              dword_3000FB8->field_30);
     return true;
 }
 
-// Jumps to arguments[1] if dword_3000FB8->field_30 is arguments[0].
 s8 EventBase::sub_80EAE9C(EventThread* thread, s32* arguments) {
     if (dword_3000FB8->field_30 == arguments[0]) {
         thread->position = (u8*)arguments[1];
@@ -1082,7 +1004,6 @@ s8 EventBase::sub_80EAE9C(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Jumps to arguments[1] if bit arguments[0] of windows->field_4->field_1B2 is set.
 s8 EventBase::sub_80EAEBC(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     if ((windows->field_4->field_1B2 >> *arguments++) & 1) {
         thread->position = (u8*)*arguments;
@@ -1203,14 +1124,11 @@ s8 EventBase::sub_80EAFB4(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Sets dword_3000FB8->field_32 to arguments[0].
 s8 EventBase::sub_80EB048(struc_3000FCC* windows, s32* arguments) {
     dword_3000FB8->field_32 = arguments[0];
     return true;
 }
 
-// Calls windows->sub_80E9330(arguments[1]) (arguments[0] = 0) or waits until field_42_2 of window
-// arguments[1] is set (1).
 s8 EventBase::sub_80EB05C(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     switch (*arguments++) {
         case 0:
@@ -1227,8 +1145,6 @@ s8 EventBase::sub_80EB05C(struc_3000FCC* windows, EventThread* thread, s32* argu
     return true;
 }
 
-// Selects window arguments[0] (0-4; sub_80E6FB8 and sub_80E7118 with its bit), or for higher values
-// calls sub_80E6E68 and sub_80E7118 with field_1B3. Clears dword_3000FB8->field_31.
 s8 EventBase::sub_80EB09C(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     if (arguments[0] <= 4) {
         windows->sub_80E6FB8(arguments[0]);
@@ -1241,7 +1157,6 @@ s8 EventBase::sub_80EB09C(struc_3000FCC* windows, EventThread* thread, s32* argu
     return true;
 }
 
-// Waits (repeats the command, returning false) while bit arguments[0] of field_1B4 is set.
 s8 EventBase::commandWaitForUserInput(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     if ((windows->field_4->field_1B4 >> arguments[0]) & 1) {
         thread->position = thread->commandPosition;
@@ -1250,9 +1165,6 @@ s8 EventBase::commandWaitForUserInput(struc_3000FCC* windows, EventThread* threa
     return true;
 }
 
-// Opens a window (sub_80E5BCC) like sub_80E9D50, at (arguments[1], arguments[2]). arguments[3] has
-// the height index (low byte, word_83BA4B4) and width (next byte); arguments[5] the flags, packed
-// into the bits sub_80E5BCC expects.
 s8 EventBase::sub_80EB11C(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     s32 size = arguments[3];
     s32 flags = arguments[5];
@@ -1266,15 +1178,12 @@ s8 EventBase::sub_80EB11C(struc_3000FCC* windows, EventThread* thread, s32* argu
     return true;
 }
 
-// Uncalled. Opens a window (sub_80E5BCC) with the width and height in arguments[3] (high and low
-// byte) and the flags in arguments[5] as they are.
 s8 EventBase::sub_80EB1A4(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     windows->sub_80E5BCC(arguments[0], arguments[1], arguments[2], arguments[3] >> 8, arguments[3],
                          arguments[4], arguments[5], arguments[6], arguments[7]);
     return true;
 }
 
-// Waits arguments[0] frames (field_9C, flag 0x10; counted down by sub_80EA778).
 s8 EventBase::commandWaitFrames(EventThread* thread, s32* arguments) {
     thread->waitFrames = arguments[0];
 
@@ -1287,7 +1196,6 @@ s8 EventBase::commandWaitFrames(EventThread* thread, s32* arguments) {
     return false;
 }
 
-// Jumps to arguments[1], saving the current position to return to if arguments[0] is 1.
 s8 EventBase::commandCall(EventThread* thread, s32* arguments) {
     if (arguments[0] == 1) {
         thread->returnPosition = thread->position;
@@ -1296,7 +1204,6 @@ s8 EventBase::commandCall(EventThread* thread, s32* arguments) {
     return true;
 }
 
-// Returns to the saved position, or ends the script if there is none.
 //! Possible fake match: the second test of position (found by the permuter) keeps it live past
 //! the if/else, which moves it from r0 to r2; jump optimization removes the test afterwards.
 s8 EventBase::commandReturn(EventThread* thread) {

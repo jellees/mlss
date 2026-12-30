@@ -1,18 +1,10 @@
 #ifndef FIELD_OBJECT_H
 #define FIELD_OBJECT_H
 
-// Objects on the field (Mario, Luigi, NPCs, ...). FieldObject is implemented in src/field_object.cpp
-// (0x0803FEB8-0x08048064), which has `#pragma implementation` for this header: it emits the vtable
-// (0x08CDBDE8) and the out-of-line copies of the inline members at the end of its .text. g++ emits
-// those in reverse order of definition: the inline members defined in field_object.cpp (sub_8047DC8
-// first, showSprite last), then the ones defined in this class (~FieldObject).
 #pragma interface
 
 class S_MP;
 
-// FieldObject::state. The base class only sets the generic values below (sub_804034C, from the
-// physics); subclasses use higher values for their own actions (FieldPlayerCharacter: 4, 5 = hammer, 7
-// = hammer hits, 10, ...). method6 re-applies the animation when it changes.
 enum FieldObjectState {
     FIELD_OBJECT_STATE_IDLE,
     FIELD_OBJECT_STATE_MOVING,
@@ -20,50 +12,36 @@ enum FieldObjectState {
     FIELD_OBJECT_STATE_DESCENDING,
 };
 
-// FieldObject::type: the type of the object's record in the room's object list (record byte 0x12 bits
-// 3-5, get_field_object_type), named after the heap labels make_field_objects_80267C0 gives them.
 enum FieldObjectType {
-    FIELD_OBJECT_TYPE_FPC,  // The brothers (FieldPlayerCharacter)
-    FIELD_OBJECT_TYPE_FCHR, // NPCs
+    FIELD_OBJECT_TYPE_FPC,
+    FIELD_OBJECT_TYPE_FCHR,
     FIELD_OBJECT_TYPE_FBRD,
-    FIELD_OBJECT_TYPE_FMON, // FieldMonster
-    FIELD_OBJECT_TYPE_FBRL, // Barrels
-    FIELD_OBJECT_TYPE_FRCK, // Breakable rocks
-    FIELD_OBJECT_TYPE_FSPL, // FieldSpriteLayout
-    FIELD_OBJECT_TYPE_FBLK, // FieldBlock
+    FIELD_OBJECT_TYPE_FMON,
+    FIELD_OBJECT_TYPE_FBRL,
+    FIELD_OBJECT_TYPE_FRCK,
+    FIELD_OBJECT_TYPE_FSPL,
+    FIELD_OBJECT_TYPE_FBLK,
 };
 
-// FieldObject::flickerMode (startFlicker/updateFlicker): blinks the sprite on and off using the span
-// lengths in byte_83A061C.
 enum FieldObjectFlickerMode {
     FIELD_OBJECT_FLICKER_NONE,
-    // Walks the table backwards: visible spans grow (2 -> 8 frames) and the object ends visible.
     FIELD_OBJECT_FLICKER_IN,
-    // Walks the table forwards: visible spans shrink (8 -> 2 frames) and the object ends hidden.
     FIELD_OBJECT_FLICKER_OUT,
 };
 
 struct FieldManager;
 struct FieldObjectBehaviorHandlers;
 
-// A step of a behavior that runs as a sequence of handlers (behavior 2, sub_8139A04: sub_813B380 calls
-// FieldObjectEvent::handlers.field_0). Each step gets the handlers and installs the next one.
 typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class FieldObject* object,
                                            FieldObjectBehaviorHandlers* handlers);
 
 struct FieldObjectBehaviorHandlers {
-    FieldObjectBehaviorHandler field_0; // Called each frame
+    FieldObjectBehaviorHandler field_0;
     FieldObjectBehaviorHandler field_4;
     u8 pad_8[0x4];
-    FieldObjectBehaviorHandler field_C; // Set by sub_8136C3C, sub_8139758 and sub_805155C
+    FieldObjectBehaviorHandler field_C;
 };
 
-// Behavior parameters and work area of an object's script (FieldObjectEvent::field_A8). The callbacks
-// installed by sub_80EE440 (off_83C9FC0) are behaviors: each sets up handler pointers from behavior
-// on and uses this block. The parameters at 0x00-0x41 are the ones sub_8139AA0 loads from the ROM
-// record at field_158 and script command 131 (sub_80EE26C) sets. The rest is a work area each behavior
-// uses in its own way, so script commands write it as an array (work) or through their own view
-// (points, values_80EE26C, values_80EE1A4).
 union FieldObjectEventA8 {
     struct Parameters {
         s16 field_0[4];
@@ -79,22 +57,19 @@ union FieldObjectEventA8 {
         s8 field_40[2];
     } parameters;
     s16 work[0x4A];
-    // x, y and z of the points set by sub_80EE028
     struct Points {
         u8 pad_0[0x32];
         s16 x[16];
         s16 y[16];
         s16 z[16];
-        s8 field_92; // Point the object is moving to (sub_81368AC)
-        s8 field_93; // Point counter, stepped forwards or backwards (sub_81368AC)
+        s8 field_92;
+        s8 field_93;
     } points;
-    // Set by sub_80EE26C
     struct Values80EE26C {
         u8 pad_0[0x36];
         s16 field_36[4];
         s16 field_3E[4];
     } values_80EE26C;
-    // Bytes and bitfields set by sub_80EE1A4
     struct Values80EE1A4 {
         u8 pad_0[0x30];
         u8 field_30_0 : 2;
@@ -107,60 +82,52 @@ union FieldObjectEventA8 {
         u8 field_36;
         u8 field_37_0 : 3;
     } values_80EE1A4;
-    // Used by sub_81370C4
     struct Values81370C4 {
         u8 pad_0[0x30];
-        s16 field_30[2]; // Distances, one picked at random
+        s16 field_30[2];
         u8 pad_34[0x2];
-        u8 field_36; // Bit 0: keep the move inside field_38-field_3E
+        u8 field_36;
         u8 pad_37;
-        s16 field_38; // Smallest y
-        s16 field_3A; // Largest y
-        s16 field_3C; // Smallest x
-        s16 field_3E; // Largest x
+        s16 field_38;
+        s16 field_3A;
+        s16 field_3C;
+        s16 field_3E;
         s8 field_40;
         s8 field_41;
     } values_81370C4;
-    // Used by sub_8138A78
     struct Values8138A78 {
         u8 pad_0[0x38];
         s16 field_38[2];
         s16 field_3C[2];
     } values_8138A78;
-    // Used by sub_813774C
     struct Values813774C {
         u8 pad_0[0x46];
-        s16 field_46[8]; // Weights of the 8 directions around the other object
+        s16 field_46[8];
     } values_813774C;
 };
 
-// Script state of an object (FieldObject::script). The field event script code
-// (src/field_event_script.cpp) runs a script per object (sub_80EB248) with readCommand /
-// FieldEventScript::executeNextCommand.
 struct FieldObjectEvent : EventThread {
-    union FieldObjectEventA8 field_A8; // Size 0x94
+    union FieldObjectEventA8 field_A8;
     u8 pad_13C[0x4];
     void (*behavior)(FieldManager* fieldManager, class FieldObject* object);
     void (*field_144)(FieldManager* fieldManager, class FieldObject* object);
     struct FieldObjectBehaviorHandlers handlers;
 
-    s32 field_158[2]; // Set by sub_80EE4CC
-    s16 field_160;    // Target x, y and z in pixels (sub_81368AC)
+    s32 field_158[2];
+    s16 field_160;
     s16 field_162;
     s16 field_164;
     s16 field_166;
     s32 field_168;
-    s16 field_16C; // Start x, y and z in pixels (sub_81378CC); x and y copied to field_160 /
-                   // field_162 by sub_8136EFC
+    s16 field_16C;
     s16 field_16E;
-    s16 field_170; // z of the start position (sub_81378CC)
+    s16 field_170;
     u8 pad_172[0x2];
-    s32 field_174; // Move distance (sub_81378CC); sub_8137440 sets one of the values_81370C4.field_30
-                   // distances << 8
-    u16 field_178; // Index of the parameters picked by sub_81368AC
-    u16 field_17A; // parameters.field_28 entry picked by sub_8136A84
+    s32 field_174;
+    u16 field_178;
+    u16 field_17A;
     u16 field_17C;
-    u8 field_17E_0 : 1; // Cleared by sub_80EE440
+    u8 field_17E_0 : 1;
     u8 field_17E_1 : 1;
     u8 field_17E_2 : 1;
     u8 field_17E_3 : 1;
@@ -173,19 +140,19 @@ class FieldObject {
   public:
     s8 field_0;
     u8 field_1;
-    u8 angle; // Facing angle 0-255 (direction = angle / 32)
+    u8 angle;
     u8 field_3;
-    s16 state; // enum FieldObjectState
+    s16 state;
     s16 field_6;
     s16 field_8;
     s16 field_A;
     s32 x;
     s32 y;
-    s32 z;                 // Height of the floor the object is on
-    s32 height;            // Height above that floor (the vertical position is z + height)
-    s32 field_1C;          // Sort key (sub_8047C18): z plus the height of the object below (method14)
-    struct Coldef* coldef; // Collision cell the object stands on (method15)
-    u32 direction : 3;     // Facing direction 0-7
+    s32 z;
+    s32 height;
+    s32 field_1C;
+    struct Coldef* coldef;
+    u32 direction : 3;
     u32 field_24_3 : 4;
     u32 field_24_7 : 2;
     u32 field_24_9 : 1;
@@ -199,16 +166,16 @@ class FieldObject {
     u32 pad_27 : 8;
     u8 field_28;
     s8 field_29;
-    u8 previousAngle; // method5's copy of angle (0x28 bytes later)
+    u8 previousAngle;
     u8 pad_2B;
-    s16 previousState; // method5's copy of state (0x28 bytes later)
+    s16 previousState;
     u8 pad_2E[0x6];
-    s32 previousX; // method5 copies the first 0x28 bytes here
+    s32 previousX;
     s32 previousY;
     s32 previousZ;
     s32 previousHeight;
     u8 pad_44[0x8];
-    u32 previousDirection : 3; // method5's copy of direction (0x28 bytes later)
+    u32 previousDirection : 3;
     u32 field_4C_3 : 4;
     u32 field_4C_7 : 2;
     u32 field_4C_9 : 7;
@@ -219,22 +186,19 @@ class FieldObject {
     u32 pad_4F : 8;
     s16 field_50;
     s16 field_52;
-    u8 objectIndex;      // Slot in FieldManager::objects (0 = Mario, 1 = Luigi)
-    u8 initialDirection; // Starting direction, used by createSprite
+    u8 objectIndex;
+    u8 initialDirection;
     u8 pad_56[0x2];
     struct FieldObjectEvent script;
     u8 field_1EC[0x20];
     u32 field_20C_0 : 1;
     u32 field_20C_1 : 3;
     u32 field_20C_4 : 1;
-    // Collision flags from the object's record (byte 0x10 bits 5-6, byte 0x11 bits 0-1). Every push
-    // test in method12 pairs one object's collidesWith* bit with the other object's blocks* bit.
-    u32 blocksBrothers : 1;       // The brothers bump into it
-    u32 collidesWithBrothers : 1; // Bumps into the brothers
+    u32 blocksBrothers : 1;
+    u32 collidesWithBrothers : 1;
     u32 field_20C_7 : 1;
-    // Bumps into objects other than the brothers (without it, method12 only checks objects 0-1)
     u32 collidesWithObjects : 1;
-    u32 blocksObjects : 1; // Objects other than the brothers bump into it
+    u32 blocksObjects : 1;
     u32 field_20C_10 : 1;
     u32 field_20C_11 : 1;
     u32 field_20C_12 : 1;
@@ -242,7 +206,7 @@ class FieldObject {
     u32 field_20C_14 : 1;
     u32 field_20C_15 : 3;
     u32 field_20C_18 : 1;
-    u32 type : 3; // enum FieldObjectType
+    u32 type : 3;
     u32 field_20C_22 : 1;
     u32 field_20C_23 : 1;
     u32 field_20C_24 : 1;
@@ -262,7 +226,7 @@ class FieldObject {
     u32 field_212_0 : 5;
     u32 field_212_5 : 1;
     u32 field_212_6 : 1;
-    u32 flickerMode : 2; // enum FieldObjectFlickerMode
+    u32 flickerMode : 2;
     u32 field_212_9 : 4;
     u32 field_212_13 : 1;
     u32 field_212_14 : 2;
@@ -292,19 +256,19 @@ class FieldObject {
     u8 field_221;
     u8 field_222;
     u8 field_223;
-    struct Coldef* field_224; // Last wall cell hit (method13)
-    u32 startScript; // Record +8, run in the object's own script on room load (EVTS::sub_80EF79C)
+    struct Coldef* field_224;
+    u32 startScript;
     u32 field_22C_0 : 10;
     u32 field_22C_10 : 12;
     u32 field_22C_22 : 10;
     s32 field_230;
     s32 field_234;
     s8 field_238;
-    s8 field_239; // Sprite animation speed (sprite->speed, sub_804790C)
+    s8 field_239;
     s8 field_23A;
-    s8 spriteYOffset; // In pixels, negative = up. Only moves the sprite, not the object
+    s8 spriteYOffset;
     u8 field_23C;
-    u8 shadowType; // Shadow drawn by method10 (index into stru_83A065C + 1), 0 = none
+    u8 shadowType;
     u16 field_23E;
     u16 field_240;
     s16 velocityX;
@@ -338,7 +302,7 @@ class FieldObject {
     u16 field_280;
     u8 field_282;
     u8 field_283;
-    s32 field_284; // Collision box left, top and bottom (FieldPlayerCharacter::sub_804B028)
+    s32 field_284;
     s32 field_288;
     s32 field_28C;
     S_MP* field_290;
@@ -396,22 +360,19 @@ class FieldObject {
     s32 field_2F0;
     s32 field_2F4;
     s16 field_2F8;
-    // Four sprite value animations: xScale, yScale, field_8, field_A (sub_8046A90 ...).
-    s16 field_2FA[4]; // start
-    s16 field_302[4]; // target
-    s16 field_30A[4]; // step per frame
-    u16 field_312[4]; // frame counter
-    u16 field_31A[4]; // duration
-    // Fifth animation, of sprite->field_C through a 32-bit offset.
-    s16 field_322; // base
-    s16 field_324; // step per frame
+    s16 field_2FA[4];
+    s16 field_302[4];
+    s16 field_30A[4];
+    u16 field_312[4];
+    u16 field_31A[4];
+    s16 field_322;
+    s16 field_324;
     u8 pad_326[0x2];
-    s32 field_328; // target offset
-    s32 field_32C; // current offset
-    u16 field_330; // frame counter
-    u16 field_332; // duration
+    s32 field_328;
+    s32 field_32C;
+    u16 field_330;
+    u16 field_332;
     void* field_334;
-    // The vtable pointer follows at 0x338.
 
     FieldObject(int roomId, int index);
     void jumpToHeight(int jumpHeight = -1, int gravity = -1, int arg3 = -1);
@@ -481,24 +442,24 @@ class FieldObject {
     void sub_8040804(bool mode, int animation, int flag);
     virtual ~FieldObject() {
     }
-    virtual void createSprite(u16* arg1, u16* arg2, void* arg3); // 0x080403C4
-    virtual void saveSpriteState();                              // 0x080409F4
-    virtual void showSprite();      // 0x08047FDC, inline in field_object.cpp
-    virtual void method5();         // 0x08040020
-    virtual void method6(int arg);  // 0x08040AE0
-    virtual void method7(u8 force); // 0x08040C50
-    virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects);        // 0x08040CF4
-    virtual void method9();                                                       // 0x08040FA0
-    virtual struct OamNode* method10(struct OamNode* oam, FieldObject** objects); // 0x08041368
-    virtual void method11();                                                      // 0x08047CE8
-    virtual void method12(FieldObject** others, int count, u8 flag);              // 0x08041A2C
-    virtual int method13();                                                       // 0x08041FFC
-    virtual void method14(FieldObject** objects, u8 arg);                         // 0x08047C68
-    virtual void method15(u8 arg);                                                // 0x08044630
-    virtual void startFlicker(FieldObjectFlickerMode mode);                       // 0x08047B98
-    virtual void updateFlicker();                                                 // 0x080459C0
-    virtual void method18(u8 index);                                              // 0x08047858
-    virtual void method19(u8 index);                                              // 0x08047804
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3);
+    virtual void saveSpriteState();
+    virtual void showSprite();
+    virtual void method5();
+    virtual void method6(int arg);
+    virtual void method7(u8 force);
+    virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects);
+    virtual void method9();
+    virtual struct OamNode* method10(struct OamNode* oam, FieldObject** objects);
+    virtual void method11();
+    virtual void method12(FieldObject** others, int count, u8 flag);
+    virtual int method13();
+    virtual void method14(FieldObject** objects, u8 arg);
+    virtual void method15(u8 arg);
+    virtual void startFlicker(FieldObjectFlickerMode mode);
+    virtual void updateFlicker();
+    virtual void method18(u8 index);
+    virtual void method19(u8 index);
 };
 
 #endif

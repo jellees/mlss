@@ -8,11 +8,11 @@
 class FieldSpriteLayout : public FieldObject {
   public:
     FieldSpriteLayout(int roomId, int index);
-    virtual void createSprite(u16* arg1, u16* arg2, void* arg3);           // 0x08051484
-    virtual void method5();                                                // 0x080514C0
-    virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects); // 0x08051434
-    virtual void method11();                                               // 0x080514B8
-    virtual int method13();                                                // 0x080514B0
+    virtual void createSprite(u16* arg1, u16* arg2, void* arg3);
+    virtual void method5();
+    virtual void method8(s16 cameraX, s16 cameraY, FieldObject** objects);
+    virtual void method11();
+    virtual int method13();
 
     // Empty and uncalled, emitted between the empty overrides
     void sub_80514AC();

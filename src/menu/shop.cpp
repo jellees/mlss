@@ -1,3 +1,5 @@
+#pragma implementation "shop.h"
+
 #include "global.h"
 #include "common.h"
 #include "main.h"
@@ -97,6 +99,9 @@ Shop::~Shop() {
 
 #define IWRAM_DIV(a, b)                                                                                \
     (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
+
+#define IWRAM_MOD(a, b)                                                                                \
+    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
 
 #define VRAM_ALIGN_800(offset)                                                                         \
     if (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(offset,    \
@@ -1905,4 +1910,160 @@ void Shop::sub_812E0D0() {
     } else {
         field_B9++;
     }
+}
+
+u16 Shop::sub_812EF44(u16 arg1, u8 arg2, u8 arg3, u8 arg4) {
+    u16 stat;
+    u32 total;
+    int i;
+
+    if (arg3 == 3) {
+        stat = IWRAM_DIV(dword_3000FF4->field_0[0].field_28 + dword_3000FF4->field_0[1].field_28, 2);
+    } else {
+        stat = dword_3000FF4->field_0[arg3 >> 1].field_28;
+    }
+
+    if (stat <= byte_83C06A6[arg2]) {
+        if (arg4) {
+            if (arg1) {
+                int value = IWRAM_DIV(arg1, 4);
+                value += IWRAM_DIV(value * byte_83C06AC[arg2] * 2, 100);
+                return value;
+            }
+
+            return byte_83C06AC[arg2] * 2;
+        }
+
+        if (arg1) {
+            return arg1 - IWRAM_DIV(arg1 * byte_83C06AC[arg2], 100);
+        }
+
+        return byte_83C06AC[arg2];
+    }
+
+    stat -= byte_83C06A6[arg2];
+    total = byte_83C06AC[arg2] << 8;
+
+    for (i = 0; i < 5; i++) {
+        u32 previous = i ? dword_83C072C[arg2][i - 1] : byte_83C06AC[arg2] << 8;
+        u32 count = IWRAM_DIV(dword_83C072C[arg2][i] - previous, dword_83C06B4[arg2][i]);
+
+        if (IWRAM_MOD(dword_83C072C[arg2][i], dword_83C06B4[arg2][i])) {
+            count++;
+        }
+
+        if (count >= stat) {
+            total += dword_83C06B4[arg2][i] * stat;
+
+            if (total > 0x3200) {
+                total = 0x3200;
+            }
+            break;
+        }
+
+        total += dword_83C06B4[arg2][i] * count;
+        stat -= count;
+
+        if (total > 0x3200) {
+            total = 0x3200;
+            break;
+        }
+    }
+
+    total &= ~0xFF;
+
+    if (arg4) {
+        if (arg1) {
+            int value = IWRAM_DIV(arg1, 4);
+            value += IWRAM_DIV(value * total * 2, 0x6400);
+            return value;
+        }
+
+        return (total >> 8) * 2;
+    }
+
+    if (arg1) {
+        return arg1 - IWRAM_DIV(arg1 * total, 0x6400);
+    }
+
+    return total >> 8;
+}
+
+void Shop::sub_812F1E4() {
+    if ((field_C4 & 0x7F) < field_AA) {
+        field_B6 = 3;
+        field_B4 = dItems[field_40[field_C4 & 0x7F]].field_3;
+    } else if (field_AA <= (field_C4 & 0x7F) && (field_C4 & 0x7F) < field_AA + field_AE && field_AE) {
+        field_B6 = dPants[field_40[field_C4 & 0x7F]].field_11;
+        field_B4 = dPants[field_40[field_C4 & 0x7F]].field_E;
+    } else if (field_AA + field_AE <= (field_C4 & 0x7F) && (field_C4 & 0x7F) < field_A8 && field_AC) {
+        field_B6 = 3;
+        field_B4 = dBadges[field_40[field_C4 & 0x7F]].field_E;
+    }
+
+    field_B0 = sub_812EF44(0, field_B4, field_B6, 1);
+}
+
+void Shop::sub_812F2F8() {
+    int i;
+
+    CpuFill32(-1, field_40, 0x100);
+    CpuFill32(-1, field_54, 0x200);
+    CpuFill32(-1, field_58, 0x200);
+
+    field_AA = sub_8116B48(field_40, 3, 0);
+    field_48 = field_40 + field_AA;
+    field_AE = sub_811795C(0, field_48, 1);
+    field_44 = field_48 + field_AE;
+    field_AC = sub_811795C(1, field_44, 1);
+    field_A8 = field_AA + field_AE + field_AC;
+
+    for (i = 0; i < field_A8; i++) {
+        if (i < field_AA) {
+            field_54[i] = dItems[field_40[i]].field_A;
+            field_58[i] = sub_812EF44(dItems[field_40[i]].field_A, dItems[field_40[i]].field_3, 3, 1);
+        } else if (field_AA <= i && i < field_AA + field_AE && field_AE) {
+            field_54[i] = dPants[field_40[i]].field_4;
+            field_58[i] = sub_812EF44(dPants[field_40[i]].field_4, dPants[field_40[i]].field_E,
+                                      dPants[field_40[i]].field_11, 1);
+        } else if (field_AA + field_AE <= i && i < field_A8 && field_AC) {
+            field_54[i] = dBadges[field_40[i]].field_4;
+            field_58[i] = sub_812EF44(dBadges[field_40[i]].field_4, dBadges[field_40[i]].field_E, 3, 1);
+        }
+    }
+}
+
+void ShopRenderer::update() {
+    Shop* shop = (Shop*)parentProcess;
+    u16* oam = gGameState.oamCursor;
+
+    if (shop->state > 3) {
+        if (shop->field_B8) {
+            shop->sub_812E0D0();
+        }
+
+        sprites_update();
+        sprites_draw();
+        gOamNodesSort(gSpriteContext.oamNodes, &gSpriteContext.oamNodes[OAM_NODE_COUNT - 1]);
+        oam = gOamNodesCopy(gSpriteContext.oamNodes, oam);
+        oam = shop->sub_812CF54(oam);
+        gGameState.oamCursor = oam;
+    }
+}
+
+u8 Shop::sub_812F510() {
+    if (!sub_8116620(fade)) {
+        return 0;
+    }
+
+    return 1;
+}
+
+void Shop::sub_812F528() {
+    sub_81151E4(fade, 4, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
+}
+
+void Shop::sub_812F550() {
+    gGameState.field_884 = 0xFFFFFFFF;
+    sub_81151E4(fade, 0, 0, 8, 0xFFFF, 0xFFFF, 0, 0);
 }

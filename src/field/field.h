@@ -2,7 +2,7 @@
 #define FIELD_H
 
 #include "process.h"
-#include "field/field_player_character.h" // PlayerAction (FieldManager::field_20C)
+#include "field/field_player_character.h"
 
 class S_FX;
 class FieldProcess803EA00;
@@ -14,47 +14,42 @@ class BEVS;
 
 #pragma interface
 
-// FieldManager::fieldMode: what the field is doing while state is 15. update_field_8023DD4 runs it
-// every frame. Modes 6-17 first wait until the screen transition has finished, then run their action
-// once. Unnamed modes have no known meaning yet.
 enum FieldMode {
-    FIELD_MODE_NONE = 0,           // No control (after a room load or the battle transition)
-    FIELD_MODE_FADE_IN = 1,        // Room entered, waiting for the fade-in
-    FIELD_MODE_NORMAL = 2,         // Normal play
-    FIELD_MODE_REGROUP = 3,        // The follower walks back to the leader
-    FIELD_MODE_4 = 4,              // Camera pan, then leader and follower swap (sub_802EC64)
-    FIELD_MODE_PUMP_FORM = 5,      // Countdown, then Pump Mario form
-    FIELD_MODE_6 = 6,              // No action
-    FIELD_MODE_WARP = 7,           // Take a door/exit warp
-    FIELD_MODE_SURFBOARD_WARP = 8, // Take a surfboard exit
-    FIELD_MODE_9 = 9,              // sub_8029024(0) + sub_8028FBC
+    FIELD_MODE_NONE = 0,
+    FIELD_MODE_FADE_IN = 1,
+    FIELD_MODE_NORMAL = 2,
+    FIELD_MODE_REGROUP = 3,
+    FIELD_MODE_4 = 4,
+    FIELD_MODE_PUMP_FORM = 5,
+    FIELD_MODE_6 = 6,
+    FIELD_MODE_WARP = 7,
+    FIELD_MODE_SURFBOARD_WARP = 8,
+    FIELD_MODE_9 = 9,
     FIELD_MODE_BATTLE_TRANSITION = 10,
-    FIELD_MODE_MENU = 11, // Select pressed: opens a menu (createMenu)
-    FIELD_MODE_12 = 12,   // sub_8029070 + sub_80275F4
+    FIELD_MODE_MENU = 11,
+    FIELD_MODE_12 = 12,
     FIELD_MODE_SIGN = 13,
     FIELD_MODE_SHOP = 14,
-    FIELD_MODE_15 = 15,     // sub_8028F40 + sub_802814C
-    FIELD_MODE_ENDING = 16, // Starts the "ENDD" process
-    FIELD_MODE_17 = 17,     // Leader swap into the other brother's room (sub_802EC64)
+    FIELD_MODE_15 = 15,
+    FIELD_MODE_ENDING = 16,
+    FIELD_MODE_17 = 17,
 };
 
-// A room's warp (exit) list entry, 12 bytes (FieldManager::warps, from the table at 0x083AF418 via
-// sub_8059EF0). The list ends with the entry that has last set.
 struct Warp {
-    u8 left; // Trigger rectangle, in cells
+    u8 left;
     u8 top;
     u8 right;
     u8 bottom;
-    u16 isAbsolute : 1; // Otherwise keeps the player's offset within the rectangle (sub_8027D64)
-    u16 direction : 3;  // Direction 0-7 the player walks in (FieldPlayerCharacter::findWarp filter)
-    u16 fromLedge : 1;  // Compared with FieldObject::field_26_1
+    u16 isAbsolute : 1;
+    u16 direction : 3;
+    u16 fromLedge : 1;
     u16 toLedge : 1;
-    u16 roomId : 9; // Destination room
+    u16 roomId : 9;
     u16 field_4_15 : 1;
     u8 field_6;
-    u8 destX; // Destination, in cells
+    u8 destX;
     u8 destY;
-    u8 offsetX : 4; // Pixel offset within the destination cell (absolute warps)
+    u8 offsetX : 4;
     u8 offsetY : 4;
     u8 walkingAnimation : 1;
     u8 last : 1;
@@ -62,56 +57,46 @@ struct Warp {
     u8 field_B;
 };
 
-// Where the surfboard ride leaves the room (FieldManager::sub_803AFCC, dSurfboardExits). The
-// list has no end marker: the current room must be in it.
 struct SurfboardExit {
     u16 roomId;
     struct Warp warp;
 };
 
-// Size of the item pop-out pool (FieldStruct2::itemPopOuts)
 #define ITEM_POP_OUT_COUNT 4
 
-// One of the pooled sprites of an item popping out of a block or out of the ground.
-// The sprite is SPRITE_ID(SPRITE_BANK_OBJECTS, 9), with one animation per item type 1-15.
 struct ItemPopOut {
     struct Sprite* sprite;
-    s16 x; // Pixel position, offset by the camera in updateItemPopOutPositions
+    s16 x;
     s16 y;
 };
 
-// "FMEX" buffer (FieldManager::field_1C).
 struct FieldStruct2 {
-    struct DecompressJob* field_0[11]; // Tiles of dCommonSpriteTiles, NULL if uncompressed
-    void* field_2C[11];                // Tile maps of dCommonSpriteTileMaps
+    struct DecompressJob* field_0[11];
+    void* field_2C[11];
     u8 pad_58[0x4];
-    struct DecompressJob* field_5C[64]; // Tiles of the room's sprites, NULL if uncompressed
+    struct DecompressJob* field_5C[64];
     void* field_15C[64];
     struct ItemPopOut itemPopOuts[ITEM_POP_OUT_COUNT];
     u8 field_27C[0x44];
 };
 
-// Bean spots from the room's object list (FieldManager::sub_8026C78): entry type 0xA0 is a visible
-// bean spot, 0xC0 a hidden treasure. findDigSpot finds the one an object stands on or near.
 struct DigSpot {
-    u8 hidden
-        : 1;    // Hidden treasure (0xC0): Mini Mario finds it (the "!"); visible spots are Luigi only
-    u8 dug : 1; // Already dug up (event flag 0x1360 + index)
+    u8 hidden : 1;
+    u8 dug : 1;
     u8 field_0_2 : 6;
-    u8 tileX; // 16-pixel tiles
+    u8 tileX;
     u8 tileY;
-    u8 layer;  // z / 2048
-    u16 index; // In the room's object list
+    u8 layer;
+    u16 index;
     u8 pad_6[0x2];
-    u8* entry; // The room object entry; bytes 6-7 and 0 go to sub_8116A2C (probably the treasure)
+    u8* entry;
 };
 
-// "FMBK" buffer (FieldManager::field_20): a copy of the field state.
 struct FieldBackup {
     u8 field_0_0 : 1;
     u8 field_0_1 : 1;
     u8 field_0_2 : 1;
-    u8 leadingBrother : 1; // enum Brother
+    u8 leadingBrother : 1;
     u8 field_0_4 : 1;
     u8 brothersTogether : 1;
     u8 field_0_6 : 1;
@@ -126,15 +111,15 @@ class FieldManager : public Process {
     FieldBackup* field_20;
     void* field_24;
     FieldObject* objects[32];
-    FieldPlayerShotBullet* shotBullets[8]; // "FPSB": Pump Mario's water
+    FieldPlayerShotBullet* shotBullets[8];
     u16* field_C8;
     u16* field_CC;
     struct KeyInput* input;
-    struct RoomHeader* field_D4; // Header of the current room
+    struct RoomHeader* field_D4;
     u8* field_D8;
-    u8* field_DC;             // Count, first index and offset of the 8-byte entries read by sub_8026C78
-    struct Warp* warps;       // The current room's warp list
-    struct Warp* currentWarp; // The warp being taken (sub_8027D64)
+    u8* field_DC;
+    struct Warp* warps;
+    struct Warp* currentWarp;
     u32 field_E8;
     u32 field_EC;
     u32 field_F0;
@@ -169,12 +154,12 @@ class FieldManager : public Process {
     u16 field_FC_12 : 4;
     u16 field_FE;
     u16 walkSpeed;
-    u16 field_102; // Wipe center x
-    u16 field_104; // Wipe center y
-    u16 field_106; // Wipe radius
-    u16 field_108; // Mode passed to sub_8027168
+    u16 field_102;
+    u16 field_104;
+    u16 field_106;
+    u16 field_108;
     s8 field_10A;
-    u8 objectCount; // Number of used entries in objects
+    u8 objectCount;
     u8 field_10C;
     u8 field_10D;
     u8 field_10E;
@@ -203,7 +188,7 @@ class FieldManager : public Process {
     u16 roomId;
     u16 field_126;
     u16 field_128;
-    u8 fieldMode; // enum FieldMode
+    u8 fieldMode;
     s8 field_12B;
     u8 field_12C_0 : 1;
     u8 viewingSignRequested : 1;
@@ -220,8 +205,8 @@ class FieldManager : public Process {
     DigSpot digSpots[16];
     u8 digSpotCount;
     u8 pad_1F5;
-    s16 konamiCodeTimer; // Frames left to press the next button, -1 = not started
-    s8 konamiCodeIndex;  // Next button in dKonamiCode
+    s16 konamiCodeTimer;
+    s8 konamiCodeIndex;
     u8 pad_1F9;
     u16 field_1FA;
     S_FX* field_1FC;
@@ -229,10 +214,13 @@ class FieldManager : public Process {
     FieldPlayerCharacter* follower;
     u32 field_208_0 : 1;
     u32 field_208_1 : 1;
-    u32 leadingBrother : 1; // enum Brother
+    u32 leadingBrother : 1;
     u32 field_208_3 : 1;
-    // If brothersTogether is false, the leader is separated from the follower and the follower stays
-    // where they are.
+
+    /**
+     * If brothersTogether is false, the leader is separated from the follower and the follower stays
+     * where they are.
+     */
     u32 brothersTogether : 1;
     u32 field_208_5 : 1;
     u32 field_208_6 : 1;
@@ -267,16 +255,16 @@ class FieldManager : public Process {
     u8 pad_247;
     s16 field_248;
     s16 field_24A;
-    s16 field_24C; // Follower tile x minus leader tile x (jumpOntoBarrel)
-    s16 field_24E; // Follower tile y minus leader tile y
-    u8 field_250;  // Frame counter (sub_80306A0)
+    s16 field_24C;
+    s16 field_24E;
+    u8 field_250;
     u8 field_251;
     u8 field_252;
     u8 pad_253;
     s32 field_254;
     u16 field_258;
     s16 field_25A;
-    u8 field_25C; // Index of the object the leader climbs onto (sub_80328B4)
+    u8 field_25C;
     u8 pad_25D[0x3];
     u8 field_260;
     s8 field_261;
@@ -289,8 +277,8 @@ class FieldManager : public Process {
     u16 field_26A_3 : 1;
     u16 field_26A_4 : 2;
     u16 field_26A_6 : 1;
-    u16 barrelObjectIndex : 6; // Index of the object the player climbs into (enterBarrel)
-    u16 shotBulletIndex : 3;   // Next shotBullets slot: counts up for jets, down from 3 for bubbles
+    u16 barrelObjectIndex : 6;
+    u16 shotBulletIndex : 3;
     u8 field_26C;
     u8 pad_26D;
     s16 field_26E;
@@ -322,13 +310,13 @@ class FieldManager : public Process {
     s16 field_292;
     u16 field_294;
     u8 pad_296[0x12];
-    u8 field_2A8_0 : 5; // Battle: index of the monster
+    u8 field_2A8_0 : 5;
     u8 field_2A8_5 : 1;
     u8 inBattle : 1;
     u8 field_2A8_7 : 1;
     u8 field_2A9_0 : 1;
     u8 field_2A9_1 : 1;
-    u8 field_2A9_2 : 3; // Battle: first strike (0-5) passed to startEncounter/setBattleParameters
+    u8 field_2A9_2 : 3;
     u8 field_2A9_5 : 1;
     u16 field_2A9_6 : 1;
     u8 field_2A9_7 : 1;
@@ -368,10 +356,10 @@ class FieldManager : public Process {
     s32 field_2E0;
     s32 field_2E4;
     s32 field_2E8;
-    s16 field_2EC; // Camera pan start
+    s16 field_2EC;
     s16 field_2EE;
     u8 pad_2F0[0x2];
-    s16 field_2F2; // Camera pan target
+    s16 field_2F2;
     s16 field_2F4;
     u8 pad_2F6[0x2];
     u16 field_2F8;
@@ -384,7 +372,7 @@ class FieldManager : public Process {
     Process* field_30C;
     FieldProcess803EA00* field_310;
     PANM* field_314;
-    Process* field_318; // "WIPE"
+    Process* field_318;
     EVTS* evts;
     BEVS* bevs;
 
