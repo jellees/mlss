@@ -84,7 +84,7 @@ SECTIONS
         asm/text080FB128.o(.text);
         src/event/battle_status.o(.text);
         src/event/battle_menu.o(.text);
-        asm/text0810A648.o(.text);
+        src/event/battle_list.o(.text);
         src/event/battle_panel.o(.text);
         src/event/battle_window.o(.text);
         asm/text0810D274.o(.text);

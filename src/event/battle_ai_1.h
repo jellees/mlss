@@ -392,7 +392,8 @@ struct struc_3000FD8 {
     struct BattleSpriteHandler* field_284[2]; // Status animations of the brothers (sub_810C0C8)
     struct BattleStateHandler* field_28C;
     struct BattleStateHandler* field_290; // Passed to sub_810CE88
-    u8 pad_294[0x1C];
+    u8 pad_294[0x8];
+    struct struc_15 field_29C; // Text printer of the message window (sub_810AA24)
     u32 field_2B0;
     u16 field_2B4;
     u16 encounterIndex;
