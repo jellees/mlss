@@ -92,7 +92,8 @@ SECTIONS
         src/menu/shop.o(.text);
         asm/menu/shop.o(.text);
         src/menu/text0812F5A4.o(.text);
-        asm/text0812F5D8.o(.text);
+        src/ending.o(.text);
+        asm/text0813251C.o(.text);
         src/model_3d.o(.text);
         src/text08136708.o(.text);
         src/field_object_behavior.o(.text);
@@ -180,6 +181,8 @@ SECTIONS
         src/menu/shop.o(.rodata);
         src/menu/text0812F5A4.o(.rodata);
         asm/rodata08211B28.o(.rodata);
+        src/ending.o(.rodata);
+        asm/rodata0821253C.o(.rodata);
         src/model_3d.o(.rodata);
         src/text08136708.o(.rodata);
         asm/rodata082125A0.o(.rodata);
@@ -301,7 +304,9 @@ SECTIONS
         src/menu/load_menu.o(.gnu.linkonce.d.*);
         src/menu/save_menu.o(.gnu.linkonce.d.*);
         asm/menu/shop.o(.gnu.linkonce.d.*);
-        asm/vtables08CDC418.o(.gnu.linkonce.d.*);
+        src/ending.o(.gnu.linkonce.d._vt.6Ending);
+        src/ending.o(.gnu.linkonce.d._vt.14EndingRenderer);
+        asm/vtables08CDC438.o(.gnu.linkonce.d.*);
         src/model_3d.o(.gnu.linkonce.d.*);
         src/text08136708.o(.gnu.linkonce.d._vt.13struc_8CDC490);
         src/text08136708.o(.gnu.linkonce.d._vt.13struc_8CDC4A0);

@@ -641,7 +641,6 @@ void sub_80507E0__12FieldMonster(struct FieldMonster*);
 u16* sub_80FB7BC(u16, u8*);
 void sub_81165CC(struct Process*, int);
 void sub_815085C(int);
-void sub_812F5D8(void*, u8, char*);
 s32 sub_8057568(void);
 void copy_callarm_fill_memory(void (*buffer)(void));
 void sub_8199498(void (*buffer)(void));

@@ -24,6 +24,7 @@
 #include "menu/load_menu.h"
 #include "menu/text08122BA0.h"
 #include "menu/text0812F5A4.h"
+#include "ending.h"
 #include "assets/localization/item_text.h"
 #include "random.h"
 #include "music_player.h"
@@ -3390,7 +3391,7 @@ void FieldManager::sub_8028EE8() {
 void FieldManager::sub_8028EF4() {
     stopGameBoyPlayerSerial();
     delete this;
-    sub_812F5D8(operator new(0x4AC, 0, "ENDD", 0), 8, "ENDD");
+    new (0, "ENDD", 0) Ending(8, "ENDD");
 }
 
 void FieldManager::sub_8028F2C() {
