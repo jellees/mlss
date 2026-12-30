@@ -638,7 +638,7 @@ FieldManager::~FieldManager() {
         delete field_1FC;
     }
     if (field_308) {
-        sub_805C73C(field_308, 3);
+        delete field_308;
     }
     if (field_304) {
         delete field_304;
@@ -2540,7 +2540,7 @@ void FieldManager::sub_8027030(int mode, int arg2, u16 arg3, u16 arg4, u16 arg5)
         case 5:
             word_2000272 = 0;
             gGameState.field_2 |= 0x8000;
-            sub_805C9DC(field_1FC, mode - 3);
+            field_1FC->sub_805C9DC(mode - 3);
             field_128 = 0;
             break;
     }
@@ -2624,7 +2624,7 @@ void FieldManager::sub_80273E4() {
         field_1FC = NULL;
     }
     if (field_308) {
-        sub_805C73C(field_308, 3);
+        delete field_308;
         field_308 = NULL;
     }
     if (field_310) {
@@ -2932,7 +2932,7 @@ void FieldManager::sub_8027E90(u16 roomId, u16 arg2, u8 direction, int x, int y,
     evts->sub_80F0184();
     sub_80E8DC0();
     if (field_308) {
-        sub_805C73C(field_308, 3);
+        delete field_308;
         field_308 = NULL;
     }
     if (field_314) {
@@ -3531,8 +3531,8 @@ void FieldManager::sub_80291EC(int mode, int arg2, u16 arg3, u16 low, u16 high) 
     }
     field_F4 = low;
     field_F6 = high;
-    sub_81151E4(field_314, mode, arg3, arg2, low, high, low & 1 ? dword_3000E00 : 0,
-                low & 1 ? dword_3000E04 : 0);
+    sub_81151E4(field_314, mode, arg3, arg2, low, high, low & 1 ? (int)dword_3000E00 : 0,
+                low & 1 ? (int)dword_3000E04 : 0);
 }
 
 // Called by the "WIPE" process when it ends. wipeParameters is the pointer given to WIPE:
@@ -3664,13 +3664,13 @@ void FieldManager::sub_8029788() {
 
 void FieldManager::sub_80297B8() {
     if (get_Field_FC_7(this) == 0) {
-        sub_805BFF0(field_304);
+        field_304->sub_805BFF0();
     }
 }
 
 void FieldManager::sub_80297D8(int arg) {
     if (arg == 0) {
-        sub_805BED8(field_304);
+        field_304->sub_805BED8();
         field_FC_7 = 0;
     }
 }
@@ -4455,7 +4455,7 @@ inline void FieldManager::sub_803C7D8(FieldPlayerCharacter* player) {
     int index = player->sub_804FB3C();
 
     if (index >= 0 && !(field_FA_0 & (1 << index))) {
-        sub_805C908(field_304, index);
+        field_304->sub_805C908(index);
         field_FA_0 |= 1 << index;
         MusicPlayerPlaySfx(0x53, -1);
     }
@@ -7830,7 +7830,7 @@ void FieldManager::digOutOfGround(FieldPlayerCharacter* player) {
             CommonEvent::setFlag(CommonEvent::instance->fieldEngineFlags, 0, 0x1360 + spot->index, 1);
             if (!spot->hidden) {
                 coldef = field_304->get_coldef_ptr_by_xz(spot->tileX, spot->tileY);
-                sub_805C8A4(field_304, coldef->tileFlags);
+                field_304->sub_805C8A4(coldef->tileFlags);
             }
         }
     }

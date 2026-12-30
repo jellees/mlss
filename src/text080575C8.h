@@ -2,7 +2,7 @@
 #define TEXT080575C8_H
 
 #include "process.h"
-#include "asm_processes.h"
+#include "text0805A230.h"
 
 #pragma interface
 
@@ -52,14 +52,32 @@ class S_MP : public Process {
     u8* midt;
     u8* cmpw;
     u8* mpcl;
-    u8 padAC[0x4CC];
+    struct TileAnimation tileAnimations[16]; // 0xAC
+    u8 blendState;                           // 0x56C: 0x80 | mode while blending
+    u8 blendTurns; // Mode 1: times the direction changed (odd: backwards)
+    u8 blendStep;
+    u16 blendControl; // 0x570: BLDCNT
+    u16 blendTimer;
+    struct BlendingStep* blendSteps;
     u8 field_578;
     u8 field_579;
     u8 pad57A[2];
     Process* panm;
-    u8 pad580[0x4];
-    u8 field_584;
-    u8 pad585[0x14];
+    u8 paletteAnimations[4]; // Ids given by sub_8114C1C
+    u8 field_584; // Set while a layer is wavy (sub_805C6B8 has something to clean up)
+    u8 waveLayer;
+    u8 waveFirstLine;
+    u8 waveLastLine;
+    u8 waveSpeedX;
+    u16 waveFrequencyX;
+    u16 waveAmplitudeX;
+    u16 wavePhaseX;
+    u16 waveFrequencyY;
+    u16 waveAmplitudeY;
+    u16 wavePhaseY;
+    u8 waveSpeedY;
+    u8 waveMode; // 0: x, 1: y, 2: x and y above y = 152, 3: like 2, growing over time
+    u8 waveTimer;
     u8 field_599;
     u8 pad59A[2];
 
@@ -82,13 +100,24 @@ class S_MP : public Process {
     void sub_805A1A8();
     void sub_805B154();
     void sub_805B31C();
-    void sub_805B490(u16 arg0);
+    void sub_805B490(u16 index);
     void sub_805B590();
-    void sub_805B618(u16 arg0);
+    void sub_805B618(u16 index);
+    void sub_805B6C4(u16 layer, u16* mod);
     void sub_805B7F0();
     void sub_805B8BC();
     void sub_805B9D4();
+    void sub_805BDB4();
+    void sub_805BED8();
+    void sub_805BFF0();
     void sub_805C14C();
+    void sub_805C78C(u8 index, u8 arg2);
+    void sub_805C7B4(u8 index);
+    void sub_805C824(u8* mod);
+    void sub_805C8A4(u16 collisionId);
+    void sub_805C908(u16 playerId);
+    void sub_805C96C(u16 cell, u16 count, u16* data);
+    void sub_805C9A4(u16 tile, u8 tileCount, u16 file);
     void sub_8057BE4();
     void sub_8057F60(u8 layer, s16 x, s16 y);
     void sub_8058944(u16 layer, s16 x, s16 y);
@@ -105,8 +134,6 @@ class S_MP : public Process {
     void sub_8058898(u16 layer, s16 x, s16 y, u16 tile);
     u8 sub_8057C9C(s16 x, s16 y);
     void sub_805C6B8();
-    void sub_805C78C(u8 arg0, u8 arg1);
-    void sub_805C7B4(u8 arg0);
 };
 
 class Tmap : public Process {
