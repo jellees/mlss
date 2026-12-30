@@ -70,7 +70,6 @@ SECTIONS
         asm/text08057568.o(.text);
         src/text080575C8.o(.text);
         src/text0805A230.o(.text);
-        asm/text0805A230.o(.text);
         asm/text0805CCE0.o(.text);
         src/event/message_window.o(.text);
         src/event/event.o(.text);
@@ -157,7 +156,6 @@ SECTIONS
         src/title_screen.o(.rodata);
         src/text080575C8.o(.rodata);
         src/text0805A230.o(.rodata);
-        asm/rodata081E2810.o(.rodata);
         asm/rodata081E2840.o(.rodata);
         src/event/message_window.o(.rodata);
         src/event/event.o(.rodata);
@@ -286,7 +284,6 @@ SECTIONS
         src/title_screen.o(.gnu.linkonce.d.*);
         src/text080575C8.o(.gnu.linkonce.d.*);
         src/text0805A230.o(.gnu.linkonce.d.*);
-        asm/vtables08CDC2B8.o(.gnu.linkonce.d.*);
         asm/vtables08CDC2C8.o(.gnu.linkonce.d.*);
         src/event/field_event_script.o(.gnu.linkonce.d.*);
         asm/event/battle_ai.o(.gnu.linkonce.d.*);

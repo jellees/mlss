@@ -3247,7 +3247,7 @@ s8 FieldEventScript::sub_80F0AE0(FieldObjectEvent* script, s32* arguments) {
 
 s8 FieldEventScript::sub_80F0B0C(FieldObjectEvent* script, s32* arguments) {
     CommonEvent::setFlag(
-        NULL, NULL, stru_83B7108[stru_3000DD0.tileModsIndex].field_0[arguments[0]].field_10_0 + 0x720,
+        NULL, NULL, stru_83B7108[stru_3000DD0.tileModsIndex].mods[arguments[0]].flag + 0x720,
         arguments[1]);
     return TRUE;
 }
