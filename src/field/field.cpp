@@ -14,6 +14,7 @@
 #include "field/field_player_character.h"
 #include "event/field_event_script.h"
 #include "asm_processes.h"
+#include "text0803EA00.h"
 #include "text080575C8.h"
 #include "field/field_monster.h"
 #include "field/field_sprite_layout.h"
@@ -4395,7 +4396,7 @@ void FieldManager::sub_802A740() {
                 || (leader->field_26_4 & follower->field_26_4))) {
             s8 value = leader->field_33C_0;
 
-            if (value == (leadingBrother ^ 1) && (s8)(leader->field_33D_0 << 1) >> 1 == value
+            if (value == (leadingBrother ^ 1) && leader->field_33D_0 == value
                 && (s8)leader->field_342 == -1) {
                 leader->sub_804FC90();
                 follower->field_368->actionMode = leader->field_368->actionMode;

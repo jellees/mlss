@@ -3,6 +3,7 @@
 #include "sprite.h"
 #include "heap.h"
 #include "asm_processes.h"
+#include "text0803EA00.h"
 #include "bgbm.h"
 #include "text080575C8.h"
 #include "field/field.h"
