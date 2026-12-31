@@ -82,15 +82,13 @@ void AgbMain(void) {
     gGameState.field_889_1 = 0;
 
     if (gGameState.field_8C8 == NULL) {
-        gGameState.field_8C8 =
-            (void (*)()) operator new[]((u32)&word_8198504 - (u32)&loc_8198220, 0, "MATH", 0);
+        gGameState.field_8C8 = operator new[]((u32)&word_8198504 - (u32)&loc_8198220, 0, "MATH", 0);
     }
     sub_8199498(gGameState.field_8C8);
 
     if (gGameState.field_8CC == NULL) {
         // TODO: second loc_8198220 symbol create here, what did devs originally do
-        gGameState.field_8CC =
-            (void (*)()) operator new[]((u32)&loc_8198220_2 - (u32)&loc_81980D8, 0, "CLEA", 0);
+        gGameState.field_8CC = operator new[]((u32)&loc_8198220_2 - (u32)&loc_81980D8, 0, "CLEA", 0);
     }
     copy_callarm_fill_memory(gGameState.field_8CC);
 

@@ -148,8 +148,8 @@ struct GameState {
     u8 field_8C1; // Frame step (sub_803E070)
     u8 pad2_3[0x2];
     void (*vBlankFunc)();
-    void (*field_8C8)();
-    void (*field_8CC)();
+    void* field_8C8;
+    void* field_8CC;
     struct Random* random;
 };
 
@@ -643,8 +643,9 @@ void sub_81165CC(struct Process*, int);
 void sub_815085C(int);
 void sub_812F5D8(void*, u8, char*);
 s32 sub_8057568(void);
-void copy_callarm_fill_memory(void (*buffer)(void));
-void sub_8199498(void (*buffer)(void));
+void* copy_callarm_fill_memory(void* buffer);
+u8 sub_8199470(vu8* dest);
+void* sub_8199498(void* buffer);
 void sub_81DD76C(void);
 void* sub_801B75C(void*);
 void sub_81166AC(struct Process*, int);

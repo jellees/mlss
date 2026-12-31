@@ -22,6 +22,7 @@ SECTIONS
         . = 0x00000FC0; src/event/event.o(.bss);
         . = 0x00000FC8; src/event/field_event_script.o(.bss);
         . = 0x00000FFC; src/menu/save.o(.bss);
+        . = 0x00001034; src/text08199424.o(.bss);
         . = 0x00001A20; *libgcc.a:dp-bit.o(.bss);
         *libgcc.a:fp-bit.o(.bss);
         . = 0x00001A68; *libc.a:syscalls.o(.bss);
@@ -96,6 +97,7 @@ SECTIONS
         asm/field_object_behavior.o(.text);
         asm/text0815085C.o(.text);
         asm/text081980D8.o(.text);
+        src/text08199424.o(.text);
         asm/text08199424.o(.text);
         src/random.o(.text);
         asm/text0819A204.o(.text);
