@@ -454,37 +454,33 @@ void FieldObject::method8(s16 cameraX, s16 cameraY, FieldObject** objects) {
     }
 }
 
-// https://decomp.me/scratch/TODO
-// Only register allocation differs (e.g. `right` and the constant 3 swap r7/r8), which adds a few movs.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/method9__11FieldObject.s\"");
-#else
 void FieldObject::method9() {
     u16 width;
-    int boxHeight;
-    int row;
     int col;
-    int layer0;
-    int layer1;
+    int row;
+    int last;
+    int priority1;
+    int priority0;
     struct Coldef* coldef;
 
-    if (!(field_20C_12 && spriteActive) || field_214_21) {
+    if (!field_20C_12 || !spriteActive || field_214_21) {
         return;
     }
-    if (field_214_24 == 0 && x == previousX && y == previousY && z == previousZ
+    if (!field_214_24 && x == previousX && y == previousY && z == previousZ
         && height == previousHeight) {
         return;
     }
-    width = field_278 >> 8;
-    boxHeight = field_27C >> 8;
-    if (field_210_7) {
-        int cellX = x / 256;
-        int cellY = y / 256;
-        int right = (cellX + ((width >> 1) - 1)) / 16;
-        int top = (cellY - boxHeight) / 16;
 
-        for (row = cellY / 16; row >= top; row--) {
-            for (col = (cellX - (width >> 1)) / 16; col <= right; col++) {
+    width = field_278 / 256;
+    int depth = field_27C / 256;
+    if (field_210_7) {
+        int centerX = x / 256;
+        int frontY = y / 256;
+
+        last = (centerX + (width / 2 - 1)) / 16;
+        int lastRow = (frontY - depth) / 16;
+        for (row = frontY / 16; row >= lastRow; row--) {
+            for (col = (centerX - width / 2) / 16; col <= last; col++) {
                 coldef = field_290->get_coldef_ptr_by_xz(col, row);
                 if (coldef->priorityOverride) {
                     sprite->priority0 = sprite->priority1 = field_23C =
@@ -494,6 +490,7 @@ void FieldObject::method9() {
             }
         }
     }
+
     if (field_230 >= 0) {
         col = field_230;
         row = field_234;
@@ -505,54 +502,46 @@ void FieldObject::method9() {
     row /= 4096;
     coldef = field_290->get_coldef_ptr_by_xz(col, row);
     if (field_26_1) {
-        layer1 = layer0 = coldef->secondaryPriority;
-        field_23C = layer1;
+        priority0 = priority1 = coldef->secondaryPriority;
+        field_23C = priority1;
     } else {
-        int half;
-        int column;
-        int end;
-
-        layer1 = layer0 = coldef->primaryPriority;
-        half = width >> 1;
-        column = (x - half * 256) / 4096;
-        end = (x + (half - 1) * 256) / 4096;
-        for (; column <= end; column++) {
-            coldef = field_290->get_coldef_ptr_by_xz(column, row);
-            if (coldef->secondaryHeight == 0 && coldef->primaryPriority > layer0) {
-                layer1 = layer0 = coldef->primaryPriority;
-                col = column;
+        priority0 = priority1 = coldef->primaryPriority;
+        int i = (x - width / 2 * 256) / 4096;
+        last = (x + (width / 2 - 1) * 256) / 4096;
+        for (; i <= last; i++) {
+            coldef = field_290->get_coldef_ptr_by_xz(i, row);
+            if (coldef->secondaryHeight == 0 && coldef->primaryPriority > priority0) {
+                priority0 = priority1 = coldef->primaryPriority;
+                col = i;
                 if (coldef->priorityOverride) {
                     break;
                 }
             }
         }
-        field_23C = layer1;
+        field_23C = priority1;
         row = y / 4096;
-        end = (y - height) / 4096 - 1;
-        for (;;) {
-            int layer;
-
+        last = (y - height) / 4096 - 1;
+        while (true) {
             row--;
-            layer = field_290->get_coldef_ptr_by_xz(col, row)->primaryPriority;
-            if (layer0 > layer) {
-                layer0 = layer;
+            coldef = field_290->get_coldef_ptr_by_xz(col, row);
+            if (priority0 > (int)coldef->primaryPriority) {
+                priority0 = coldef->primaryPriority;
             }
-            if (row <= end) {
+            if (row <= last) {
                 break;
             }
-            if (layer1 > layer) {
-                layer1 = layer;
+            if (priority1 > (int)coldef->primaryPriority) {
+                priority1 = coldef->primaryPriority;
             }
         }
     }
-    sprite->priority0 = layer0 > 0 ? layer0 : 2;
-    sprite->priority1 = layer1 > 0 ? layer1 : 2;
+    sprite->priority0 = priority0 > 0 ? priority0 : 2;
+    sprite->priority1 = priority1 > 0 ? priority1 : 2;
     if (field_23C < sprite->priority1) {
         field_23C = sprite->priority1;
     }
     field_214_24 = 0;
 }
-#endif
 
 struct OamNode* FieldObject::method10(struct OamNode* oam, FieldObject** objects) {
     u16 oamX;

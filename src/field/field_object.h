@@ -38,7 +38,7 @@ typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class Fie
 struct FieldObjectBehaviorHandlers {
     FieldObjectBehaviorHandler field_0;
     FieldObjectBehaviorHandler field_4;
-    u8 pad_8[0x4];
+    FieldObjectBehaviorHandler field_8;
     FieldObjectBehaviorHandler field_C;
 };
 

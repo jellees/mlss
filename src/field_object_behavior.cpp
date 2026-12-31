@@ -2440,7 +2440,7 @@ void sub_813B380(FieldManager* fieldManager, FieldObject* object) {
     object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
 }
 
-void sub_813B394(FieldObject* object, s32 z, u16 speed, bool8 relative, s32 height) {
+void sub_813B394(FieldObject* object, s32 z, u16 speed, bool relative, s32 height) {
     if (relative) {
         z += object->z + object->height;
     }
@@ -2495,4 +2495,380 @@ bool8 sub_813B4C4(FieldObject* object) {
 
 bool8 sub_813B514(FieldObject* object) {
     return sub_813B478(object);
+}
+
+bool8 sub_813B564(FieldObject* object) {
+    return sub_813B478(object);
+}
+
+bool8 sub_813B5B4(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->x += object->velocityX;
+    object->y += object->velocityY;
+    object->height += object->field_2DC;
+    return --object->field_2DE != 0;
+}
+
+bool8 sub_813B614(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->height += object->field_2DC;
+    return --object->field_2DE != 0;
+}
+
+bool8 sub_813B650(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->x += object->velocityX;
+    object->y += object->velocityY;
+    return --object->field_2DE != 0;
+}
+
+bool8 sub_813B6A0(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->height += object->field_2DC;
+    return --object->field_2DE != 0;
+}
+
+void sub_813B6DC(FieldObject* object, s32 z, u16 time, bool relative) {
+    if (relative) {
+        z += object->z + object->height;
+    }
+
+    object->field_2DE = time;
+    object->field_2C4 = object->z + object->height;
+    object->field_2D4 = z;
+
+    z -= object->field_2C4;
+    object->field_2DC = IWRAM_DIV(z, time);
+}
+
+bool8 sub_813B748(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->x += object->velocityX;
+    object->y += object->velocityY;
+    return --object->field_2DE != 0;
+}
+
+void sub_813B798(FieldObject* object, s32 x, s32 y, u16 time, bool relative) {
+    if (relative) {
+        x += object->x;
+        y += object->y;
+    }
+
+    object->field_2DE = time;
+    object->field_2BC = object->x;
+    object->field_2C0 = object->y;
+    object->field_2CC = x;
+    object->field_2D0 = y;
+
+    x -= object->x;
+    y -= object->y;
+    object->velocityX = IWRAM_DIV(x, time);
+    object->velocityY = IWRAM_DIV(y, time);
+}
+
+bool8 sub_813B844(FieldObject* object, FieldObject* other) {
+    s32 bottom = object->z + object->height;
+    s32 otherBottom = other->z + other->height;
+    u16 height = object->field_274;
+    u16 otherHeight = other->field_274;
+
+    return bottom + height >= otherBottom && bottom <= otherBottom + otherHeight;
+}
+
+bool8 sub_813B878(FieldObject* object, FieldObject* other) {
+    return object->y >= other->y - other->field_276 && object->y - object->field_276 <= other->y;
+}
+
+bool8 sub_813B8A8(FieldObject* object, FieldObject* other) {
+    u16 radius = IWRAM_DIV(object->field_272, 2);
+    u16 otherRadius = IWRAM_DIV(other->field_272, 2);
+
+    return object->x + radius >= other->x - otherRadius && object->x - radius <= other->x + otherRadius;
+}
+
+u8 sub_813B920(FieldManager* fieldManager, s32 x, s32 y, s32 z, s32 height, u8 arg5, u16* arg6) {
+    int floor;
+    int ceiling;
+    int top;
+    Coldef* coldef =
+        sub_803FBA4(fieldManager->field_304, x, y, &floor, &ceiling, &top, TRUE, arg5 != 0);
+
+    if (arg6 && (coldef->floorType == 1 || coldef->floorType == 6)) {
+        *arg6 |= 1;
+    }
+
+    if (!coldef->solid) {
+        if (z <= ceiling) {
+            if (z >= floor && z + height < ceiling) {
+                return FALSE;
+            }
+        } else if ((z >= top && ceiling >= 0) || (z >= floor && ceiling == -1)) {
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+void sub_813B9B4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (!sub_813B478(object)) {
+        handlers->field_0 = handlers->field_8;
+    }
+}
+
+void sub_813BA0C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (sub_8139F08(fieldManager, object, 0) != -1) {
+        handlers->field_0 = sub_813B224;
+    } else if (!sub_813B478(object)) {
+        handlers->field_0 = handlers->field_4;
+    }
+}
+
+void sub_813BA80(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (sub_8139F08(fieldManager, object, 0) != -1) {
+        handlers->field_0 = handlers->field_8;
+    } else if (!sub_813B478(object)) {
+        handlers->field_0 = handlers->field_4;
+    }
+}
+
+void sub_813BAF0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (sub_8139E88(fieldManager, object, 0) != -1) {
+        handlers->field_0 = handlers->field_8;
+    } else if (!sub_813B478(object)) {
+        handlers->field_0 = handlers->field_4;
+    }
+}
+
+void sub_813BB60(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    if (!sub_813B478(object)) {
+        handlers->field_0 = handlers->field_4;
+    }
+}
+
+void sub_813BBB8(s32* vector, s32* result) {
+    s32 length = IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1] + vector[2] * vector[2]);
+
+    result[0] = (vector[0] << 8) / length;
+    result[1] = (vector[1] << 8) / length;
+    result[2] = (vector[2] << 8) / length;
+}
+
+void sub_813BC14(s32* vector, s32* result) {
+    s32 length = IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1]);
+
+    result[0] = (vector[0] << 8) / length;
+    result[1] = (vector[1] << 8) / length;
+}
+
+void sub_813BC58(s32* vector, s32* result) {
+    result[0] = vector[0] << 8;
+    result[1] = vector[1] << 8;
+    result[2] = vector[2] << 8;
+}
+
+void sub_813BC6C(s32* vector, s32* result) {
+    result[0] = vector[0] << 8;
+    result[1] = vector[1] << 8;
+}
+
+void sub_813BC7C(s32* vector, s32* result) {
+    result[0] = IWRAM_DIV(vector[0], 256);
+    result[1] = IWRAM_DIV(vector[1], 256);
+    result[2] = IWRAM_DIV(vector[2], 256);
+}
+
+void sub_813BCE4(s32* vector, s32* result) {
+    result[0] = IWRAM_DIV(vector[0], 256);
+    result[1] = IWRAM_DIV(vector[1], 256);
+}
+
+void sub_813BD38(s32* vector, s32* result) {
+    s32 length = IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1] + vector[2] * vector[2]);
+
+    result[0] = IWRAM_DIV(vector[0], length);
+    result[1] = IWRAM_DIV(vector[1], length);
+    result[2] = IWRAM_DIV(vector[2], length);
+}
+
+void sub_813BDC4(s32* vector, s32* result) {
+    s32 length = IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1]);
+
+    result[0] = IWRAM_DIV(vector[0], length);
+    result[1] = IWRAM_DIV(vector[1], length);
+}
+
+s32 sub_813BE2C(s32* vector) {
+    return IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1] + vector[2] * vector[2]);
+}
+
+s32 sub_813BE60(s32* vector) {
+    return IWRAM_SQRT(vector[0] * vector[0] + vector[1] * vector[1]);
+}
+
+void sub_813BE88(s32* vector, s32* other, s32* result) {
+    result[0] = vector[1] * other[2] - vector[2] * other[1];
+    result[1] = vector[2] * other[0] - vector[0] * other[2];
+    result[2] = vector[0] * other[1] - vector[1] * other[0];
+}
+
+s32 sub_813BEBC(s32* vector, s32* other) {
+    return vector[0] * other[0] + vector[1] * other[1] + vector[2] * other[2];
+}
+
+s32 sub_813BEDC(s32* vector, s32* other) {
+    return vector[0] * other[0] + vector[1] * other[1];
+}
+
+void sub_813BEF0(s32* vector, s32 factor, s32* result) {
+    result[0] = vector[0] * factor;
+    result[1] = vector[1] * factor;
+    result[2] = vector[2] * factor;
+}
+
+void sub_813BF04(s32* vector, s32 factor, s32* result) {
+    result[0] = vector[0] * factor;
+    result[1] = vector[1] * factor;
+}
+
+void sub_813BF14(s32* vector, s32* other, s32* result) {
+    result[0] = vector[0] - other[0];
+    result[1] = vector[1] - other[1];
+    result[2] = vector[2] - other[2];
+}
+
+void sub_813BF34(s32* vector, s32* other, s32* result) {
+    result[0] = vector[0] - other[0];
+    result[1] = vector[1] - other[1];
+}
+
+void sub_813BF4C(s32* vector, s32* other, s32* result) {
+    result[0] = vector[0] + other[0];
+    result[1] = vector[1] + other[1];
+    result[2] = vector[2] + other[2];
+}
+
+void sub_813BF6C(s32* vector, s32* other, s32* result) {
+    result[0] = vector[0] + other[0];
+    result[1] = vector[1] + other[1];
+}
+
+void sub_813BF84(s32 x, s32 y, s32 z, s32* result) {
+    result[0] = x;
+    result[1] = y;
+    result[2] = z;
+}
+
+void sub_813BF8C(s32 x, s32 y, s32* result) {
+    result[0] = x;
+    result[1] = y;
+}
+
+void sub_813BF94(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u8 brother;
+
+    if (!sub_80FBD44(fieldManager, &brother)) {
+        handlers->field_0 = sub_8139420;
+        return;
+    }
+
+    s16 bounds[8];
+    FieldObject* target = *(fieldManager->objects + brother);
+    s8* data = (s8*)object->script.field_158[0];
+
+    bounds[0] = data[0x1A] * 16;
+    bounds[2] = data[0x1B] * 16;
+    bounds[4] = data[0x1C] * 16;
+    bounds[1] = data[0x1D] * 16;
+    bounds[3] = data[0x1E] * 16;
+    bounds[5] = data[0x1F] * 16;
+
+    if (!sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
+        handlers->field_0 = sub_8139420;
+        return;
+    }
+
+    handlers->field_0 = sub_813C034;
+    object->script.field_17E_0 = 0;
+    object->script.field_17E_1 = 1;
+}
+
+void sub_813C034(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u8 brother;
+
+    if (!sub_80FBD44(fieldManager, &brother)) {
+        handlers->field_0 = sub_8139420;
+        return;
+    }
+
+    s16 bounds[8];
+    s32 vector[2];
+    FieldObjectEvent* script = &object->script;
+    FieldObject* target = *(fieldManager->objects + brother);
+
+    sub_813C1C0(object, target, 0, vector);
+    sub_813BCE4(vector, vector);
+
+    s32 x = IWRAM_DIV(object->x, 256);
+    s32 y = IWRAM_DIV(object->y, 256);
+    bounds[0] = (vector[0] > 0 ? 0 : vector[0]) + x - 16;
+    bounds[3] = (vector[1] > 0 ? 0 : vector[1]) + y - 16;
+    bounds[1] = (vector[0] < 0 ? 0 : vector[0]) + x + 16;
+    bounds[2] = (vector[1] < 0 ? 0 : vector[1]) + y + 16;
+
+    if (sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
+        u8 random = sub_81368C4(100);
+
+        if (random > 90 && (random & 1)) {
+            sub_813BC6C(vector, vector);
+        } else if (vector[0]) {
+            s32 speed = vector[0];
+            speed <<= 8;
+
+            if (!(sub_81368C4(2) & 1)) {
+                speed = -speed;
+            }
+
+            vector[1] = speed;
+            vector[0] = 0;
+        } else {
+            s32 speed = vector[1];
+            speed <<= 8;
+
+            if (!(sub_81368C4(2) & 1)) {
+                speed = -speed;
+            }
+
+            vector[0] = speed;
+            vector[1] = 0;
+        }
+    } else {
+        sub_813BC6C(vector, vector);
+    }
+
+    sub_81378CC(object, 1, vector[0], vector[1]);
+    handlers->field_0 = sub_813980C;
+    script->handlers.field_4 = sub_813BF94;
 }

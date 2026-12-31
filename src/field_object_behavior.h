@@ -142,7 +142,6 @@ void sub_813AF94(FieldObject* object, s8 (*move)(FieldObject* object, u16 distan
 bool8 sub_813B040(s16* bounds, FieldObject* object, FieldObject* other);
 s32 sub_813B138(FieldObject* object, FieldObject* other);
 s32 sub_813B178(FieldObject* object, FieldObject* other);
-u8 sub_813B564(FieldObject* object);
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
@@ -162,12 +161,23 @@ void sub_813B340(FieldManager* fieldManager, FieldObject* object,
 void sub_813B360(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813B380(FieldManager* fieldManager, FieldObject* object);
-void sub_813B394(FieldObject* object, s32 z, u16 speed, bool8 relative, s32 height);
+void sub_813B394(FieldObject* object, s32 z, u16 speed, bool relative, s32 height);
 bool8 sub_813B428(FieldObject* object);
 void sub_813B458(FieldObject* object, s32 velocityZ, s32 gravity);
 bool8 sub_813B474(FieldObject* object);
 bool8 sub_813B4C4(FieldObject* object);
 bool8 sub_813B514(FieldObject* object);
+bool8 sub_813B564(FieldObject* object);
+bool8 sub_813B5B4(FieldObject* object);
+bool8 sub_813B614(FieldObject* object);
+bool8 sub_813B650(FieldObject* object);
+bool8 sub_813B6A0(FieldObject* object);
+void sub_813B6DC(FieldObject* object, s32 z, u16 time, bool relative);
+bool8 sub_813B748(FieldObject* object);
+void sub_813B798(FieldObject* object, s32 x, s32 y, u16 time, bool relative);
+bool8 sub_813B844(FieldObject* object, FieldObject* other);
+bool8 sub_813B878(FieldObject* object, FieldObject* other);
+bool8 sub_813B8A8(FieldObject* object, FieldObject* other);
 void sub_813B9B4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813BA0C(FieldManager* fieldManager, FieldObject* object,
@@ -179,6 +189,32 @@ void sub_813BAF0(FieldManager* fieldManager, FieldObject* object,
 void sub_813BB60(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 u8 sub_813B920(FieldManager* fieldManager, s32 x, s32 y, s32 z, s32 height, u8 arg5, u16* arg6);
+void sub_813BBB8(s32* vector, s32* result);
+void sub_813BC14(s32* vector, s32* result);
+void sub_813BC58(s32* vector, s32* result);
+void sub_813BC6C(s32* vector, s32* result);
+void sub_813BC7C(s32* vector, s32* result);
+void sub_813BCE4(s32* vector, s32* result);
+void sub_813BD38(s32* vector, s32* result);
+void sub_813BDC4(s32* vector, s32* result);
+s32 sub_813BE2C(s32* vector);
+s32 sub_813BE60(s32* vector);
+void sub_813BE88(s32* vector, s32* other, s32* result);
+s32 sub_813BEBC(s32* vector, s32* other);
+s32 sub_813BEDC(s32* vector, s32* other);
+void sub_813BEF0(s32* vector, s32 factor, s32* result);
+void sub_813BF04(s32* vector, s32 factor, s32* result);
+void sub_813BF14(s32* vector, s32* other, s32* result);
+void sub_813BF34(s32* vector, s32* other, s32* result);
+void sub_813BF4C(s32* vector, s32* other, s32* result);
+void sub_813BF6C(s32* vector, s32* other, s32* result);
+void sub_813BF84(s32 x, s32 y, s32 z, s32* result);
+void sub_813BF8C(s32 x, s32 y, s32* result);
+void sub_813BF94(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813C034(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813C1C0(FieldObject* object, FieldObject* other, u8 arg2, s32* result);
 }
 
 #endif

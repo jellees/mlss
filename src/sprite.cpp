@@ -2179,34 +2179,30 @@ void* sub_80214A4(int bank, int id, int size, u8 arg3) {
     return map;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8021574__FiiiiiPvi.s\"");
-#else
 int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask, int slot) {
-    struct SpriteContext* context = &gSpriteContext;
+    //! Possible fake match: the literal address instead of &gSpriteContext
+    struct SpriteContext* context = (struct SpriteContext*)0x0203FFB8;
+    u16* slots = context->field_C;
     u16 free = 0;
     u16 used = 0;
     int start;
     int i;
-    u16* entry;
     int count;
-    void** paletteTable;
-    u8* paletteData;
-    u16 value;
+    void* paletteData;
+    int j;
 
     if (palette & 0xF000) {
         bank = (palette >> 12) - 1;
         palette &= 0xFFF;
     }
     start = context->field_4;
-    for (i = start, entry = &gSpriteContext.field_C[start]; i < 16; i++, entry++) {
-        if (*entry != 0xFFFF) {
+    for (i = start; i < 16; i++) {
+        if (slots[i] != 0xFFFF) {
             if (slot == -1) {
                 if (arg2 == 0) {
-                    u16 flag = *entry & 0x8000;
-                    int entryBank = (*entry >> 10) & 0xF;
-                    int entryPalette = *entry & 0x3FF;
+                    u16 flag = slots[i] & 0x8000;
+                    int entryBank = (slots[i] >> 10) & 0xF;
+                    int entryPalette = slots[i] & 0x3FF;
 
                     if (bank == entryBank && palette == entryPalette && flag == 0) {
                         used |= 1 << i;
@@ -2219,46 +2215,41 @@ int sub_8021574(int bank, int palette, int arg2, int arg3, int arg4, void* mask,
             free |= 1 << i;
         }
     }
-    if (used != 0) {
-        *(u16*)mask = used;
-        return 2;
-    }
+    if (used == 0) {
+        count = dSpritePaletteCounts[bank][palette];
+        if (gGameState.isGameBoyPlayer == true && dSpritePalettes[bank] != 0
+            && !gSpriteContext.field_0_2) {
+            paletteData = dSpriteGameBoyPlayerPalettes[bank][palette];
+        } else {
+            paletteData = dSpritePalettes[bank][palette];
+        }
+        if (slot == -1) {
+            slot = start;
+        }
+        for (j = 0; j < count; j++) {
+            int value = (arg2 << 15) | (arg4 << 14) | (bank << 10) | palette;
 
-    count = dSpritePaletteCounts[bank][palette];
-    if (gGameState.isGameBoyPlayer == true && dSpritePalettes[bank] != 0 && !gSpriteContext.field_0_2) {
-        paletteTable = dSpriteGameBoyPlayerPalettes[bank];
-    } else {
-        paletteTable = dSpritePalettes[bank];
-    }
-    paletteData = (u8*)paletteTable[palette];
-    if (slot == -1) {
-        slot = start;
-    }
-    value = (arg2 << 15) | (arg4 << 14) | (bank << 10) | palette;
-    for (i = 0; i < count; i++) {
-        u16 bit;
-
-        while (!((free >> slot) & 1)) {
-            slot++;
-            if (slot == 16) {
-                *(u16*)mask = used;
-                return 1;
+            while (!((free >> slot) & 1)) {
+                slot++;
+                if (slot == 16) {
+                    *(u16*)mask = used;
+                    return 1;
+                }
             }
+            used |= 1 << slot;
+            slots[slot] = value;
+            if (arg3 == 0) {
+                CpuCopy16((u8*)paletteData + j * 32, (void*)(0x02000280 + slot * 32), 32);
+                gGameState.field_0 |= 1 << slot;
+            }
+            slot++;
         }
-        bit = 1 << slot;
-        used |= bit;
-        gSpriteContext.field_C[slot] = value;
-        if (arg3 == 0) {
-            CpuCopy16(paletteData, (void*)(0x02000280 + slot * 32), 32);
-            gGameState.field_0 |= bit;
-        }
-        slot++;
-        paletteData += 32;
+        *(u16*)mask = used;
+        return 0;
     }
     *(u16*)mask = used;
-    return 0;
+    return 2;
 }
-#endif
 
 u16 sub_802191C(int index) {
     struct SpriteContext* context = &gSpriteContext;
