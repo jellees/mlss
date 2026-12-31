@@ -15,6 +15,7 @@
 #include "dialogue083D7C58.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 u8 dSystemScreenBackgroundTiles[] ALIGNED(4) = {
 #include "assets/system_screens/background.4bpp.mlz.inc"
@@ -164,7 +165,7 @@ void popup_draw(struct Popup* popup, u16* map, u8 x, u8 y, u8 width, u8 height, 
     u16* right;
     int innerHeight;
 
-    dword_3001034(0, (void*)map, 0x800);
+    IWRAM_FILL(0, (void*)map, 0x800);
 
     map[y * 32 + x] = 0x68;
     map[y * 32 + x + width - 1] = 0x468;
@@ -346,7 +347,7 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
         gGameState.field_88A_4 | gGameState.rumbleEnabled << 1 | gSaveData->field_8_5 << 2;
     this->field_1D = 0;
 
-    dword_3001034(0, (void*)&this->popup, 8);
+    IWRAM_FILL(0, (void*)&this->popup, 8);
     cgdw = (u16*)operator new[](0x8000, 1, "CGDW", 0);
     gDecompress(dSystemScreenBackgroundTiles, cgdw);
     CpuFastSet(cgdw, (void*)0x6000000,
@@ -437,7 +438,7 @@ OptionsMenu::OptionsMenu(u8 priority, char* label, int a4) : Process(priority, l
     v31 = 0;
     CpuFastSet((void*)&v31, (void*)0x6004000, 0x1000008);
     drawLabels(0);
-    dword_3001034(0, (void*)this->field_2C, 57600);
+    IWRAM_FILL(0, (void*)this->field_2C, 57600);
 
     for (i = 1; i < 8; i++) {
         drawInfoMessages(i);
@@ -700,7 +701,7 @@ int OptionsMenu::save() {
 void OptionsMenu::drawLabels(int a2) {
     int i;
 
-    dword_3001034(0, (void*)this->field_28, 6144);
+    IWRAM_FILL(0, (void*)this->field_28, 6144);
 
     for (i = 0; i < 3; i++) {
         if (gGameState.isGameBoyPlayer != true && i == 1) {
@@ -728,8 +729,8 @@ void OptionsMenu::drawInfoMessages(int a1) {
     int i;
 
     if (a1 <= 1) {
-        dword_3001034(0, (void*)this->field_2C, 0xE100);
-        dword_3001034(0, (void*)this->bwsw, 0xF00);
+        IWRAM_FILL(0, (void*)this->field_2C, 0xE100);
+        IWRAM_FILL(0, (void*)this->bwsw, 0xF00);
         if (a1 == 1) {
             return;
         }
@@ -816,8 +817,8 @@ void OptionsMenu::drawSaveError() {
     int text;
     int zero;
 
-    dword_3001034(0, (void*)this->field_2C, 0x4B00);
-    dword_3001034(0, (void*)this->bwsw, 0x500);
+    IWRAM_FILL(0, (void*)this->field_2C, 0x4B00);
+    IWRAM_FILL(0, (void*)this->bwsw, 0x500);
 
     zero = 0;
     width = dOptionsSaveErrorPopupSize[0];

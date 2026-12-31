@@ -5,9 +5,7 @@
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "text08019778.h"
-
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
+#include "text08199424.h"
 
 inline u16* MenuGraphics::writeSprite(u16* oam, u16 y, u8 affineMode, u8 objMode, u8 mosaic, u8 bpp,
                                       u8 shape, u16 x, u8 matrixNum, u8 size, u16 tile, u8 priority,

@@ -4,12 +4,7 @@
 #include "heap.h"
 #include "menu/save.h"
 #include "menu/text08127BC8.h"
-
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
-
-#define IWRAM_MOD(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
+#include "text08199424.h"
 
 void sub_8127BC8(struct LoadMenuEntry* entry, u8 slot) {
     struct SaveData* save = gSaveData;

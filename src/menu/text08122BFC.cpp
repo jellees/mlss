@@ -2,9 +2,7 @@
 #include "common.h"
 #include "main.h"
 #include "menu/text08122BFC.h"
-
-#define IWRAM_MOD(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
+#include "text08199424.h"
 
 void sub_8122BFC(void) {
     u8 i;

@@ -16,6 +16,7 @@
 #include "menu/text08121B5C.h"
 #include "menu/text08127BC8.h"
 #include "music_player.h"
+#include "text08199424.h"
 #include "assets/localization/item_text.h"
 #include "assets/localization/shop_text.h"
 
@@ -96,21 +97,6 @@ Shop::~Shop() {
     delete shdr;
     shdr = NULL;
 }
-
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
-
-#define IWRAM_MOD(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(a, b))
-
-#define VRAM_ALIGN_800(offset)                                                                         \
-    if (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(offset,    \
-                                                                                            0x800)) {  \
-        offset = (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))( \
-                      offset, 0x800)                                                                   \
-                  << 11)                                                                               \
-                 + 0x800;                                                                              \
-    }
 
 void Shop::update() {
     switch (state) {
@@ -305,7 +291,7 @@ void Shop::update() {
         case 5:
             tmev = new (0, "TMEV", 0) Tmev(7, "TMEV");
             tmev->parentProcess = this;
-            dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
+            IWRAM_FILL(0, (void*)(VRAM + 0x8000), 0x4000);
             field_34 =
                 tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00, field_38, 0, 0x7000, 0xF, 1);
             field_B8 = 3;
@@ -326,7 +312,7 @@ void Shop::update() {
             CpuCopy32(field_9C, (void*)(VRAM + field_A4), field_A0);
             heap_free(field_9C);
             field_A4 += field_A0;
-            VRAM_ALIGN_800(field_A4);
+            ALIGN_TO_SCREEN_BLOCK(field_A4);
             state = 8;
             break;
 
@@ -336,10 +322,10 @@ void Shop::update() {
             for (int i = 0; i < 9; i++) {
                 field_98 = sub_8127ECC(ids[i], 0);
                 field_7C[i] = field_A4;
-                dword_3001034(0, (void*)(VRAM + field_A4), 0x800);
+                IWRAM_FILL(0, (void*)(VRAM + field_A4), 0x800);
                 field_A0 = sub_8127E50(field_98, (void*)(VRAM + field_A4), 0);
                 field_A4 += field_A0;
-                VRAM_ALIGN_800(field_A4);
+                ALIGN_TO_SCREEN_BLOCK(field_A4);
             }
 
             state = 9;
@@ -1602,7 +1588,7 @@ void Shop::sub_812E0D0() {
         };
 
         if (field_B9 != 1) {
-            dword_3001034(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
+            IWRAM_FILL(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
 
             if (field_BD == 0) {
                 if ((field_C4 & 0x7F) < field_AA) {
@@ -1647,7 +1633,7 @@ void Shop::sub_812E0D0() {
         }
 
         if (field_B9 != 2) {
-            dword_3001034(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
+            IWRAM_FILL(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
 
             if (field_BD == 0) {
                 int index = (field_C4 & 0x7F) - field_C5;
@@ -1771,7 +1757,7 @@ void Shop::sub_812E0D0() {
         }
 
         if (field_B9 != 1) {
-            dword_3001034(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
+            IWRAM_FILL(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
 
             switch (field_BA) {
                 case 1:
@@ -1877,30 +1863,30 @@ void Shop::sub_812E0D0() {
             sub_8018218(field_64, field_64 - TMEV_BASE, 26 * 4 * TILE_SIZE_4BPP, 32, 0);
         }
     } else if (field_B8 == 2) {
-        dword_3001034(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
         field_34->sub_80E9384((int)field_5C - TMEV_BASE);
 
-        dword_3001034(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
         field_34->sub_80E9384((int)field_60 - TMEV_BASE);
 
-        dword_3001034(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
         field_34->sub_80E9384((int)field_64 - TMEV_BASE);
 
-        dword_3001034(0, field_38, 0x800);
+        IWRAM_FILL(0, field_38, 0x800);
     } else if (field_B8 == 3) {
         field_5C = (u8*)field_34->sub_80E9414(27 * 3 * TILE_SIZE_4BPP) + TMEV_BASE;
-        dword_3001034(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
-        dword_3001034(0, (void*)(field_5C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_5C, 27 * 3 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, (void*)(field_5C - TMEV_BASE), 27 * 3 * TILE_SIZE_4BPP);
         sub_8127DB4(field_38, 16, 136, 27, 3, sub_8127E38((u32)field_5C - TMEV_BASE) | 0xE000, 1);
 
         field_60 = (u8*)field_34->sub_80E9414(18 * 11 * TILE_SIZE_4BPP) + TMEV_BASE;
-        dword_3001034(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
-        dword_3001034(0, (void*)(field_60 - TMEV_BASE), 18 * 11 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_60, 18 * 11 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, (void*)(field_60 - TMEV_BASE), 18 * 11 * TILE_SIZE_4BPP);
         sub_8127DB4(field_38, 16, 8, 18, 11, sub_8127E38((u32)field_60 - TMEV_BASE) | 0xE000, 1);
 
         field_64 = (u8*)field_34->sub_80E9414(26 * 4 * TILE_SIZE_4BPP) + TMEV_BASE;
-        dword_3001034(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
-        dword_3001034(0, (void*)(field_64 - TMEV_BASE), 26 * 4 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, field_64, 26 * 4 * TILE_SIZE_4BPP);
+        IWRAM_FILL(0, (void*)(field_64 - TMEV_BASE), 26 * 4 * TILE_SIZE_4BPP);
         sub_8127DB4(field_38, 16, 104, 26, 4, sub_8127E38((u32)field_64 - TMEV_BASE) | 0xE000, 1);
     }
 

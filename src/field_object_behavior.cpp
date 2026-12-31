@@ -8,9 +8,7 @@
 #include "field/field_player_character.h"
 #include "field_object_behavior.h"
 #include "random.h"
-
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
+#include "text08199424.h"
 
 void sub_81368AC(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
@@ -574,9 +572,9 @@ void sub_81378CC(FieldObject* object, u8 relative, s32 x, s32 y) {
     } else {
         object->angle = 0xFF;
     }
-    script->field_174 = ((int (*)(int))dword_3001038)(
-        (object->field_2CC - object->field_2BC) * (object->field_2CC - object->field_2BC)
-        + (object->field_2D0 - object->field_2C0) * (object->field_2D0 - object->field_2C0));
+    script->field_174 =
+        IWRAM_SQRT((object->field_2CC - object->field_2BC) * (object->field_2CC - object->field_2BC)
+                   + (object->field_2D0 - object->field_2C0) * (object->field_2D0 - object->field_2C0));
     script->flags |= 0x800;
 }
 
@@ -597,12 +595,9 @@ void sub_8137A4C(FieldObject* object, u8 relative, s32 x, s32 y) {
     object->field_2D0 = y;
     object->field_2D8 = object->velocityX = (x - object->x) / 4;
     object->field_2DA = object->velocityY = (y - object->y) / 4;
-    distance = ((int (*)(int))dword_3001038)(object->velocityX * object->velocityX
-                                             + object->velocityY * object->velocityY);
-    object->field_2E0 =
-        ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-            distance, (s16)object->field_23E)
-        << 2;
+    distance =
+        IWRAM_SQRT(object->velocityX * object->velocityX + object->velocityY * object->velocityY);
+    object->field_2E0 = IWRAM_DIV(distance, (s16)object->field_23E) << 2;
     script->field_174 = distance << 2;
     object->field_2DE = 0;
     if (object->velocityX | object->velocityY) {
@@ -630,15 +625,13 @@ void sub_8137BB0(FieldObject* object, u8 relative, s32 x, s32 y) {
     object->field_2D0 = object->y;
     object->field_2BC = x;
     object->field_2C0 = y;
-    distance = ((int (*)(int))dword_3001038)((x - object->x) / 4 * (x - object->x) / 4
-                                             + (y - object->y) / 4 * (y - object->y) / 4);
+    distance = IWRAM_SQRT((x - object->x) / 4 * (x - object->x) / 4
+                          + (y - object->y) / 4 * (y - object->y) / 4);
     object->field_2D8 = object->field_23E;
     object->velocityX = object->field_23E;
     speed = (s16)object->field_23E;
     total = speed + distance * 8;
-    object->gravity =
-        -((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-            -speed * speed + total / 2, total);
+    object->gravity = -IWRAM_DIV(-speed * speed + total / 2, total);
     if (object->gravity == 0) {
         object->gravity = 1;
     }
@@ -686,9 +679,8 @@ void sub_8137CD8(FieldObject* object, u8 relative, s32 x, s32 y) {
     } else {
         object->angle = 0xFF;
     }
-    script->field_174 = ((int (*)(int))dword_3001038)(
-        (object->field_2CC - object->x) * (object->field_2CC - object->x)
-        + (object->field_2D0 - object->y) * (object->field_2D0 - object->y));
+    script->field_174 = IWRAM_SQRT((object->field_2CC - object->x) * (object->field_2CC - object->x)
+                                   + (object->field_2D0 - object->y) * (object->field_2D0 - object->y));
     script->flags |= 0x800;
 }
 
@@ -818,16 +810,10 @@ void sub_81382A8(FieldObject* object) {
             object->x = object->field_2CC;
             object->y = object->field_2D0;
         } else {
-            object->x =
-                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    object->field_2DE * object->field_2D8, object->field_2E0)
-                    * 4
-                + object->field_2BC;
-            object->y =
-                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    object->field_2DE * object->field_2DA, object->field_2E0)
-                    * 4
-                + object->field_2C0;
+            object->x = IWRAM_DIV(object->field_2DE * object->field_2D8, object->field_2E0) * 4
+                        + object->field_2BC;
+            object->y = IWRAM_DIV(object->field_2DE * object->field_2DA, object->field_2E0) * 4
+                        + object->field_2C0;
         }
     }
 }
@@ -842,13 +828,9 @@ void sub_8138364(FieldObject* object) {
         dx = (object->field_2BC - object->field_2CC) / 4;
         dy = (object->field_2C0 - object->field_2D0) / 4;
         if (dx | dy) {
-            distance = ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
-            object->x +=
-                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    dx * object->field_2D8, distance);
-            object->y +=
-                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    dy * object->field_2D8, distance);
+            distance = IWRAM_SQRT(dx * dx + dy * dy);
+            object->x += IWRAM_DIV(dx * object->field_2D8, distance);
+            object->y += IWRAM_DIV(dy * object->field_2D8, distance);
         }
         if ((object->field_2D8 -= object->gravity) <= 0) {
             object->field_20C_11 = 0;
@@ -1195,10 +1177,7 @@ s32 sub_8138F1C(s32 x, s32 width, s32 height, s32 speed) {
     width /= 8;
     x *= speed;
     x -= width;
-    return (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                -height * x * x, width * width)
-            + height)
-           << 8;
+    return (IWRAM_DIV(-height * x * x, width * width) + height) << 8;
 }
 
 FieldObject* sub_8138F64(FieldManager* fieldManager, u16 index) {
@@ -1934,7 +1913,7 @@ void sub_813A284(FieldObject* object, s32 x, s32 y, s32 speed, bool relative) {
     y -= object->y;
     x = IWRAM_DIV(x, 16);
     y = IWRAM_DIV(y, 16);
-    script->field_168 = ((int (*)(int))dword_3001038)(x * x + y * y) << 4;
+    script->field_168 = IWRAM_SQRT(x * x + y * y) << 4;
     script->field_174 = IWRAM_DIV(script->field_168, speed);
     object->field_2DE = script->field_174;
 
@@ -1958,7 +1937,7 @@ void sub_813A394(FieldObject* object, s32 z, s32 speed, bool relative) {
 
     z -= object->field_2C4;
     z = IWRAM_DIV(z, 16);
-    script->field_168 = ((int (*)(int))dword_3001038)(z * z) << 4;
+    script->field_168 = IWRAM_SQRT(z * z) << 4;
     script->field_174 = IWRAM_DIV(script->field_168, speed);
     object->field_2DE = script->field_174;
 
@@ -1991,7 +1970,7 @@ void sub_813A44C(FieldObject* object, s32 x, s32 y, s32 z, s32 speed, bool relat
     x = IWRAM_DIV(x, 16);
     y = IWRAM_DIV(y, 16);
     z = IWRAM_DIV(z, 16);
-    script->field_168 = ((int (*)(int))dword_3001038)(x * x + y * y + z * z) << 4;
+    script->field_168 = IWRAM_SQRT(x * x + y * y + z * z) << 4;
     script->field_174 = IWRAM_DIV(script->field_168, speed);
     object->field_2DE = script->field_174;
 
@@ -2281,7 +2260,7 @@ bool8 sub_813ADF0(FieldObject* object) {
     s32 distance = IWRAM_DIV(object->field_2D4 - object->field_2C4, 4);
 
     if (distance != 0) {
-        s32 length = ((int (*)(int))dword_3001038)(distance * distance);
+        s32 length = IWRAM_SQRT(distance * distance);
         object->height += IWRAM_DIV(object->field_2DC * distance, length);
     }
 
@@ -2375,14 +2354,14 @@ s32 sub_813B138(FieldObject* object, FieldObject* other) {
     s32 y = object->y - other->y;
     s32 z = (object->z + object->height) - (other->z + other->height);
 
-    return ((int (*)(int))dword_3001038)(x * x + y * y + z * z);
+    return IWRAM_SQRT(x * x + y * y + z * z);
 }
 
 s32 sub_813B178(FieldObject* object, FieldObject* other) {
     s32 x = object->x - other->x;
     s32 y = object->y - other->y;
 
-    return ((int (*)(int))dword_3001038)(x * x + y * y);
+    return IWRAM_SQRT(x * x + y * y);
 }
 
 void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,

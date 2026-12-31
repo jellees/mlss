@@ -643,9 +643,6 @@ void sub_81165CC(struct Process*, int);
 void sub_815085C(int);
 void sub_812F5D8(void*, u8, char*);
 s32 sub_8057568(void);
-void* copy_callarm_fill_memory(void* buffer);
-u8 sub_8199470(vu8* dest);
-void* sub_8199498(void* buffer);
 void sub_81DD76C(void);
 void* sub_801B75C(void*);
 void sub_81166AC(struct Process*, int);
@@ -700,7 +697,6 @@ u8* sub_80E8D20(u8*, u16);
 u8 sub_8122E30(u8 type, u8 id, u8 amount);
 // Command handlers of FieldEventScript::executeNextCommand
 u32 sub_81DD77C(s32, u32); // ARM veneer; random value below the first argument?
-s32 sub_8199480(s32, s32); // ArcTan2 >> 8; callers pass and get ints, though it truncates to s16/u8
 void sub_805C73C(struct Process*, u32);
 void get_field_object_count(u16 roomId, u8* count);
 void init_fobj_with_data_80FB128(u16 roomId, u8 index, void* object);
@@ -831,8 +827,6 @@ extern struct struc_3000FCC* dword_3000FCC;
 extern struct MapEventInfo* dword_3000FD0;
 extern struct BEVS* dword_3000FD4;
 extern struct GameState gGameState;
-extern void (*dword_3001034)(int, void*, int);
-extern int (*dword_3001038)();
 // IWRAM routine that fills the pixel rectangle (left, top)-(right, bottom) of 4bpp tiles (columns
 // tiles wide) with color (8 pixels per word).
 extern void (*dword_3000F8C)(u8* tiles, u8 columns, int left, int top, int right, int bottom,

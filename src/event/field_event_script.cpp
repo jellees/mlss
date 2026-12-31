@@ -14,6 +14,7 @@
 #include "event/message_window.h"
 #include "random.h"
 #include "text080575C8.h"
+#include "text08199424.h"
 
 struc_3000FC8* dword_3000FC8;
 struc_3000FCC* dword_3000FCC;
@@ -1914,8 +1915,7 @@ s8 FieldEventScript::sub_80EE624(FieldObject* object, FieldObjectEvent* script, 
         arguments[2] <<= 4;
     }
     if (((arguments[0] >> 1) & 3) == 1) {
-        length = ((int (*)(int))dword_3001038)(
-            (arguments[1] * arguments[1] + arguments[2] * arguments[2]) << 4);
+        length = IWRAM_SQRT((arguments[1] * arguments[1] + arguments[2] * arguments[2]) << 4);
         if (arguments[3] & 0x40) {
             arguments[3] = (arguments[3] & 0xF) << 2;
         } else {
@@ -2250,7 +2250,7 @@ s8 FieldEventScript::sub_80EEE08(FieldObjectEvent* script, s32* arguments) {
 
         *flags = arguments[0] = arguments[2] ? -1 : 0;
         flags++;
-        dword_3001034(arguments[0], flags, 0xFC);
+        IWRAM_FILL(arguments[0], flags, 0xFC);
         flags += 62;
         *flags = arguments[0];
     }
@@ -2446,7 +2446,7 @@ void BEVS::update() {
 
 EVTS::EVTS(u8 priority, char* label) : FieldEventScript(priority, label) {
     dword_3000FD0 = (MapEventInfo*)heap_alloc(1, sizeof(MapEventInfo), "MEVI");
-    dword_3001034(0, dword_3000FD0, sizeof(MapEventInfo));
+    IWRAM_FILL(0, dword_3000FD0, sizeof(MapEventInfo));
     CommonEvent::instance->hasResultVariable = off_83B9704[0];
     CommonEvent::instance->argumentCount = off_83B98C4[0];
     CommonEvent::instance->argumentSizes = off_83B9D00[0];
@@ -2594,10 +2594,10 @@ void EVTS::sub_80EFA14(u16 screenBase, u16 charBase) {
     BUFFER_REG_BG0VOFS = zero;
     BUFFER_REG_BG0CNT = ((screenBase >> 11) << 8) | ((charBase >> 14) << 2);
     dword_3000FCC = new (0, "AFMW", 0) struc_3000FCC((void*)(0x06000020 + charBase), 0x4AE0, 6);
-    dword_3001034(0x01800180, (void*)(0x06000000 + screenBase), 0x800);
-    dword_3001034(0, (void*)(0x06000000 + charBase), 0x20);
+    IWRAM_FILL(0x01800180, (void*)(0x06000000 + screenBase), 0x800);
+    IWRAM_FILL(0, (void*)(0x06000000 + charBase), 0x20);
     dword_3000FD0->field_4AC = (u16*)heap_alloc(1, 0x800, "AMSW");
-    dword_3001034(0x01800180, dword_3000FD0->field_4AC, 0x800);
+    IWRAM_FILL(0x01800180, dword_3000FD0->field_4AC, 0x800);
     dword_3000FCC->sub_80E5AA0(0, 0xF, dword_3000FD0->field_4AC, 2, 0x180, &info->engineRegisters[36],
                                &info->engineRegisters[34], &info->engineRegisters[30]);
 }
@@ -2608,12 +2608,12 @@ void EVTS::sub_80EFB18() {
 
     for (script = dword_3000FD0->scripts, i = 0; i < 4; script++, i++) {
         if (i != 3) {
-            dword_3001034(0, script, sizeof(EventThread));
+            IWRAM_FILL(0, script, sizeof(EventThread));
         }
     }
     CpuFill16(0, dword_3000FD0->field_544, sizeof(dword_3000FD0->field_544));
-    dword_3001034(0, CommonEvent::instance->fieldEngineFlags,
-                  sizeof(CommonEvent::instance->fieldEngineFlags));
+    IWRAM_FILL(0, CommonEvent::instance->fieldEngineFlags,
+               sizeof(CommonEvent::instance->fieldEngineFlags));
     CpuFill16(0, CommonEvent::instance->temporaryByteVariables,
               sizeof(CommonEvent::instance->temporaryByteVariables));
     dword_3000FD0->field_55A_0 = 0;

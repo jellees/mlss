@@ -11,6 +11,7 @@
 #include "field/field_monster.h"
 #include "event/field_event_script.h"
 #include "music_player.h"
+#include "text08199424.h"
 
 // Hand power animation: (frame, animation) (sub_803D05C)
 u16 word_839FC58[4 * 2] = {
@@ -897,8 +898,8 @@ void FieldManager::sub_803E070() {
 
             if (word_3000D9C > 0xEF) {
                 gGameState.field_884 = 0;
-                dword_3001034(0x03DE03DE, (void*)0x02000080, 0x400);
-                dword_3001034(0x03DE03DE, (void*)0x05000000, 0x400);
+                IWRAM_FILL(0x03DE03DE, (void*)0x02000080, 0x400);
+                IWRAM_FILL(0x03DE03DE, (void*)0x05000000, 0x400);
                 field_290++;
                 word_3000D9C = 0;
                 byte_3000D98 = 0;
@@ -929,14 +930,8 @@ void FieldManager::sub_803E070() {
                 vertex[1] =
                     (word_8198504[byte_3000D9A] * first + word_8198584[byte_3000D9A] * second) / 0x4000;
                 vertex[2] -= 0x800;
-                vertex[0] =
-                    ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        -(vertex[0] * 0x800), vertex[2])
-                    * word_3000D9C / 16;
-                vertex[1] =
-                    ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        -(vertex[1] * 0x800), vertex[2])
-                    * word_3000D9C / 16;
+                vertex[0] = IWRAM_DIV(-(vertex[0] * 0x800), vertex[2]) * word_3000D9C / 16;
+                vertex[1] = IWRAM_DIV(-(vertex[1] * 0x800), vertex[2]) * word_3000D9C / 16;
                 vertex[0] += 120;
                 vertex[1] += 80;
                 vertex += 3;

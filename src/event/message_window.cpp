@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "event/message_window.h"
 #include "music_player.h"
+#include "text08199424.h"
 #include "assets/localization/item_text.h"
 
 void* dword_3000FB4; // "AMSF" buffer (sub_80E5810)
@@ -66,15 +67,15 @@ struc_3000FCC::struc_3000FCC(void* tiles, int size, int count) {
     void* buffer;
     u32 alignedBuffer;
 
-    dword_3001034(0, dword_3000FB8, 0x34);
-    dword_3001034(0, dword_3000FBC, 0x34);
+    IWRAM_FILL(0, dword_3000FB8, 0x34);
+    IWRAM_FILL(0, dword_3000FBC, 0x34);
     dword_3000FB8->field_28 = 1;
     dword_3000FB8->field_2A = 1;
     dword_3000FB8->field_2C = 2;
     dword_3000FB8->field_2E = 1;
     dword_3000FB8->field_32 = 1;
     field_4 = (struc_3000FCCData*)heap_alloc(1, sizeof(struc_3000FCCData), "AMSI");
-    dword_3001034(0, field_4, sizeof(struc_3000FCCData));
+    IWRAM_FILL(0, field_4, sizeof(struc_3000FCCData));
     field_0 = new (1, "AMCW", 0) struc_80E94AC(tiles, size, count);
     buffer = heap_alloc(1, size + 0x20, "AERW");
     field_4->field_17C = buffer;
@@ -185,7 +186,7 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     entry->field_44 = entry->field_48 = 0;
     size = (width + 1) * (height + 1) * 32;
     tiles = entry->tiles = (u8*)field_0->sub_80E9414(size) + field_4->field_194;
-    dword_3001034(0, tiles, size);
+    IWRAM_FILL(0, tiles, size);
     sub_80E8FB8(entry, x, y, width + 1, height + 1);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
@@ -209,7 +210,7 @@ void struc_3000FCC::sub_80E5BCC(u8 index, s16 x, s16 y, u8 width, u8 height, u16
             sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
-            dword_3001034(0, tiles, (width + 1) * 4 * (height + 1) * 8);
+            IWRAM_FILL(0, tiles, (width + 1) * 4 * (height + 1) * 8);
             break;
     }
     if ((field_4->field_1B3 >> index) & 1) {
@@ -261,7 +262,7 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
     entry->field_44 = entry->field_48 = 0;
     size = (width + 1) * (height + 1) * 32;
     tiles = entry->tiles = (u8*)field_0->sub_80E9414(size) + field_4->field_194;
-    dword_3001034(0, tiles, size);
+    IWRAM_FILL(0, tiles, size);
     sub_80E8FB8(entry, x, y, width + 1, height + 1);
     sub_80E84BC(entry, index, width, height, arg6, flags);
     text += 2;
@@ -285,7 +286,7 @@ void struc_3000FCC::sub_80E5FB0(u8 index, s16 x, s16 y, u8 width, u8 height, u16
             sub_80E90CC(tiles, x, y, width, height);
             break;
         default:
-            dword_3001034(0, tiles, (width + 1) * 4 * (height + 1) * 8);
+            IWRAM_FILL(0, tiles, (width + 1) * 4 * (height + 1) * 8);
             break;
     }
     if ((field_4->field_1B3 >> index) & 1) {
@@ -764,7 +765,7 @@ void struc_3000FCC::sub_80E71D0(u8 flags, s16 x, s16 y, s16 speed) {
         y <<= 4;
     }
     if (((flags >> 1) & 3) == 1) {
-        length = ((int (*)(int))dword_3001038)((x * x + y * y) << 4);
+        length = IWRAM_SQRT((x * x + y * y) << 4);
         if (speed & 0x40) {
             speed = (speed & 0xF) << 2;
         } else {
@@ -1254,7 +1255,7 @@ struc_3000FC8::struc_3000FC8() {
     u32 mask;
 
     entry = entries = (struc_3000FC8Entry*)heap_alloc(1, 4 * sizeof(struc_3000FC8Entry), "ABPW");
-    dword_3001034(0, entry, 4 * sizeof(struc_3000FC8Entry));
+    IWRAM_FILL(0, entry, 4 * sizeof(struc_3000FC8Entry));
     sub_8021574(SPRITE_BANK_OBJECTS, PALETTE_ID(SPRITE_BANK_OBJECTS, 1), 1, 0, 0, &mask, 15);
     for (i = 4; i > 0; i--, entry++) {
         entry->field_C = 0xFF;
@@ -1512,7 +1513,7 @@ u8* sub_80E8D20(u8* buffer, u16 item) {
 
 static inline void sub_80E8DF0() {
     dword_3000FB8 = (struc_3000FB8*)heap_alloc(1, sizeof(struc_3000FB8), "AMS1");
-    dword_3001034(0, dword_3000FB8, sizeof(struc_3000FB8));
+    IWRAM_FILL(0, dword_3000FB8, sizeof(struc_3000FB8));
 }
 
 static inline void sub_80E8E10() {
@@ -1533,7 +1534,7 @@ void sub_80E8D74() {
 
 void sub_80E8D90() {
     dword_3000FBC = (struc_3000FBC*)heap_alloc(1, sizeof(struc_3000FBC), "AMS2");
-    dword_3001034(0, dword_3000FBC, sizeof(struc_3000FBC));
+    IWRAM_FILL(0, dword_3000FBC, sizeof(struc_3000FBC));
 }
 
 void sub_80E8DC0() {
@@ -1808,7 +1809,7 @@ struc_80E94AC::struc_80E94AC(void* tiles, int size, int count) {
     field_0 = NULL;
     if (size != 0 && count != 0) {
         field_C = (struc_80E94ACEntry*)heap_alloc(1, count * sizeof(struc_80E94ACEntry), "AMBW");
-        dword_3001034(0, field_C, count * sizeof(struc_80E94ACEntry));
+        IWRAM_FILL(0, field_C, count * sizeof(struc_80E94ACEntry));
         field_4 = field_C;
         field_4->next = NULL;
         field_C->address = (u32)tiles;

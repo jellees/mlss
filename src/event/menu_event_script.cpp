@@ -14,12 +14,13 @@
 #include "event/menu_event_script.h"
 #include "event/message_window.h"
 #include "menu/menu.h"
+#include "text08199424.h"
 
 inline Tmev::Tmev(u8 priority, char* label) : Process(priority, label) {
     field_28 = NULL;
     field_20 = NULL;
     field_24 = (TmevData*)heap_alloc(1, sizeof(TmevData), "AMEW");
-    dword_3001034(0, field_24, sizeof(TmevData));
+    IWRAM_FILL(0, field_24, sizeof(TmevData));
 
     CommonEvent::instance->hasResultVariable = off_83B9704[2];
     CommonEvent::instance->argumentCount = off_83B98C4[2];
@@ -288,8 +289,8 @@ void Tmev::sub_80F94A8() {
         }
     }
 
-    dword_3001034(0, field_24->engineFlags, sizeof(field_24->engineFlags));
-    dword_3001034(0, field_24->engineRegisters, sizeof(field_24->engineRegisters));
+    IWRAM_FILL(0, field_24->engineFlags, sizeof(field_24->engineFlags));
+    IWRAM_FILL(0, field_24->engineRegisters, sizeof(field_24->engineRegisters));
     field_24->field_9A1 = 0;
 }
 
@@ -1176,7 +1177,7 @@ void Tmev::sub_80FAE34() {
     EventThread* script;
 
     for (i = 13, script = field_24->scripts; i > 0; script++, i--) {
-        dword_3001034(0, script, sizeof(*script));
+        IWRAM_FILL(0, script, sizeof(*script));
     }
 }
 

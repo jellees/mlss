@@ -7,6 +7,7 @@
 #include "field/field_monster.h"
 #include "music_player.h"
 #include "text080575C8.h"
+#include "text08199424.h"
 
 FieldPlayerCharacter::FieldPlayerCharacter(int roomId, int index) : FieldObject(roomId, index) {
     field_355 = 0;
@@ -925,10 +926,6 @@ void FieldPlayerCharacter::method11() {
     flags >>= 1;
     field_352_5 = flags & 1;
 }
-
-// The IWRAM copy of the division routine (loc_819832C), as in FieldObject.
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
 
 // https://decomp.me/scratch/TODO
 #ifndef NONMATCHING

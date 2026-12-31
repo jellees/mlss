@@ -7,6 +7,7 @@
 #include "field/field_player_character.h"
 #include "field/field_block.h"
 #include "text080575C8.h"
+#include "text08199424.h"
 
 FieldObject::FieldObject(int roomId, int index) {
     field_1 = 0xFF;
@@ -2754,7 +2755,7 @@ bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, 
     result = ArcTan2(dy, dx);
     angle = result / 256 + ((result / 128) & 1);
     if (!field_20C_14) {
-        result = ArcTan2(((int (*)(int))dword_3001038)(dx * dx + dy * dy), dz);
+        result = ArcTan2(IWRAM_SQRT(dx * dx + dy * dy), dz);
         field_3 = result / 256 + ((result / 128) & 1);
     }
 
@@ -2789,8 +2790,7 @@ bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, 
         s16 v;
 
         field_2E0 = speed;
-        v = (((int (*)(int))dword_3001038)(pixelX * pixelX + pixelY * pixelY + pixelZ * pixelZ) << 8)
-            / field_2E0;
+        v = (IWRAM_SQRT(pixelX * pixelX + pixelY * pixelY + pixelZ * pixelZ) << 8) / field_2E0;
         velocityX = (v * word_8198504[angle]) / 0x4000;
         velocityY = -((word_8198584[angle] * v) / 0x4000);
     }
@@ -2847,13 +2847,11 @@ bool FieldObject::sub_8045F04(int mode, int relative, int centerX, int centerY, 
             dx = (field_2E4 - field_2BC) * (256 - arg6) / 256;
             dy = (field_2E8 - field_2C0) * (256 - arg7) / 256;
             dz = (field_2EC - field_2C4) * (256 - arg8) / 256;
-            radius = ((int (*)(int))dword_3001038)(dx * dx + dy * dy + dz * dz);
+            radius = IWRAM_SQRT(dx * dx + dy * dy + dz * dz);
             // 0x3243 is pi * 0x1000: the time for one turn is the circumference divided by the speed.
             circumference = (radius << 1) * 0x3243;
-            frames = ((int (*)(int, int))(
-                (u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(circumference, speed);
-            speed = ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                0x10000000, frames);
+            frames = IWRAM_DIV(circumference, speed);
+            speed = IWRAM_DIV(0x10000000, frames);
         }
         field_2F8 = speed * direction;
     }
@@ -2887,19 +2885,10 @@ void FieldObject::sub_80461B4(FieldObject** objects) {
                 }
                 break;
             case 2:
-                x = field_2BC
-                    + ((int (*)(int, int))((u8*)dword_3001038
-                                           + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        (field_2CC - field_2BC) * field_2DE, field_2E0);
-                y = field_2C0
-                    + ((int (*)(int, int))((u8*)dword_3001038
-                                           + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        (field_2D0 - field_2C0) * field_2DE, field_2E0);
+                x = field_2BC + IWRAM_DIV((field_2CC - field_2BC) * field_2DE, field_2E0);
+                y = field_2C0 + IWRAM_DIV((field_2D0 - field_2C0) * field_2DE, field_2E0);
                 if (!field_20C_14 && airFrames == -1) {
-                    height = field_2C4
-                             + ((int (*)(int, int))((u8*)dword_3001038
-                                                    + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                                 (field_2D4 - field_2C4) * field_2DE, field_2E0)
+                    height = field_2C4 + IWRAM_DIV((field_2D4 - field_2C4) * field_2DE, field_2E0)
                              - previousZ;
                 }
                 break;
@@ -2912,9 +2901,7 @@ void FieldObject::sub_80461B4(FieldObject** objects) {
                 int newAngle;
 
                 if (field_2B5_0 == 4) {
-                    field_2F4 = ((int (*)(int, int))((u8*)dword_3001038
-                                                     + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                        field_2F0 * field_2DE, field_2E0);
+                    field_2F4 = IWRAM_DIV(field_2F0 * field_2DE, field_2E0);
                 } else {
                     field_2F4 += field_2F8;
                 }
@@ -3182,9 +3169,7 @@ void FieldObject::sub_8046D18() {
         } else if (field_2B5_4 == 2) {
             field_312[0]++;
             sprite->xScale =
-                field_2FA[0]
-                + ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    (field_302[0] - field_2FA[0]) * field_312[0], field_31A[0]);
+                field_2FA[0] + IWRAM_DIV((field_302[0] - field_2FA[0]) * field_312[0], field_31A[0]);
         }
         if (field_2B5_6 == 1) {
             field_312[1]++;
@@ -3199,9 +3184,7 @@ void FieldObject::sub_8046D18() {
         } else if (field_2B5_6 == 2) {
             field_312[1]++;
             sprite->yScale =
-                field_2FA[1]
-                + ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    (field_302[1] - field_2FA[1]) * field_312[1], field_31A[1]);
+                field_2FA[1] + IWRAM_DIV((field_302[1] - field_2FA[1]) * field_312[1], field_31A[1]);
         }
         if (field_2B6_0 == 1) {
             field_312[2]++;
@@ -3216,9 +3199,7 @@ void FieldObject::sub_8046D18() {
         } else if (field_2B6_0 == 2) {
             field_312[2]++;
             sprite->field_8 =
-                field_2FA[2]
-                + ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    (field_302[2] - field_2FA[2]) * field_312[2], field_31A[2]);
+                field_2FA[2] + IWRAM_DIV((field_302[2] - field_2FA[2]) * field_312[2], field_31A[2]);
         }
         if (field_2B6_2 == 1) {
             field_312[3]++;
@@ -3233,9 +3214,7 @@ void FieldObject::sub_8046D18() {
         } else if (field_2B6_2 == 2) {
             field_312[3]++;
             sprite->field_A =
-                field_2FA[3]
-                + ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    (field_302[3] - field_2FA[3]) * field_312[3], field_31A[3]);
+                field_2FA[3] + IWRAM_DIV((field_302[3] - field_2FA[3]) * field_312[3], field_31A[3]);
         }
         if (field_2B6_4 == 1) {
             field_330++;
@@ -3250,9 +3229,7 @@ void FieldObject::sub_8046D18() {
             sprite->field_C = field_322 + field_32C;
         } else if (field_2B6_4 == 2) {
             field_330++;
-            field_32C =
-                ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                    (field_328 - field_322) * field_330, field_332);
+            field_32C = IWRAM_DIV((field_328 - field_322) * field_330, field_332);
             sprite->field_C = field_322 + field_32C;
         }
     }

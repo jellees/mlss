@@ -5,6 +5,7 @@
 #include "decompress.h"
 #include "heap.h"
 #include "sprite.h"
+#include "text08199424.h"
 
 #define SPRITE_DRAW_ROUTINES_COUNT 6
 
@@ -205,7 +206,7 @@ void sprite_set_animation(struct Sprite* sprite, int animation, int frame,
             int used = getDecompressedSize(sprite->field_50);
 
             if (size - used > 0) {
-                dword_3001034(0, sprite->field_4C + used, size - used);
+                IWRAM_FILL(0, sprite->field_4C + used, size - used);
                 sprite->field_28_0 = used / 32;
             }
 
@@ -421,10 +422,6 @@ void sprite_update(struct Sprite* sprite) {
         onUpdateCallback(sprite, sprite->callbackArgument);
     }
 }
-
-// The IWRAM copy of the division routine (loc_819832C), as in FieldObject.
-#define IWRAM_DIV(a, b)                                                                                \
-    (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(a, b))
 
 struct OamNode* sprite_draw(struct Sprite* sprite, struct OamNode* arg1, u8* arg2) {
     if (sprite->field_50 != 0) {
@@ -1646,7 +1643,7 @@ void sprite_context_init(u16 arg0, u8 arg1, u8 arg2, u8 flags) {
     heap->previous = 0;
     heap->size = 0x3FFB8;
     heap->type = SPRITE_HEAP_FREE;
-    dword_3001034(0, context, sizeof(*context));
+    IWRAM_FILL(0, context, sizeof(*context));
     context->field_8 = context->field_A = arg0;
 
     //! Possible fake match (permuter): the do-while(0) may be what's left of a macro
@@ -1903,7 +1900,7 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, in
         bufferSize &= ~3;
 
         sprite = (struct Sprite*)sprite_heap_alloc(SPRITE_HEAP_SPRITE, 0x6C, 0, 0);
-        dword_3001034(0, sprite, 0x6C);
+        IWRAM_FILL(0, sprite, 0x6C);
         sprite->field_10_0 = 1;
         sprite->xPosition = 120;
         sprite->yPosition = 80;
@@ -1924,7 +1921,7 @@ struct Sprite* sprite_create(int bank, int id, int useTileMap, int tileCount, in
                     flag, 0);
     } else {
         sprite = (struct Sprite*)sprite_heap_alloc(SPRITE_HEAP_SPRITE, 0x6C, 0, 0);
-        dword_3001034(0, sprite, 0x6C);
+        IWRAM_FILL(0, sprite, 0x6C);
         sprite->field_10_0 = 1;
         sprite->xPosition = 120;
         sprite->yPosition = 80;
@@ -2128,7 +2125,7 @@ struct DecompressJob* sub_80213A0(int bank, int id, int tileCount, u8 arg3) {
         if (job == 0) {
             job = (struct DecompressJob*)sprite_heap_alloc(SPRITE_HEAP_TILES, tileCount + 16, bank,
                                                            tilesIndex);
-            dword_3001034(0, job, tileCount + 16);
+            IWRAM_FILL(0, job, tileCount + 16);
             job->status = DECOMPRESS_JOB_NEW;
             job->src = tiles;
             job->dest = (u8*)(job + 1);

@@ -12,6 +12,7 @@
 #include "random.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 struct Unk_0839EC6C {
     u16 unk0;
@@ -24,8 +25,6 @@ struct Unk_0839EC6C gUnk_0839EC6C[] = {
     { START_BUTTON, SELECT_BUTTON },
     { L_BUTTON, R_BUTTON },
 };
-
-#define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
 extern u8 gIntrMainBuf[0x300];
 
@@ -342,7 +341,7 @@ int sub_80183A4(int value, void* dest, size_t size, int bits, int mode) {
 
     if (mode == 2) {
         if (bits == 32) {
-            dword_3001034(value, dest, size);
+            IWRAM_FILL(value, dest, size);
         } else {
             if (gGameState.field_888_6) {
                 CpuFill16(value, dest, size);
@@ -427,7 +426,7 @@ void sub_801859C(void) {
                 DmaSet(3, var_r4->src, var_r4->dest, var_r4->control);
             } else {
                 if (var_r4->transfer32bits) {
-                    dword_3001034((s32)var_r4->src, var_r4->dest, var_r4->size);
+                    IWRAM_FILL((s32)var_r4->src, var_r4->dest, var_r4->size);
                 } else {
                     vu16 sp0 = (vu16)var_r4->src;
                     DmaSet(3, &sp0, var_r4->dest, var_r4->control);
@@ -455,7 +454,7 @@ void sub_801859C(void) {
                 }
             } else {
                 if (var_r4->transfer32bits) {
-                    dword_3001034((s32)var_r4->src, var_r4->dest, var_r4->size);
+                    IWRAM_FILL((s32)var_r4->src, var_r4->dest, var_r4->size);
                 } else {
                     CpuFill16(var_r4->src, var_r4->dest, var_r4->size);
                 }

@@ -28,6 +28,7 @@
 #include "random.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 // Text before the item name in showItemName (control codes, then a '%')
 extern const u8 sItemNamePrefix[];
@@ -659,7 +660,7 @@ FieldManager::~FieldManager() {
 static inline int getDistance(FieldObject* a, FieldObject* b) {
     int dx = a->x - b->x;
     int dy = a->y - b->y;
-    return ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
+    return IWRAM_SQRT(dx * dx + dy * dy);
 }
 
 void FieldManager::update() {
@@ -733,7 +734,7 @@ void FieldManager::update() {
             field_DC = sub_80FB7F0(field_D4->itemBlocksIndex);
             warps = sub_8059EF0(roomId);
             evts->sub_80EFB18();
-            dword_3001034(0, objects, 0x80);
+            IWRAM_FILL(0, objects, 0x80);
             make_field_objects_80267C0(field_126);
 
             if (field_F8_1) {
@@ -2477,8 +2478,8 @@ void FieldManager::sub_8026E94() {
     BUFFER_REG_DISPCNT = 0x1F40;
     if (field_291_1) {
         BUFFER_REG_BG0CNT = field_294;
-        dword_3001034(0, (void*)0x0600C000, 0x20);
-        dword_3001034(0, (void*)0x0600C800, 0x800);
+        IWRAM_FILL(0, (void*)0x0600C000, 0x20);
+        IWRAM_FILL(0, (void*)0x0600C800, 0x800);
         field_291_1 = 0;
     }
     ((s8*)off_839EC80)[0x01] &= ~0x20;
@@ -2556,8 +2557,8 @@ void FieldManager::sub_8027168(int mode, int arg2, s16 x, s16 y) {
 
     evts->sub_80F032C();
     field_10A = 0;
-    dword_3001034(0x99999999, (void*)0x0600C000, 0x20);
-    dword_3001034(0xF000F000, (void*)0x0600C800, 0x800);
+    IWRAM_FILL(0x99999999, (void*)0x0600C000, 0x20);
+    IWRAM_FILL(0xF000F000, (void*)0x0600C800, 0x800);
     switch (mode) {
         case 6:
             if (field_F0 != 0) {
@@ -2580,7 +2581,7 @@ void FieldManager::sub_8027168(int mode, int arg2, s16 x, s16 y) {
             field_108 = mode;
             dx = x < 120 ? 240 - x : x;
             dy = y < 80 ? 160 - y : y;
-            field_106 = ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
+            field_106 = IWRAM_SQRT(dx * dx + dy * dy);
             field_318 =
                 new (0, "WIPE", 0) WIPE(1, "WIPE", mode + 8, arg2, &field_102, 3, 0x3E, sub_80292A0);
             field_128 = 0;
@@ -2985,7 +2986,7 @@ void FieldManager::sub_802814C() {
     } else {
         delete this;
         sub_8123340();
-        dword_3001034(0, CommonEvent::instance, 0x570);
+        IWRAM_FILL(0, CommonEvent::instance, 0x570);
         if (Save::sub_81251F0()) {
             stru_3000D40.field_0_1 = 1;
             sub_80FC198();
@@ -3286,7 +3287,7 @@ void FieldManager::sub_8028AFC(int mode, int relative, int x, int y, s16 speed) 
         int dx = field_2F2 - field_2EC;
         int dy = field_2F4 - field_2EE;
 
-        field_2FC = (((int (*)(int))dword_3001038)(dx * dx + dy * dy) << 8) / speed;
+        field_2FC = (IWRAM_SQRT(dx * dx + dy * dy) << 8) / speed;
         field_2FC += 1;
     } else {
         field_2FC = speed;
@@ -3534,7 +3535,7 @@ void FieldManager::sub_80291EC(int mode, int arg2, u16 arg3, u16 low, u16 high) 
 void sub_80292A0(s16* wipeParameters) {
     gGameState.field_888_6 = 0;
     if (wipeParameters[3] == 6) {
-        dword_3001034(0, (void*)(VRAM + 0xC000), 0x20);
+        IWRAM_FILL(0, (void*)(VRAM + 0xC000), 0x20);
         BUFFER_REG_BG0CNT = 0x1508;
     }
 }
@@ -3714,7 +3715,7 @@ void sub_8029910(void) {
 void FieldManager::sub_8029934() {
     int i;
 
-    dword_3001034(0, field_20C, 0x30);
+    IWRAM_FILL(0, field_20C, 0x30);
     for (i = 0; i < 2; i++) {
         field_20C[i].actionMode = ACTION_MODE_NORMAL;
         field_20C[i].field_8[0] = dSelectableActions[i][0];
@@ -5248,7 +5249,7 @@ void FieldManager::sub_802C774(FieldPlayerCharacter* player) {
                 s32 dx = player->x - player->otherBrother->x;
                 s32 dy = player->y - player->otherBrother->y;
 
-                if (((int (*)(int))dword_3001038)(dx * dx + dy * dy) > 0x1000) {
+                if (IWRAM_SQRT(dx * dx + dy * dy) > 0x1000) {
                     field_20B_3 = 1;
                 }
             }
@@ -5631,10 +5632,9 @@ void FieldManager::sub_802DF80(int arg) {
     stepX = word_839F584[player->angle >> 5][0] / 4;
     //! Possible fake match: [angle >> 5][1] shares the index * 4 with the x step.
     stepY = word_839F584[0][(player->angle >> 5) * 2 + 1] / 4;
-    distance = ((int (*)(int))dword_3001038)(dx * dx + dy * dy);
+    distance = IWRAM_SQRT(dx * dx + dy * dy);
     progress = 0;
-    count = ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-        (s16)field_240, 0x40);
+    count = IWRAM_DIV((s16)field_240, 0x40);
     shift = 0;
     if (other->field_26_2 == 3 && player->field_26_2 == 3) {
         shift = other->field_353_4 != 0;

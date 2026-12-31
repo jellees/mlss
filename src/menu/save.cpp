@@ -9,6 +9,7 @@
 
 extern "C" {
 #include "gba/eeprom.h"
+#include "text08199424.h"
 }
 
 struct SaveData* gSaveData;
@@ -139,8 +140,6 @@ u8 Save::sub_81233B4(void) {
     }
     return 1;
 }
-
-#define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
 
 inline u8 Save::sub_81252BC(u8* songIds, int fadeDuration) {
     u8 flags = 0;

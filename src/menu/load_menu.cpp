@@ -20,6 +20,7 @@
 #include "menu/text08127BC8.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 LoadMenu::LoadMenu(u8 priority, char* label, u16 arg3) : Process(priority, label) {
     this->field_E4 = arg3;
@@ -71,16 +72,6 @@ LoadMenu::~LoadMenu() {
         delete this->tld;
     }
 }
-
-// Look at this, has possible modulo and division functions in here.
-#define VRAM_ALIGN_800(offset)                                                                         \
-    if (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(offset,    \
-                                                                                            0x800)) {  \
-        offset = (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))( \
-                      offset, 0x800)                                                                   \
-                  << 11)                                                                               \
-                 + 0x800;                                                                              \
-    }
 
 void LoadMenu::update() {
     int i;
@@ -143,36 +134,36 @@ void LoadMenu::update() {
             BUFFER_REG_BG3VOFS = 0;
             BUFFER_REG_BG3HOFS = 0;
             this->field_C8 = sub_8127ECC(0x25, 0);
-            dword_3001034(0, (void*)(VRAM + this->field_D8), 0x8000);
+            IWRAM_FILL(0, (void*)(VRAM + this->field_D8), 0x8000);
             this->field_D4 = sub_8127E50(this->field_C8, (void*)(VRAM + this->field_D8), 0);
             this->field_C8 = sub_8127ECC(gGameState.field_8C0 + 0x26, 0);
             sub_8127E50(this->field_C8, (void*)(VRAM + 0x1400 + this->field_D8), 0);
             this->field_D8 += this->field_D4;
-            VRAM_ALIGN_800(this->field_D8);
+            ALIGN_TO_SCREEN_BLOCK(this->field_D8);
             this->state = 8;
             break;
 
         case 8:
             this->field_C8 = sub_8127ECC(0x2F, 0);
             this->field_DA = this->field_D8;
-            dword_3001034(0, (void*)(VRAM + this->field_D8), 0x800);
+            IWRAM_FILL(0, (void*)(VRAM + this->field_D8), 0x800);
             this->field_D4 = sub_8127E50(this->field_C8, (void*)(VRAM + this->field_D8), 0);
             this->field_D8 += this->field_D4;
-            VRAM_ALIGN_800(this->field_D8);
+            ALIGN_TO_SCREEN_BLOCK(this->field_D8);
 
             this->field_C8 = sub_8127ECC(0x2E, 0);
             this->field_DC = this->field_D8;
-            dword_3001034(0, (void*)(VRAM + this->field_D8), 0x800);
+            IWRAM_FILL(0, (void*)(VRAM + this->field_D8), 0x800);
             this->field_D4 = sub_8127E50(this->field_C8, (void*)(VRAM + this->field_D8), 0);
             this->field_D8 += this->field_D4;
-            VRAM_ALIGN_800(this->field_D8);
+            ALIGN_TO_SCREEN_BLOCK(this->field_D8);
 
             this->field_C8 = sub_8127ECC(0x2E, 0);
             this->field_DE = this->field_D8;
-            dword_3001034(0, (void*)(VRAM + this->field_D8), 0x800);
+            IWRAM_FILL(0, (void*)(VRAM + this->field_D8), 0x800);
             this->field_D4 = sub_8127E50(this->field_C8, (void*)(VRAM + this->field_D8), 0);
             this->field_D8 += this->field_D4;
-            VRAM_ALIGN_800(this->field_D8);
+            ALIGN_TO_SCREEN_BLOCK(this->field_D8);
 
             sub_8127DB4((void*)(VRAM + this->field_DE), 0xA8, 0x40, 5, 7, 0, 0);
             this->state = 9;
@@ -209,7 +200,7 @@ void LoadMenu::update() {
             }
             this->field_160 = new (0, "TMEV", 0) Tmev(7, "TMEV");
             this->field_160->parentProcess = this;
-            dword_3001034(0, (void*)(VRAM + 0x8000), 0x20);
+            IWRAM_FILL(0, (void*)(VRAM + 0x8000), 0x20);
             this->field_60 = this->field_160->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
                                                           this->field_54, 0, 0x7000, 0xF, 1);
             this->field_EE = 3;
@@ -436,10 +427,10 @@ void LoadMenu::update() {
             if (sub_8127AB0()) {
                 break;
             }
-            dword_3001034(0, this->field_58, 0xF20);
+            IWRAM_FILL(0, this->field_58, 0xF20);
             this->field_60->sub_80E9384((int)this->field_58
                                         - this->field_160->field_28->field_4->field_194);
-            dword_3001034(0, this->field_54, 0x800);
+            IWRAM_FILL(0, this->field_54, 0x800);
             BUFFER_BACKDROP_COLOR = RGB_BLACK;
             gGameState.field_2 = 1;
             this->input->repeatDelay = this->field_F7;
@@ -872,7 +863,7 @@ void LoadMenu::sub_8127238() {
 
     if (this->field_EE == 1) {
         texts = off_83BADAC[gGameState.field_8C0];
-        dword_3001034(0, this->field_58, 0xF20);
+        IWRAM_FILL(0, this->field_58, 0xF20);
         if (this->field_F0 > 1) {
             u8 index = (this->field_F0 & 1) * 4 + 7;
             int n;
@@ -936,7 +927,7 @@ void LoadMenu::sub_8127238() {
         }
         sub_8018218(this->field_58, (u8*)this->field_58 - TMEV_BASE(this), 0xF20, 0x20, 0);
 
-        dword_3001034(0, this->field_5C, 0x8A0);
+        IWRAM_FILL(0, this->field_5C, 0x8A0);
         if (this->entries[this->field_FA].field_12 == 0xFFFF) {
             struct MenuText* texts2 = off_83BADC0[gGameState.field_8C0];
 
@@ -959,24 +950,23 @@ void LoadMenu::sub_8127238() {
         }
         sub_8018218(this->field_5C, (u8*)this->field_5C - TMEV_BASE(this), 0x8A0, 0x20, 0);
     } else if (this->field_EE == 2) {
-        dword_3001034(0, this->field_58, 0xF20);
+        IWRAM_FILL(0, this->field_58, 0xF20);
         this->field_60->sub_80E9384((int)this->field_58 - TMEV_BASE(this));
-        dword_3001034(0, this->field_5C, 0x8A0);
+        IWRAM_FILL(0, this->field_5C, 0x8A0);
         this->field_60->sub_80E9384((int)this->field_5C - TMEV_BASE(this));
-        dword_3001034(0, this->field_54, 0x800);
+        IWRAM_FILL(0, this->field_54, 0x800);
     } else if (this->field_EE == 3) {
         this->field_58 = (u8*)this->field_60->sub_80E9414(0xF20) + TMEV_BASE(this);
-        dword_3001034(0, this->field_58, 0xF20);
+        IWRAM_FILL(0, this->field_58, 0xF20);
         sub_8127DB4(this->field_54, 0x20, 0x20, 11, 11,
                     sub_8127E38((u32)this->field_58 - TMEV_BASE(this)) | 0xE000, 1);
         this->field_5C = (u8*)this->field_60->sub_80E9414(0x8A0) + TMEV_BASE(this);
-        dword_3001034(0, this->field_5C, 0x8A0);
+        IWRAM_FILL(0, this->field_5C, 0x8A0);
         sub_8127DB4(this->field_54, 0x20, 0x78, 0x17, 3,
                     sub_8127E38((u32)this->field_5C - TMEV_BASE(this)) | 0xE000, 1);
     }
     this->field_EE = 0;
-    ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))(
-        this->field_54, (void*)0x600D000, 0x800);
+    IWRAM_COPY(this->field_54, (void*)0x600D000, 0x800);
 }
 
 void LoadMenu::sub_812791C() {

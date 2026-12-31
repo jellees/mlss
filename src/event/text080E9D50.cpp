@@ -11,6 +11,7 @@
 #include "event/message_window.h"
 #include "random.h"
 #include "music_player.h"
+#include "text08199424.h"
 
 s8 EventBase::sub_80E9D50(struc_3000FCC* windows, EventThread* thread, s32* arguments) {
     s32 y = arguments[1];

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "common.h"
+#include "text08199424.h"
 
 void (*dword_3001034)(int, void*, int);
 int (*dword_3001038)(...);

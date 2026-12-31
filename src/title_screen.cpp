@@ -14,6 +14,7 @@
 #include "options_menu.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 // Number of horizontal bands the sky (BG1) scrolls in.
 #define SKY_BAND_COUNT 5
@@ -821,12 +822,8 @@ void TitleScreen::update() {
                                 }
                                 break;
                         }
-                        mlTextAffineSrc.sx = ((int (*)(int, int))(
-                            (u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                            0x10000, mlTextScaleX);
-                        mlTextAffineSrc.sy = ((int (*)(int, int))(
-                            (u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                            0x10000, mlTextScaleY);
+                        mlTextAffineSrc.sx = IWRAM_DIV(0x10000, mlTextScaleX);
+                        mlTextAffineSrc.sy = IWRAM_DIV(0x10000, mlTextScaleY);
                         mlTextAffineSrc.scrY = mlTextPosY / 256;
                         BgAffineSet(&mlTextAffineSrc, &mlTextAffineDst, 1);
                         BUFFER_REG_BG2PA = mlTextAffineDst.pa;

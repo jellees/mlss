@@ -4,6 +4,7 @@
 #include "common.h"
 #include "heap.h"
 #include "event/event.h"
+#include "text08199424.h"
 
 CommonEvent* CommonEvent::instance;
 
@@ -208,7 +209,7 @@ void CommonEvent::removeScriptReader() {
  */
 inline void CommonEvent::create() {
     instance = (CommonEvent*)heap_alloc(1, sizeof(CommonEvent), "ACEV");
-    dword_3001034(0, instance, sizeof(CommonEvent));
+    IWRAM_FILL(0, instance, sizeof(CommonEvent));
 }
 
 /**

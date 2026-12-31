@@ -18,6 +18,7 @@
 #include "menu/text08127BC8.h"
 #include "music_player.h"
 #include "menu/save.h"
+#include "text08199424.h"
 
 inline u16* SaveMenu::sub_812A930(u16* oam) {
     if (this->field_B1) {
@@ -85,15 +86,6 @@ static inline char* get_text_indexed(struct MenuText* texts, int index) {
     return *text;
 }
 
-#define VRAM_ALIGN_800(offset)                                                                         \
-    if (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(offset,    \
-                                                                                            0x800)) {  \
-        offset = (((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))( \
-                      offset, 0x800)                                                                   \
-                  << 11)                                                                               \
-                 + 0x800;                                                                              \
-    }
-
 void SaveMenu::update() {
     Process* parent = this->parentProcess;
 
@@ -110,7 +102,7 @@ void SaveMenu::update() {
             //! Possible fake match: `!(x & 1)` gives different code in C++ (bool), so `== 0`.
             if (((this->save->field_6 >> stru_3000D40.slot) & 1) == 0) {
                 this->field_B0 = 1;
-                dword_3001034(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
+                IWRAM_FILL(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
                 this->field_B4 = 0;
             } else {
                 u32** font = sub_81980C8(3);
@@ -119,7 +111,7 @@ void SaveMenu::update() {
                     struct MenuText* texts2 = off_83BADC0[gGameState.field_8C0];
 
                     this->field_B0 = 1;
-                    dword_3001034(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
+                    IWRAM_FILL(0, (void*)&this->entry, sizeof(struct LoadMenuEntry));
                     this->entry.field_12 = 0xFFFF;
                     name = get_text(texts2, 10);
                 } else {
@@ -217,7 +209,7 @@ void SaveMenu::update() {
         case 5:
             this->tmev = new (0, "TSEV", 0) Tmev(7, "TSEV");
             this->tmev->parentProcess = this;
-            dword_3001034(0, (void*)(VRAM + 0x8000), 0x4000);
+            IWRAM_FILL(0, (void*)(VRAM + 0x8000), 0x4000);
             this->field_6C = this->tmev->sub_80F92DC(0, 0xF, (void*)(VRAM + 0x8000), 0x4B00,
                                                      this->field_C8, 0, 0x7000, 0xF, 1);
             this->field_67 = 3;
@@ -238,7 +230,7 @@ void SaveMenu::update() {
             CpuCopy32(this->field_98, (void*)(VRAM + this->field_A0), this->field_9C);
             heap_free(this->field_98);
             this->field_A0 += this->field_9C;
-            VRAM_ALIGN_800(this->field_A0);
+            ALIGN_TO_SCREEN_BLOCK(this->field_A0);
             this->state = 8;
             break;
         case 8: {
@@ -248,17 +240,17 @@ void SaveMenu::update() {
             for (i = 0; i < 2; i++) {
                 this->field_94 = sub_8127ECC(ids[i], 0);
                 this->field_C0[i] = this->field_A0;
-                dword_3001034(0, (void*)(VRAM + this->field_A0), 0x800);
+                IWRAM_FILL(0, (void*)(VRAM + this->field_A0), 0x800);
                 this->field_9C = sub_8127E50(this->field_94, (void*)(VRAM + this->field_A0), 0);
                 this->field_A0 += this->field_9C;
-                VRAM_ALIGN_800(this->field_A0);
+                ALIGN_TO_SCREEN_BLOCK(this->field_A0);
             }
             this->field_94 = sub_8127ECC(ids[1], 0);
             this->field_C0[2] = this->field_A0;
-            dword_3001034(0, (void*)(VRAM + this->field_A0), 0x800);
+            IWRAM_FILL(0, (void*)(VRAM + this->field_A0), 0x800);
             this->field_9C = sub_8127E50(this->field_94, (void*)(VRAM + this->field_A0), 0);
             this->field_A0 += this->field_9C;
-            VRAM_ALIGN_800(this->field_A0);
+            ALIGN_TO_SCREEN_BLOCK(this->field_A0);
             sub_8127DB4((void*)(VRAM + this->field_C0[2]), 0xA8, 0x40, 5, 7, 0, 0);
             this->state = 9;
             break;
@@ -919,17 +911,14 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
     u32 time;
 
     if (this->field_B1) {
-        time = ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-            this->save->slots[stru_3000D40.slot].data.field_6EC, 216000);
+        time = IWRAM_DIV(this->save->slots[stru_3000D40.slot].data.field_6EC, 216000);
         if (time > 99) {
             minutes = 59;
             hours = 99;
         } else {
             hours = time;
-            time = ((int (*)(int, int))((u8*)dword_3001038 + ((u8*)&loc_819832C - (u8*)&loc_8198220)))(
-                this->save->slots[stru_3000D40.slot].data.field_6EC, 3600);
-            minutes = ((int (*)(int, int))((u8*)dword_3001038
-                                           + ((u8*)&loc_8198350 - (u8*)&loc_8198220)))(time, 60);
+            time = IWRAM_DIV(this->save->slots[stru_3000D40.slot].data.field_6EC, 3600);
+            minutes = IWRAM_MOD(time, 60);
         }
         oam = MenuGraphics::drawCoinsAndPlayTime(
             oam, hours, minutes, this->save->slots[stru_3000D40.slot].data.field_1C.field_88);
@@ -947,8 +936,6 @@ u16* SaveMenu::sub_8129B4C(u16* oam) {
 
 #define SAVE_TMEV_BASE(menu) ((menu)->tmev->field_28->field_4->field_194)
 
-#define IWRAM_COPY ((void (*)(void*, void*, int))((u8*)dword_3001034 + (loc_8198154 - loc_81980D8)))
-
 void SaveMenu::sub_8129C98() {
     char* name;
     struct MenuText* texts;
@@ -958,7 +945,7 @@ void SaveMenu::sub_8129C98() {
         texts = off_83BADC0[gGameState.field_8C0];
         if (this->field_68 != 2) {
             if (this->field_BC == 0) {
-                dword_3001034(0, this->field_120, 0xF20);
+                IWRAM_FILL(0, this->field_120, 0xF20);
             }
             if (this->field_BA == 0xFFFF) {
                 int n;
@@ -1051,7 +1038,7 @@ void SaveMenu::sub_8129C98() {
                 this->field_BE = 0;
                 this->field_B2 = 1;
             }
-            dword_3001034(0, this->field_124, 0x8A0);
+            IWRAM_FILL(0, this->field_124, 0x8A0);
             if (this->field_BA == 0xFFFF || this->entry.field_12 == 0xFFFF) {
                 name = get_text(texts, 10);
             } else if (this->field_B8 == 1 || this->field_B7) {
@@ -1077,18 +1064,18 @@ void SaveMenu::sub_8129C98() {
             this->field_68 = 0;
         }
     } else if (this->field_67 == 2) {
-        dword_3001034(0, this->field_120, 0xF20);
+        IWRAM_FILL(0, this->field_120, 0xF20);
         this->field_6C->sub_80E9384((int)this->field_120 - SAVE_TMEV_BASE(this));
-        dword_3001034(0, this->field_124, 0x8A0);
+        IWRAM_FILL(0, this->field_124, 0x8A0);
         this->field_6C->sub_80E9384((int)this->field_124 - SAVE_TMEV_BASE(this));
-        dword_3001034(0, this->field_C8, 0x800);
+        IWRAM_FILL(0, this->field_C8, 0x800);
     } else if (this->field_67 == 3) {
         this->field_120 = (u8*)this->field_6C->sub_80E9414(0xF20) + SAVE_TMEV_BASE(this);
-        dword_3001034(0, this->field_120, 0xF20);
+        IWRAM_FILL(0, this->field_120, 0xF20);
         sub_8127DB4(this->field_C8, 0x20, 0x20, 11, 11,
                     sub_8127E38((u32)this->field_120 - SAVE_TMEV_BASE(this)) | 0xE000, 1);
         this->field_124 = (u8*)this->field_6C->sub_80E9414(0x8A0) + SAVE_TMEV_BASE(this);
-        dword_3001034(0, this->field_124, 0x8A0);
+        IWRAM_FILL(0, this->field_124, 0x8A0);
         sub_8127DB4(this->field_C8, 0x20, 0x78, 0x17, 3,
                     sub_8127E38((u32)this->field_124 - SAVE_TMEV_BASE(this)) | 0xE000, 1);
     }
