@@ -147,7 +147,37 @@ void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
+void sub_813B224(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B2C0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B2E0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B300(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B320(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B340(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813B360(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
 void sub_813B380(FieldManager* fieldManager, FieldObject* object);
+void sub_813B394(FieldObject* object, s32 z, u16 speed, bool8 relative, s32 height);
+bool8 sub_813B428(FieldObject* object);
+void sub_813B458(FieldObject* object, s32 velocityZ, s32 gravity);
+bool8 sub_813B474(FieldObject* object);
+bool8 sub_813B4C4(FieldObject* object);
+bool8 sub_813B514(FieldObject* object);
+void sub_813B9B4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813BA0C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813BA80(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813BAF0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813BB60(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
 u8 sub_813B920(FieldManager* fieldManager, s32 x, s32 y, s32 z, s32 height, u8 arg5, u16* arg6);
 }
 

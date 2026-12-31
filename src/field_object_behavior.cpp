@@ -551,17 +551,17 @@ void sub_81378CC(FieldObject* object, u8 relative, s32 x, s32 y) {
     object->field_2CC = x;
     object->field_2D0 = y;
     if (x > object->x) {
-        velocityX = object->field_23E;
+        velocityX = (u16)object->field_23E;
     } else if (x < object->x) {
-        velocityX = -object->field_23E;
+        velocityX = -(u16)object->field_23E;
     } else {
         velocityX = 0;
     }
     object->field_2D8 = object->velocityX = velocityX;
     if (y > object->y) {
-        velocityY = object->field_23E;
+        velocityY = (u16)object->field_23E;
     } else if (y < object->y) {
-        velocityY = -object->field_23E;
+        velocityY = -(u16)object->field_23E;
     } else {
         velocityY = 0;
     }
@@ -656,18 +656,18 @@ void sub_8137CD8(FieldObject* object, u8 relative, s32 x, s32 y) {
     object->field_2CC = x;
     object->field_2D0 = y;
     if (x > object->x) {
-        velocityX = object->field_23E;
+        velocityX = (u16)object->field_23E;
     } else if (x < object->x) {
-        velocityX = -object->field_23E;
+        velocityX = -(u16)object->field_23E;
     } else {
         object->field_2BC = 0;
         velocityX = 0;
     }
     object->field_2D8 = object->velocityX = velocityX;
     if (y > object->y) {
-        velocityY = object->field_23E;
+        velocityY = (u16)object->field_23E;
     } else if (y < object->y) {
-        velocityY = -object->field_23E;
+        velocityY = -(u16)object->field_23E;
     } else {
         object->field_2C0 = 0;
         velocityY = 0;
@@ -2383,4 +2383,116 @@ void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
         script->field_17E_1 = 0;
         handlers->field_0 = script->handlers.field_C;
     }
+}
+
+void sub_813B224(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    FieldObject* target = fieldManager->leader;
+    s32 x = target->x - object->x;
+    s32 y = target->y - object->y;
+
+    object->angle = x | y ? (sub_80E9594(x, y) + 0x10u) >> 8 : 0xFF;
+    sub_813A284(object, target->x, target->y, (s16)object->field_23E, FALSE);
+    script->field_184 = object->x;
+    script->field_188 = object->y;
+    object->field_214_0 = 3;
+    handlers->field_0 = sub_813B9B4;
+}
+
+void sub_813B2C0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A5C8);
+    handlers->field_0 = sub_813BA0C;
+}
+
+void sub_813B2E0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A5C8);
+    handlers->field_0 = sub_813BA80;
+}
+
+void sub_813B300(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A818);
+    handlers->field_0 = sub_813BAF0;
+}
+
+void sub_813B320(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A5C8);
+    handlers->field_0 = sub_813BAF0;
+}
+
+void sub_813B340(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A818);
+    handlers->field_0 = sub_813BB60;
+}
+
+void sub_813B360(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    sub_813AF94(object, sub_813A5C8);
+    handlers->field_0 = sub_813BB60;
+}
+
+void sub_813B380(FieldManager* fieldManager, FieldObject* object) {
+    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+}
+
+void sub_813B394(FieldObject* object, s32 z, u16 speed, bool8 relative, s32 height) {
+    if (relative) {
+        z += object->z + object->height;
+    }
+
+    object->field_2D4 = z;
+    object->field_2C4 = object->z + object->height;
+    object->field_2C8 = height;
+    object->script.field_168 = object->field_2D4 - object->field_2C4;
+    object->field_2DC = speed;
+
+    s32 total = speed + object->script.field_168 * 2;
+    object->gravity = -IWRAM_DIV(-speed * speed + total / 2, total);
+
+    if (object->gravity == 0) {
+        object->gravity = 1;
+    }
+}
+
+bool8 sub_813B428(FieldObject* object) {
+    object->height += object->velocityZ;
+
+    if (object->height <= 0) {
+        return FALSE;
+    }
+
+    object->velocityZ -= object->gravity;
+    return TRUE;
+}
+
+void sub_813B458(FieldObject* object, s32 velocityZ, s32 gravity) {
+    object->velocityZ = velocityZ;
+    object->gravity = gravity;
+}
+
+static inline bool sub_813B478(FieldObject* object) {
+    if (object->field_2DE == 0) {
+        return FALSE;
+    }
+
+    object->x += object->velocityX;
+    object->y += object->velocityY;
+    return --object->field_2DE != 0;
+}
+
+bool8 sub_813B474(FieldObject* object) {
+    return sub_813B478(object);
+}
+
+bool8 sub_813B4C4(FieldObject* object) {
+    return sub_813B478(object);
+}
+
+bool8 sub_813B514(FieldObject* object) {
+    return sub_813B478(object);
 }

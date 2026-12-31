@@ -133,7 +133,10 @@ struct FieldObjectEvent : EventThread {
     u8 field_17E_3 : 1;
     u8 field_17E_4 : 1;
     u8 field_17E_5 : 1;
-    u8 pad_17F[0x15];
+    u8 pad_17F[0x5];
+    s32 field_184;
+    s32 field_188;
+    u8 pad_18C[0x8];
 };
 
 class FieldObject {
@@ -267,7 +270,7 @@ class FieldObject {
     s8 spriteYOffset;
     u8 field_23C;
     u8 shadowType;
-    u16 field_23E;
+    s16 field_23E;
     u16 field_240;
     s16 velocityX;
     s16 velocityY;
@@ -280,7 +283,7 @@ class FieldObject {
     s32 jumpVelocity;
     s32 velocityZ;
     s32 airFrames;
-    u16 field_260;
+    s16 field_260;
     u16 field_262;
     s16 defaultJumpVelocity;
     s16 defaultGravity;

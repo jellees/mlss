@@ -1828,7 +1828,7 @@ void FieldPlayerCharacter::sub_804B360(u8 force, u8 arg2) {
 
         tolerance = 0;
         if (topCell->tileFlags & field_26_4) {
-            tolerance = (s16)field_23E;
+            tolerance = field_23E;
         }
         useTop = false;
         if (bestTop > 0) {
@@ -1929,7 +1929,7 @@ void FieldPlayerCharacter::sub_804B360(u8 force, u8 arg2) {
             }
 
             newHeight = result - bestTop;
-            if (force == 0 && height <= 0 && newHeight <= (field_20C_14 ? (s16)field_23E + 0x100 : 0)
+            if (force == 0 && height <= 0 && newHeight <= (field_20C_14 ? field_23E + 0x100 : 0)
                 && (field_20C_11 || (previousHeight == 0 && (topCell->tileFlags & field_26_4)))) {
                 newHeight = 0;
             }
@@ -2025,7 +2025,7 @@ void FieldPlayerCharacter::sub_804B360(u8 force, u8 arg2) {
             }
 
             newHeight = result - bestFloor;
-            if (force == 0 && height <= 0 && newHeight <= (field_20C_14 ? (s16)field_23E + 0x100 : 0)
+            if (force == 0 && height <= 0 && newHeight <= (field_20C_14 ? field_23E + 0x100 : 0)
                 && (field_20C_11 || (previousHeight == 0 && (floorCell->tileFlags & field_26_4)))) {
                 newHeight = 0;
             }
@@ -2061,10 +2061,10 @@ void FieldPlayerCharacter::sub_804B360(u8 force, u8 arg2) {
     }
 
     if (height > 0 && airFrames == -1 && field_20C_14 && (s8)field_1 == airFrames && force == 0) {
-        if (height <= (s16)field_23E && field_26_4) {
+        if (height <= field_23E && field_26_4) {
             height = 0;
         } else {
-            startAirborne(0, -1, (s16)field_23E);
+            startAirborne(0, -1, field_23E);
         }
     }
 

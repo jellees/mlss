@@ -2399,7 +2399,7 @@ void FieldObject::method15(u8 force) {
 
         tolerance = 0;
         if (topCell->tileFlags & field_26_4) {
-            tolerance = (s16)field_23E;
+            tolerance = field_23E;
         }
         useTop = false;
         if (bestTop > 0) {
@@ -2500,7 +2500,7 @@ void FieldObject::method15(u8 force) {
             }
 
             newHeight = result - bestTop;
-            if (force == 0 && height == 0 && newHeight <= (s16)field_23E + 0x100
+            if (force == 0 && height == 0 && newHeight <= field_23E + 0x100
                 && (field_20C_11 || (previousHeight == 0 && (topCell->tileFlags & field_26_4)))) {
                 newHeight = 0;
             }
@@ -2593,7 +2593,7 @@ void FieldObject::method15(u8 force) {
             }
 
             newHeight = result - bestFloor;
-            if (force == 0 && height == 0 && newHeight <= (s16)field_23E + 0x100
+            if (force == 0 && height == 0 && newHeight <= field_23E + 0x100
                 && (field_20C_11 || (previousHeight == 0 && (floorCell->tileFlags & field_26_4)))) {
                 newHeight = 0;
             }
@@ -2626,10 +2626,10 @@ void FieldObject::method15(u8 force) {
     }
 
     if (height > 0 && airFrames == -1 && field_20C_14 && (s8)field_1 == airFrames && force == 0) {
-        if (height <= (s16)field_23E && field_26_4) {
+        if (height <= field_23E && field_26_4) {
             height = 0;
         } else {
-            startAirborne(0, -1, (s16)field_23E);
+            startAirborne(0, -1, field_23E);
         }
     }
 }
@@ -2703,11 +2703,6 @@ void FieldObject::updateFlicker() {
     }
 }
 
-// https://decomp.me/scratch/TODO
-// Only register allocation in the 3D velocity branch differs.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_8045A94__11FieldObjectiiiiiUs.s\"");
-#else
 bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, int targetZ,
                               u16 speed) {
     int dx;
@@ -2717,6 +2712,8 @@ bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, 
     int pixelY;
     int pixelZ;
     int result;
+    //! Possible fake match: shared by the products and the square root
+    int value;
 
     targetX <<= 8;
     targetY <<= 8;
@@ -2760,45 +2757,47 @@ bool FieldObject::sub_8045A94(int mode, int relative, int targetX, int targetY, 
     }
 
     if (mode == 1) {
-        u16 value = speed != 0 ? speed : field_23E;
+        s16 moveSpeed = speed != 0 ? speed : field_23E;
 
         if (field_20C_14) {
-            int s = (s16)value;
+            int wideSpeed = moveSpeed;
 
-            field_2D8 = (word_8198504[angle] * s) / 0x4000 + (((word_8198504[angle] * s) / 0x2000) & 1);
-            field_2DA =
-                -((word_8198584[angle] * s) / 0x4000 + (((word_8198584[angle] * s) / 0x2000) & 1));
+            field_2D8 = word_8198504[angle] * wideSpeed / 0x4000
+                        + ((word_8198504[angle] * wideSpeed / 0x2000) & 1);
+            field_2DA = -(word_8198584[angle] * wideSpeed / 0x4000
+                          + ((word_8198584[angle] * wideSpeed / 0x2000) & 1));
             field_2DC = 0;
             field_2B7_0 = 4;
         } else {
-            int s = (s16)value;
-            int part;
+            int wideSpeed = moveSpeed;
 
-            part = (word_8198504[angle] * s) / 0x4000 + (((word_8198504[angle] * s) / 0x2000) & 1);
-            field_2D8 = (part * word_8198584[field_3]) / 0x4000
-                        + (((part * word_8198584[field_3]) / 0x2000) & 1);
-            part = (word_8198584[angle] * s) / 0x4000 + (((word_8198584[angle] * s) / 0x2000) & 1);
-            field_2DA = -((part * word_8198584[field_3]) / 0x4000
-                          + (((part * word_8198584[field_3]) / 0x2000) & 1));
-            field_2DC =
-                (word_8198504[field_3] * s) / 0x4000 + (((word_8198504[field_3] * s) / 0x2000) & 1);
+            value = word_8198504[angle] * wideSpeed;
+            int partX = value / 0x4000 + ((value / 0x2000) & 1);
+            field_2D8 =
+                word_8198584[field_3] * partX / 0x4000 + ((word_8198584[field_3] * partX / 0x2000) & 1);
+            value = word_8198584[angle] * wideSpeed;
+            int partY = value / 0x4000 + ((value / 0x2000) & 1);
+            field_2DA = -(word_8198584[field_3] * partY / 0x4000
+                          + ((word_8198584[field_3] * partY / 0x2000) & 1));
+            field_2DC = word_8198504[field_3] * wideSpeed / 0x4000
+                        + ((word_8198504[field_3] * wideSpeed / 0x2000) & 1);
             field_2B7_0 = 0;
         }
         velocityX = field_2D8;
         velocityY = field_2DA;
     } else {
-        s16 v;
+        s16 step;
 
         field_2E0 = speed;
-        v = (IWRAM_SQRT(pixelX * pixelX + pixelY * pixelY + pixelZ * pixelZ) << 8) / field_2E0;
-        velocityX = (v * word_8198504[angle]) / 0x4000;
-        velocityY = -((word_8198584[angle] * v) / 0x4000);
+        value = IWRAM_SQRT(pixelX * pixelX + pixelY * pixelY + pixelZ * pixelZ);
+        step = (value << 8) / field_2E0;
+        velocityX = step * word_8198504[angle] / 0x4000;
+        velocityY = -(step * word_8198584[angle] / 0x4000);
     }
     field_2DE = 0;
     field_2B5_0 = mode;
     return 1;
 }
-#endif
 
 bool FieldObject::sub_8045F04(int mode, int relative, int centerX, int centerY, int centerZ, int arg6,
                               int arg7, int arg8, u16 arg9, u16 arg10, u16 arg11, u16 angle, u16 speed,
@@ -3537,7 +3536,7 @@ bool FieldObject::sub_8047AF4() {
 }
 
 void FieldObject::sub_8047B08(int mode, int velocityOrHeight) {
-    int saved = (s16)field_23E;
+    int saved = field_23E;
 
     if (mode == 0) {
         startAirborne(velocityOrHeight);

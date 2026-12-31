@@ -2348,9 +2348,9 @@ s8 FieldEventScript::sub_80EF0B0(FieldObjectEvent* script, s32* arguments, u32* 
             value = (u8)object->field_0;
             break;
         case 6:
-            value = (s16)object->field_23E >> 8;
+            value = object->field_23E >> 8;
             if (value == 0) {
-                value = (((s16)object->field_23E >> 4) & 0xC) | 0x40;
+                value = ((object->field_23E >> 4) & 0xC) | 0x40;
             }
             break;
         case 7:
