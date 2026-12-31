@@ -3954,3 +3954,734 @@ void sub_813E2A4(FieldManager* fieldManager, FieldObject* object,
     handlers->field_0 = sub_813B1E8;
     handlers->field_C = sub_8142DB0;
 }
+
+void sub_813E338(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    s32 x = object->script.field_184 - object->x;
+    s32 y = object->script.field_188 - object->y;
+
+    object->angle = x | y ? (sub_80E9594(x, y) + 0x10u) >> 8 : 0xFF;
+    object->sprite->speed = data[script->field_178 + 0x36];
+    object->field_214_0 = 4;
+    object->sprite->animationEndAction = 0;
+
+    object->sub_8047154(
+        IWRAM_DIV(
+            (script->field_184 - object->x) | (script->field_188 - object->y)
+                ? (sub_80E9594(script->field_184 - object->x, script->field_188 - object->y) + 0x1000)
+                          >> 13
+                      & 7
+                : -1,
+            2),
+        0);
+
+    u16 speed = ((u16*)data)[script->field_178 + 29];
+
+    sub_813A284(object, script->field_184, script->field_188, speed, FALSE);
+    handlers->field_0 = sub_8142D6C;
+}
+
+void sub_813E468(FieldManager* fieldManager, FieldObject* object) {
+    u8* data = (u8*)object->script.field_158[0];
+    u16* area = (u16*)object->script.field_158[1];
+
+    ((FieldMonster*)object)->field_33E_4 = 1;
+    sub_8139AA0((FieldMonster*)object);
+    object->field_2EC = object->z + object->height;
+    object->field_2F4 = 0;
+    object->field_2F8 = data[0x23];
+    object->script.field_17C = 0;
+
+    if (area[5] == 1) {
+        object->script.behavior = sub_813B380;
+        object->script.handlers.field_0 = sub_8142B88;
+    } else {
+        object->script.behavior = sub_813E504;
+        object->script.handlers.field_0 = sub_813E618;
+    }
+}
+
+void sub_813E504(FieldManager* fieldManager, FieldObject* object) {
+    u8* data = (u8*)object->script.field_158[0];
+    FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
+
+    handlers->field_0(fieldManager, object, handlers);
+
+    if (handlers->field_0 != sub_813F6CC && handlers->field_0 != sub_8142C88
+        && handlers->field_0 != sub_813E7CC && handlers->field_0 != sub_8142CF0
+        && handlers->field_0 != sub_813E974 && handlers->field_0 != sub_813EBA8
+        && handlers->field_0 != sub_813F790 && handlers->field_0 != sub_8142C18) {
+        u8 amplitude = data[0x22];
+
+        object->height =
+            object->field_2EC - object->z + word_8198504[object->field_2F4 & 0xFF] / 64 * amplitude;
+        object->field_2F4 =
+            ((object->field_2F8 * object->sprite->speed + 8) / 16 + object->field_2F4) & 0xFF;
+
+        u16 height = ((u16*)data)[18];
+        u16 step = ((u16*)data)[19];
+        s32 limit = height << 12;
+
+        if (object->field_2EC - object->z > limit) {
+            object->field_2EC -= step;
+
+            if (object->field_2EC - object->z <= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        } else if (object->field_2EC - object->z < limit) {
+            object->field_2EC += step;
+
+            if (object->field_2EC - object->z >= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        }
+    }
+}
+
+void sub_813E618(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEventA8* work = &object->script.field_A8;
+    u8 brother;
+
+    object->sprite->speed = *(work->parameters.field_8 + sub_81368C4(4));
+    object->field_214_0 = 4;
+    object->sprite->animationEndAction = 0;
+    object->field_214_0 = 4;
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
+
+    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
+    FieldObject* target = *(fieldManager->objects + index);
+    u16 speed = *(work->parameters.field_0 + sub_81368C4(4));
+    u16 distance = *(work->values_81370C4.field_30 + sub_81368C4(2));
+
+    sub_813AA5C(fieldManager, object, target, distance, speed, work->parameters.field_40[0],
+                work->parameters.field_40[1], 0x22, 0);
+    handlers->field_0 = sub_813E738;
+}
+
+void sub_813E738(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    FieldObjectEventA8* work = &object->script.field_A8;
+    u16* data = (u16*)object->script.field_158[0];
+
+    if (object->script.field_17C == 0) {
+        if (sub_813F954(fieldManager, object)) {
+            handlers->field_0 = sub_813E7CC;
+            return;
+        }
+
+        object->script.field_17C = data[13];
+    } else {
+        object->script.field_17C--;
+    }
+
+    if (!sub_813B564(object)) {
+        script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
+        handlers->field_0 = sub_813B1E8;
+        handlers->field_C = sub_813E618;
+    }
+}
+
+void sub_813E7CC(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    u8 brother;
+    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
+    FieldObject* target = *(fieldManager->objects + index);
+
+    script->field_178 = sub_81368C4(4);
+
+    s32 z = ((u8*)script->field_158[0])[script->field_178 + 0x34];
+    s32 targetZ = target->z + target->height;
+    s32 objectZ = object->z + object->height;
+
+    if (objectZ > targetZ) {
+        z <<= 12;
+    } else {
+        z = targetZ + (z << 12) - objectZ;
+    }
+
+    sub_813A44C(object, 0, 0, z, ((u16*)script->field_158[0])[script->field_178 + 22], TRUE);
+
+    if (abs(target->x - object->x) > abs(target->y - object->y)) {
+        if (target->x - object->x >= 0) {
+            object->direction = 2;
+        } else {
+            object->direction = 6;
+        }
+    } else {
+        if (target->y - object->y >= 0) {
+            object->direction = 4;
+        } else {
+            object->direction = 0;
+        }
+    }
+
+    object->field_214_0 = 1;
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
+    object->sprite->speed = data[script->field_178 + 0x28];
+    script->field_184 = object->x;
+    script->field_188 = object->y;
+    script->field_18C = object->z;
+    script->field_190 = object->height;
+    handlers->field_0 = sub_8142CF0;
+}
+
+void sub_813E974(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    u8 brother;
+    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
+    FieldObject* target = *(fieldManager->objects + index);
+
+    script->field_18C = object->z;
+    script->field_190 = object->height;
+
+    if (object->z + object->height <= target->z + target->height) {
+        handlers->field_0 = sub_813F790;
+        return;
+    }
+
+    switch (IWRAM_DIV(object->direction, 2)) {
+        case 0:
+            if (object->y <= target->y) {
+                handlers->field_0 = sub_813F790;
+                return;
+            }
+            break;
+
+        case 1:
+            if (object->x >= target->x) {
+                handlers->field_0 = sub_813F790;
+                return;
+            }
+            break;
+
+        case 2:
+            if (object->y >= target->y) {
+                handlers->field_0 = sub_813F790;
+                return;
+            }
+            break;
+
+        case 3:
+            if (object->x <= target->x) {
+                handlers->field_0 = sub_813F790;
+                return;
+            }
+            break;
+    }
+
+    u16 speed = ((u16*)script->field_158[0])[script->field_178 + 30];
+    s32 x = target->x + target->velocityX * 16;
+    s32 y = target->y + target->velocityY * 16;
+
+    sub_813A284(object, x, y, speed, FALSE);
+    object->velocityX /= 2;
+    object->velocityY /= 2;
+    sub_813B394(object, target->z + target->height, speed, 0, script->field_18C + script->field_190);
+
+    if (abs(x - object->x) > abs(y - object->y)) {
+        if (x - object->x >= 0) {
+            object->direction = 2;
+        } else {
+            object->direction = 6;
+        }
+    } else {
+        if (y - object->y >= 0) {
+            object->direction = 4;
+        } else {
+            object->direction = 0;
+        }
+    }
+
+    object->sub_8047154(object->direction >> 1, 0);
+    object->sprite->speed = data[script->field_178 + 0x38];
+    handlers->field_0 = sub_813EBA8;
+}
+
+void sub_813EBA8(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    int floor;
+    int ceiling;
+    int top;
+    struct Coldef* coldef;
+
+    if (!sub_813ADF0(object)) {
+        object->field_2F4 = 0;
+        object->field_2EC = object->z + object->height;
+        handlers->field_0 = sub_813F790;
+        return;
+    }
+
+    object->x += object->velocityX;
+    object->y += object->velocityY;
+
+    switch (object->direction) {
+        case 0:
+            if ((object->method13() & 1) != 1) {
+                return;
+            }
+
+            coldef = object->sub_80457E8(IWRAM_DIV(object->x, 0x1000), IWRAM_DIV(object->y, 0x1000) - 1,
+                                         &floor, &ceiling, &top);
+
+            if (fieldManager->roomId == 129) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1
+                    && (object->y > 0x274FF || object->x <= 0xA00)) {
+                    return;
+                }
+
+                if (coldef->solid) {
+                    break;
+                }
+            }
+
+            if (fieldManager->roomId == 131) {
+                if (!sub_813F9DC(fieldManager, object, floor, ceiling, top)) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF && object->x <= 0x8000) {
+                    break;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF
+                    && object->z + object->height <= 0x2000) {
+                    break;
+                }
+
+                if (object->y > 0x26BFF && object->z + object->height <= 0x2000) {
+                    break;
+                }
+
+                if (object->x > 0x19BFF && object->z + object->height <= 0x3000) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 343 || fieldManager->roomId == 365) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF
+                    && object->height <= 0x800) {
+                    break;
+                }
+
+                if (fieldManager->roomId == 365 && floor >= 0 && ceiling == -1 && top == -1) {
+                    if (object->height <= 0xC00) {
+                        break;
+                    }
+
+                    return;
+                }
+            } else if (fieldManager->roomId == 357 || fieldManager->roomId == 368
+                       || fieldManager->roomId == 369) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    if (object->height <= 0x3000) {
+                        break;
+                    }
+                } else if (floor == 0x4000 && ceiling == 0x4000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 363) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            }
+
+            if (((floor == 0 || ceiling == 0) && (floor != 0 || ceiling != 0)) || top != 0x7FFFFFFF) {
+                break;
+            }
+
+            return;
+
+        case 2:
+            if ((object->method13() & 2) != 2) {
+                return;
+            }
+
+            coldef = object->sub_80457E8(IWRAM_DIV(object->x, 0x1000) + 1, IWRAM_DIV(object->y, 0x1000),
+                                         &floor, &ceiling, &top);
+
+            if (fieldManager->roomId == 122 && object->x > 0x2C3FF) {
+                return;
+            }
+
+            if (fieldManager->roomId == 129) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1
+                    && (object->y > 0x274FF || object->x <= 0xA00)) {
+                    return;
+                }
+
+                if (coldef->solid) {
+                    break;
+                }
+            }
+
+            if (fieldManager->roomId == 131) {
+                if (object->x > 0x19BFF && object->z + object->height <= 0x3000) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 343 || fieldManager->roomId == 365) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF
+                    && object->height <= 0x800) {
+                    break;
+                }
+
+                if (fieldManager->roomId == 365 && floor >= 0 && ceiling == -1 && top == -1) {
+                    if (object->height <= 0xC00) {
+                        break;
+                    }
+
+                    return;
+                }
+            } else if (fieldManager->roomId == 357 || fieldManager->roomId == 368
+                       || fieldManager->roomId == 369) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    if (object->height <= 0x3000) {
+                        break;
+                    }
+                } else if (floor == 0x4000 && ceiling == 0x4000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 363) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            }
+
+            if (((floor == 0 || ceiling == 0) && (floor != 0 || ceiling != 0)) || top != 0x7FFFFFFF) {
+                break;
+            }
+
+            return;
+
+        case 4:
+            if ((object->method13() & 4) != 4) {
+                return;
+            }
+
+            coldef = object->sub_80457E8(IWRAM_DIV(object->x, 0x1000), IWRAM_DIV(object->y, 0x1000) + 1,
+                                         &floor, &ceiling, &top);
+
+            if (fieldManager->roomId == 129) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1
+                    && (object->y > 0x274FF || object->x <= 0xA00)) {
+                    return;
+                }
+
+                if (coldef->solid) {
+                    break;
+                }
+            }
+
+            if (fieldManager->roomId == 131) {
+                if (!sub_813F9DC(fieldManager, object, floor, ceiling, top)) {
+                    return;
+                }
+
+                if (object->y > 0x26BFF && object->z + object->height <= 0x2000) {
+                    break;
+                }
+
+                if (object->x > 0x19BFF && object->z + object->height <= 0x3000) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 343 || fieldManager->roomId == 365) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF
+                    && object->height <= 0x800) {
+                    break;
+                }
+
+                if (fieldManager->roomId == 365 && floor >= 0 && ceiling == -1 && top == -1) {
+                    if (object->height <= 0xC00) {
+                        break;
+                    }
+
+                    return;
+                }
+            } else if (fieldManager->roomId == 357 || fieldManager->roomId == 368
+                       || fieldManager->roomId == 369) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    if (object->height <= 0x3000) {
+                        break;
+                    }
+                } else if (floor == 0x4000 && ceiling == 0x4000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 363) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            }
+
+            if (((floor != 0 && ceiling != 0) || (floor == 0 && ceiling == 0)) && top == 0x7FFFFFFF) {
+                return;
+            }
+
+            object->sub_80457E8(IWRAM_DIV(object->x, 0x1000) - 1, IWRAM_DIV(object->y, 0x1000) + 1,
+                                &floor, &ceiling, &top);
+
+            if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                return;
+            }
+
+            object->sub_80457E8(IWRAM_DIV(object->x, 0x1000) + 1, IWRAM_DIV(object->y, 0x1000) + 1,
+                                &floor, &ceiling, &top);
+
+            if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                return;
+            }
+            break;
+
+        case 6:
+            if ((object->method13() & 8) != 8) {
+                return;
+            }
+
+            coldef = object->sub_80457E8(IWRAM_DIV(object->x, 0x1000) - 1, IWRAM_DIV(object->y, 0x1000),
+                                         &floor, &ceiling, &top);
+
+            if (fieldManager->roomId == 129) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1
+                    && (object->y > 0x274FF || object->x <= 0xA00)) {
+                    return;
+                }
+
+                if (coldef->solid) {
+                    break;
+                }
+            }
+
+            if (fieldManager->roomId == 131) {
+                if (!sub_813F9DC(fieldManager, object, floor, ceiling, top)) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    if (object->x <= 0x5000) {
+                        break;
+                    }
+
+                    if (object->y > 0x26BFF && object->z + object->height <= 0x2000) {
+                        break;
+                    }
+
+                    if (object->x > 0x19BFF && object->z + object->height <= 0x3000) {
+                        break;
+                    }
+                }
+            } else if (fieldManager->roomId == 343 || fieldManager->roomId == 365) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF
+                    && object->height <= 0x800) {
+                    break;
+                }
+
+                if (fieldManager->roomId == 365 && floor >= 0 && ceiling == -1 && top == -1) {
+                    if (object->height <= 0xC00) {
+                        break;
+                    }
+
+                    return;
+                }
+            } else if (fieldManager->roomId == 357 || fieldManager->roomId == 368
+                       || fieldManager->roomId == 369) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    if (object->height <= 0x3000) {
+                        break;
+                    }
+                } else if (floor == 0x4000 && ceiling == 0x4000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            } else if (fieldManager->roomId == 363) {
+                if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                    return;
+                }
+
+                if (floor == 0xE000 && ceiling == 0xE000 && top == 0x7FFFFFFF) {
+                    break;
+                }
+            }
+
+            if (((floor == 0 || ceiling == 0) && (floor != 0 || ceiling != 0)) || top != 0x7FFFFFFF) {
+                break;
+            }
+
+            return;
+
+        default:
+            return;
+    }
+
+    handlers->field_0 = sub_813F6CC;
+    handlers->field_4 = sub_813F790;
+}
+
+void sub_813F6CC(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u8* data = (u8*)object->script.field_158[0];
+
+    object->field_214_0 = 1;
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8] + 4, 0);
+    ((FieldMonster*)object)->field_33E_3 = 1;
+    object->sprite->speed = data[object->script.field_178 + 0x44];
+    object->script.field_17A = ((u8*)object->script.field_158[0])[sub_81368C4(4) + 0x48];
+    object->field_2DC = *(u16*)((u8*)object->script.field_158[0] + 0x4C);
+    object->gravity = ((u8*)object->script.field_158[0])[0x54];
+    handlers->field_0 = sub_8142C88;
+}
+
+void sub_813F790(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    int floor;
+    int ceiling;
+    int top;
+
+    object->sub_80457E8(object->x / 0x1000, object->y / 0x1000, &floor, &ceiling, &top);
+
+    if (top != -1) {
+        floor = top;
+    }
+
+    u16 speed = ((u16*)object->script.field_158[0])[sub_81368C4(4) + 44];
+
+    sub_813A44C(object, object->x, object->y, floor + 0x3000, speed, FALSE);
+    object->field_214_0 = 4;
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
+    handlers->field_0 = sub_8142C18;
+}
+
+void sub_813F85C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    s32 x = object->script.field_184 - object->x;
+    s32 y = object->script.field_188 - object->y;
+
+    object->angle = x | y ? (sub_80E9594(x, y) + 0x10u) >> 8 : 0xFF;
+
+    u16 speed = ((u16*)script->field_158[0])[sub_81368C4(4) + 50];
+
+    sub_813A284(object, script->field_184, script->field_188, speed, FALSE);
+    object->field_214_0 = 4;
+    object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
+    object->sprite->speed = data[script->field_178 + 0x60];
+    handlers->field_0 = sub_8142BCC;
+}
+
+u8 sub_813F954(FieldManager* fieldManager, FieldObject* object) {
+    s16 bounds[8];
+    u8 brother;
+
+    if (!sub_80FBD44(fieldManager, &brother)) {
+        return FALSE;
+    }
+
+    FieldObject* target = *(fieldManager->objects + brother);
+
+    if (((u16*)object->script.field_158[1])[4] != 0) {
+        sub_8139BB0(bounds, object, 0x12, 0);
+
+        if (sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
+            return FALSE;
+        }
+    }
+
+    sub_8139D44(bounds, object, 0x11, 28);
+
+    if (sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+u8 sub_813F9DC(FieldManager* fieldManager, FieldObject* object, s32 floor, s32 ceiling, s32 top) {
+    switch (object->direction) {
+        case 2:
+            if (floor == 0 && ceiling == 0 && top == 0x7FFFFFFF) {
+                return FALSE;
+            }
+            break;
+
+        case 6:
+            if (floor == 0x7FFFFFFF && ceiling == -1 && top == -1) {
+                return FALSE;
+            }
+
+        case 0:
+        case 4:
+            if (floor == 0 && ceiling == 0 && top == 0x7FFFFFFF) {
+                return FALSE;
+            }
+
+            if (floor == 0x2000 && ceiling == -1 && top == -1 && object->x <= 0x5000) {
+                return FALSE;
+            }
+            break;
+    }
+
+    return TRUE;
+}

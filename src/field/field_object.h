@@ -136,7 +136,8 @@ struct FieldObjectEvent : EventThread {
     u8 pad_17F[0x5];
     s32 field_184;
     s32 field_188;
-    u8 pad_18C[0x8];
+    s32 field_18C;
+    s32 field_190;
 };
 
 class FieldObject {

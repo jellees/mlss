@@ -256,7 +256,7 @@ class FieldPlayerShotBullet {
     u32 direction : 3;
     u32 onTop : 1;
     u32 pushes : 1;
-    u32 sides : 4;
+    u16 sides : 4;
     u32 wallSides : 4;
     u32 field_3 : 8;
     u8 pad_4[0x4];
