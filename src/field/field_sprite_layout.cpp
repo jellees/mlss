@@ -69,7 +69,7 @@ void sub_80514C4(FieldManager* fieldManager, FieldObject* object,
         object->angle = 0xFF;
     }
     object->field_214_0 = 3;
-    handlers->field_0 = sub_805155C;
+    handlers->functions[0] = sub_805155C;
 }
 
 void sub_805155C(FieldManager* fieldManager, FieldObject* object,
@@ -82,15 +82,15 @@ void sub_805155C(FieldManager* fieldManager, FieldObject* object,
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         object->velocityY = 0;
         object->velocityX = 0;
-        handlers->field_0 = sub_813B1E8;
-        handlers->field_C = sub_80514C4;
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_80514C4;
     }
 }
 
 void sub_80515DC(FieldManager* fieldManager, FieldObject* object) {
     sub_8139AA0((FieldMonster*)object);
     object->script.behavior = sub_8051614;
-    object->script.handlers.field_0 = sub_80514C4;
+    object->script.handlers.functions[0] = sub_80514C4;
 }
 
 void sub_8051608(FieldManager* fieldManager, FieldObject* object) {
@@ -98,5 +98,5 @@ void sub_8051608(FieldManager* fieldManager, FieldObject* object) {
 }
 
 void sub_8051614(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 }

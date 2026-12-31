@@ -36,10 +36,7 @@ typedef void (*FieldObjectBehaviorHandler)(FieldManager* fieldManager, class Fie
                                            FieldObjectBehaviorHandlers* handlers);
 
 struct FieldObjectBehaviorHandlers {
-    FieldObjectBehaviorHandler field_0;
-    FieldObjectBehaviorHandler field_4;
-    FieldObjectBehaviorHandler field_8;
-    FieldObjectBehaviorHandler field_C;
+    FieldObjectBehaviorHandler functions[4];
 };
 
 union FieldObjectEventA8 {

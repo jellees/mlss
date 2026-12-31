@@ -792,266 +792,246 @@ inline int FieldObject::sub_8047E7C() {
     return ArcTan2(previousY - y, x - previousX);
 }
 
-// https://decomp.me/scratch/TODO
-// Mostly register and stack-slot allocation differs (e.g. `this` is r4 in the original); in this
-// version two identical "landing" blocks also get merged where the original keeps them apart.
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/method12__11FieldObjectPP11FieldObjectiUc.s\"");
-#else
+static inline int sub_8045460(FieldObject* object) {
+    int bottom = object->z;
+
+    if (object->height > 0 || (object->height < 0 && object->previousHeight < 0)) {
+        bottom += object->height;
+    }
+    return bottom;
+}
+
 void FieldObject::method12(FieldObject** others, int count, u8 flag) {
     int left;
-    int top;
+    int thisY;
     int bottom;
-    int n;
-    FieldObject* other;
-    int pushThis;
-    int pushOther;
-    int otherWidth;
-    int otherDepth;
-    int offset;
-    int otherOffset;
-    int thisTop;
-    int width;
-    int depth;
-    int otherLeft;
-    int otherTop;
-    int otherBottom;
-    int overlap;
-    int otherX;
-    int otherY;
-    int sideThis;
-    int sideOther;
-    int verticalThis;
-    int verticalOther;
 
     if (!field_20C_0 || field_214_21 || !(collidesWithBrothers | collidesWithObjects)) {
         return;
     }
     left = x - field_272 / 2;
-    top = y;
+    thisY = y;
     bottom = z;
     if (height > 0 || (height < 0 && previousHeight < 0)) {
         bottom += height;
     }
-    n = collidesWithObjects ? count : 2;
+
+    int n = collidesWithObjects ? count : 2;
     for (; n != 0; n--, others++) {
-        other = *others;
-        if (objectIndex == other->objectIndex) {
-            continue;
-        }
-        if (flag && !other->field_210_5) {
-            continue;
-        }
-        if (!other->field_20C_0) {
-            continue;
-        }
-        if (other->field_214_21 && other->objectIndex != field_29) {
-            continue;
-        }
-        if (other->field_29 == objectIndex) {
-            continue;
-        }
-        if (other->type == FIELD_OBJECT_TYPE_FPC) {
-            pushThis = collidesWithBrothers & other->blocksObjects;
-            pushOther = blocksBrothers & other->collidesWithObjects;
-        } else {
-            pushThis = collidesWithObjects & other->blocksObjects;
-            pushOther = blocksObjects & other->collidesWithObjects;
-        }
-        if (!pushThis) {
-            continue;
-        }
+        FieldObject* other = *others;
 
-        otherWidth = other->field_272;
-        otherLeft = other->x - otherWidth / 2;
-        width = field_272;
-        otherX = other->x;
-        if (otherLeft < left) {
-            overlap = otherLeft + otherWidth - left;
-        } else {
-            overlap = left + width - otherLeft;
-        }
-        if (overlap <= 0) {
-            break;
-        }
+        if (objectIndex != other->objectIndex && (flag == 0 || other->field_210_5) && other->field_20C_0
+            && (!other->field_214_21 || other->objectIndex == field_29)
+            && other->field_29 != objectIndex) {
+            u8 pushOther;
+            u16 otherWidth;
+            u16 otherDepth;
+            int width;
+            int depth;
+            int sideOther;
+            int verticalThis;
+            u8 pushThis;
 
-        otherOffset = other->field_270;
-        otherDepth = other->field_276;
-        otherTop = other->y + otherOffset;
-        offset = field_270;
-        depth = field_276;
-        thisTop = top + offset;
-        otherY = other->y;
-        if (otherTop > thisTop) {
-            overlap = thisTop - (otherTop - otherDepth);
-        } else {
-            overlap = otherTop - (thisTop - depth);
-        }
-        if (overlap <= 0) {
-            break;
-        }
+            if (other->type == FIELD_OBJECT_TYPE_FPC) {
+                pushThis = collidesWithBrothers & other->blocksObjects;
+                pushOther = other->collidesWithObjects & blocksBrothers;
+            } else {
+                pushThis = collidesWithObjects & other->blocksObjects;
+                pushOther = other->collidesWithObjects & blocksObjects;
+            }
+            if (!pushThis) {
+                continue;
+            }
 
-        otherBottom = other->z;
-        if (other->height > 0 || (other->height < 0 && other->previousHeight < 0)) {
-            otherBottom += other->height;
-        }
-        if (otherBottom <= bottom) {
-            overlap = otherBottom + other->field_274 - bottom;
-        } else {
-            overlap = bottom + field_274 - otherBottom;
-        }
-        if (overlap < 0) {
-            break;
-        }
+            otherWidth = other->field_272;
+            int otherLeft = other->x - otherWidth / 2;
+            width = field_272;
+            int overlapX;
+            if (otherLeft < left) {
+                overlapX = otherLeft + otherWidth - left;
+            } else {
+                overlapX = left + width - otherLeft;
+            }
+            if (overlapX <= 0) {
+                break;
+            }
 
-        sideThis = 0;
-        sideOther = 0;
-        verticalThis = 0;
-        verticalOther = 0;
-        if (field_29 == other->objectIndex) {
-            verticalThis = 2;
-            verticalOther = 1;
-        } else {
-            int previousBottom = previousZ + previousHeight;
+            int otherOffset = other->field_270;
+            otherDepth = other->field_276;
+            int otherTop = other->y + otherOffset;
+            int offset = field_270;
+            depth = field_276;
+            int thisTop = thisY + offset;
+            int overlapY;
+            if (otherTop > thisTop) {
+                overlapY = thisTop - (otherTop - otherDepth);
+            } else {
+                overlapY = otherTop - (thisTop - depth);
+            }
+            if (overlapY <= 0) {
+                break;
+            }
 
-            if (previousBottom + field_274 <= otherBottom) {
-                verticalThis = 1;
-                verticalOther = 2;
-            } else if (previousBottom >= otherBottom + other->field_274) {
+            int thisBottom = bottom;
+            int otherBottom = sub_8045460(other);
+            int overlapZ;
+            if (otherBottom <= thisBottom) {
+                overlapZ = otherBottom + other->field_274 - thisBottom;
+            } else {
+                overlapZ = thisBottom + field_274 - otherBottom;
+            }
+            if (overlapZ < 0) {
+                break;
+            }
+
+            int sideThis = 0;
+            sideOther = 0;
+            verticalThis = 0;
+            int verticalOther = 0;
+            if (field_29 == other->objectIndex) {
                 verticalThis = 2;
                 verticalOther = 1;
-            }
-        }
+            } else {
+                int previousBottom = previousZ + previousHeight;
 
-        if (verticalThis == 2) {
-            // Landing on top of the other object.
-            if (field_29 != other->objectIndex) {
-                height = (height + overlap) & ~0xFF;
-            }
-            field_238 = other->objectIndex;
-            field_1 = other->objectIndex;
-            if (field_2B5_3) {
-                sub_8046A10();
-            } else if (airFrames >= 0) {
-                land();
-            }
-        } else if (verticalThis == 1) {
-            // Hitting the other object from below.
-            if (field_4C_7 != 1 && other->field_29 != objectIndex) {
-                height -= overlap;
-                if (airFrames >= 0 && velocityZ > 0) {
-                    velocityZ = -velocityZ;
+                if (previousBottom + field_274 <= otherBottom) {
+                    verticalThis = 1;
+                    verticalOther = 2;
+                } else if (previousBottom >= otherBottom + other->field_274) {
+                    verticalThis = 2;
+                    verticalOther = 1;
                 }
             }
-        } else {
-            int previousX = this->previousX;
-            int previousY = this->previousY;
-            int otherPreviousX = other->previousX;
-            int otherPreviousY = other->previousY;
 
-            if (previousX == otherPreviousX && previousY == otherPreviousY) {
-                if (direction <= 1) {
-                    sideThis = 1;
-                    sideOther = 4;
-                } else if (direction <= 2) {
-                    sideThis = 8;
-                    sideOther = 2;
-                } else if (direction <= 5) {
-                    sideThis = 4;
-                    sideOther = 1;
-                } else if (direction <= 6) {
-                    sideThis = 2;
-                    sideOther = 8;
-                } else {
-                    sideThis = 1;
-                    sideOther = 4;
+            if (verticalThis == 2) {
+                // Landing on top of the other object.
+                if (field_29 != other->objectIndex) {
+                    height = (height + overlapZ) & ~0xFF;
+                }
+                field_238 = other->objectIndex;
+                field_1 = other->objectIndex;
+                if (field_2B5_3) {
+                    sub_8046A10();
+                } else if (airFrames >= 0) {
+                    land();
+                }
+            } else if (verticalThis == 1) {
+                // Hitting the other object from below.
+                if (field_4C_7 != 1 && other->field_29 != objectIndex) {
+                    height -= overlapZ;
+                    if (airFrames >= 0 && velocityZ > 0) {
+                        velocityZ = -velocityZ;
+                    }
                 }
             } else {
-                int previousTop = previousY + offset;
-                int otherPreviousTop = otherPreviousY + otherOffset;
+                //! Possible fake match: both previousY values are read into two variables
+                int thisPreviousY = previousY;
+                int otherPreviousY = other->previousY;
+                int lastX = previousX;
+                int otherLastX = other->previousX;
+                int lastY = thisPreviousY;
+                int otherLastY = other->previousY;
 
-                if (previousTop - depth < otherPreviousTop
-                    && previousTop > otherPreviousTop - otherDepth) {
-                    if (previousX < otherPreviousX) {
+                if (lastX == otherLastX && lastY == otherLastY) {
+                    if (direction <= 1) {
+                        sideThis = 1;
+                        sideOther = 4;
+                    } else if (direction <= 2) {
+                        sideThis = 8;
+                        sideOther = 2;
+                    } else if (direction <= 5) {
+                        sideThis = 4;
+                        sideOther = 1;
+                    } else if (direction <= 6) {
                         sideThis = 2;
                         sideOther = 8;
                     } else {
-                        sideThis = 8;
-                        sideOther = 2;
+                        sideThis = 1;
+                        sideOther = 4;
                     }
-                } else if (previousY > otherPreviousY) {
-                    sideThis = 1;
-                    sideOther = 4;
                 } else {
-                    sideThis = 4;
-                    sideOther = 1;
+                    int thisPreviousTop = thisPreviousY + offset;
+                    if (thisPreviousTop - depth < otherPreviousY + otherOffset
+                        && thisPreviousTop > otherPreviousY + otherOffset - otherDepth) {
+                        if (lastX < otherLastX) {
+                            sideThis = 2;
+                            sideOther = 8;
+                        } else {
+                            sideThis = 8;
+                            sideOther = 2;
+                        }
+                    } else if (lastY > otherLastY) {
+                        sideThis = 1;
+                        sideOther = 4;
+                    } else {
+                        sideThis = 4;
+                        sideOther = 1;
+                    }
+                }
+
+                if (sideThis == 8) {
+                    if (x < lastX) {
+                        int stop = other->x + (otherWidth + width) / 2;
+                        if (stop > lastX) {
+                            stop = lastX;
+                        }
+                        if (stop > x) {
+                            x = stop;
+                        }
+                    }
+                } else if (sideThis == 2) {
+                    if (x > lastX) {
+                        int stop = other->x - (otherWidth + width) / 2;
+                        if (stop < lastX) {
+                            stop = lastX;
+                        }
+                        if (stop < x) {
+                            x = stop;
+                        }
+                    }
+                } else if (sideThis == 1) {
+                    if (y < lastY) {
+                        int stop = other->y + (depth + otherOffset - offset);
+                        if (stop > lastY) {
+                            stop = lastY;
+                        }
+                        if (stop > y) {
+                            y = stop;
+                        }
+                    }
+                } else if (y > lastY) {
+                    int stop = other->y + (otherOffset - otherDepth - offset);
+                    if (stop < lastY) {
+                        stop = lastY;
+                    }
+                    if (stop < y) {
+                        y = stop;
+                    }
                 }
             }
-            if (sideThis == 8) {
-                if (x < previousX) {
-                    int newX = otherX + ((otherWidth + width) >> 1);
 
-                    if (newX > previousX) {
-                        newX = previousX;
-                    }
-                    if (newX > x) {
-                        x = newX;
-                    }
+            if (pushThis) {
+                field_24_3 |= sideThis;
+                field_24_7 |= verticalThis;
+                if (field_0 == -1) {
+                    field_0 = other->objectIndex;
                 }
-            } else if (sideThis == 2) {
-                if (x > previousX) {
-                    int newX = otherX - ((otherWidth + width) >> 1);
-
-                    if (newX < previousX) {
-                        newX = previousX;
-                    }
-                    if (newX < x) {
-                        x = newX;
-                    }
-                }
-            } else if (sideThis == 1) {
-                if (y < previousY) {
-                    int newY = otherY + (depth + otherOffset - offset);
-
-                    if (newY > previousY) {
-                        newY = previousY;
-                    }
-                    if (newY > y) {
-                        y = newY;
-                    }
-                }
-            } else if (y > previousY) {
-                int newY = otherY + (otherOffset - otherDepth - offset);
-
-                if (newY < previousY) {
-                    newY = previousY;
-                }
-                if (newY < y) {
-                    y = newY;
+                if (other->type == FIELD_OBJECT_TYPE_FPC) {
+                    field_24_9 = 1;
+                } else {
+                    field_24_10 = 1;
                 }
             }
-        }
-
-        if (pushThis) {
-            field_24_3 |= sideThis;
-            field_24_7 |= verticalThis;
-            if (field_0 == -1) {
-                field_0 = other->objectIndex;
+            if (pushOther) {
+                other->field_24_3 |= sideOther;
+                other->field_24_7 |= verticalOther;
+                //! \bug Probably meant to set other->field_0, like the block above does for this
+                //! object.
+                if (field_0 == -1) {
+                    field_0 = other->objectIndex;
+                }
+                other->field_24_10 = 1;
             }
-            if (other->type == FIELD_OBJECT_TYPE_FPC) {
-                field_24_9 = 1;
-            } else {
-                field_24_10 = 1;
-            }
-        }
-        if (pushOther) {
-            other->field_24_3 |= sideOther;
-            other->field_24_7 |= verticalOther;
-            //! \bug Probably meant to set other->field_0, like the block above does for this object.
-            if (field_0 == -1) {
-                field_0 = other->objectIndex;
-            }
-            other->field_24_10 = 1;
         }
     }
     if (field_24_3 && field_2B5_0 && field_2B6_6) {
@@ -1059,7 +1039,6 @@ void FieldObject::method12(FieldObject** others, int count, u8 flag) {
         sub_8046A10();
     }
 }
-#endif
 
 // The front edge of an object's collision box is at y + 0x100. Written as helpers because the
 // nonmatching method13 and method15 get much closer with them than with inline arithmetic.

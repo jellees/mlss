@@ -4459,6 +4459,7 @@ inline void FieldManager::sub_803C720(int mask) {
         sub_802DDB4(follower, brothersTogether, NULL);
     }
 }
+
 void FieldManager::sub_802B654(FieldPlayerCharacter* player) {
     int start;
 
@@ -10295,10 +10296,6 @@ void FieldManager::sub_803AE38() {
     sub_802E4C8(1);
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_803AFCC__12FieldManager.s\"");
-#else
 void FieldManager::sub_803AFCC() {
     if (follower->field_368->actionMode == ACTION_MODE_18) {
         if (follower->airFrames >= 0) {
@@ -10323,29 +10320,27 @@ void FieldManager::sub_803AFCC() {
                 case 161:
                     sub_804FE68(leader, objects);
                     field_26E += leader->velocityX;
-                    if (field_26E > 0x1FFF) {
-                        follower->field_20C_11 = leader->field_20C_11 = 1;
-                        follower->field_20C_13 = leader->field_20C_13 = 1;
-                        follower->field_210_3 = leader->field_210_3 = 0;
-                        {
-                            FieldPlayerCharacter* l = leader;
-
-                            l->field_23E = l->field_260 = 0;
-                        }
-                        follower->state = leader->state = 162;
-                        follower->method7(1);
-                        follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                        field_26E = 0;
+                    if (field_26E < 0x2000) {
+                        break;
                     }
+                    follower->field_20C_11 = leader->field_20C_11 = 1;
+                    follower->field_20C_13 = leader->field_20C_13 = 1;
+                    follower->field_210_3 = leader->field_210_3 = 0;
+                    leader->field_23E = leader->field_260 = 0;
+                    follower->state = leader->state = 162;
+                    follower->method7(1);
+                    follower->sprite->animationEndAction = ANIMATION_END_STOP;
+                    field_26E = 0;
                     break;
 
                 case 162:
-                    if (leader->sprite->animationComplete) {
-                        follower->state = leader->state = 163;
-                        follower->method7(1);
-                        follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                        MusicPlayerPlaySfx(0x58, -1);
+                    if (!leader->sprite->animationComplete) {
+                        break;
                     }
+                    follower->state = leader->state = 163;
+                    follower->method7(1);
+                    follower->sprite->animationEndAction = ANIMATION_END_STOP;
+                    MusicPlayerPlaySfx(0x58, -1);
                     break;
 
                 case 163:
@@ -10396,14 +10391,15 @@ void FieldManager::sub_803AFCC() {
                                 u16* keys = dSurfboardTurnKeys[leader->direction];
                                 int i;
 
-                                for (i = 0; i < 4; i++) {
-                                    if ((input->held & DPAD_ANY) == keys[i]) {
+                                for (i = 0; i < 4; i++, keys++) {
+                                    if ((input->held & DPAD_ANY) == *keys) {
                                         leader->direction += dSurfboardTurnAngles[i] / 32;
                                         break;
                                     }
                                 }
                             } else if (leader->state == 165 || leader->state == 166) {
-                                u8 angle = dDpadAngles[(input->held & DPAD_ANY) >> 4];
+                                int index = (input->held & DPAD_ANY) >> 4;
+                                u8 angle = dDpadAngles[index];
 
                                 if (angle != 0xFF) {
                                     leader->direction = angle >> 5;
@@ -10414,12 +10410,12 @@ void FieldManager::sub_803AFCC() {
                             leader->angle = leader->direction << 5;
                         }
                         field_26A_2 = 0;
-                        if (leader->field_23E > 0xFF && field_261 == 0) {
+                        if (leader->field_23E >= 0x100 && field_261 == 0) {
                             u16* keys = dSurfboardBrakeKeys[leader->direction];
                             int i;
 
-                            for (i = 0; i < 3; i++) {
-                                if ((input->held & DPAD_ANY) == keys[i]) {
+                            for (i = 0; i < 3; i++, keys++) {
+                                if ((input->held & DPAD_ANY) == *keys) {
                                     field_26A_2 = 1;
                                     leader->field_23E -= 12;
                                     if (leader->field_23E < 0x100) {
@@ -10437,7 +10433,7 @@ void FieldManager::sub_803AFCC() {
                         }
                     }
                     if (field_261 != 0) {
-                        s32 previous;
+                        int previous;
 
                         field_268 = ArcTan2(leader->field_23E, 0x1D);
                         if (field_261 < 0) {
@@ -10445,27 +10441,27 @@ void FieldManager::sub_803AFCC() {
                         }
                         previous = field_264;
                         field_264 += field_268;
-                        leader->angle = field_264 / 256 + field_260;
+                        leader->angle = field_260 + field_264 / 256;
                         if (field_261 > 0) {
-                            if (previous <= 0x1554) {
-                                if (field_264 > 0x1554) {
-                                    leader->direction = (field_260 >> 5) + 1;
+                            if (previous < 0x1555) {
+                                if (field_264 >= 0x1555) {
+                                    leader->direction = field_260 / 32 + 1;
                                 }
-                            } else if (previous <= 0x3554 && field_264 > 0x3554) {
-                                leader->direction = (field_260 >> 5) + 2;
+                            } else if (previous < 0x3555 && field_264 >= 0x3555) {
+                                leader->direction = field_260 / 32 + 2;
                             }
                         } else {
                             if (previous > -0x1555) {
                                 if (field_264 <= -0x1555) {
-                                    leader->direction = (field_260 >> 5) - 1;
+                                    leader->direction = field_260 / 32 - 1;
                                 }
                             } else if (previous > -0x3555 && field_264 <= -0x3555) {
-                                leader->direction = (field_260 >> 5) - 2;
+                                leader->direction = field_260 / 32 - 2;
                             }
                         }
                         if ((field_261 > 0 && field_261 * 256 <= field_264)
                             || (field_261 < 0 && field_261 * 256 >= field_264)) {
-                            leader->angle = field_261 + field_260;
+                            leader->angle = field_260 + field_261;
                             leader->direction = leader->angle >> 5;
                             field_261 = 0;
                             field_268 = 0;
@@ -10497,15 +10493,17 @@ void FieldManager::sub_803AFCC() {
                             }
                             break;
                     }
-                    if (leader->state != leader->previousState
-                        || leader->direction != leader->previousDirection) {
-                        leader->method7(1);
-                        follower->method7(1);
-                        if (leader->state == 167) {
-                            leader->sprite->animationEndAction = ANIMATION_END_STOP;
-                            follower->sprite->animationEndAction = ANIMATION_END_STOP;
-                        }
+                    if (leader->state == leader->previousState
+                        && leader->direction == leader->previousDirection) {
+                        break;
                     }
+                    leader->method7(1);
+                    follower->method7(1);
+                    if (leader->state != 167) {
+                        break;
+                    }
+                    leader->sprite->animationEndAction = ANIMATION_END_STOP;
+                    follower->sprite->animationEndAction = ANIMATION_END_STOP;
                     break;
 
                 case 168:
@@ -10559,7 +10557,7 @@ void FieldManager::sub_803AFCC() {
                     break;
 
                 case 171:
-                    if (field_26E > 0xFFF) {
+                    if (field_26E >= 0x1000) {
                         leader->field_23E -= 8;
                         if (leader->field_23E < 8) {
                             leader->field_23E = 8;
@@ -10569,12 +10567,12 @@ void FieldManager::sub_803AFCC() {
                     }
                     field_26E += leader->field_23E;
                     sub_804FE68(leader, objects);
-                    if (field_26E > 0x4FFF) {
+                    if (field_26E >= 0x5000) {
                         follower->field_210_3 = leader->field_210_3 = 1;
                         follower->field_20C_13 = leader->field_20C_13 = 0;
                         leader->field_214_0 = 3;
                         follower->sub_8049000(SPRITE_ID(SPRITE_BANK_FIELD_BROTHERS, 1));
-                        follower->sub_8045A94(2, 1, -word_8198504[leader->angle] * 24 / 0x4000,
+                        follower->sub_8045A94(2, 1, -(word_8198504[leader->angle] * 24) / 0x4000,
                                               word_8198584[leader->angle] * 24 / 0x4000, 0, 25);
                         follower->sub_8047B08(1, 32);
                         follower->state = leader->state = 172;
@@ -10629,8 +10627,8 @@ void FieldManager::sub_803AFCC() {
 
                 case 176:
                     if (leader->sprite->animationComplete) {
-                        s32 x;
-                        s32 y;
+                        int x;
+                        int y;
                         u8 angle;
 
                         follower->field_214_0 = 3;
@@ -10648,8 +10646,7 @@ void FieldManager::sub_803AFCC() {
                         follower->sub_8045A94(1, 0, x / 256, y / 256, 0, follower->field_23E);
                         follower->field_2B6_6 = follower->field_2B6_7 = 1;
                         leader->field_350_14 = 1;
-                        leader->velocityY = 0;
-                        leader->velocityX = 0;
+                        leader->velocityX = leader->velocityY = 0;
                         follower->state = leader->state = 177;
                     }
                     break;
@@ -10673,69 +10670,72 @@ void FieldManager::sub_803AFCC() {
              || fieldMode == FIELD_MODE_NORMAL || fieldMode == FIELD_MODE_WARP
              || fieldMode == FIELD_MODE_MENU)
             && !field_2B8_4 && follower->state > 163 && follower->state <= 167) {
-            s32 height = leader->height;
+            int height = leader->height;
             u8 walls;
 
             leader->height = 0;
             walls = leader->method13();
             leader->height = height;
             if (follower->state == 164 && walls) {
-                if (!(leader->direction & 1) && (walls >> (leader->direction >> 1)) & 1) {
-                    bool ok;
+                if (!(leader->direction & 1)) {
+                    if ((walls >> (leader->direction >> 1)) & 1) {
+                        bool ok;
 
-                    if (leader->direction == 0 || leader->direction == 6 || leader->direction == 2) {
-                        s32 x;
-                        s32 y;
-                        int i;
+                        if (leader->direction == 0 || leader->direction == 6
+                            || leader->direction == 2) {
+                            int x =
+                                leader->x
+                                + (leader->direction == 2 ? leader->field_278 : -leader->field_278) / 2;
+                            int y = leader->y + leader->field_270 - leader->field_27C;
+                            int i;
 
-                        x = leader->x
-                            + (leader->direction == 2 ? leader->field_278 : -leader->field_278) / 2;
-                        y = leader->y + leader->field_270 - leader->field_27C;
-                        switch (leader->direction) {
-                            case 0:
-                                y -= 0x100;
-                                break;
-                            case 6:
-                                x -= 0x100;
-                                break;
-                            case 2:
-                                x += 0x100;
-                                break;
-                        }
-                        ok = true;
-                        x = (x + 0xFF) & ~0xFF;
-                        y = (y + 0xFF) & ~0xFF;
-                        for (i = 0; i < 2; i++) {
-                            struct Coldef* cell =
-                                field_304->get_coldef_ptr_by_xz(x / 0x1000, y / 0x1000);
-
-                            if (cell->floorType != 2
-                                || (leader->direction == 0 && cell->primaryShape != 6)
-                                || (leader->direction == 6 && cell->primaryShape != 5)
-                                || (leader->direction == 2 && cell->primaryShape != 4)) {
-                                ok = false;
-                                break;
+                            switch (leader->direction) {
+                                case 0:
+                                    y -= 0x100;
+                                    break;
+                                case 6:
+                                    x -= 0x100;
+                                    break;
+                                case 2:
+                                    x += 0x100;
+                                    break;
                             }
-                            if (leader->direction == 0) {
-                                x += leader->field_278;
-                            } else {
-                                y += leader->field_27C;
+                            ok = true;
+                            x = (x + 0xFF) & ~0xFF;
+                            y = (y + 0xFF) & ~0xFF;
+                            for (i = 2; i != 0; i--) {
+                                struct Coldef* cell =
+                                    field_304->get_coldef_ptr_by_xz(x / 0x1000, y / 0x1000);
+
+                                if (cell->floorType != 2
+                                    || (leader->direction == 0 && cell->primaryShape != 6)
+                                    || (leader->direction == 6 && cell->primaryShape != 5)
+                                    || (leader->direction == 2 && cell->primaryShape != 4)) {
+                                    ok = false;
+                                    break;
+                                }
+                                if (leader->direction == 0) {
+                                    x += leader->field_278;
+                                } else {
+                                    y += leader->field_27C;
+                                }
                             }
+                        } else {
+                            ok = false;
                         }
-                    } else {
-                        ok = false;
-                    }
-                    if (ok) {
-                        field_26E = 0;
-                        leader->angle = leader->direction << 5;
-                        leader->velocityX = 0x200 * word_8198504[leader->angle] / 0x4000;
-                        leader->velocityY = -word_8198584[leader->angle] * 0x200 / 0x4000;
-                        leader->field_23E = 0x200;
-                        leader->field_260 = 0x200;
-                        follower->state = leader->state = 171;
-                        follower->method7(1);
-                        leader->method7(1);
-                        MusicPlayerPlaySfx(0x8A, -1);
+                        if (ok) {
+                            field_26E = 0;
+                            leader->angle = leader->direction << 5;
+                            leader->velocityX = word_8198504[leader->angle] * 0x200 / 0x4000;
+                            leader->velocityY = -(word_8198584[leader->angle] * 0x200) / 0x4000;
+                            leader->field_260 = leader->field_23E = 0x200;
+                            follower->state = leader->state = 171;
+                            follower->method7(1);
+                            leader->method7(1);
+                            MusicPlayerPlaySfx(0x8A, -1);
+                        } else {
+                            leader->field_23E = 25;
+                        }
                     } else {
                         leader->field_23E = 25;
                     }
@@ -10763,7 +10763,6 @@ void FieldManager::sub_803AFCC() {
     leader->sub_80465D8();
     follower->sub_80465D8();
 }
-#endif
 
 void FieldManager::sub_803C424() {
     follower->state = leader->state = 178;

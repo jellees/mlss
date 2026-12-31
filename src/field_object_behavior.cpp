@@ -57,7 +57,7 @@ void sub_81368AC(FieldManager* fieldManager, FieldObject* object,
     script->field_164 = (object->z + object->height) / 256;
     sub_8137A4C(object, 0, script->field_160 << 8, script->field_162 << 8);
     sub_81382A8(object);
-    handlers->field_0 = sub_8139758;
+    handlers->functions[0] = sub_8139758;
 }
 
 void sub_8136A84(FieldManager* fieldManager, FieldObject* object,
@@ -78,9 +78,9 @@ void sub_8136A84(FieldManager* fieldManager, FieldObject* object,
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         if (object->script.field_17A) {
             object->sub_8047364(object->script.field_A8.values_80EE1A4.field_37_0);
-            handlers->field_0 = sub_813B1E8;
+            handlers->functions[0] = sub_813B1E8;
         } else {
-            handlers->field_0 = handlers->field_4;
+            handlers->functions[0] = handlers->functions[1];
         }
     }
 }
@@ -105,7 +105,7 @@ void sub_8136B30(FieldManager* fieldManager, FieldObject* object,
             } else {
                 script->field_17E_1 = 0;
                 script->field_17E_0 = 1;
-                handlers->field_0 = handlers->field_4;
+                handlers->functions[0] = handlers->functions[1];
                 return;
             }
             break;
@@ -118,13 +118,13 @@ void sub_8136B30(FieldManager* fieldManager, FieldObject* object,
             } else {
                 script->field_17E_1 = 0;
                 script->field_17E_0 = 1;
-                handlers->field_0 = handlers->field_4;
+                handlers->functions[0] = handlers->functions[1];
                 return;
             }
             break;
     }
     sub_81381D4(object);
-    handlers->field_0 = sub_8136D80;
+    handlers->functions[0] = sub_8136D80;
     script->field_17E_1 = 1;
     script->field_17E_0 = 0;
 }
@@ -140,8 +140,8 @@ void sub_8136C3C(FieldManager* fieldManager, FieldObject* object,
     sprite->hFlip = hFlip;
     object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
     if (object->script.field_17A) {
-        handlers->field_0 = sub_813B1A4;
-        object->script.handlers.field_C = sub_81392CC;
+        handlers->functions[0] = sub_813B1A4;
+        object->script.handlers.functions[3] = sub_81392CC;
         object->script.field_17E_1 = 1;
         object->script.field_17E_0 = 0;
     } else {
@@ -158,8 +158,8 @@ void sub_8136D00(FieldManager* fieldManager, FieldObject* object,
     object->script.field_17E_1 = 1;
     object->script.field_17E_0 = 0;
     if (object->script.field_17A) {
-        handlers->field_0 = sub_813B1E8;
-        object->script.handlers.field_C = handlers->field_4;
+        handlers->functions[0] = sub_813B1E8;
+        object->script.handlers.functions[3] = handlers->functions[1];
     } else {
         object->script.field_17E_1 = 0;
         object->script.field_17E_0 = 1;
@@ -226,7 +226,7 @@ void sub_8136D80(FieldManager* fieldManager, FieldObject* object,
     } else {
         object->script.field_17E_0 = 1;
         object->script.field_17E_1 = 0;
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
@@ -243,7 +243,7 @@ void sub_8136EFC(FieldManager* fieldManager, FieldObject* object,
     sub_81382A8(object);
     object->script.field_17E_0 = 0;
     object->script.field_17E_1 = 1;
-    handlers->field_0 = sub_8139364;
+    handlers->functions[0] = sub_8139364;
 }
 
 void sub_8136FB4(FieldManager* fieldManager, FieldObject* object) {
@@ -1255,8 +1255,8 @@ void sub_8139104(FieldManager* fieldManager, FieldObject* object,
     if (script->field_17A == 0) {
         script->field_17E_0 = 1;
         script->field_17E_1 = 0;
-        handlers->field_0 = other->script.handlers.field_C;
-        handlers->field_0(fieldManager, object, handlers);
+        handlers->functions[0] = other->script.handlers.functions[3];
+        handlers->functions[0](fieldManager, object, handlers);
     }
 }
 
@@ -1267,7 +1267,7 @@ void sub_813915C(FieldManager* fieldManager, FieldObject* object,
     if (--other->script.field_17A == 0) {
         object->script.field_17E_0 = 1;
         object->script.field_17E_1 = 0;
-        handlers->field_0 = other->script.handlers.field_C;
+        handlers->functions[0] = other->script.handlers.functions[3];
     }
 }
 
@@ -1307,7 +1307,7 @@ void sub_81392B0(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     object->script.field_17E_0 = 1;
     object->script.field_17E_1 = 0;
-    handlers->field_0 = handlers->field_4;
+    handlers->functions[0] = handlers->functions[1];
 }
 
 void sub_81392CC(FieldManager* fieldManager, FieldObject* object,
@@ -1315,7 +1315,7 @@ void sub_81392CC(FieldManager* fieldManager, FieldObject* object,
     if (object->field_214_6) {
         object->sub_80473DC();
     }
-    handlers->field_0 = handlers->field_4;
+    handlers->functions[0] = handlers->functions[1];
 }
 
 void sub_81392F4(FieldManager* fieldManager, FieldObject* object,
@@ -1333,7 +1333,7 @@ void sub_81392F4(FieldManager* fieldManager, FieldObject* object,
     object->script.field_17E_0 = 0;
     object->script.field_17E_3 = 0;
     object->script.field_17E_2 = 0;
-    handlers->field_0 = sub_8139364;
+    handlers->functions[0] = sub_8139364;
 }
 
 void sub_8139364(FieldManager* fieldManager, FieldObject* object,
@@ -1343,12 +1343,12 @@ void sub_8139364(FieldManager* fieldManager, FieldObject* object,
     } else {
         object->script.field_17E_1 = 0;
         object->script.field_17E_0 = 1;
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
 void sub_813939C(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
     if (!object->script.field_17E_1) {
         u8 finished = object->script.field_17E_0;
 
@@ -1362,8 +1362,8 @@ void sub_81393D8(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8138B84(object, 0);
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_81397CC;
-    object->script.handlers.field_4 = sub_81397CC;
+    object->script.handlers.functions[0] = sub_81397CC;
+    object->script.handlers.functions[1] = sub_81397CC;
     object->script.behavior(fieldManager, object);
 }
 
@@ -1372,16 +1372,16 @@ void sub_8139420(FieldManager* fieldManager, FieldObject* object,
     sub_81370C4(object, sub_81386C0(fieldManager, object));
     sub_81378CC(object, 1, object->script.field_160 << 8, object->script.field_162 << 8);
     sub_81381D4(object);
-    handlers->field_0 = sub_813980C;
+    handlers->functions[0] = sub_813980C;
 }
 
 void sub_813946C(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8138A78(object, 0);
     object->script.behavior = sub_81398C4;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
     if (object->field_2F8 != 0) {
         sub_81391A0(object);
     }
@@ -1405,7 +1405,7 @@ void sub_8139508(FieldManager* fieldManager, FieldObject* object,
     sub_81378CC(object, 1, object->script.field_160 << 8, object->script.field_162 << 8);
     sub_8137FA4(object);
     sub_81381D4(object);
-    handlers->field_0 = sub_8136A84;
+    handlers->functions[0] = sub_8136A84;
 }
 
 void sub_813955C(FieldManager* fieldManager, FieldObject* object,
@@ -1415,7 +1415,7 @@ void sub_813955C(FieldManager* fieldManager, FieldObject* object,
     sub_8137550(object, sub_8138F64(fieldManager, work->parameters.field_34));
     sub_81378CC(object, 1, object->script.field_160 << 8, object->script.field_162 << 8);
     sub_81381D4(object);
-    handlers->field_0 = sub_813980C;
+    handlers->functions[0] = sub_813980C;
 }
 
 void sub_81395AC(FieldManager* fieldManager, FieldObject* object) {
@@ -1446,7 +1446,7 @@ void sub_8139614(FieldManager* fieldManager, FieldObject* object,
         }
     } else {
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
-        handlers->field_0 = object->script.field_17A ? sub_813B1E8 : handlers->field_4;
+        handlers->functions[0] = object->script.field_17A ? sub_813B1E8 : handlers->functions[1];
     }
 }
 
@@ -1456,11 +1456,11 @@ void sub_813967C(FieldManager* fieldManager, FieldObject* object,
     sub_8137E50(object);
     sub_8137FA4(object);
     sub_81381D4(object);
-    handlers->field_0 = sub_8139614;
+    handlers->functions[0] = sub_8139614;
 }
 
 void sub_81396A8(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
     if (object->field_2B5_3) {
         sub_81385A8(object);
     }
@@ -1471,7 +1471,7 @@ void sub_81396D8(FieldManager* fieldManager, FieldObject* object,
     if (object->field_214_6) {
         object->sub_80473DC();
     }
-    handlers->field_4(fieldManager, object, handlers);
+    handlers->functions[1](fieldManager, object, handlers);
 }
 
 void sub_8139708(FieldManager* fieldManager, FieldObject* object,
@@ -1481,7 +1481,7 @@ void sub_8139708(FieldManager* fieldManager, FieldObject* object,
     sub_8137FA4(object);
     sub_81381D4(object);
     sub_81385A8(object);
-    handlers->field_0 = sub_8136A84;
+    handlers->functions[0] = sub_8136A84;
 }
 
 void sub_8139758(FieldManager* fieldManager, FieldObject* object,
@@ -1491,10 +1491,10 @@ void sub_8139758(FieldManager* fieldManager, FieldObject* object,
     } else {
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         if (object->script.field_17A) {
-            handlers->field_0 = sub_813B1E8;
-            object->script.handlers.field_C = handlers->field_4;
+            handlers->functions[0] = sub_813B1E8;
+            object->script.handlers.functions[3] = handlers->functions[1];
         } else {
-            handlers->field_0 = handlers->field_4;
+            handlers->functions[0] = handlers->functions[1];
             object->script.field_17E_1 = 0;
             object->script.field_17E_0 = 1;
         }
@@ -1506,7 +1506,7 @@ void sub_81397CC(FieldManager* fieldManager, FieldObject* object,
     sub_813729C(object);
     sub_8137A4C(object, 0, object->script.field_160 << 8, object->script.field_162 << 8);
     sub_81382A8(object);
-    handlers->field_0 = sub_8139758;
+    handlers->functions[0] = sub_8139758;
 }
 
 void sub_813980C(FieldManager* fieldManager, FieldObject* object,
@@ -1516,10 +1516,10 @@ void sub_813980C(FieldManager* fieldManager, FieldObject* object,
     } else {
         object->script.field_17A = object->script.field_A8.parameters.field_28[sub_81368C4(4)];
         if (object->script.field_17A) {
-            handlers->field_0 = sub_813B1E8;
-            object->script.handlers.field_C = handlers->field_4;
+            handlers->functions[0] = sub_813B1E8;
+            object->script.handlers.functions[3] = handlers->functions[1];
         } else {
-            handlers->field_0 = handlers->field_4;
+            handlers->functions[0] = handlers->functions[1];
             object->script.field_17E_1 = 0;
             object->script.field_17E_0 = 1;
         }
@@ -1531,11 +1531,11 @@ void sub_8139880(FieldManager* fieldManager, FieldObject* object,
     sub_81370C4(object, 0xFF);
     sub_81378CC(object, 1, object->script.field_160 << 8, object->script.field_162 << 8);
     sub_81381D4(object);
-    handlers->field_0 = sub_813980C;
+    handlers->functions[0] = sub_813980C;
 }
 
 void sub_81398C4(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
     if (object->field_2F8 != 0) {
         sub_81391A0(object);
     }
@@ -1547,16 +1547,16 @@ void sub_81398F0(FieldManager* fieldManager, FieldObject* object) {
 
 void sub_81398FC(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_8139508;
-    object->script.handlers.field_4 = sub_8139508;
-    object->script.handlers.field_C = sub_81396D8;
+    object->script.handlers.functions[0] = sub_8139508;
+    object->script.handlers.functions[1] = sub_8139508;
+    object->script.handlers.functions[3] = sub_81396D8;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_813993C(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_81398C4;
-    object->script.handlers.field_0 = sub_813955C;
-    object->script.handlers.field_4 = sub_813955C;
+    object->script.handlers.functions[0] = sub_813955C;
+    object->script.handlers.functions[1] = sub_813955C;
     object->script.behavior(fieldManager, object);
 }
 
@@ -1567,38 +1567,38 @@ void sub_8139970(FieldManager* fieldManager, FieldObject* object) {
 
 void sub_8139988(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_81396A8;
-    object->script.handlers.field_0 = sub_813967C;
-    object->script.handlers.field_4 = sub_813967C;
-    object->script.handlers.field_C = sub_813967C;
+    object->script.handlers.functions[0] = sub_813967C;
+    object->script.handlers.functions[1] = sub_813967C;
+    object->script.handlers.functions[3] = sub_813967C;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_81399C4(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_8139708;
-    object->script.handlers.field_4 = sub_8139708;
-    object->script.handlers.field_C = sub_81396D8;
+    object->script.handlers.functions[0] = sub_8139708;
+    object->script.handlers.functions[1] = sub_8139708;
+    object->script.handlers.functions[3] = sub_81396D8;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_8139A04(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_81368AC;
-    object->script.handlers.field_4 = sub_81368AC;
+    object->script.handlers.functions[0] = sub_81368AC;
+    object->script.handlers.functions[1] = sub_81368AC;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_8139A38(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_81397CC;
-    object->script.handlers.field_4 = sub_81397CC;
+    object->script.handlers.functions[0] = sub_81397CC;
+    object->script.handlers.functions[1] = sub_81397CC;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_8139A6C(FieldManager* fieldManager, FieldObject* object) {
     object->script.behavior = sub_81398C4;
-    object->script.handlers.field_0 = sub_8139880;
-    object->script.handlers.field_4 = sub_8139880;
+    object->script.handlers.functions[0] = sub_8139880;
+    object->script.handlers.functions[1] = sub_8139880;
     object->script.behavior(fieldManager, object);
 }
 
@@ -2369,8 +2369,8 @@ void sub_813B1A4(FieldManager* fieldManager, FieldObject* object,
     if (--object->script.field_17A == 0) {
         object->script.field_17E_0 = 1;
         object->script.field_17E_1 = 0;
-        handlers->field_0 = object->script.handlers.field_C;
-        handlers->field_0(fieldManager, object, handlers);
+        handlers->functions[0] = object->script.handlers.functions[3];
+        handlers->functions[0](fieldManager, object, handlers);
     }
 }
 
@@ -2381,7 +2381,7 @@ void sub_813B1E8(FieldManager* fieldManager, FieldObject* object,
     if (--script->field_17A == 0) {
         script->field_17E_0 = 1;
         script->field_17E_1 = 0;
-        handlers->field_0 = script->handlers.field_C;
+        handlers->functions[0] = script->handlers.functions[3];
     }
 }
 
@@ -2397,47 +2397,47 @@ void sub_813B224(FieldManager* fieldManager, FieldObject* object,
     script->field_184 = object->x;
     script->field_188 = object->y;
     object->field_214_0 = 3;
-    handlers->field_0 = sub_813B9B4;
+    handlers->functions[0] = sub_813B9B4;
 }
 
 void sub_813B2C0(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A5C8);
-    handlers->field_0 = sub_813BA0C;
+    handlers->functions[0] = sub_813BA0C;
 }
 
 void sub_813B2E0(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A5C8);
-    handlers->field_0 = sub_813BA80;
+    handlers->functions[0] = sub_813BA80;
 }
 
 void sub_813B300(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A818);
-    handlers->field_0 = sub_813BAF0;
+    handlers->functions[0] = sub_813BAF0;
 }
 
 void sub_813B320(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A5C8);
-    handlers->field_0 = sub_813BAF0;
+    handlers->functions[0] = sub_813BAF0;
 }
 
 void sub_813B340(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A818);
-    handlers->field_0 = sub_813BB60;
+    handlers->functions[0] = sub_813BB60;
 }
 
 void sub_813B360(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     sub_813AF94(object, sub_813A5C8);
-    handlers->field_0 = sub_813BB60;
+    handlers->functions[0] = sub_813BB60;
 }
 
 void sub_813B380(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 }
 
 void sub_813B394(FieldObject* object, s32 z, u16 speed, bool relative, s32 height) {
@@ -2628,41 +2628,41 @@ u8 sub_813B920(FieldManager* fieldManager, s32 x, s32 y, s32 z, s32 height, u8 a
 void sub_813B9B4(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (!sub_813B478(object)) {
-        handlers->field_0 = handlers->field_8;
+        handlers->functions[0] = handlers->functions[2];
     }
 }
 
 void sub_813BA0C(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (sub_8139F08(fieldManager, object, 0) != -1) {
-        handlers->field_0 = sub_813B224;
+        handlers->functions[0] = sub_813B224;
     } else if (!sub_813B478(object)) {
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
 void sub_813BA80(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (sub_8139F08(fieldManager, object, 0) != -1) {
-        handlers->field_0 = handlers->field_8;
+        handlers->functions[0] = handlers->functions[2];
     } else if (!sub_813B478(object)) {
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
 void sub_813BAF0(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (sub_8139E88(fieldManager, object, 0) != -1) {
-        handlers->field_0 = handlers->field_8;
+        handlers->functions[0] = handlers->functions[2];
     } else if (!sub_813B478(object)) {
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
 void sub_813BB60(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (!sub_813B478(object)) {
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
     }
 }
 
@@ -2789,7 +2789,7 @@ void sub_813BF94(FieldManager* fieldManager, FieldObject* object,
     u8 brother;
 
     if (!sub_80FBD44(fieldManager, &brother)) {
-        handlers->field_0 = sub_8139420;
+        handlers->functions[0] = sub_8139420;
         return;
     }
 
@@ -2805,11 +2805,11 @@ void sub_813BF94(FieldManager* fieldManager, FieldObject* object,
     bounds[5] = data[0x1F] * 16;
 
     if (!sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
-        handlers->field_0 = sub_8139420;
+        handlers->functions[0] = sub_8139420;
         return;
     }
 
-    handlers->field_0 = sub_813C034;
+    handlers->functions[0] = sub_813C034;
     object->script.field_17E_0 = 0;
     object->script.field_17E_1 = 1;
 }
@@ -2819,7 +2819,7 @@ void sub_813C034(FieldManager* fieldManager, FieldObject* object,
     u8 brother;
 
     if (!sub_80FBD44(fieldManager, &brother)) {
-        handlers->field_0 = sub_8139420;
+        handlers->functions[0] = sub_8139420;
         return;
     }
 
@@ -2869,8 +2869,8 @@ void sub_813C034(FieldManager* fieldManager, FieldObject* object,
     }
 
     sub_81378CC(object, 1, vector[0], vector[1]);
-    handlers->field_0 = sub_813980C;
-    script->handlers.field_4 = sub_813BF94;
+    handlers->functions[0] = sub_813980C;
+    script->handlers.functions[1] = sub_813BF94;
 }
 
 void sub_813C1C0(FieldObject* object, FieldObject* other, u8 absolute, s32* result) {
@@ -2943,8 +2943,8 @@ void sub_813C3C8(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8139030(object, 0);
     object->script.behavior = sub_813C484;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_813BF94;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_813BF94;
     object->field_214_0 = 3;
 }
 
@@ -2953,8 +2953,8 @@ void sub_813C420(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8139030(object, 0);
     object->script.behavior = sub_813C498;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->field_214_0 = 3;
 }
 
@@ -2962,11 +2962,11 @@ void sub_813C480(FieldManager* fieldManager, FieldObject* object) {
 }
 
 void sub_813C484(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 }
 
 void sub_813C498(FieldManager* fieldManager, FieldObject* object) {
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 }
 
 void sub_813C4AC(FieldManager* fieldManager, FieldObject* object,
@@ -2992,10 +2992,10 @@ void sub_813C4AC(FieldManager* fieldManager, FieldObject* object,
 
         if (object->script.field_17A) {
             object->field_214_0 = 0;
-            handlers->field_0 = sub_813B1E8;
-            object->script.handlers.field_C = handlers->field_4;
+            handlers->functions[0] = sub_813B1E8;
+            object->script.handlers.functions[3] = handlers->functions[1];
         } else {
-            handlers->field_0 = handlers->field_4;
+            handlers->functions[0] = handlers->functions[1];
         }
     }
 }
@@ -3004,7 +3004,7 @@ void sub_813C57C(FieldManager* fieldManager, FieldObject* object) {
     s16 bounds[8];
     u8 brother;
 
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 
     if (object->script.field_17E_0) {
         FieldObjectEventA8* work = &object->script.field_A8;
@@ -3028,7 +3028,7 @@ void sub_813C5FC(FieldManager* fieldManager, FieldObject* object) {
     s16 bounds[8];
     u8 brother;
 
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 
     if (object->script.field_17E_0 && sub_80FBD44(fieldManager, &brother)) {
         s16* data = (s16*)object->script.field_158[1];
@@ -3049,8 +3049,8 @@ void sub_813C69C(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 21);
     sub_8138FF0(object, 40);
     object->script.behavior = sub_813C5FC;
-    object->script.handlers.field_0 = sub_813C810;
-    object->script.handlers.field_4 = sub_813C810;
+    object->script.handlers.functions[0] = sub_813C810;
+    object->script.handlers.functions[1] = sub_813C810;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3058,8 +3058,8 @@ void sub_813C6E4(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8139030(object, 0);
     object->script.behavior = sub_813C57C;
-    object->script.handlers.field_0 = sub_813C758;
-    object->script.handlers.field_4 = sub_813C758;
+    object->script.handlers.functions[0] = sub_813C758;
+    object->script.handlers.functions[1] = sub_813C758;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3079,7 +3079,7 @@ void sub_813C758(FieldManager* fieldManager, FieldObject* object,
     sub_8139200(object);
     object->script.field_17E_0 = 0;
     object->script.field_17E_1 = 1;
-    handlers->field_0 = sub_813C4AC;
+    handlers->functions[0] = sub_813C4AC;
 }
 
 void sub_813C7D8(FieldManager* fieldManager, FieldObject* object) {
@@ -3099,22 +3099,22 @@ void sub_813C810(FieldManager* fieldManager, FieldObject* object,
     sub_8139200(object);
     object->script.field_17E_0 = 0;
     object->script.field_17E_1 = 1;
-    handlers->field_0 = sub_813C4AC;
+    handlers->functions[0] = sub_813C4AC;
 }
 
 void sub_813C88C(FieldManager* fieldManager, FieldObject* object) {
     sub_81387C8(object, 0);
     sub_8139030(object, 0);
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_813C758;
-    object->script.handlers.field_4 = sub_813C758;
+    object->script.handlers.functions[0] = sub_813C758;
+    object->script.handlers.functions[1] = sub_813C758;
     object->script.behavior(fieldManager, object);
 }
 
 void sub_813C8D4(FieldManager* fieldManager, FieldObject* object) {
     u8 brother;
 
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 
     if (object->script.field_17C == 0) {
         if (sub_80FBD44(fieldManager, &brother)) {
@@ -3163,7 +3163,7 @@ void sub_813C988(FieldManager* fieldManager, FieldObject* object) {
     }
 
     FieldObjectBehaviorHandlers* handlers = &script->handlers;
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (script->field_17E_0) {
         s16 bounds[8];
@@ -3180,8 +3180,8 @@ void sub_813C988(FieldManager* fieldManager, FieldObject* object) {
         if (sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
             script->behavior = sub_813D778;
             script->field_144 = sub_813D850;
-            handlers->field_0 = sub_81392F4;
-            script->handlers.field_4 = sub_81392F4;
+            handlers->functions[0] = sub_81392F4;
+            script->handlers.functions[1] = sub_81392F4;
         } else {
             script->behavior = sub_813D850;
         }
@@ -3191,7 +3191,7 @@ void sub_813C988(FieldManager* fieldManager, FieldObject* object) {
 void sub_813CAEC(FieldManager* fieldManager, FieldObject* object) {
     u8 brother;
 
-    object->script.handlers.field_0(fieldManager, object, &object->script.handlers);
+    object->script.handlers.functions[0](fieldManager, object, &object->script.handlers);
 
     if (object->script.field_17C == 0) {
         if (sub_80FBD44(fieldManager, &brother)) {
@@ -3249,7 +3249,7 @@ void sub_813CBEC(FieldManager* fieldManager, FieldObject* object) {
     }
 
     FieldObjectBehaviorHandlers* handlers = &script->handlers;
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (script->field_17E_0) {
         s16 bounds[8];
@@ -3275,8 +3275,8 @@ void sub_813CBEC(FieldManager* fieldManager, FieldObject* object) {
             if (sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
                 script->behavior = sub_813D778;
                 script->field_144 = sub_813D6FC;
-                handlers->field_0 = sub_81392F4;
-                script->handlers.field_4 = sub_81392F4;
+                handlers->functions[0] = sub_81392F4;
+                script->handlers.functions[1] = sub_81392F4;
                 return;
             }
         }
@@ -3289,7 +3289,7 @@ void sub_813CDB8(FieldManager* fieldManager, FieldObject* object) {
     FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
     u8 brother;
 
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (object->script.field_17C == 0) {
         if (sub_80FBD44(fieldManager, &brother)) {
@@ -3309,7 +3309,7 @@ void sub_813CDB8(FieldManager* fieldManager, FieldObject* object) {
                 object->script.field_17E_1 = 1;
                 object->script.behavior = sub_813939C;
                 object->script.field_144 = sub_813D048;
-                handlers->field_0 = sub_813CE8C;
+                handlers->functions[0] = sub_813CE8C;
             }
         }
     } else {
@@ -3366,8 +3366,8 @@ void sub_813CE8C(FieldManager* fieldManager, FieldObject* object,
     script->field_17A = work->parameters.field_28[index];
 
     if (script->field_17A) {
-        handlers->field_0 = sub_813915C;
-        ((FieldMonster*)object)->field_344->script.handlers.field_C = sub_813D0F0;
+        handlers->functions[0] = sub_813915C;
+        ((FieldMonster*)object)->field_344->script.handlers.functions[3] = sub_813D0F0;
     } else {
         script->behavior = script->field_144;
         script->behavior(fieldManager, object);
@@ -3409,7 +3409,7 @@ void sub_813D0F0(FieldManager* fieldManager, FieldObject* object,
     other->field_20C_15 = 1;
     object->script.field_17E_0 = 0;
     object->script.field_17E_1 = 1;
-    handlers->field_0 = sub_813D204;
+    handlers->functions[0] = sub_813D204;
 }
 
 void sub_813D204(FieldManager* fieldManager, FieldObject* object,
@@ -3425,7 +3425,7 @@ void sub_813D204(FieldManager* fieldManager, FieldObject* object,
     if (sub_8138C8C(fieldManager, other) == 1) {
         sub_8138364(other);
     } else {
-        handlers->field_0 = sub_813D5B8;
+        handlers->functions[0] = sub_813D5B8;
         other->field_20C_18 = 0;
     }
 }
@@ -3434,7 +3434,7 @@ void sub_813D284(FieldManager* fieldManager, FieldObject* object) {
     FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
     u8 brother;
 
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (object->script.field_17C == 0) {
         if (sub_80FBD44(fieldManager, &brother)) {
@@ -3462,7 +3462,7 @@ void sub_813D284(FieldManager* fieldManager, FieldObject* object) {
                     object->script.field_17E_1 = 1;
                     object->script.behavior = sub_813939C;
                     object->script.field_144 = sub_813D3A0;
-                    handlers->field_0 = sub_813CE8C;
+                    handlers->functions[0] = sub_813CE8C;
                 }
             }
         }
@@ -3521,8 +3521,8 @@ void sub_813D514(FieldManager* fieldManager, FieldObject* object) {
     sub_8138FD4(object, 11);
     sub_8138944(((FieldMonster*)object)->field_344, 15);
     object->script.behavior = sub_813D284;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3555,8 +3555,8 @@ void sub_813D64C(FieldManager* fieldManager, FieldObject* object) {
     sub_8138FD4(object, 11);
     sub_8138944(((FieldMonster*)object)->field_344, 15);
     object->script.behavior = sub_813CDB8;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3573,8 +3573,8 @@ void sub_813D6FC(FieldManager* fieldManager, FieldObject* object) {
     sub_8139030(object, 0);
     sub_8138FD4(object, 11);
     object->script.behavior = sub_813CAEC;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3587,13 +3587,13 @@ void sub_813D74C(FieldManager* fieldManager, FieldObject* object) {
 void sub_813D778(FieldManager* fieldManager, FieldObject* object) {
     FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
 
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (object->script.field_17E_0) {
         if (sub_81368C4(100) < ((s16*)object->script.field_158[0])[27]) {
             sub_8139070(object, 28);
-            handlers->field_0 = sub_8136C3C;
-            object->script.handlers.field_4 = sub_8136C3C;
+            handlers->functions[0] = sub_8136C3C;
+            object->script.handlers.functions[1] = sub_8136C3C;
             object->script.behavior = sub_813D8CC;
         } else {
             object->script.behavior = object->script.field_144;
@@ -3604,8 +3604,8 @@ void sub_813D778(FieldManager* fieldManager, FieldObject* object) {
 void sub_813D7F8(FieldManager* fieldManager, FieldObject* object) {
     sub_8138944(object, 15);
     object->script.behavior = object->script.field_144;
-    object->script.handlers.field_0 = sub_8136D00;
-    object->script.handlers.field_4 = sub_8136D00;
+    object->script.handlers.functions[0] = sub_8136D00;
+    object->script.handlers.functions[1] = sub_8136D00;
     object->field_214_0 = 1;
     object->script.behavior(fieldManager, object);
 }
@@ -3615,8 +3615,8 @@ void sub_813D850(FieldManager* fieldManager, FieldObject* object) {
     sub_8139030(object, 0);
     sub_8138FD4(object, 11);
     object->script.behavior = sub_813C8D4;
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3629,12 +3629,12 @@ void sub_813D8A0(FieldManager* fieldManager, FieldObject* object) {
 void sub_813D8CC(FieldManager* fieldManager, FieldObject* object) {
     FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
 
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
     if (object->script.field_17E_0) {
         sub_8138944(object, 32);
-        handlers->field_0 = sub_8136EFC;
-        object->script.handlers.field_4 = sub_8136EFC;
+        handlers->functions[0] = sub_8136EFC;
+        object->script.handlers.functions[1] = sub_8136EFC;
         object->script.behavior = sub_813939C;
     }
 }
@@ -3645,7 +3645,7 @@ void sub_813D91C(FieldManager* fieldManager, FieldObject* object,
     u8 brother;
 
     if (!sub_80FBD44(fieldManager, &brother)) {
-        handlers->field_0 = sub_8139420;
+        handlers->functions[0] = sub_8139420;
         return;
     }
 
@@ -3658,11 +3658,11 @@ void sub_813D91C(FieldManager* fieldManager, FieldObject* object,
     bounds[2] = object->y + 0x2000;
 
     if (!sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
-        handlers->field_0 = sub_8139420;
+        handlers->functions[0] = sub_8139420;
         return;
     }
 
-    handlers->field_0 = sub_813DF58;
+    handlers->functions[0] = sub_813DF58;
     object->field_239 = 127;
     object->script.field_17C = 120;
     object->script.field_17E_0 = 0;
@@ -3684,7 +3684,7 @@ void sub_813D9D4(FieldManager* fieldManager, FieldObject* object,
         bounds[2] = *area * 16 + 8;
 
         if (sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
-            handlers->field_0 = sub_813DA64;
+            handlers->functions[0] = sub_813DA64;
             object->script.field_17E_0 = 0;
             object->script.field_17E_1 = 1;
         }
@@ -3724,11 +3724,11 @@ void sub_813DA64(FieldManager* fieldManager, FieldObject* object,
         object->FieldObject::method15(1);
         object->field_214_24 = 1;
         object->field_20C_18 = 1;
-        handlers->field_0 = sub_813DC54;
+        handlers->functions[0] = sub_813DC54;
     } else if (script->field_17A) {
-        handlers->field_0 = sub_813B1E8;
+        handlers->functions[0] = sub_813B1E8;
     } else {
-        handlers->field_0 = handlers->field_4;
+        handlers->functions[0] = handlers->functions[1];
         script->field_17E_0 = 1;
         script->field_17E_1 = 0;
     }
@@ -3753,8 +3753,8 @@ void sub_813DC54(FieldManager* fieldManager, FieldObject* object,
         sprite->animationEndAction = 1;
         sprite->animationComplete = 0;
         script->field_17C = 0;
-        handlers->field_0 = sub_813DD30;
-        handlers->field_0(fieldManager, object, handlers);
+        handlers->functions[0] = sub_813DD30;
+        handlers->functions[0](fieldManager, object, handlers);
     }
 }
 
@@ -3788,8 +3788,8 @@ void sub_813DD30(FieldManager* fieldManager, FieldObject* object,
     object->sub_8047154((object->direction >> 1) + 8, 0);
     sprite->animationEndAction = 1;
     sprite->animationComplete = 0;
-    handlers->field_0 = sub_813DE14;
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0] = sub_813DE14;
+    handlers->functions[0](fieldManager, object, handlers);
 }
 
 void sub_813DE14(FieldManager* fieldManager, FieldObject* object,
@@ -3802,9 +3802,9 @@ void sub_813DE14(FieldManager* fieldManager, FieldObject* object,
         object->setSpriteActive(0);
 
         if (object->script.field_17A) {
-            handlers->field_0 = sub_813B1E8;
+            handlers->functions[0] = sub_813B1E8;
         } else {
-            handlers->field_0 = handlers->field_4;
+            handlers->functions[0] = handlers->functions[1];
             object->script.flags &= ~0x400;
             object->script.field_17E_0 = 1;
             object->script.field_17E_1 = 0;
@@ -3836,7 +3836,7 @@ void sub_813DF58(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     if (--object->script.field_17C == 0) {
         object->field_239 = 127;
-        handlers->field_0 = sub_813DFF0;
+        handlers->functions[0] = sub_813DFF0;
     }
 }
 
@@ -3849,9 +3849,9 @@ void sub_813DFA4(FieldManager* fieldManager, FieldObject* object) {
     sub_8138944(object, 0);
     sub_8138C20(object, 9);
     object->script.behavior = sub_813B380;
-    object->script.handlers.field_0 = sub_813D9D4;
-    object->script.handlers.field_4 = sub_813D9D4;
-    object->script.handlers.field_C = sub_813D9D4;
+    object->script.handlers.functions[0] = sub_813D9D4;
+    object->script.handlers.functions[1] = sub_813D9D4;
+    object->script.handlers.functions[3] = sub_813D9D4;
     object->script.behavior(fieldManager, object);
 }
 
@@ -3867,16 +3867,25 @@ void sub_813DFF8(FieldManager* fieldManager, FieldObject* object) {
 
     void (*behavior)(FieldManager*, FieldObject*) = object->script.behavior = sub_81398C4;
 
-    object->script.handlers.field_0 = sub_8139420;
-    object->script.handlers.field_4 = sub_8139420;
+    object->script.handlers.functions[0] = sub_8139420;
+    object->script.handlers.functions[1] = sub_8139420;
     object->field_214_0 = 4;
     behavior(fieldManager, object);
+}
+
+static inline FieldObject* sub_813E0D6(FieldManager* fieldManager) {
+    u8 brother;
+
+    if (sub_80FBD44(fieldManager, &brother)) {
+        return *(fieldManager->objects + brother);
+    }
+
+    return *(fieldManager->objects + fieldManager->field_208_1);
 }
 
 void sub_813E05C(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEventA8* work = &object->script.field_A8;
-    u8 brother;
 
     object->sprite->speed = *(work->parameters.field_8 + sub_81368C4(4));
     object->field_214_0 = 4;
@@ -3884,12 +3893,11 @@ void sub_813E05C(FieldManager* fieldManager, FieldObject* object,
 
     u16 speed = *(work->parameters.field_0 + sub_81368C4(4));
     u16 distance = *(work->values_81370C4.field_30 + sub_81368C4(2));
-    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
-    FieldObject* target = *(fieldManager->objects + index);
+    FieldObject* target = sub_813E0D6(fieldManager);
 
     sub_813AA5C(fieldManager, object, target, distance, speed, work->parameters.field_40[0],
                 work->parameters.field_40[1], 0x22, 0);
-    handlers->field_0 = sub_813E140;
+    handlers->functions[0] = sub_813E140;
 }
 
 void sub_813E140(FieldManager* fieldManager, FieldObject* object,
@@ -3903,14 +3911,14 @@ void sub_813E140(FieldManager* fieldManager, FieldObject* object,
     if (object->script.field_17C == 0) {
         if (sub_8142D10(fieldManager, object, &target)) {
             if (((u16*)object->script.field_158[1])[4] == 0) {
-                handlers->field_0 = sub_813E20C;
+                handlers->functions[0] = sub_813E20C;
                 return;
             }
 
             sub_8139BB0(bounds, object, 0x12, 10);
 
             if (sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
-                handlers->field_0 = sub_813E20C;
+                handlers->functions[0] = sub_813E20C;
                 return;
             }
         }
@@ -3922,8 +3930,8 @@ void sub_813E140(FieldManager* fieldManager, FieldObject* object,
 
     if (!sub_813B4C4(object)) {
         script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
-        handlers->field_0 = sub_813B1E8;
-        handlers->field_C = sub_813E05C;
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_813E05C;
     }
 }
 
@@ -3938,7 +3946,7 @@ void sub_813E20C(FieldManager* fieldManager, FieldObject* object,
     sprite_set_animation(object->sprite, 3, 0, NULL);
     sprite_update(object->sprite);
     object->sprite->animationEndAction = 1;
-    handlers->field_0 = sub_8142E28;
+    handlers->functions[0] = sub_8142E28;
 }
 
 void sub_813E2A4(FieldManager* fieldManager, FieldObject* object,
@@ -3951,8 +3959,8 @@ void sub_813E2A4(FieldManager* fieldManager, FieldObject* object,
     sprite_set_animation(object->sprite, 4, 0, NULL);
     sprite_update(object->sprite);
     object->script.field_17A = data[object->script.field_178 + 0x26];
-    handlers->field_0 = sub_813B1E8;
-    handlers->field_C = sub_8142DB0;
+    handlers->functions[0] = sub_813B1E8;
+    handlers->functions[3] = sub_8142DB0;
 }
 
 void sub_813E338(FieldManager* fieldManager, FieldObject* object,
@@ -3980,7 +3988,7 @@ void sub_813E338(FieldManager* fieldManager, FieldObject* object,
     u16 speed = ((u16*)data)[script->field_178 + 29];
 
     sub_813A284(object, script->field_184, script->field_188, speed, FALSE);
-    handlers->field_0 = sub_8142D6C;
+    handlers->functions[0] = sub_8142D6C;
 }
 
 void sub_813E468(FieldManager* fieldManager, FieldObject* object) {
@@ -3996,10 +4004,10 @@ void sub_813E468(FieldManager* fieldManager, FieldObject* object) {
 
     if (area[5] == 1) {
         object->script.behavior = sub_813B380;
-        object->script.handlers.field_0 = sub_8142B88;
+        object->script.handlers.functions[0] = sub_8142B88;
     } else {
         object->script.behavior = sub_813E504;
-        object->script.handlers.field_0 = sub_813E618;
+        object->script.handlers.functions[0] = sub_813E618;
     }
 }
 
@@ -4007,12 +4015,12 @@ void sub_813E504(FieldManager* fieldManager, FieldObject* object) {
     u8* data = (u8*)object->script.field_158[0];
     FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
 
-    handlers->field_0(fieldManager, object, handlers);
+    handlers->functions[0](fieldManager, object, handlers);
 
-    if (handlers->field_0 != sub_813F6CC && handlers->field_0 != sub_8142C88
-        && handlers->field_0 != sub_813E7CC && handlers->field_0 != sub_8142CF0
-        && handlers->field_0 != sub_813E974 && handlers->field_0 != sub_813EBA8
-        && handlers->field_0 != sub_813F790 && handlers->field_0 != sub_8142C18) {
+    if (handlers->functions[0] != sub_813F6CC && handlers->functions[0] != sub_8142C88
+        && handlers->functions[0] != sub_813E7CC && handlers->functions[0] != sub_8142CF0
+        && handlers->functions[0] != sub_813E974 && handlers->functions[0] != sub_813EBA8
+        && handlers->functions[0] != sub_813F790 && handlers->functions[0] != sub_8142C18) {
         u8 amplitude = data[0x22];
 
         object->height =
@@ -4043,7 +4051,6 @@ void sub_813E504(FieldManager* fieldManager, FieldObject* object) {
 void sub_813E618(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEventA8* work = &object->script.field_A8;
-    u8 brother;
 
     object->sprite->speed = *(work->parameters.field_8 + sub_81368C4(4));
     object->field_214_0 = 4;
@@ -4051,14 +4058,13 @@ void sub_813E618(FieldManager* fieldManager, FieldObject* object,
     object->field_214_0 = 4;
     object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
 
-    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
-    FieldObject* target = *(fieldManager->objects + index);
+    FieldObject* target = sub_813E0D6(fieldManager);
     u16 speed = *(work->parameters.field_0 + sub_81368C4(4));
     u16 distance = *(work->values_81370C4.field_30 + sub_81368C4(2));
 
     sub_813AA5C(fieldManager, object, target, distance, speed, work->parameters.field_40[0],
                 work->parameters.field_40[1], 0x22, 0);
-    handlers->field_0 = sub_813E738;
+    handlers->functions[0] = sub_813E738;
 }
 
 void sub_813E738(FieldManager* fieldManager, FieldObject* object,
@@ -4069,7 +4075,7 @@ void sub_813E738(FieldManager* fieldManager, FieldObject* object,
 
     if (object->script.field_17C == 0) {
         if (sub_813F954(fieldManager, object)) {
-            handlers->field_0 = sub_813E7CC;
+            handlers->functions[0] = sub_813E7CC;
             return;
         }
 
@@ -4080,8 +4086,8 @@ void sub_813E738(FieldManager* fieldManager, FieldObject* object,
 
     if (!sub_813B564(object)) {
         script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
-        handlers->field_0 = sub_813B1E8;
-        handlers->field_C = sub_813E618;
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_813E618;
     }
 }
 
@@ -4089,9 +4095,7 @@ void sub_813E7CC(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEvent* script = &object->script;
     u8* data = (u8*)object->script.field_158[0];
-    u8 brother;
-    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
-    FieldObject* target = *(fieldManager->objects + index);
+    FieldObject* target = sub_813E0D6(fieldManager);
 
     script->field_178 = sub_81368C4(4);
 
@@ -4128,50 +4132,48 @@ void sub_813E7CC(FieldManager* fieldManager, FieldObject* object,
     script->field_188 = object->y;
     script->field_18C = object->z;
     script->field_190 = object->height;
-    handlers->field_0 = sub_8142CF0;
+    handlers->functions[0] = sub_8142CF0;
 }
 
 void sub_813E974(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers) {
     FieldObjectEvent* script = &object->script;
     u8* data = (u8*)object->script.field_158[0];
-    u8 brother;
-    s32 index = sub_80FBD44(fieldManager, &brother) ? brother : fieldManager->field_208_1;
-    FieldObject* target = *(fieldManager->objects + index);
+    FieldObject* target = sub_813E0D6(fieldManager);
 
     script->field_18C = object->z;
     script->field_190 = object->height;
 
     if (object->z + object->height <= target->z + target->height) {
-        handlers->field_0 = sub_813F790;
+        handlers->functions[0] = sub_813F790;
         return;
     }
 
     switch (IWRAM_DIV(object->direction, 2)) {
         case 0:
             if (object->y <= target->y) {
-                handlers->field_0 = sub_813F790;
+                handlers->functions[0] = sub_813F790;
                 return;
             }
             break;
 
         case 1:
             if (object->x >= target->x) {
-                handlers->field_0 = sub_813F790;
+                handlers->functions[0] = sub_813F790;
                 return;
             }
             break;
 
         case 2:
             if (object->y >= target->y) {
-                handlers->field_0 = sub_813F790;
+                handlers->functions[0] = sub_813F790;
                 return;
             }
             break;
 
         case 3:
             if (object->x <= target->x) {
-                handlers->field_0 = sub_813F790;
+                handlers->functions[0] = sub_813F790;
                 return;
             }
             break;
@@ -4202,7 +4204,7 @@ void sub_813E974(FieldManager* fieldManager, FieldObject* object,
 
     object->sub_8047154(object->direction >> 1, 0);
     object->sprite->speed = data[script->field_178 + 0x38];
-    handlers->field_0 = sub_813EBA8;
+    handlers->functions[0] = sub_813EBA8;
 }
 
 void sub_813EBA8(FieldManager* fieldManager, FieldObject* object,
@@ -4215,7 +4217,7 @@ void sub_813EBA8(FieldManager* fieldManager, FieldObject* object,
     if (!sub_813ADF0(object)) {
         object->field_2F4 = 0;
         object->field_2EC = object->z + object->height;
-        handlers->field_0 = sub_813F790;
+        handlers->functions[0] = sub_813F790;
         return;
     }
 
@@ -4575,8 +4577,8 @@ void sub_813EBA8(FieldManager* fieldManager, FieldObject* object,
             return;
     }
 
-    handlers->field_0 = sub_813F6CC;
-    handlers->field_4 = sub_813F790;
+    handlers->functions[0] = sub_813F6CC;
+    handlers->functions[1] = sub_813F790;
 }
 
 void sub_813F6CC(FieldManager* fieldManager, FieldObject* object,
@@ -4590,7 +4592,7 @@ void sub_813F6CC(FieldManager* fieldManager, FieldObject* object,
     object->script.field_17A = ((u8*)object->script.field_158[0])[sub_81368C4(4) + 0x48];
     object->field_2DC = *(u16*)((u8*)object->script.field_158[0] + 0x4C);
     object->gravity = ((u8*)object->script.field_158[0])[0x54];
-    handlers->field_0 = sub_8142C88;
+    handlers->functions[0] = sub_8142C88;
 }
 
 void sub_813F790(FieldManager* fieldManager, FieldObject* object,
@@ -4610,7 +4612,7 @@ void sub_813F790(FieldManager* fieldManager, FieldObject* object,
     sub_813A44C(object, object->x, object->y, floor + 0x3000, speed, FALSE);
     object->field_214_0 = 4;
     object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
-    handlers->field_0 = sub_8142C18;
+    handlers->functions[0] = sub_8142C18;
 }
 
 void sub_813F85C(FieldManager* fieldManager, FieldObject* object,
@@ -4628,7 +4630,7 @@ void sub_813F85C(FieldManager* fieldManager, FieldObject* object,
     object->field_214_0 = 4;
     object->sub_8047154(byte_83A05EC[object->field_214_18 * 16 + object->direction + 8], 0);
     object->sprite->speed = data[script->field_178 + 0x60];
-    handlers->field_0 = sub_8142BCC;
+    handlers->functions[0] = sub_8142BCC;
 }
 
 u8 sub_813F954(FieldManager* fieldManager, FieldObject* object) {
@@ -4684,4 +4686,743 @@ u8 sub_813F9DC(FieldManager* fieldManager, FieldObject* object, s32 floor, s32 c
     }
 
     return TRUE;
+}
+
+void sub_813FA68(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u16* data = (u16*)object->script.field_158[0];
+    FieldObject* target = sub_813E0D6(fieldManager);
+    u8 animation =
+        IWRAM_DIV((target->x - object->x) | (target->y - object->y)
+                      ? (sub_80E9594(target->x - object->x, target->y - object->y) + 0x1000) >> 13 & 7
+                      : -1,
+                  2);
+
+    object->sub_8047154(animation, 0);
+    object->field_2D4 = object->z + object->height + (data[18] << 12);
+    object->sprite->speed = 16;
+    object->field_214_0 = 1;
+    handlers->functions[0] = sub_8142B4C;
+}
+
+void sub_813FB44(FieldManager* fieldManager, FieldObject* object) {
+    ((FieldMonster*)object)->field_33E_4 = 0;
+
+    s8* area = (s8*)object->script.field_158[1];
+
+    if (!(*(fieldManager->objects + object->objectIndex + area[10]))->field_20C_0) {
+        object->setSpriteActive(0);
+        object->sub_804776C(0);
+        return;
+    }
+
+    object->field_20C_26 = 1;
+    object->setSpriteActive(0);
+    object->field_20C_10 = 0;
+    object->script.behavior = nullsub_8;
+    object->script.handlers.functions[1] = sub_813FBE8;
+}
+
+void sub_813FBE8(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u8* area = (u8*)object->script.field_158[1];
+    s16 bounds[8];
+    int floor;
+    int ceiling;
+    int top;
+    s32 x = object->x + object->velocityX;
+    s32 y = object->y + object->velocityY;
+
+    if (object->field_2DE != 0) {
+        for (u8 i = 0; i < area[11]; i++) {
+            sub_8139BB0(bounds, object, 0x22, i * 8 + 12);
+
+            if ((object->x < bounds[0] << 8 || object->x > bounds[1] << 8 || object->y < bounds[3] << 8
+                 || object->y > bounds[2] << 8)
+                && x >= bounds[0] << 8 && x <= bounds[1] << 8 && y >= bounds[3] << 8
+                && y <= bounds[2] << 8) {
+                object->x -= object->velocityX;
+                object->y -= object->velocityY;
+                object->field_2DE = 0;
+            }
+        }
+    }
+
+    s32 radius = IWRAM_DIV(object->field_272, 2);
+    s32 offsetX = object->velocityX > 0 ? radius : object->velocityX < 0 ? -radius : 0;
+    s32 offsetY = object->velocityY > 0 ? 0 : -object->field_276;
+
+    x = object->x + object->velocityX + offsetX;
+    y = object->y + object->velocityY + offsetY;
+
+    if (object->velocityX | object->velocityY) {
+        struct Coldef* coldef =
+            sub_803FBA4(object->field_290, x, y, &floor, &ceiling, &top, FALSE, TRUE);
+
+        if (coldef->solid) {
+            object->velocityX = 0;
+            object->velocityY = 0;
+        }
+    }
+
+    sub_813B650(object);
+
+    if (!sub_813ADF0(object)) {
+        object->field_20C_14 = 1;
+        object->field_20C_18 = 0;
+        object->sub_8047154(0, 0);
+        sub_813FDF4(fieldManager, object, handlers);
+    }
+}
+
+void sub_813FDF4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEventA8* work = &object->script.field_A8;
+    int floor;
+    int ceiling;
+    int top;
+    struct Coldef* coldef =
+        object->sub_80457E8(object->x / 0x1000, object->y / 0x1000, &floor, &ceiling, &top);
+
+    if (coldef->solid) {
+        object->script.field_17E_5 = 1;
+        return;
+    }
+
+    object->field_214_0 = 4;
+
+    FieldObject* target = sub_813E0D6(fieldManager);
+
+    u16 speed = *(work->parameters.field_0 + sub_81368C4(4));
+    u16 distance = *(work->values_81370C4.field_30 + sub_81368C4(2));
+
+    sub_813AA5C(fieldManager, object, target, distance, speed, work->parameters.field_40[0],
+                work->parameters.field_40[1], 0x22, 0);
+    handlers->functions[0] = sub_813FEF4;
+}
+
+void sub_813FEF4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    FieldObjectEventA8* work = &object->script.field_A8;
+    u16* data = (u16*)object->script.field_158[0];
+    u16* area = (u16*)object->script.field_158[1];
+    s16 bounds[8];
+
+    if (area[4] != 0) {
+        s32 x = object->x + object->velocityX;
+        s32 y = object->y + object->velocityY;
+
+        IWRAM_DIV(object->field_272, 2);
+
+        for (u8 i = 0; i < ((u8*)area)[11]; i++) {
+            sub_8139BB0(bounds, object, 0x22, i * 8 + 12);
+
+            if (x >= bounds[0] << 8 && x <= bounds[1] << 8 && y >= bounds[3] << 8
+                && y <= bounds[2] << 8) {
+                object->x -= object->velocityX;
+                object->y -= object->velocityY;
+                object->velocityX = -object->velocityX;
+                object->velocityY = -object->velocityY;
+                handlers->functions[0] = sub_813FDF4;
+                return;
+            }
+        }
+    }
+
+    FieldObject* target = sub_813E0D6(fieldManager);
+
+    if (script->field_17C == 0) {
+        sub_8139D44(bounds, object, 0x11, 28);
+
+        if (sub_80FBC14(bounds, object, target, bounds[4], bounds[5])) {
+            if (area[4] != 0 && sub_8142A10(object, target)) {
+                script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
+                handlers->functions[0] = sub_813B1E8;
+                handlers->functions[3] = sub_813FDF4;
+            } else {
+                handlers->functions[0] = sub_8140108;
+            }
+
+            return;
+        }
+
+        script->field_17C = data[13];
+    } else {
+        script->field_17C--;
+    }
+
+    if (!sub_813B4C4(object)) {
+        script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_813FDF4;
+    }
+}
+
+static inline void sub_8140162(FieldObject* object, s32 height, u16 speed) {
+    sub_813B394(object, object->z + object->height + height, speed, FALSE, 0);
+}
+
+void sub_8140108(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    object->script.field_17E_4 = 0;
+    object->field_20C_14 = 0;
+    object->field_20C_26 = 1;
+    object->script.field_178 = sub_81368C4(4);
+
+    u16 index = object->script.field_178;
+    u16* data = (u16*)object->script.field_158[0];
+
+    sub_8140162(object, data[index + 17], data[index + 21]);
+
+    FieldObject* target = sub_813E0D6(fieldManager);
+
+    object->sub_8047154(
+        ((target->x - object->x) | (target->y - object->y)
+             ? (sub_80E9594(target->x - object->x, target->y - object->y) + 0x1000) >> 13 & 7
+             : -1)
+            / 2,
+        7);
+    object->field_214_0 = 0;
+    handlers->functions[0] = sub_8140200;
+}
+
+void sub_8140200(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    FieldObjectEventA8* work = &object->script.field_A8;
+    u8* data = (u8*)object->script.field_158[0];
+    u16* area = (u16*)object->script.field_158[1];
+
+    if (!object->script.field_17E_4) {
+        if (sub_813ADF0(object)) {
+            return;
+        }
+
+        FieldObject* target = sub_813E0D6(fieldManager);
+        s32 x = target->x - object->x;
+        s32 y = target->y - object->y;
+
+        object->angle = x | y ? (sub_80E9594(x, y) + 0x10u) >> 8 : 0xFF;
+        object->field_214_0 = 3;
+
+        if (area[4] != 0) {
+            object->field_20C_14 = 1;
+
+            if (sub_8142A10(object, target)) {
+                script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
+                handlers->functions[0] = sub_813B1E8;
+                handlers->functions[3] = sub_813FDF4;
+                return;
+            }
+
+            object->sprite->speed = data[script->field_178 + 50];
+
+            u16 speed = ((u16*)data)[script->field_178 + 27];
+
+            sub_813A284(object, target->x, target->y, speed, FALSE);
+        } else {
+            object->sprite->speed = data[script->field_178 + 50];
+
+            u16 speed = ((u16*)data)[script->field_178 + 27];
+
+            sub_813A284(object, target->x, target->y, speed, FALSE);
+        }
+
+        script->field_17E_4 = 1;
+    } else if (!sub_813B650(object)) {
+        object->script.field_17A = data[object->script.field_178 + 62];
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_813FDF4;
+    }
+}
+
+void sub_81403BC(FieldManager* fieldManager, FieldObject* object) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    u8* area = (u8*)object->script.field_158[1];
+
+    ((FieldMonster*)object)->field_33E_4 = 1;
+
+    for (u8 i = 1; i < area[0] + 1; i++) {
+        FieldObject* other = *(fieldManager->objects + object->objectIndex + i);
+
+        ((FieldMonster*)other)->field_33E_4 = 0;
+        other->setSpriteActive(0);
+        other->sub_804776C(0);
+    }
+
+    script->field_178 = sub_81368C4(4);
+    script->field_17A = data[script->field_178 + 22];
+
+    u16* speeds = (u16*)data + script->field_178;
+
+    object->field_23E = speeds[3];
+    object->field_2D8 = speeds[3];
+    object->field_2EC = object->z + object->height;
+    object->field_2F4 = 0;
+    object->field_2F8 = data[1];
+    object->field_20C_18 = 1;
+    object->field_20C_13 = 1;
+    script->behavior = sub_81404F0;
+    script->handlers.functions[0] = sub_81407A0;
+    script->handlers.functions[2] = sub_8140FAC;
+}
+
+void sub_81404F0(FieldManager* fieldManager, FieldObject* object) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    u8 brother;
+    int floor;
+    int ceiling;
+    int top;
+
+    sub_80FBD44(fieldManager, &brother);
+
+    object->script.handlers.functions[2](fieldManager, object, &object->script.handlers);
+
+    u8 amplitude = data[0];
+
+    object->height =
+        object->field_2EC - object->z + word_8198504[object->field_2F4 & 0xFF] / 64 * amplitude;
+    object->field_2F4 =
+        ((object->field_2F8 * object->sprite->speed + 8) / 16 + object->field_2F4) & 0xFF;
+
+    struct Coldef* coldef =
+        sub_803FBA4(object->field_290, object->x, object->y, &floor, &ceiling, &top, FALSE, TRUE);
+
+    if (!coldef->solid) {
+        u16 height = ((u16*)data)[1];
+        u16 step = ((u16*)data)[2];
+        s32 limit = height << 12;
+
+        if (object->field_2EC - object->z > limit) {
+            object->field_2EC -= step;
+
+            if (object->field_2EC - object->z <= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        } else if (object->field_2EC - object->z < limit) {
+            object->field_2EC += step;
+
+            if (object->field_2EC - object->z >= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        }
+    }
+
+    for (u8 i = 1; i < *(u8*)object->script.field_158[1] + 1; i++) {
+        FieldObject* other = *(fieldManager->objects + object->objectIndex + i);
+
+        if (other->script.field_17E_5) {
+            other->script.behavior = nullsub_8;
+            other->flickerMode = FIELD_OBJECT_FLICKER_NONE;
+            other->setSpriteActive(0);
+            other->sub_8047F60(object->x, object->y, object->z + object->height, 1, 0);
+            other->blocksBrothers = 0;
+            other->field_20C_7 = 0;
+            other->collidesWithBrothers = 0;
+            ((FieldMonster*)other)->field_33C_0 = 0;
+            other->script.field_17E_5 = 0;
+        } else if (other->field_20C_0 && other->spriteActive
+                   && (other->field_214_21 || other->flickerMode == FIELD_OBJECT_FLICKER_OUT)) {
+            other->script.behavior = nullsub_8;
+            other->flickerMode = FIELD_OBJECT_FLICKER_NONE;
+            other->setSpriteActive(0);
+            other->sub_804776C(0);
+            other->sub_8047F60(object->x, object->y, object->z + object->height, 1, 0);
+            other->blocksBrothers = 0;
+            other->field_20C_7 = 0;
+            other->collidesWithBrothers = 0;
+            ((FieldMonster*)other)->field_33C_0 = 0;
+        }
+    }
+
+    script->handlers.functions[0](fieldManager, object, &script->handlers);
+}
+
+void sub_81407A0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    u8* data = (u8*)object->script.field_158[0];
+
+    if (--object->script.field_17A == 0) {
+        object->field_214_0 = 4;
+        object->sprite->animationEndAction = 1;
+        object->sprite->speed = data[object->script.field_178 + 30];
+        object->sub_8047154(IWRAM_DIV(object->direction, 2) + 4, 0);
+        handlers->functions[0] = sub_8140840;
+    }
+}
+
+static inline u8 sub_814099E(FieldObject* object, int* x, int* y, int distanceX, int distanceY) {
+    switch (object->direction) {
+        case 0:
+            *x = 0;
+            *y = -distanceY;
+            return 0;
+
+        case 1:
+            *x = distanceX;
+            *y = -distanceY;
+            return 1;
+
+        case 2:
+            *x = distanceX;
+            *y = 0;
+            return 2;
+
+        case 3:
+            *x = distanceX;
+            *y = distanceY;
+            return 3;
+
+        case 4:
+            *x = 0;
+            *y = distanceY;
+            return 4;
+
+        case 5:
+            *x = -distanceX;
+            *y = distanceY;
+            return 5;
+
+        case 6:
+            *x = -distanceX;
+            *y = 0;
+            return 6;
+
+        case 7:
+            *x = -distanceX;
+            *y = -distanceY;
+            return 7;
+    }
+
+    return 0xFF;
+}
+
+void sub_8140840(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    u8* area = (u8*)object->script.field_158[1];
+    s16 bounds[8];
+
+    if (object->sprite->animationTicks < 96) {
+        return;
+    }
+
+    FieldObject* target = sub_813E0D6(fieldManager);
+
+    sub_8139BB0(bounds, object, 0x11, script->field_178 + 34);
+
+    if (!sub_80FBB50(bounds, object, target, 0x7FFF, 0x7FFF)) {
+        return;
+    }
+
+    u8 i;
+
+    for (i = 0; i < area[1]; i++) {
+        sub_8139BB0(bounds, object, 0x22, i * 8 + 2);
+
+        if (sub_80FBDE0(bounds, target, 0x7FFF, 0) || sub_80FBDE0(bounds, object, 0x7FFF, 0)) {
+            return;
+        }
+    }
+
+    script->field_17C = 0;
+
+    u8 count = *(u8*)object->script.field_158[1] + 1;
+
+    for (i = 1; i < count; i++) {
+        FieldObject* other = *(fieldManager->objects + object->objectIndex + i);
+
+        if (other->field_20C_0 || other->spriteActive || other->flickerMode == FIELD_OBJECT_FLICKER_IN
+            || other->flickerMode == FIELD_OBJECT_FLICKER_OUT) {
+            continue;
+        }
+
+        int x;
+        int y;
+        int floor;
+        int ceiling;
+        int top;
+        s8 offsetX;
+        s8 offsetY;
+
+        switch (sub_814099E(target, &x, &y, 0x2000, 0x2000)) {
+            case 0:
+                offsetX = 0;
+                offsetY = -1;
+                break;
+
+            case 1:
+                offsetX = 1;
+                offsetY = -1;
+                break;
+
+            case 2:
+                offsetX = 1;
+                offsetY = 0;
+                break;
+
+            case 3:
+                offsetX = 1;
+                offsetY = 1;
+                break;
+
+            case 4:
+                offsetX = 0;
+                offsetY = 1;
+                break;
+
+            case 5:
+                offsetX = -1;
+                offsetY = 1;
+                break;
+
+            case 6:
+                offsetX = -1;
+                offsetY = 0;
+                break;
+
+            case 7:
+                offsetX = -1;
+                offsetY = -1;
+                break;
+
+            default:
+                offsetX = 0;
+                offsetY = 0;
+                break;
+        }
+
+        if (target->velocityX != 0) {
+            x *= 4;
+        }
+
+        if (target->velocityY != 0) {
+            y *= 4;
+        }
+
+        struct Coldef* coldef = sub_803FBA4(object->field_290, target->x + x, target->y + y, &floor,
+                                            &ceiling, &top, FALSE, TRUE);
+
+        if (sub_813A068(fieldManager, other, target->x + x, target->y + y, 0, 1, NULL)
+            || coldef->solid) {
+            return;
+        }
+
+        coldef = object->sub_80457E8(target->x / 0x1000 + offsetX, object->y / 0x1000 + offsetY, &floor,
+                                     &ceiling, &top);
+
+        if (coldef->solid) {
+            return;
+        }
+
+        s32 newX = target->x + x;
+        s32 newY = target->y + y;
+
+        for (u8 j = 0; j < area[1]; j++) {
+            sub_8139BB0(bounds, object, 0x22, j * 8 + 2);
+
+            if (newX >= bounds[0] << 8 && newX <= bounds[1] << 8 && newY >= bounds[3] << 8
+                && newY <= bounds[2] << 8) {
+                return;
+            }
+        }
+
+        newX = target->x + IWRAM_DIV(x, 2);
+        newY = target->y + IWRAM_DIV(y, 2);
+
+        for (u8 j = 0; j < area[1]; j++) {
+            sub_8139BB0(bounds, object, 0x22, j * 8 + 2);
+
+            if (newX >= bounds[0] << 8 && newX <= bounds[1] << 8 && newY >= bounds[3] << 8
+                && newY <= bounds[2] << 8) {
+                return;
+            }
+        }
+
+        other->script.behavior = sub_8142A70;
+        other->sub_804776C(1);
+        other->setSpriteActive(1);
+        other->script.behavior = sub_8142A70;
+        other->field_20C_14 = 0;
+        other->field_20C_18 = 1;
+        other->field_20C_13 = 0;
+        other->sub_8047F60(object->x, object->y + 0x200, object->z + object->height + 0x1000, 1, 0);
+        sub_8140162(other, 0x180, 0xA0);
+        script->field_17C = i;
+
+        u16 speed = 0x180;
+
+        sub_813A284(other, target->x + x, target->y + y, speed, FALSE);
+        other->blocksBrothers = 1;
+        other->field_20C_7 = 1;
+        other->collidesWithBrothers = 1;
+        ((FieldMonster*)other)->field_33C_0 = 1;
+        ((FieldMonster*)other)->field_33C_1 = 0;
+        other->sprite->paused = 0;
+        other->field_214_0 = 3;
+        sprite_set_animation(other->sprite, 3, 0, NULL);
+        sprite_update(other->sprite);
+        break;
+    }
+
+    if (script->field_17C != 0) {
+        object->sprite->animationEndAction = 0;
+        object->sub_8047154(IWRAM_DIV(object->direction, 2), 0);
+        script->field_17A = data[script->field_178 + 22];
+        handlers->functions[0] = sub_81407A0;
+    }
+}
+
+void sub_8140E58(FieldManager* fieldManager, FieldObject* object) {
+    FieldObject* other = *(fieldManager->objects + object->objectIndex + object->script.field_17C);
+    u8* area = (u8*)object->script.field_158[1];
+    s16 bounds[8];
+    s32 x = other->x + other->velocityX;
+    s32 y = other->y + other->velocityY;
+
+    if (other->field_2DE != 0) {
+        for (u8 i = 0; i < area[1]; i++) {
+            sub_8139BB0(bounds, object, 0x22, i * 8 + 2);
+
+            if ((other->x < bounds[0] << 8 || other->x > bounds[1] << 8 || other->y < bounds[3] << 8
+                 || other->y > bounds[2] << 8)
+                && x >= bounds[0] << 8 && x <= bounds[1] << 8 && y >= bounds[3] << 8
+                && y <= bounds[2] << 8) {
+                other->x -= other->velocityX;
+                other->y -= other->velocityY;
+                other->field_2DE = 0;
+            }
+        }
+    }
+
+    sub_813B650(other);
+
+    if (!sub_813ADF0(other)) {
+        other->field_20C_14 = 1;
+        other->field_20C_18 = 0;
+        other->sub_8047154(0, 0);
+        sub_81429BC(object);
+    }
+}
+
+void sub_8140FAC(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u16* data = (u16*)object->script.field_158[0];
+    u8* area = (u8*)object->script.field_158[1];
+    s16 bounds[8];
+    u8 brother;
+    FieldObject* target;
+
+    if (sub_80FBD44(fieldManager, &brother)) {
+        target = *(fieldManager->objects + brother);
+    } else {
+        target = *(fieldManager->objects + fieldManager->field_208_1);
+    }
+
+    for (brother = 0; brother < area[1]; brother++) {
+        sub_8139BB0(bounds, object, 0x22, brother * 8 + 2);
+
+        if (sub_80FBDE0(bounds, target, 0x7FFF, 0)) {
+            return;
+        }
+    }
+
+    if (handlers->functions[0] == sub_8140840) {
+        object->field_2D8 = data[script->field_178 + 7];
+    } else {
+        object->field_2D8 = data[script->field_178 + 3];
+    }
+
+    s32 x = target->x - object->x;
+    s32 y = target->y - object->y;
+
+    object->angle = x | y ? (sub_80E9594(x, y) + 0x10u) >> 8 : 0xFF;
+    sub_813A284(object, target->x, target->y, object->field_2D8, FALSE);
+    sub_813B650(object);
+}
+
+void sub_81410D0(FieldManager* fieldManager, FieldObject* object) {
+    u8* data = (u8*)object->script.field_158[0];
+    FieldObjectBehaviorHandlers* handlers = &object->script.handlers;
+
+    handlers->functions[0](fieldManager, object, handlers);
+
+    if (handlers->functions[0] != sub_8141250 && handlers->functions[0] != sub_8141370
+        && handlers->functions[0] != sub_8142880 && handlers->functions[0] != sub_814281C) {
+        u8 amplitude = data[0x22];
+
+        object->height =
+            object->field_2EC - object->z + word_8198504[object->field_2F4 & 0xFF] / 64 * amplitude;
+        object->field_2F4 =
+            ((object->field_2F8 * object->sprite->speed + 8) / 16 + object->field_2F4) & 0xFF;
+
+        u16 height = ((u16*)data)[18];
+        u16 step = ((u16*)data)[19];
+        s32 limit = height << 12;
+
+        if (object->field_2EC - object->z > limit) {
+            object->field_2EC -= step;
+
+            if (object->field_2EC - object->z <= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        } else if (object->field_2EC - object->z < limit) {
+            object->field_2EC += step;
+
+            if (object->field_2EC - object->z >= limit) {
+                object->field_2EC = object->z + limit;
+            }
+        }
+    }
+}
+
+void sub_81411BC(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    FieldObjectEventA8* work = &object->script.field_A8;
+    u16* data = (u16*)object->script.field_158[0];
+
+    if (object->script.field_17C == 0) {
+        if (sub_813F954(fieldManager, object)) {
+            handlers->functions[0] = sub_8141250;
+            return;
+        }
+
+        object->script.field_17C = data[13];
+    } else {
+        object->script.field_17C--;
+    }
+
+    if (!sub_813B564(object)) {
+        script->field_17A = *(work->parameters.field_28 + sub_81368C4(4));
+        handlers->functions[0] = sub_813B1E8;
+        handlers->functions[3] = sub_81428FC;
+    }
+}
+
+void sub_8141250(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers) {
+    FieldObjectEvent* script = &object->script;
+    u8* data = (u8*)object->script.field_158[0];
+    FieldObject* target = sub_813E0D6(fieldManager);
+
+    script->field_178 = sub_81368C4(4);
+    object->field_214_0 = 1;
+    object->sprite->speed = data[script->field_178 + 40];
+
+    u8 animation =
+        IWRAM_DIV((target->x - object->x) | (target->y - object->y)
+                      ? (sub_80E9594(target->x - object->x, target->y - object->y) + 0x1000) >> 13 & 7
+                      : -1,
+                  2);
+
+    object->sub_8047154(animation + 4, 0);
+    script->field_17E_4 = 0;
+    script->field_17A = data[script->field_178 + 44];
+    handlers->functions[0] = sub_8141370;
 }
