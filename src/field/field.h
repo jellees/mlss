@@ -284,7 +284,7 @@ class FieldManager : public Process {
     s16 field_26E;
     s16 field_270;
     u16 field_272;
-    u16 field_274;
+    s16 field_274;
     s16 field_276;
     s16 field_278;
     s16 field_27A;

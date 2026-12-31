@@ -3121,52 +3121,35 @@ void FieldManager::sub_80284B0(int index, int arg2) {
     field_280 = field_27C + field_130;
 }
 
-// https://decomp.me/scratch/TODO
-#ifndef NONMATCHING
-asm_unified(".include \"asm/nonmatching/sub_80286AC__12FieldManageri.s\"");
-#else
 void FieldManager::sub_80286AC(int index) {
     if (index >= 0) {
         FieldObject* object = objects[index];
-        u16 oldX = field_274;
-        u16 left;
-        u16 right;
-        int leftMargin;
-        int rightMargin;
-        int oldScreenY;
-        int newFloor;
-        int oldFloor;
-        int oldScreenBase;
-        int screenBase;
-        u16 top;
-        s16 topMargin;
-        s16 bottomMargin;
-        int moved;
-
+        s16 oldX = field_274;
         field_274 = object->x / 256;
-        left = field_274 - field_27A - object->field_282 / 2;
-        right = left + object->field_282;
-        leftMargin = field_F9_2 ? 120 : field_28A;
-        rightMargin = field_F9_2 ? 120 : field_28B;
-        if ((s16)left < leftMargin) {
-            if ((s16)field_274 < (s16)oldX) {
-                field_27A -= (s16)oldX - field_274;
+        s16 left = field_274 - field_27A - object->field_282 / 2;
+        s16 right = left + object->field_282;
+        u8 leftMargin = field_F9_2 ? 120 : field_28A;
+        u8 rightMargin = field_F9_2 ? 120 : field_28B;
+        if (left < leftMargin) {
+            if (field_274 < oldX) {
+                field_27A -= oldX - field_274;
             }
-        } else if ((s16)right > rightMargin) {
-            if ((s16)field_274 > (s16)oldX) {
-                field_27A += field_274 - (s16)oldX;
+        } else if (right > rightMargin) {
+            if (field_274 > oldX) {
+                field_27A += field_274 - oldX;
             }
         }
 
-        oldScreenY = field_276;
-        newFloor = object->airFrames >= 0 ? object->airStartZ : object->z + object->height;
-        oldFloor =
+        int oldY = field_276;
+        int floor = object->airFrames >= 0 ? object->airStartZ : object->z + object->height;
+        int oldFloor =
             object->airFrames >= 0 ? object->airStartZ : object->previousZ + object->previousHeight;
-        oldScreenBase = (object->previousY - oldFloor) / 256;
-        screenBase = (object->y - newFloor) / 256;
-        field_278 = screenBase;
-        field_276 = screenBase - (object->z + object->height - newFloor) / 256;
-        top = field_276 - field_27C;
+        int oldFloorY = (object->previousY - oldFloor) / 256;
+        field_278 = (object->y - floor) / 256;
+        field_276 = field_278 - (object->z + object->height - floor) / 256;
+        s16 top = field_276 - field_27C;
+        s16 topMargin;
+        s16 bottomMargin;
         if (object->airFrames >= 0) {
             topMargin = field_28E;
             bottomMargin = field_28F;
@@ -3176,26 +3159,29 @@ void FieldManager::sub_80286AC(int index) {
             bottomMargin = field_F9_2 ? 100 : field_28D;
         }
 
-        moved = 0;
-        if ((s16)top < topMargin && field_276 < oldScreenY) {
-            field_27C -= oldScreenY - field_276;
-            moved = 1;
+        bool moved = false;
+        if (top < topMargin && field_276 < oldY) {
+            field_27C -= oldY - field_276;
+            moved = true;
         }
         if (!moved) {
             if (object->y > object->previousY) {
-                if ((s16)(field_276 - field_27C) > bottomMargin) {
+                top = field_276 - field_27C;
+                if (top > bottomMargin) {
                     if (object->height > 0) {
-                        field_27C += field_276 - oldScreenY;
+                        field_27C += field_276 - oldY;
                     } else {
-                        field_27C += field_278 - oldScreenBase;
+                        field_27C += field_278 - oldFloorY;
                     }
                 } else if (object->airFrames >= 0 && object->z == object->airStartZ
                            && (s16)(field_278 - field_27C) > bottomMargin) {
-                    field_27C += field_278 - oldScreenBase;
+                    field_27C += field_278 - oldFloorY;
                 }
-            } else if (object->z + object->height < object->previousZ + object->previousHeight
-                       && (s16)(field_276 - field_27C) > bottomMargin) {
-                field_27C += field_276 - oldScreenY;
+            } else if (object->z + object->height < object->previousZ + object->previousHeight) {
+                top = field_276 - field_27C;
+                if (top > bottomMargin) {
+                    field_27C += field_276 - oldY;
+                }
             }
         }
     }
@@ -3205,13 +3191,13 @@ void FieldManager::sub_80286AC(int index) {
     } else if (field_27A > field_286 - 240) {
         field_27A = field_286 - 240;
     }
+
     if (field_27C < 0) {
         field_27C = 0;
     } else if (field_27C > field_288 - 160) {
         field_27C = field_288 - 160;
     }
 }
-#endif
 
 void FieldManager::sub_80289BC(FieldPlayerCharacter* player, FieldObject* other) {
     u8 direction = 0;

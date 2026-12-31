@@ -214,7 +214,88 @@ void sub_813BF94(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
 void sub_813C034(FieldManager* fieldManager, FieldObject* object,
                  FieldObjectBehaviorHandlers* handlers);
-void sub_813C1C0(FieldObject* object, FieldObject* other, u8 arg2, s32* result);
+void sub_813C1C0(FieldObject* object, FieldObject* other, u8 absolute, s32* result);
+void sub_813C368(FieldManager* fieldManager, FieldObject* object);
+void sub_813C390(FieldManager* fieldManager, FieldObject* object);
+void sub_813C394(FieldManager* fieldManager, FieldObject* object);
+void sub_813C3C8(FieldManager* fieldManager, FieldObject* object);
+void sub_813C420(FieldManager* fieldManager, FieldObject* object);
+void sub_813C480(FieldManager* fieldManager, FieldObject* object);
+void sub_813C484(FieldManager* fieldManager, FieldObject* object);
+void sub_813C498(FieldManager* fieldManager, FieldObject* object);
+void sub_813C4AC(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813C57C(FieldManager* fieldManager, FieldObject* object);
+void sub_813C5FC(FieldManager* fieldManager, FieldObject* object);
+void sub_813C69C(FieldManager* fieldManager, FieldObject* object);
+void sub_813C6E4(FieldManager* fieldManager, FieldObject* object);
+void sub_813C72C(FieldManager* fieldManager, FieldObject* object);
+void sub_813C758(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813C810(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813C7D8(FieldManager* fieldManager, FieldObject* object);
+void sub_813C88C(FieldManager* fieldManager, FieldObject* object);
+void sub_813C8D4(FieldManager* fieldManager, FieldObject* object);
+void sub_813C988(FieldManager* fieldManager, FieldObject* object);
+void sub_813CAEC(FieldManager* fieldManager, FieldObject* object);
+void sub_813CBEC(FieldManager* fieldManager, FieldObject* object);
+void sub_813CDB8(FieldManager* fieldManager, FieldObject* object);
+void sub_813CE8C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813D048(FieldManager* fieldManager, FieldObject* object);
+void sub_813D0F0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813D204(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813D284(FieldManager* fieldManager, FieldObject* object);
+void sub_813D3A0(FieldManager* fieldManager, FieldObject* object);
+void sub_813D514(FieldManager* fieldManager, FieldObject* object);
+void sub_813D570(FieldManager* fieldManager, FieldObject* object);
+void sub_813D5B8(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813D64C(FieldManager* fieldManager, FieldObject* object);
+void sub_813D6A8(FieldManager* fieldManager, FieldObject* object);
+void sub_813D6FC(FieldManager* fieldManager, FieldObject* object);
+void sub_813D74C(FieldManager* fieldManager, FieldObject* object);
+void sub_813D778(FieldManager* fieldManager, FieldObject* object);
+void sub_813D7F8(FieldManager* fieldManager, FieldObject* object);
+void sub_813D850(FieldManager* fieldManager, FieldObject* object);
+void sub_813D8A0(FieldManager* fieldManager, FieldObject* object);
+void sub_813D8CC(FieldManager* fieldManager, FieldObject* object);
+void sub_813D91C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813D9D4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DA64(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DC54(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DD30(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DE14(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DEE4(FieldManager* fieldManager, FieldObject* object);
+void sub_813DF58(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DF88(FieldManager* fieldManager, FieldObject* object);
+void sub_813DFA4(FieldManager* fieldManager, FieldObject* object);
+void sub_813DFF0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813DFF8(FieldManager* fieldManager, FieldObject* object);
+void sub_813E05C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813E140(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813E20C(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_813E2A4(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+u8 sub_8142D10(FieldManager* fieldManager, FieldObject* object, FieldObject** target);
+void sub_8142DB0(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
+void sub_8142E28(FieldManager* fieldManager, FieldObject* object,
+                 FieldObjectBehaviorHandlers* handlers);
 }
 
 #endif
